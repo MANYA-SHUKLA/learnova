@@ -71,8 +71,19 @@ export function AuthCardShell({
                     ? 'bg-primary/5 rounded-2xl p-3'
                     : 'bg-primary/10 text-primary size-14 rounded-2xl',
                 )}
-                whileHover={{ rotate: brand === 'company' ? 0 : [-2, 2, 0], scale: 1.08 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 14 }}
+                whileHover={
+                  brand === 'company'
+                    ? { scale: 1.08 }
+                    : { rotate: [-2, 2, 0], scale: 1.08 }
+                }
+                transition={
+                  brand === 'company'
+                    ? { type: 'spring', stiffness: 400, damping: 14 }
+                    : {
+                        rotate: { duration: 0.4, ease: 'easeInOut' },
+                        scale: { type: 'spring', stiffness: 400, damping: 14 },
+                      }
+                }
               >
                 {brand === 'company' ? (
                   <CompanyLogo href={undefined} size="lg" showName={false} />
