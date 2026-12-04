@@ -66,7 +66,8 @@ export const PRACTICE_LANGUAGE_META: Record<
     name: 'C',
     monacoLanguage: 'c',
     version: 'GCC 9.2.0',
-    defaultBoilerplate: '#include <stdio.h>\n\nint main() {\n    // your code here\n    return 0;\n}\n',
+    defaultBoilerplate:
+      '#include <stdio.h>\n\nint main() {\n    // your code here\n    return 0;\n}\n',
   },
   cpp: {
     name: 'C++',
@@ -92,7 +93,8 @@ export const PRACTICE_LANGUAGE_META: Record<
     name: 'JavaScript',
     monacoLanguage: 'javascript',
     version: 'Node.js 12.14.0',
-    defaultBoilerplate: '// your code here\nconst fs = require("fs");\nconst input = fs.readFileSync(0, "utf8").trim();\n',
+    defaultBoilerplate:
+      '// your code here\nconst fs = require("fs");\nconst input = fs.readFileSync(0, "utf8").trim();\n',
   },
   typescript: {
     name: 'TypeScript',

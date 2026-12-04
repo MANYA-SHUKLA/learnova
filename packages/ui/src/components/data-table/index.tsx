@@ -131,7 +131,8 @@ export function DataTable<T>({
     );
   };
 
-  const showToolbar = searchable || toolbar || filters || (selectable && selectedIds.length > 0 && bulkActions);
+  const showToolbar =
+    searchable || toolbar || filters || (selectable && selectedIds.length > 0 && bulkActions);
 
   return (
     <div className={cn('space-y-4', className)}>
@@ -140,12 +141,12 @@ export function DataTable<T>({
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {searchable ? (
               <div className="relative w-full lg:max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                 <Input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="h-10 rounded-xl border-border/80 bg-muted/30 pl-9"
+                  className="border-border/80 bg-muted/30 h-10 rounded-xl pl-9"
                   aria-label={searchPlaceholder}
                 />
               </div>
@@ -156,7 +157,7 @@ export function DataTable<T>({
           </div>
           {filters}
           {selectable && selectedIds.length > 0 && bulkActions ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/80 bg-muted/30 px-3 py-2">
+            <div className="border-border/80 bg-muted/30 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2">
               <span className="text-caption text-muted-foreground">
                 {selectedIds.length} selected
               </span>
@@ -178,24 +179,22 @@ export function DataTable<T>({
                       <Skeleton className="h-28 w-full rounded-xl" />
                     </li>
                   ))
-                : sorted.map((row) => (
-                    <li key={rowKey(row)}>{mobileRow(row)}</li>
-                  ))}
+                : sorted.map((row) => <li key={rowKey(row)}>{mobileRow(row)}</li>)}
             </ul>
           ) : null}
 
           <div
             data-directory-table
             className={cn(
-              'relative z-[2] overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-soft-md',
+              'border-border bg-card text-card-foreground shadow-soft-md relative z-[2] overflow-hidden rounded-xl border',
               mobileRow && 'hidden md:block',
             )}
           >
             <div className="max-h-[min(70vh,56rem)] overflow-x-auto overflow-y-auto">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 {caption ? <caption className="sr-only">{caption}</caption> : null}
-                <thead className="sticky top-0 z-10 bg-muted/50 backdrop-blur-sm">
-                  <tr className="border-b border-border/80">
+                <thead className="bg-muted/50 sticky top-0 z-10 backdrop-blur-sm">
+                  <tr className="border-border/80 border-b">
                     {selectable ? (
                       <th scope="col" className="w-10 px-3 py-3">
                         <input
@@ -203,7 +202,7 @@ export function DataTable<T>({
                           checked={allSelected}
                           onChange={toggleAll}
                           aria-label="Select all rows"
-                          className="size-4 rounded border-border"
+                          className="border-border size-4 rounded"
                         />
                       </th>
                     ) : null}
@@ -212,14 +211,14 @@ export function DataTable<T>({
                         key={col.id}
                         scope="col"
                         className={cn(
-                          'px-4 py-3 text-label font-medium text-muted-foreground',
+                          'text-label text-muted-foreground px-4 py-3 font-medium',
                           col.headerClassName,
                         )}
                       >
                         {col.sortable ? (
                           <button
                             type="button"
-                            className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                            className="hover:text-foreground inline-flex items-center gap-1 transition-colors"
                             onClick={() =>
                               setSort((prev) =>
                                 prev?.id === col.id && prev.dir === 'asc'
@@ -237,7 +236,10 @@ export function DataTable<T>({
                       </th>
                     ))}
                     {rowActions ? (
-                      <th scope="col" className="px-4 py-3 text-right text-label font-medium text-muted-foreground">
+                      <th
+                        scope="col"
+                        className="text-label text-muted-foreground px-4 py-3 text-right font-medium"
+                      >
                         Actions
                       </th>
                     ) : null}
@@ -246,7 +248,7 @@ export function DataTable<T>({
                 <tbody>
                   {loading
                     ? Array.from({ length: 5 }).map((_, i) => (
-                        <tr key={`sk-${i}`} className="border-b border-border/60">
+                        <tr key={`sk-${i}`} className="border-border/60 border-b">
                           {selectable ? (
                             <td className="px-3 py-3">
                               <Skeleton className="size-4 rounded" />
@@ -271,8 +273,8 @@ export function DataTable<T>({
                           <tr
                             key={id}
                             className={cn(
-                              'border-b border-border/60 transition-colors last:border-0',
-                              onRowClick && 'cursor-pointer hover:bg-muted/40',
+                              'border-border/60 border-b transition-colors last:border-0',
+                              onRowClick && 'hover:bg-muted/40 cursor-pointer',
                               selected && 'bg-primary/[0.03]',
                             )}
                             onClick={onRowClick ? () => onRowClick(row) : undefined}
@@ -284,7 +286,7 @@ export function DataTable<T>({
                                   checked={selected}
                                   onChange={() => toggleOne(id)}
                                   aria-label={`Select row ${id}`}
-                                  className="size-4 rounded border-border"
+                                  className="border-border size-4 rounded"
                                 />
                               </td>
                             ) : null}
@@ -301,7 +303,9 @@ export function DataTable<T>({
                                 className="px-4 py-3 text-right align-middle"
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <div className="flex flex-wrap justify-end gap-1">{rowActions(row)}</div>
+                                <div className="flex flex-wrap justify-end gap-1">
+                                  {rowActions(row)}
+                                </div>
                               </td>
                             ) : null}
                           </tr>

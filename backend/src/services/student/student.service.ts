@@ -16,10 +16,7 @@ import type {
   UpdateStudentProfileInput,
 } from '@learnova/validation';
 import { INSTITUTION_MAX_STUDENTS, REGEX } from '@learnova/constants';
-import {
-  computeExpectedGraduationDate,
-  DEFAULT_PROGRAM_DURATION_YEARS,
-} from '@learnova/utils';
+import { computeExpectedGraduationDate, DEFAULT_PROGRAM_DURATION_YEARS } from '@learnova/utils';
 import { createStudentSchema } from '@learnova/validation';
 import { eventBus } from '../../events/index.js';
 import { DepartmentModel } from '../../models/department.model.js';
@@ -28,7 +25,7 @@ import { BatchModel } from '../../models/batch.model.js';
 import { SectionModel } from '../../models/section.model.js';
 import { SemesterModel } from '../../models/semester.model.js';
 import { AcademicYearModel } from '../../models/academic-year.model.js';
-type StudentAcademicDisplay = {
+interface StudentAcademicDisplay {
   branch: string | null;
   program: string | null;
   department: string | null;
@@ -36,7 +33,7 @@ type StudentAcademicDisplay = {
   batch: string | null;
   semester: string | null;
   academicYear: string | null;
-};
+}
 import { getStorage } from '../../storage/index.js';
 import { logger } from '../../utils/logger/index.js';
 import {
@@ -94,9 +91,7 @@ function toDto(doc: {
     } else if (value instanceof Date) {
       normalized[key] = value.toISOString();
     } else if (Array.isArray(value)) {
-      normalized[key] = value.map((item) =>
-        item instanceof Types.ObjectId ? String(item) : item,
-      );
+      normalized[key] = value.map((item) => (item instanceof Types.ObjectId ? String(item) : item));
     } else {
       normalized[key] = value;
     }
@@ -106,9 +101,7 @@ function toDto(doc: {
     id: String(_id),
     ...normalized,
     deletedAt:
-      rest.deletedAt instanceof Date
-        ? rest.deletedAt.toISOString()
-        : (rest.deletedAt ?? null),
+      rest.deletedAt instanceof Date ? rest.deletedAt.toISOString() : (rest.deletedAt ?? null),
   };
 }
 
@@ -159,7 +152,7 @@ function escapeCsv(value: unknown): string {
   return str;
 }
 
-function rowsToCsv(rows: Array<Record<string, unknown>>): string {
+function rowsToCsv(rows: Record<string, unknown>[]): string {
   const lines = [CSV_HEADERS.join(',')];
   for (const row of rows) {
     lines.push(CSV_HEADERS.map((h) => escapeCsv(row[h])).join(','));
@@ -278,18 +271,12 @@ export class StudentService {
     if (!section) {
       throw new ValidationError('Invalid section');
     }
-    if (
-      student.programId &&
-      String(section.programId) !== student.programId
-    ) {
+    if (student.programId && String(section.programId) !== student.programId) {
       throw new ValidationError(
         `Section "${section.name}" is not for this student's degree program (e.g. CSE vs ECE)`,
       );
     }
-    if (
-      student.semesterId &&
-      String(section.semesterId) !== student.semesterId
-    ) {
+    if (student.semesterId && String(section.semesterId) !== student.semesterId) {
       throw new ValidationError(
         `Section "${section.name}" is for a different semester — use the section for this student's term (e.g. 3rd year / Sem V)`,
       );
@@ -414,7 +401,11 @@ export class StudentService {
             .exec()
         : null,
       student.semesterId
-        ? SemesterModel.findOne({ _id: student.semesterId, institutionId: instOid, deletedAt: null })
+        ? SemesterModel.findOne({
+            _id: student.semesterId,
+            institutionId: instOid,
+            deletedAt: null,
+          })
             .select('name number')
             .lean()
             .exec()
@@ -437,8 +428,7 @@ export class StudentService {
 
     const branchLabel = program ? `${program.name} (${program.code})` : null;
     const semesterLabel =
-      semester?.name ??
-      (semester?.number != null ? `Semester ${semester.number}` : null);
+      semester?.name ?? (semester?.number != null ? `Semester ${semester.number}` : null);
 
     return {
       branch: branchLabel,
@@ -491,7 +481,11 @@ export class StudentService {
       semesterId: createInput.semesterId ?? null,
     });
 
-    const fullName = buildFullName(createInput.firstName, createInput.middleName, createInput.lastName);
+    const fullName = buildFullName(
+      createInput.firstName,
+      createInput.middleName,
+      createInput.lastName,
+    );
     const resolvedDuration = await this.resolveProgramDurationYears(
       institutionId,
       createInput.programId,
@@ -519,7 +513,9 @@ export class StudentService {
       schoolId: createInput.schoolId ? new Types.ObjectId(createInput.schoolId) : null,
       departmentId: createInput.departmentId ? new Types.ObjectId(createInput.departmentId) : null,
       programId: createInput.programId ? new Types.ObjectId(createInput.programId) : null,
-      academicYearId: createInput.academicYearId ? new Types.ObjectId(createInput.academicYearId) : null,
+      academicYearId: createInput.academicYearId
+        ? new Types.ObjectId(createInput.academicYearId)
+        : null,
       semesterId: createInput.semesterId ? new Types.ObjectId(createInput.semesterId) : null,
       sectionId: createInput.sectionId ? new Types.ObjectId(createInput.sectionId) : null,
       batchId: createInput.batchId ? new Types.ObjectId(createInput.batchId) : null,
@@ -696,9 +692,7 @@ export class StudentService {
       patch.programId = input.programId ? new Types.ObjectId(input.programId) : null;
     }
     if (input.academicYearId !== undefined) {
-      patch.academicYearId = input.academicYearId
-        ? new Types.ObjectId(input.academicYearId)
-        : null;
+      patch.academicYearId = input.academicYearId ? new Types.ObjectId(input.academicYearId) : null;
     }
     if (input.semesterId !== undefined) {
       patch.semesterId = input.semesterId ? new Types.ObjectId(input.semesterId) : null;
@@ -739,8 +733,7 @@ export class StudentService {
     }
 
     const firstName = input.firstName ?? existing.firstName;
-    const middleName =
-      input.middleName !== undefined ? input.middleName : existing.middleName;
+    const middleName = input.middleName !== undefined ? input.middleName : existing.middleName;
     const lastName = input.lastName ?? existing.lastName;
     if (input.firstName || input.middleName !== undefined || input.lastName) {
       patch.fullName = buildFullName(firstName, middleName, lastName);
@@ -763,8 +756,7 @@ export class StudentService {
     if (input.programDuration !== undefined || resolvedDuration != null) {
       patch.programDuration = programDuration;
     }
-    const yearOfStudy =
-      input.yearOfStudy !== undefined ? input.yearOfStudy : existing.yearOfStudy;
+    const yearOfStudy = input.yearOfStudy !== undefined ? input.yearOfStudy : existing.yearOfStudy;
     const admissionDate =
       input.admissionDate !== undefined ? input.admissionDate : existing.admissionDate;
     const shouldRecomputeExpected =
@@ -832,7 +824,8 @@ export class StudentService {
       const patch: Record<string, unknown> = {};
       if (fromSection.programId) patch.programId = new Types.ObjectId(fromSection.programId);
       if (fromSection.semesterId) patch.semesterId = new Types.ObjectId(fromSection.semesterId);
-      if (fromSection.departmentId) patch.departmentId = new Types.ObjectId(fromSection.departmentId);
+      if (fromSection.departmentId)
+        patch.departmentId = new Types.ObjectId(fromSection.departmentId);
       if (fromSection.academicYearId) {
         patch.academicYearId = new Types.ObjectId(fromSection.academicYearId);
       }
@@ -879,9 +872,7 @@ export class StudentService {
       updatedBy: new Types.ObjectId(actor.userId),
     };
     if (input.guardianEmail !== undefined) {
-      patch.guardianEmail = input.guardianEmail
-        ? input.guardianEmail.toLowerCase()
-        : null;
+      patch.guardianEmail = input.guardianEmail ? input.guardianEmail.toLowerCase() : null;
     }
     if (
       input.firstName !== undefined ||
@@ -973,7 +964,9 @@ export class StudentService {
 
     const [departments, programs, batches, sections] = await Promise.all([
       departmentIds.length > 0
-        ? DepartmentModel.find({ _id: { $in: departmentIds } }).select('name code').exec()
+        ? DepartmentModel.find({ _id: { $in: departmentIds } })
+            .select('name code')
+            .exec()
         : [],
       programIds.length > 0 ? ProgramModel.find({ _id: { $in: programIds } }).exec() : [],
       batchIds.length > 0 ? BatchModel.find({ _id: { $in: batchIds } }).exec() : [],
@@ -1062,9 +1055,7 @@ export class StudentService {
       email: item.email,
       metadata: item.metadata,
       createdAt:
-        item.createdAt instanceof Date
-          ? item.createdAt.toISOString()
-          : String(item.createdAt),
+        item.createdAt instanceof Date ? item.createdAt.toISOString() : String(item.createdAt),
     }));
   }
 
@@ -1081,11 +1072,7 @@ export class StudentService {
 
   async bulkActivate(input: StudentBulkIdsInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const modified = await studentRepository.bulkUpdateStatus(
-      institutionId,
-      input.ids,
-      'active',
-    );
+    const modified = await studentRepository.bulkUpdateStatus(institutionId, input.ids, 'active');
     await this.audit('student.status.changed', actor, institutionId, null, {
       bulk: true,
       status: 'active',
@@ -1310,11 +1297,11 @@ export class StudentService {
     out.academicYearId = this.importOptionalObjectId(out.academicYearId) ?? '';
     out.batchId = this.importOptionalObjectId(out.batchId) ?? '';
 
-    type SectionLean = {
+    interface SectionLean {
       _id: Types.ObjectId;
       programId: Types.ObjectId;
       semesterId: Types.ObjectId;
-    };
+    }
 
     let section: SectionLean | null = null;
     if (this.isObjectId(out.sectionId)) {
@@ -1407,9 +1394,7 @@ export class StudentService {
           out.academicYearId = String(semester.academicYearId);
         }
         if (!out.yearOfStudy?.trim()) {
-          out.yearOfStudy = String(
-            Math.min(10, Math.max(1, Math.ceil(semester.number / 2))),
-          );
+          out.yearOfStudy = String(Math.min(10, Math.max(1, Math.ceil(semester.number / 2))));
         }
         if (!out.currentSemester?.trim()) {
           out.currentSemester = String(semester.number);
@@ -1425,17 +1410,17 @@ export class StudentService {
   }
 
   async previewImport(
-    rows: Array<Record<string, string>>,
+    rows: Record<string, string>[],
     institutionId: string,
     mode: 'create_only' | 'upsert' = 'create_only',
   ) {
-    const errors: Array<{ row: number; field?: string; message: string }> = [];
+    const errors: { row: number; field?: string; message: string }[] = [];
     let validRows = 0;
     let duplicates = 0;
     let updateRows = 0;
     let createRows = 0;
     const seen = new Set<string>();
-    const sample: Array<Record<string, string>> = [];
+    const sample: Record<string, string>[] = [];
 
     for (let index = 0; index < rows.length; index += 1) {
       const row = rows[index]!;
@@ -1638,7 +1623,10 @@ export class StudentService {
               await userRepository.deleteById(String(loginUser._id));
             }
           } catch (cleanupErr) {
-            logger.warn({ cleanupErr, studentId: id }, 'Orphan login cleanup after import rollback failed');
+            logger.warn(
+              { cleanupErr, studentId: id },
+              'Orphan login cleanup after import rollback failed',
+            );
           }
         }
         await studentRepository.hardDelete(institutionId, id);
@@ -1668,7 +1656,7 @@ export class StudentService {
       imported,
       updated,
       failed: 0,
-      errors: [] as Array<{ row: number; message: string }>,
+      errors: [] as { row: number; message: string }[],
       studentIds: touchedIds,
       credentialsEmailed: emailed,
       totalRows: preview.totalRows,
@@ -1704,7 +1692,7 @@ export class StudentService {
 
     const list = await studentRepository.listByFilter(filter, 1, 5000);
 
-    const rows: Array<Record<string, unknown>> = list.items.map((doc) => toDto(doc));
+    const rows: Record<string, unknown>[] = list.items.map((doc) => toDto(doc));
 
     await this.audit('student.export', actor, institutionId, null, {
       format: query.format,
@@ -1733,9 +1721,7 @@ export class StudentService {
 
     return {
       contentType:
-        query.format === 'excel'
-          ? 'application/vnd.ms-excel'
-          : 'text/csv; charset=utf-8',
+        query.format === 'excel' ? 'application/vnd.ms-excel' : 'text/csv; charset=utf-8',
       filename: query.format === 'excel' ? 'student-export.xls' : 'student-export.csv',
       body: Buffer.from(csv, 'utf8'),
     };

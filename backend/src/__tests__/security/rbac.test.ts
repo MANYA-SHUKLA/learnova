@@ -121,9 +121,8 @@ describe('faculty teaching context scope helpers', () => {
       },
     }));
 
-    const { resolveFacultySupervisedCourseIds } = await import(
-      '../../services/access/faculty-scope.js'
-    );
+    const { resolveFacultySupervisedCourseIds } =
+      await import('../../services/access/faculty-scope.js');
 
     const ids = await resolveFacultySupervisedCourseIds(
       '507f1f77bcf86cd799439013',
@@ -167,9 +166,8 @@ describe('faculty teaching context scope helpers', () => {
       },
     }));
 
-    const { resolveFacultyEnrolledStudentIds } = await import(
-      '../../services/access/faculty-scope.js'
-    );
+    const { resolveFacultyEnrolledStudentIds } =
+      await import('../../services/access/faculty-scope.js');
 
     const ids = await resolveFacultyEnrolledStudentIds(
       '507f1f77bcf86cd799439013',

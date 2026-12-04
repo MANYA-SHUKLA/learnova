@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  Button,
-  CardContent,
-  CardFooter,
-  Spinner,
-} from '@learnova/ui';
+import { Button, CardContent, CardFooter, Spinner } from '@learnova/ui';
 import { MailCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -32,9 +27,7 @@ function VerifyEmailContent() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     token ? 'loading' : 'error',
   );
-  const [message, setMessage] = useState(
-    token ? tCommon('loading') : tCommon('error'),
-  );
+  const [message, setMessage] = useState(token ? tCommon('loading') : tCommon('error'));
 
   const mutateAsync = mutation.mutateAsync;
 
@@ -49,9 +42,7 @@ function VerifyEmailContent() {
         setMessage(result.message || t('description'));
       } catch (err) {
         setStatus('error');
-        setMessage(
-          err instanceof ApiClientError ? err.message : tCommon('error'),
-        );
+        setMessage(err instanceof ApiClientError ? err.message : tCommon('error'));
       }
     })();
   }, [token, mutateAsync, t, tCommon]);
@@ -65,23 +56,17 @@ function VerifyEmailContent() {
     >
       <CardContent className={authContentClassName}>
         {status === 'loading' ? (
-          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-3 text-sm">
             <Spinner size="sm" />
             {message}
           </div>
         ) : (
-          <AuthAlert variant={status === 'success' ? 'success' : 'error'}>
-            {message}
-          </AuthAlert>
+          <AuthAlert variant={status === 'success' ? 'success' : 'error'}>{message}</AuthAlert>
         )}
       </CardContent>
       <CardFooter className={authFooterClassName}>
         <AuthButtonMotion pending={status === 'loading'}>
-          <Button
-            asChild
-            className={authPrimaryButtonClassName}
-            disabled={status === 'loading'}
-          >
+          <Button asChild className={authPrimaryButtonClassName} disabled={status === 'loading'}>
             <Link href="/login">{t('backToLogin')}</Link>
           </Button>
         </AuthButtonMotion>

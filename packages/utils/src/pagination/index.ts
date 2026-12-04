@@ -27,11 +27,7 @@ export function normalizePagination(input: PaginationInput = {}): {
   return { page, limit, skip: (page - 1) * limit };
 }
 
-export function buildPaginatedMeta(
-  total: number,
-  page: number,
-  limit: number,
-): PaginatedMeta {
+export function buildPaginatedMeta(total: number, page: number, limit: number): PaginatedMeta {
   const totalPages = total === 0 ? 0 : Math.ceil(total / limit);
   return {
     page,

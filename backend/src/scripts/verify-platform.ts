@@ -23,11 +23,11 @@ const CREDS = {
   student: { email: 'geragunjan02@gmail.com', password: 'MANYAshukla@1' },
 } as const;
 
-type LoginResult = {
+interface LoginResult {
   token: string;
   role: string;
   cookies: string;
-};
+}
 
 async function api<T>(
   path: string,
@@ -75,7 +75,9 @@ async function login(role: keyof typeof CREDS): Promise<LoginResult | null> {
   };
   if (!json.success || !json.data) {
     const msg = json.error?.message ?? String(res.status);
-    const hint = msg.toLowerCase().includes('too many') ? ' (auth rate limit — wait ~1 min, re-run)' : '';
+    const hint = msg.toLowerCase().includes('too many')
+      ? ' (auth rate limit — wait ~1 min, re-run)'
+      : '';
     console.log(`  LOGIN FAIL (${role}): ${msg}${hint}`);
     return null;
   }
@@ -99,7 +101,10 @@ async function pageStatus(path: string, cookies = '', role?: string): Promise<nu
   }
   const res = await fetch(`${WEB}${path}`, {
     redirect: 'follow',
-    headers: cookieParts.filter(Boolean).length > 0 ? { Cookie: cookieParts.filter(Boolean).join('; ') } : {},
+    headers:
+      cookieParts.filter(Boolean).length > 0
+        ? { Cookie: cookieParts.filter(Boolean).join('; ') }
+        : {},
   });
   return res.status;
 }
@@ -177,7 +182,9 @@ async function main(): Promise<void> {
   const student = await login('student');
   console.log(`  Login admin: ${admin ? pass(true) : 'FAIL (run set-admin-password.ts)'}`);
   console.log(`  Login faculty: ${faculty ? pass(true) : 'FAIL (run pnpm seed:demo)'}`);
-  console.log(`  Login student: ${student ? pass(true) : 'FAIL (run pnpm seed:demo or wait for rate limit)'}`);
+  console.log(
+    `  Login student: ${student ? pass(true) : 'FAIL (run pnpm seed:demo or wait for rate limit)'}`,
+  );
 
   let adminCourseTotal = 0;
   let adminStudentTotal = 0;
@@ -222,9 +229,7 @@ async function main(): Promise<void> {
     const sessionCount = Array.isArray(sessions.json.data?.sessions)
       ? sessions.json.data.sessions.length
       : 0;
-    console.log(
-      `  GET /auth/sessions: ${pass(sessions.json.success)} (${sessionCount} active)`,
-    );
+    console.log(`  GET /auth/sessions: ${pass(sessions.json.success)} (${sessionCount} active)`);
 
     if (admin.cookies) {
       const refresh = await api<{ success: boolean; error?: { message?: string } }>(
@@ -233,9 +238,7 @@ async function main(): Promise<void> {
       );
       const refreshOk = refresh.json.success;
       const rateLimited = refresh.json.error?.message?.toLowerCase().includes('too many');
-      console.log(
-        `  POST /auth/refresh: ${rateLimited ? 'SKIP (rate limited)' : pass(refreshOk)}`,
-      );
+      console.log(`  POST /auth/refresh: ${rateLimited ? 'SKIP (rate limited)' : pass(refreshOk)}`);
     }
 
     const logout = await api<{ success: boolean }>('/auth/logout', {
@@ -267,9 +270,7 @@ async function main(): Promise<void> {
     ['Verify Email page', '/en/verify-email'],
     ['Sessions page', '/en/sessions'],
   ] as const) {
-    const code = admin
-      ? await pageStatus(path, admin.cookies, admin.role)
-      : await pageStatus(path);
+    const code = admin ? await pageStatus(path, admin.cookies, admin.role) : await pageStatus(path);
     console.log(`  ${name}: HTTP ${code} ${pass(code === 200)}`);
   }
 
@@ -384,8 +385,16 @@ async function main(): Promise<void> {
   if (faculty) {
     const readProbes: ApiProbe[] = [
       { path: '/courses?page=1&limit=5', expectOk: true, label: 'Faculty read courses' },
-      { path: '/students?page=1&limit=5', expectOk: true, label: 'Faculty read enrolled students (student:read)' },
-      { path: '/institution-settings', expectOk: false, label: 'Faculty read settings (must deny)' },
+      {
+        path: '/students?page=1&limit=5',
+        expectOk: true,
+        label: 'Faculty read enrolled students (student:read)',
+      },
+      {
+        path: '/institution-settings',
+        expectOk: false,
+        label: 'Faculty read settings (must deny)',
+      },
     ];
     for (const p of readProbes) {
       const r = await api<{ success: boolean }>(p.path, { token: faculty.token });
@@ -487,8 +496,7 @@ async function main(): Promise<void> {
       `  Student own certificates: ${track(failures, 'Student own certificates', ownCertificates.json.success && certCount > 0)} (${certCount})`,
     );
 
-    const verifyCode =
-      ownCertificates.json.data?.recentCertificates?.[0]?.verificationCode;
+    const verifyCode = ownCertificates.json.data?.recentCertificates?.[0]?.verificationCode;
     if (verifyCode) {
       const publicVerify = await api<{ success: boolean; data?: { valid?: boolean } }>(
         `/verify/${encodeURIComponent(verifyCode)}`,
@@ -541,10 +549,14 @@ async function main(): Promise<void> {
   }
 
   if (admin) {
-    const inst = await api<{ success: boolean }>('/campuses?page=1&limit=1', { token: admin.token });
+    const inst = await api<{ success: boolean }>('/campuses?page=1&limit=1', {
+      token: admin.token,
+    });
     console.log(`  Admin campuses: ${track(failures, 'Admin campuses', inst.json.success)}`);
 
-    const instReport = await api<{ success: boolean }>('/reports/institution', { token: admin.token });
+    const instReport = await api<{ success: boolean }>('/reports/institution', {
+      token: admin.token,
+    });
     console.log(
       `  Admin institution report: ${track(failures, 'Admin institution report', instReport.json.success)}`,
     );
@@ -783,7 +795,9 @@ async function main(): Promise<void> {
     const courseIndexes = await db.collection('courses').indexes();
     const hasListIndex = courseIndexes.some((idx) => {
       const keys = Object.keys(idx.key ?? {});
-      return keys.includes('institutionId') && keys.includes('deletedAt') && keys.includes('status');
+      return (
+        keys.includes('institutionId') && keys.includes('deletedAt') && keys.includes('status')
+      );
     });
     console.log(
       `  Course list compound index: ${track(failures, 'Course list compound index', hasListIndex)}`,

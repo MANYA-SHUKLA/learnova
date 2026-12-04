@@ -39,7 +39,12 @@ import {
   useProjectList,
   usePublishProjectMutation,
 } from '@/features/project';
-import type { ProjectDifficulty, ProjectSortOption, ProjectStatus, ProjectTypeSpec } from '@/features/project';
+import type {
+  ProjectDifficulty,
+  ProjectSortOption,
+  ProjectStatus,
+  ProjectTypeSpec,
+} from '@/features/project';
 import { useSuccessPopup } from '@/hooks/use-success-popup';
 import { Link } from '@/lib/i18n/routing';
 import { cn } from '@/lib/utils';
@@ -80,7 +85,9 @@ export default function InstitutionProjectsPage() {
   const [selected, setSelected] = useState<string[]>([]);
   const [assignFacultyId, setAssignFacultyId] = useState('');
 
-  const { open, message, showSuccess, closeSuccess } = useSuccessPopup(tCommon('savedSuccessfully'));
+  const { open, message, showSuccess, closeSuccess } = useSuccessPopup(
+    tCommon('savedSuccessfully'),
+  );
 
   const params = useMemo(
     () => ({
@@ -96,7 +103,18 @@ export default function InstitutionProjectsPage() {
       page,
       limit: 20,
     }),
-    [search, status, projectType, difficulty, courseId, facultyId, publishedFilter, archivedFilter, sort, page],
+    [
+      search,
+      status,
+      projectType,
+      difficulty,
+      courseId,
+      facultyId,
+      publishedFilter,
+      archivedFilter,
+      sort,
+      page,
+    ],
   );
 
   const listQuery = useProjectList(params);
@@ -286,7 +304,7 @@ export default function InstitutionProjectsPage() {
                         }}
                       />
                       <select
-                        className="rounded-xl border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="border-input bg-background focus-visible:ring-ring rounded-xl border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2"
                         value={sort}
                         onChange={(e) => {
                           setSort(e.target.value as ProjectSortOption);
@@ -300,7 +318,7 @@ export default function InstitutionProjectsPage() {
                         ))}
                       </select>
                       <select
-                        className="rounded-xl border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="border-input bg-background focus-visible:ring-ring rounded-xl border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2"
                         value={publishedFilter}
                         onChange={(e) => {
                           setPublishedFilter(e.target.value as 'all' | 'yes' | 'no');
@@ -322,7 +340,7 @@ export default function InstitutionProjectsPage() {
                             setPage(1);
                           }}
                           className={cn(
-                            'rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                            'focus-visible:ring-ring rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2',
                             status === s
                               ? 'border-primary bg-primary/10 text-primary'
                               : 'border-border text-muted-foreground hover:bg-muted/60',
@@ -342,7 +360,7 @@ export default function InstitutionProjectsPage() {
                             setPage(1);
                           }}
                           className={cn(
-                            'rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                            'focus-visible:ring-ring rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2',
                             difficulty === d
                               ? 'border-primary bg-primary/10 text-primary'
                               : 'border-border text-muted-foreground hover:bg-muted/60',
@@ -358,7 +376,7 @@ export default function InstitutionProjectsPage() {
                           setPage(1);
                         }}
                         className={cn(
-                          'rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          'focus-visible:ring-ring rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2',
                           archivedFilter === 'yes'
                             ? 'border-primary bg-primary/10 text-primary'
                             : 'border-border text-muted-foreground hover:bg-muted/60',
@@ -372,12 +390,14 @@ export default function InstitutionProjectsPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         placeholder={t('searchPlaceholder')}
                         value={q}
-                        onChange={(e) => { setQ(e.target.value); }}
+                        onChange={(e) => {
+                          setQ(e.target.value);
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             setSearch(q.trim());
@@ -429,11 +449,13 @@ export default function InstitutionProjectsPage() {
                     cell: (row) => (
                       <Link
                         href={`${APP_ROUTES.INSTITUTION_PROJECTS}/${row.id}`}
-                        className="font-medium hover:text-primary"
+                        className="hover:text-primary font-medium"
                       >
                         <span className="block">{row.title}</span>
                         {row.slug ? (
-                          <span className="block text-xs font-normal text-muted-foreground">{row.slug}</span>
+                          <span className="text-muted-foreground block text-xs font-normal">
+                            {row.slug}
+                          </span>
                         ) : null}
                       </Link>
                     ),
@@ -441,12 +463,16 @@ export default function InstitutionProjectsPage() {
                   {
                     id: 'status',
                     header: t('filters.status'),
-                    cell: (row) => <Badge variant="secondary">{formatProjectStatus(row.status)}</Badge>,
+                    cell: (row) => (
+                      <Badge variant="secondary">{formatProjectStatus(row.status)}</Badge>
+                    ),
                   },
                   {
                     id: 'type',
                     header: t('projectType'),
-                    cell: (row) => <Badge variant="outline">{formatProjectType(row.projectType)}</Badge>,
+                    cell: (row) => (
+                      <Badge variant="outline">{formatProjectType(row.projectType)}</Badge>
+                    ),
                   },
                   {
                     id: 'difficulty',
@@ -487,12 +513,15 @@ export default function InstitutionProjectsPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="font-medium">{row.title}</p>
-                          {row.slug ? <p className="text-xs text-muted-foreground">{row.slug}</p> : null}
+                          {row.slug ? (
+                            <p className="text-muted-foreground text-xs">{row.slug}</p>
+                          ) : null}
                         </div>
                         <Badge variant="secondary">{formatProjectStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">
-                        {formatProjectType(row.projectType)} · {formatProjectDifficulty(row.difficulty)}
+                      <p className="text-muted-foreground text-sm">
+                        {formatProjectType(row.projectType)} ·{' '}
+                        {formatProjectDifficulty(row.difficulty)}
                       </p>
                       <Button asChild size="sm" variant="outline" className="w-full rounded-xl">
                         <Link href={`${APP_ROUTES.INSTITUTION_PROJECTS}/${row.id}`}>
@@ -510,7 +539,7 @@ export default function InstitutionProjectsPage() {
 
         {dash?.departments?.length ? (
           <DashboardSection title={t('departmentComparison')}>
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <FolderKanban className="size-4" />
@@ -518,24 +547,26 @@ export default function InstitutionProjectsPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {dash.departments.slice(0, 8).map((d: { departmentId: string | null; label: string; count: number }) => (
-                  <div key={d.departmentId ?? d.label} className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">{d.label}</span>
-                    <span className="font-medium tabular-nums">{d.count}</span>
-                  </div>
-                ))}
+                {dash.departments
+                  .slice(0, 8)
+                  .map((d: { departmentId: string | null; label: string; count: number }) => (
+                    <div key={d.departmentId ?? d.label} className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">{d.label}</span>
+                      <span className="font-medium tabular-nums">{d.count}</span>
+                    </div>
+                  ))}
               </CardContent>
             </Card>
           </DashboardSection>
         ) : null}
 
         {categoriesQuery.data?.items?.length ? (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-xs">
             {t('categoriesCount', { count: categoriesQuery.data.items.length })}
           </p>
         ) : null}
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           <Link href={APP_ROUTES.FACULTY_PROJECTS} className="underline-offset-2 hover:underline">
             {t('facultyLink')}
           </Link>

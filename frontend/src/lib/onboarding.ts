@@ -42,7 +42,10 @@ export function codeFromName(name: string): string {
     .slice(0, 8);
   return letters.length >= 2
     ? letters
-    : name.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8) || 'INST';
+    : name
+        .replace(/[^A-Za-z0-9]/g, '')
+        .toUpperCase()
+        .slice(0, 8) || 'INST';
 }
 
 export function shortNameFromName(name: string): string {

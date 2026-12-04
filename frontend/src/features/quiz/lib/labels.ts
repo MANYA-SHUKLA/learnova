@@ -1,4 +1,10 @@
-import type { QuizDifficulty, QuizStatus, QuizType, QuestionDifficulty, QuestionType } from '@learnova/types';
+import type {
+  QuizDifficulty,
+  QuizStatus,
+  QuizType,
+  QuestionDifficulty,
+  QuestionType,
+} from '@learnova/types';
 
 const QUIZ_STATUS_LABELS: Record<QuizStatus, string> = {
   draft: 'Draft',

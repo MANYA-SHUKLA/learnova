@@ -15,7 +15,16 @@ describe('grade snapshot versioning', () => {
           totalMarksEarned: 72,
           totalMarksPossible: 100,
         },
-        entries: [{ activityKind: 'quiz', activityTitle: 'Quiz 1', percentage: 72, marksObtained: 18, totalMarks: 25, weightage: 10 }],
+        entries: [
+          {
+            activityKind: 'quiz',
+            activityTitle: 'Quiz 1',
+            percentage: 72,
+            marksObtained: 18,
+            totalMarks: 25,
+            weightage: 10,
+          },
+        ],
         frozenAt: '2026-01-01T00:00:00.000Z',
       },
       {
@@ -30,8 +39,22 @@ describe('grade snapshot versioning', () => {
           totalMarksPossible: 100,
         },
         entries: [
-          { activityKind: 'quiz', activityTitle: 'Quiz 1', percentage: 72, marksObtained: 18, totalMarks: 25, weightage: 10 },
-          { activityKind: 'exam', activityTitle: 'Final', percentage: 84, marksObtained: 42, totalMarks: 50, weightage: 30 },
+          {
+            activityKind: 'quiz',
+            activityTitle: 'Quiz 1',
+            percentage: 72,
+            marksObtained: 18,
+            totalMarks: 25,
+            weightage: 10,
+          },
+          {
+            activityKind: 'exam',
+            activityTitle: 'Final',
+            percentage: 84,
+            marksObtained: 42,
+            totalMarks: 50,
+            weightage: 30,
+          },
         ],
         frozenAt: '2026-02-01T00:00:00.000Z',
       },

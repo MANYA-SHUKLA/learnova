@@ -45,15 +45,8 @@ export interface CollaborationFacultyContext {
  * Implemented via Enrollment model lookups (no duplicate enrollment logic).
  */
 export interface CollaborationEnrollmentGate {
-  assertEnrolled(input: {
-    institutionId: ID;
-    studentId: ID;
-    courseId: ID;
-  }): Promise<void>;
-  listEnrolledCourseIds(input: {
-    institutionId: ID;
-    studentId: ID;
-  }): Promise<ID[]>;
+  assertEnrolled(input: { institutionId: ID; studentId: ID; courseId: ID }): Promise<void>;
+  listEnrolledCourseIds(input: { institutionId: ID; studentId: ID }): Promise<ID[]>;
 }
 
 /**

@@ -1,8 +1,5 @@
 import type { Types } from 'mongoose';
-import {
-  RefreshTokenModel,
-  type RefreshTokenDocument,
-} from '../../models/refresh-token.model.js';
+import { RefreshTokenModel, type RefreshTokenDocument } from '../../models/refresh-token.model.js';
 
 export class RefreshTokenRepository {
   async create(data: {

@@ -10,7 +10,12 @@ const gradeModerationRecordSchema = new Schema(
       index: true,
     },
     courseId: { type: Schema.Types.ObjectId, ref: 'Course', required: true, index: true },
-    courseGradeId: { type: Schema.Types.ObjectId, ref: 'CourseGradeSummary', default: null, index: true },
+    courseGradeId: {
+      type: Schema.Types.ObjectId,
+      ref: 'CourseGradeSummary',
+      default: null,
+      index: true,
+    },
     studentId: { type: Schema.Types.ObjectId, ref: 'Student', default: null, index: true },
     stage: { type: String, enum: GRADE_MODERATION_STAGES, required: true, index: true },
     actorId: { type: Schema.Types.ObjectId, ref: 'User', default: null },

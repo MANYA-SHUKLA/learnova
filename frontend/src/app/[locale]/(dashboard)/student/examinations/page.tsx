@@ -39,11 +39,11 @@ export default function StudentExaminationsPage() {
     <PermissionGate permission={PERMISSIONS.EXAMINATION_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -56,7 +56,7 @@ export default function StudentExaminationsPage() {
               value: dash?.averageScore != null ? dash.averageScore.toFixed(1) : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -72,7 +72,7 @@ export default function StudentExaminationsPage() {
         ) : (
           <div className="space-y-3">
             {rows.map((exam) => (
-              <Card key={exam.id} className="rounded-2xl border-border/80">
+              <Card key={exam.id} className="border-border/80 rounded-2xl">
                 <CardHeader className="flex flex-row items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -85,16 +85,16 @@ export default function StudentExaminationsPage() {
                     </CardDescription>
                   </div>
                   <div className="flex flex-col gap-2 sm:flex-row">
-                  <Button asChild variant="outline" size="sm">
-                    <Link href={APP_ROUTES.STUDENT_EXAM_CHECKIN.replace(':id', exam.id)}>
-                      {t('systemCheck')}
-                    </Link>
-                  </Button>
-                  <Button asChild size="sm">
-                    <Link href={APP_ROUTES.STUDENT_EXAM_DETAIL.replace(':id', exam.id)}>
-                      {t('open')}
-                    </Link>
-                  </Button>
+                    <Button asChild variant="outline" size="sm">
+                      <Link href={APP_ROUTES.STUDENT_EXAM_CHECKIN.replace(':id', exam.id)}>
+                        {t('systemCheck')}
+                      </Link>
+                    </Button>
+                    <Button asChild size="sm">
+                      <Link href={APP_ROUTES.STUDENT_EXAM_DETAIL.replace(':id', exam.id)}>
+                        {t('open')}
+                      </Link>
+                    </Button>
                   </div>
                 </CardHeader>
               </Card>

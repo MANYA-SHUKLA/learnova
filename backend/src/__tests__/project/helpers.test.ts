@@ -93,9 +93,7 @@ describe('project utility helpers', () => {
   });
 
   it('parses ISO dates', () => {
-    expect(parseDate('2026-08-07T10:00:00.000Z')?.toISOString()).toBe(
-      '2026-08-07T10:00:00.000Z',
-    );
+    expect(parseDate('2026-08-07T10:00:00.000Z')?.toISOString()).toBe('2026-08-07T10:00:00.000Z');
     expect(parseDate('invalid')).toBeNull();
   });
 
@@ -105,8 +103,12 @@ describe('project utility helpers', () => {
   });
 
   it('evaluates attempt limits', () => {
-    expect(evaluateAttempt({ previousAttempts: 0, maxAttempts: 1, allowResubmission: false }).allowed).toBe(true);
-    expect(evaluateAttempt({ previousAttempts: 1, maxAttempts: 1, allowResubmission: false }).allowed).toBe(false);
+    expect(
+      evaluateAttempt({ previousAttempts: 0, maxAttempts: 1, allowResubmission: false }).allowed,
+    ).toBe(true);
+    expect(
+      evaluateAttempt({ previousAttempts: 1, maxAttempts: 1, allowResubmission: false }).allowed,
+    ).toBe(false);
   });
 
   it('maps content types to extensions', () => {

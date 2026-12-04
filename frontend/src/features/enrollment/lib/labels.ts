@@ -24,10 +24,7 @@ export const ENROLLMENT_METHOD_LABELS: Record<EnrollmentMethod, string> = {
   api: 'API',
 };
 
-export const ENROLLMENT_COMPLETION_STATUS_LABELS: Record<
-  EnrollmentCompletionStatus,
-  string
-> = {
+export const ENROLLMENT_COMPLETION_STATUS_LABELS: Record<EnrollmentCompletionStatus, string> = {
   not_started: 'Not Started',
   in_progress: 'In Progress',
   completed: 'Completed',

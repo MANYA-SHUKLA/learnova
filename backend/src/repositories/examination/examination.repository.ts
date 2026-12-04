@@ -16,8 +16,14 @@ import {
   type ExamProctorEventDocument,
 } from '../../models/exam-proctor-event.model.js';
 import { ExamAuditLogModel, type ExamAuditEvent } from '../../models/exam-audit-log.model.js';
-import { ExamViolationModel, type ExamViolationDocument } from '../../models/exam-violation.model.js';
-import { ExamAttendanceModel, type ExamAttendanceDocument } from '../../models/exam-attendance.model.js';
+import {
+  ExamViolationModel,
+  type ExamViolationDocument,
+} from '../../models/exam-violation.model.js';
+import {
+  ExamAttendanceModel,
+  type ExamAttendanceDocument,
+} from '../../models/exam-attendance.model.js';
 import { ExamPolicyModel, type ExamPolicyDocument } from '../../models/exam-policy.model.js';
 import { ExamDeviceModel, type ExamDeviceDocument } from '../../models/exam-device.model.js';
 import { ExamRoomModel, type ExamRoomDocument } from '../../models/exam-room.model.js';
@@ -25,16 +31,16 @@ import {
   ExamAnnouncementModel,
   type ExamAnnouncementDocument,
 } from '../../models/exam-announcement.model.js';
-import { ExamBlueprintModel, type ExamBlueprintDocument } from '../../models/exam-blueprint.model.js';
+import {
+  ExamBlueprintModel,
+  type ExamBlueprintDocument,
+} from '../../models/exam-blueprint.model.js';
 import { ExamTemplateModel, type ExamTemplateDocument } from '../../models/exam-template.model.js';
 import {
   ExamInvigilatorModel,
   type ExamInvigilatorDocument,
 } from '../../models/exam-invigilator.model.js';
-import {
-  ExamIncidentModel,
-  type ExamIncidentDocument,
-} from '../../models/exam-incident.model.js';
+import { ExamIncidentModel, type ExamIncidentDocument } from '../../models/exam-incident.model.js';
 import {
   ExamAccessibilityModel,
   type ExamAccessibilityDocument,
@@ -74,10 +80,7 @@ function toObjectId(id: string) {
 }
 
 export class ExaminationRepository {
-  buildExamFilter(
-    institutionId: string,
-    query: Partial<ExamListQuery>,
-  ): Record<string, unknown> {
+  buildExamFilter(institutionId: string, query: Partial<ExamListQuery>): Record<string, unknown> {
     const filter: Record<string, unknown> = {
       institutionId: toObjectId(institutionId),
       deletedAt: null,
@@ -203,10 +206,7 @@ export class ExaminationRepository {
 
   // ---------------------------------------------------------------- sections
 
-  async listSectionsByExam(
-    institutionId: string,
-    examId: string,
-  ): Promise<ExamSectionDocument[]> {
+  async listSectionsByExam(institutionId: string, examId: string): Promise<ExamSectionDocument[]> {
     return ExamSectionModel.find({
       institutionId: toObjectId(institutionId),
       examId: toObjectId(examId),
@@ -263,7 +263,7 @@ export class ExaminationRepository {
       { institutionId, examId, studentId },
       { $set: data },
       { upsert: true, new: true },
-    ).exec() as Promise<ExamSeatingDocument>;
+    ).exec();
   }
 
   async checkInSeating(
@@ -285,10 +285,7 @@ export class ExaminationRepository {
 
   // ---------------------------------------------------------------- questions (reuse quiz Question model)
 
-  async findQuestionsByIds(
-    institutionId: string,
-    ids: string[],
-  ): Promise<QuestionDocument[]> {
+  async findQuestionsByIds(institutionId: string, ids: string[]): Promise<QuestionDocument[]> {
     return QuestionModel.find({
       _id: { $in: ids.map(toObjectId) },
       institutionId: toObjectId(institutionId),
@@ -310,10 +307,7 @@ export class ExaminationRepository {
     return ExamAttemptModel.create(data);
   }
 
-  async findAttemptById(
-    institutionId: string,
-    id: string,
-  ): Promise<ExamAttemptDocument | null> {
+  async findAttemptById(institutionId: string, id: string): Promise<ExamAttemptDocument | null> {
     return ExamAttemptModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -378,7 +372,7 @@ export class ExaminationRepository {
       },
       { $set: data },
       { upsert: true, new: true },
-    ).exec() as Promise<ExamAnswerDocument>;
+    ).exec();
   }
 
   async listAnswersByAttempt(attemptId: string): Promise<ExamAnswerDocument[]> {
@@ -397,9 +391,7 @@ export class ExaminationRepository {
 
   // ---------------------------------------------------------------- proctor
 
-  async createProctorSession(
-    data: Record<string, unknown>,
-  ): Promise<ExamProctorSessionDocument> {
+  async createProctorSession(data: Record<string, unknown>): Promise<ExamProctorSessionDocument> {
     return ExamProctorSessionModel.create(data);
   }
 
@@ -588,9 +580,7 @@ export class ExaminationRepository {
           : null,
       passRate,
       averageTimeSeconds:
-        typeof avgTimeRows[0]?.avg === 'number'
-          ? Math.round(avgTimeRows[0].avg * 100) / 100
-          : null,
+        typeof avgTimeRows[0]?.avg === 'number' ? Math.round(avgTimeRows[0].avg * 100) / 100 : null,
       violationCount: violationCount[0]?.total ?? 0,
       questionStats: stats,
     };
@@ -630,10 +620,7 @@ export class ExaminationRepository {
     ).exec();
   }
 
-  async listAttendance(
-    institutionId: string,
-    examId: string,
-  ): Promise<ExamAttendanceDocument[]> {
+  async listAttendance(institutionId: string, examId: string): Promise<ExamAttendanceDocument[]> {
     return ExamAttendanceModel.find({
       institutionId: toObjectId(institutionId),
       examId: toObjectId(examId),
@@ -718,7 +705,9 @@ export class ExaminationRepository {
         .sort({ createdAt: -1 })
         .limit(30)
         .exec(),
-      ExamModel.findOne({ _id: examOid, institutionId: instOid }).select('schedule.endsAt status').lean(),
+      ExamModel.findOne({ _id: examOid, institutionId: instOid })
+        .select('schedule.endsAt status')
+        .lean(),
     ]);
 
     const online = attempts.filter((a) => activeStatuses.includes(a.status)).length;
@@ -775,10 +764,7 @@ export class ExaminationRepository {
       .exec();
   }
 
-  async findTemplateById(
-    institutionId: string,
-    id: string,
-  ): Promise<ExamTemplateDocument | null> {
+  async findTemplateById(institutionId: string, id: string): Promise<ExamTemplateDocument | null> {
     return ExamTemplateModel.findOne({
       _id: toObjectId(id),
       institutionId: toObjectId(institutionId),
@@ -795,7 +781,7 @@ export class ExaminationRepository {
       },
       { $set: data },
       { upsert: true, new: true },
-    ).exec() as Promise<ExamInvigilatorDocument>;
+    ).exec();
   }
 
   async listInvigilators(
@@ -846,7 +832,7 @@ export class ExaminationRepository {
       },
       { $set: data },
       { upsert: true, new: true },
-    ).exec() as Promise<ExamAccessibilityDocument>;
+    ).exec();
   }
 
   async findAccessibility(
@@ -885,10 +871,7 @@ export class ExaminationRepository {
     }).exec();
   }
 
-  async listExamVersions(
-    institutionId: string,
-    examId: string,
-  ): Promise<ExamVersionDocument[]> {
+  async listExamVersions(institutionId: string, examId: string): Promise<ExamVersionDocument[]> {
     return ExamVersionModel.find({
       institutionId: toObjectId(institutionId),
       examId: toObjectId(examId),

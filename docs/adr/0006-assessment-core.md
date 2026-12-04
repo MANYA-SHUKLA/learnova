@@ -37,11 +37,11 @@ Introduce an **Assessment Core** (Step **9.5**) **before Practice Labs**:
 
 ## Alternatives considered
 
-| Option | Why not |
-| --- | --- |
-| Copy helpers into each module | Drift; duplicated bugs |
+| Option                                                  | Why not                                                  |
+| ------------------------------------------------------- | -------------------------------------------------------- |
+| Copy helpers into each module                           | Drift; duplicated bugs                                   |
 | Single mega “Assessment” Mongo collection for all kinds | Couples unrelated workflows; harder multi-team ownership |
-| Wait until after Labs | Labs would entrench duplicate patterns |
+| Wait until after Labs                                   | Labs would entrench duplicate patterns                   |
 
 ## Follow-ups
 

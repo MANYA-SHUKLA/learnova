@@ -12,11 +12,7 @@ import {
   Input,
 } from '@learnova/ui';
 import { useState, type ChangeEvent } from 'react';
-import {
-  FormDraftStatus,
-  FormStepper,
-  FormStepperNav,
-} from '@/components/shared/form-stepper';
+import { FormDraftStatus, FormStepper, FormStepperNav } from '@/components/shared/form-stepper';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { useFormDraft } from '@/hooks/use-form-draft';
 import {
@@ -43,10 +39,16 @@ import { ApiClientError } from '@/lib/api/client';
 import { useRouter } from '@/lib/i18n/routing';
 
 const CATEGORIES = Object.keys(COURSE_CATEGORY_LABELS) as (keyof typeof COURSE_CATEGORY_LABELS)[];
-const DIFFICULTIES = Object.keys(COURSE_DIFFICULTY_LABELS) as (keyof typeof COURSE_DIFFICULTY_LABELS)[];
+const DIFFICULTIES = Object.keys(
+  COURSE_DIFFICULTY_LABELS,
+) as (keyof typeof COURSE_DIFFICULTY_LABELS)[];
 const STATUSES = Object.keys(COURSE_STATUS_LABELS) as (keyof typeof COURSE_STATUS_LABELS)[];
-const VISIBILITIES = Object.keys(COURSE_VISIBILITY_LABELS) as (keyof typeof COURSE_VISIBILITY_LABELS)[];
-const ENROLLMENT_MODES = Object.keys(COURSE_ENROLLMENT_MODE_LABELS) as (keyof typeof COURSE_ENROLLMENT_MODE_LABELS)[];
+const VISIBILITIES = Object.keys(
+  COURSE_VISIBILITY_LABELS,
+) as (keyof typeof COURSE_VISIBILITY_LABELS)[];
+const ENROLLMENT_MODES = Object.keys(
+  COURSE_ENROLLMENT_MODE_LABELS,
+) as (keyof typeof COURSE_ENROLLMENT_MODE_LABELS)[];
 
 const COURSE_FORM_STEPS = [
   { id: 'basics', label: 'Basics' },
@@ -144,8 +146,7 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
     setDraft((prev) => ({ ...prev, selectedFacultyIds: ids }));
   };
 
-  const canProceed =
-    currentStep !== 0 || form.title.trim().length > 0;
+  const canProceed = currentStep !== 0 || form.title.trim().length > 0;
 
   const onSubmit = async () => {
     setError(null);
@@ -243,10 +244,12 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
         <textarea
           id={key}
           rows={opts.rows}
-          className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+          className="border-input bg-background min-h-28 w-full rounded-lg border px-3 py-2 text-sm"
           value={form[key]}
           disabled={pending}
-          onChange={(e: ChangeEvent<HTMLTextAreaElement>) => { set(key, e.target.value); }}
+          onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
+            set(key, e.target.value);
+          }}
         />
       ) : (
         <Input
@@ -256,7 +259,9 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
           disabled={pending || opts?.readOnly}
           readOnly={opts?.readOnly}
           autoComplete={opts?.autoComplete}
-          onChange={(e) => { set(key, e.target.value); }}
+          onChange={(e) => {
+            set(key, e.target.value);
+          }}
         />
       )}
     </div>
@@ -276,8 +281,10 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
         id={key}
         value={form[key]}
         disabled={pending}
-        onChange={(e) => { set(key, e.target.value); }}
-        className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+        onChange={(e) => {
+          set(key, e.target.value);
+        }}
+        className="border-input bg-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>
@@ -290,7 +297,7 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
 
   return (
     <PermissionGate permission={PERMISSIONS.COURSE_MANAGE} enforce>
-      <Card className="mx-auto w-full max-w-4xl rounded-2xl border-border/80 shadow-soft-md">
+      <Card className="border-border/80 shadow-soft-md mx-auto w-full max-w-4xl rounded-2xl">
         <CardHeader>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
@@ -310,247 +317,275 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
           />
 
           {error ? (
-            <p className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
+            <p className="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2 text-sm">
               {error}
             </p>
           ) : null}
 
           {currentStep === 0 ? (
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Basic information
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {mode === 'edit' ? (
-                <>
-                  {field('courseCode', 'Course code', { autoComplete: 'off', readOnly: true })}
-                  {field('slug', 'Slug', { autoComplete: 'off', readOnly: true })}
-                </>
-              ) : (
-                <p className="col-span-full text-sm text-muted-foreground">
-                  Course code and URL slug will be assigned automatically from the title when you save.
-                </p>
-              )}
-              {field('title', 'Title')}
-              {field('subtitle', 'Subtitle')}
+            <div className="space-y-3">
+              <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                Basic information
+              </h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {mode === 'edit' ? (
+                  <>
+                    {field('courseCode', 'Course code', { autoComplete: 'off', readOnly: true })}
+                    {field('slug', 'Slug', { autoComplete: 'off', readOnly: true })}
+                  </>
+                ) : (
+                  <p className="text-muted-foreground col-span-full text-sm">
+                    Course code and URL slug will be assigned automatically from the title when you
+                    save.
+                  </p>
+                )}
+                {field('title', 'Title')}
+                {field('subtitle', 'Subtitle')}
+              </div>
+              {field('shortDescription', 'Short description', { rows: 2 })}
+              {field('description', 'Description', { rows: 4 })}
             </div>
-            {field('shortDescription', 'Short description', { rows: 2 })}
-            {field('description', 'Description', { rows: 4 })}
-          </div>
           ) : null}
 
           {currentStep === 1 ? (
-          <>
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Academic mapping
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <CampusSelect
-                id="campusId"
-                value={form.campusId}
-                disabled={pending}
-                onChange={(value) => { set('campusId', value); }}
-              />
-              <SchoolSelect
-                id="schoolId"
-                value={form.schoolId}
-                disabled={pending}
-                onChange={(value) => { set('schoolId', value); }}
-              />
-              <DepartmentSelect
-                id="departmentId"
-                value={form.departmentId}
-                disabled={pending}
-                onChange={(value) => { set('departmentId', value); }}
-              />
-              <ProgramMultiSelect
-                label="Programs"
-                values={selectedProgramIds}
-                disabled={pending}
-                onChange={setSelectedProgramIds}
-              />
-              <SemesterMultiSelect
-                label="Semesters"
-                values={selectedSemesterIds}
-                disabled={pending}
-                onChange={setSelectedSemesterIds}
-              />
-            </div>
-          </div>
+            <>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  Academic mapping
+                </h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <CampusSelect
+                    id="campusId"
+                    value={form.campusId}
+                    disabled={pending}
+                    onChange={(value) => {
+                      set('campusId', value);
+                    }}
+                  />
+                  <SchoolSelect
+                    id="schoolId"
+                    value={form.schoolId}
+                    disabled={pending}
+                    onChange={(value) => {
+                      set('schoolId', value);
+                    }}
+                  />
+                  <DepartmentSelect
+                    id="departmentId"
+                    value={form.departmentId}
+                    disabled={pending}
+                    onChange={(value) => {
+                      set('departmentId', value);
+                    }}
+                  />
+                  <ProgramMultiSelect
+                    label="Programs"
+                    values={selectedProgramIds}
+                    disabled={pending}
+                    onChange={setSelectedProgramIds}
+                  />
+                  <SemesterMultiSelect
+                    label="Semesters"
+                    values={selectedSemesterIds}
+                    disabled={pending}
+                    onChange={setSelectedSemesterIds}
+                  />
+                </div>
+              </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Faculty
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FacultyMultiSelect
-                label="Assigned faculty"
-                values={selectedFacultyIds}
-                disabled={pending}
-                onChange={setSelectedFacultyIds}
-              />
-              <FacultySelect
-                id="coordinatorId"
-                label="Coordinator"
-                value={form.coordinatorId}
-                disabled={pending}
-                allowEmpty
-                emptyLabel="No coordinator"
-                onChange={(value) => { set('coordinatorId', value); }}
-              />
-            </div>
-          </div>
-          </>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  Faculty
+                </h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <FacultyMultiSelect
+                    label="Assigned faculty"
+                    values={selectedFacultyIds}
+                    disabled={pending}
+                    onChange={setSelectedFacultyIds}
+                  />
+                  <FacultySelect
+                    id="coordinatorId"
+                    label="Coordinator"
+                    value={form.coordinatorId}
+                    disabled={pending}
+                    allowEmpty
+                    emptyLabel="No coordinator"
+                    onChange={(value) => {
+                      set('coordinatorId', value);
+                    }}
+                  />
+                </div>
+              </div>
+            </>
           ) : null}
 
           {currentStep === 2 ? (
-          <>
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Course settings
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {selectField('category', 'Category', CATEGORIES, COURSE_CATEGORY_LABELS)}
-              {selectField('difficulty', 'Difficulty', DIFFICULTIES, COURSE_DIFFICULTY_LABELS)}
-              {field('language', 'Language')}
-              {field('credits', 'Credits', { type: 'number' })}
-              {field('estimatedHours', 'Estimated hours', { type: 'number' })}
-              {field('duration', 'Duration')}
-              {selectField('status', 'Status', STATUSES, COURSE_STATUS_LABELS)}
-              {selectField('visibility', 'Visibility', VISIBILITIES, COURSE_VISIBILITY_LABELS)}
-            </div>
-          </div>
+            <>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  Course settings
+                </h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {selectField('category', 'Category', CATEGORIES, COURSE_CATEGORY_LABELS)}
+                  {selectField('difficulty', 'Difficulty', DIFFICULTIES, COURSE_DIFFICULTY_LABELS)}
+                  {field('language', 'Language')}
+                  {field('credits', 'Credits', { type: 'number' })}
+                  {field('estimatedHours', 'Estimated hours', { type: 'number' })}
+                  {field('duration', 'Duration')}
+                  {selectField('status', 'Status', STATUSES, COURSE_STATUS_LABELS)}
+                  {selectField('visibility', 'Visibility', VISIBILITIES, COURSE_VISIBILITY_LABELS)}
+                </div>
+              </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Learning objectives & prerequisites
-            </h3>
-            {field('learningObjectives', 'Learning objectives (comma-separated)', { rows: 2 })}
-            {field('prerequisites', 'Prerequisites (comma-separated)', { rows: 2 })}
-            {field('requirements', 'Requirements (comma-separated)', { rows: 2 })}
-            {field('outcomes', 'Outcomes (comma-separated)', { rows: 2 })}
-            {field('skills', 'Skills (comma-separated)', { rows: 2 })}
-          </div>
-          </>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  Learning objectives & prerequisites
+                </h3>
+                {field('learningObjectives', 'Learning objectives (comma-separated)', { rows: 2 })}
+                {field('prerequisites', 'Prerequisites (comma-separated)', { rows: 2 })}
+                {field('requirements', 'Requirements (comma-separated)', { rows: 2 })}
+                {field('outcomes', 'Outcomes (comma-separated)', { rows: 2 })}
+                {field('skills', 'Skills (comma-separated)', { rows: 2 })}
+              </div>
+            </>
           ) : null}
 
           {currentStep === 3 ? (
-          <>
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Enrollment & flags
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {selectField('enrollmentMode', 'Enrollment mode', ENROLLMENT_MODES, COURSE_ENROLLMENT_MODE_LABELS)}
-              {field('maxStudents', 'Max students', { type: 'number' })}
-              {field('enrollmentDeadline', 'Enrollment deadline', { type: 'date' })}
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium" htmlFor="waitlistEnabled">
-                  Waitlist enabled
-                </label>
-                <select
-                  id="waitlistEnabled"
-                  value={form.waitlistEnabled}
-                  disabled={pending}
-                  onChange={(e) => { set('waitlistEnabled', e.target.value); }}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
+            <>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  Enrollment & flags
+                </h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {selectField(
+                    'enrollmentMode',
+                    'Enrollment mode',
+                    ENROLLMENT_MODES,
+                    COURSE_ENROLLMENT_MODE_LABELS,
+                  )}
+                  {field('maxStudents', 'Max students', { type: 'number' })}
+                  {field('enrollmentDeadline', 'Enrollment deadline', { type: 'date' })}
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium" htmlFor="waitlistEnabled">
+                      Waitlist enabled
+                    </label>
+                    <select
+                      id="waitlistEnabled"
+                      value={form.waitlistEnabled}
+                      disabled={pending}
+                      onChange={(e) => {
+                        set('waitlistEnabled', e.target.value);
+                      }}
+                      className="border-input bg-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium" htmlFor="certificateEnabled">
+                      Certificate enabled
+                    </label>
+                    <select
+                      id="certificateEnabled"
+                      value={form.certificateEnabled}
+                      disabled={pending}
+                      onChange={(e) => {
+                        set('certificateEnabled', e.target.value);
+                      }}
+                      className="border-input bg-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium" htmlFor="discussionEnabled">
+                      Discussion enabled
+                    </label>
+                    <select
+                      id="discussionEnabled"
+                      value={form.discussionEnabled}
+                      disabled={pending}
+                      onChange={(e) => {
+                        set('discussionEnabled', e.target.value);
+                      }}
+                      className="border-input bg-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium" htmlFor="allowDownloads">
+                      Allow downloads
+                    </label>
+                    <select
+                      id="allowDownloads"
+                      value={form.allowDownloads}
+                      disabled={pending}
+                      onChange={(e) => {
+                        set('allowDownloads', e.target.value);
+                      }}
+                      className="border-input bg-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium" htmlFor="allowPreview">
+                      Allow preview
+                    </label>
+                    <select
+                      id="allowPreview"
+                      value={form.allowPreview}
+                      disabled={pending}
+                      onChange={(e) => {
+                        set('allowPreview', e.target.value);
+                      }}
+                      className="border-input bg-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </div>
+                </div>
               </div>
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium" htmlFor="certificateEnabled">
-                  Certificate enabled
-                </label>
-                <select
-                  id="certificateEnabled"
-                  value={form.certificateEnabled}
-                  disabled={pending}
-                  onChange={(e) => { set('certificateEnabled', e.target.value); }}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium" htmlFor="discussionEnabled">
-                  Discussion enabled
-                </label>
-                <select
-                  id="discussionEnabled"
-                  value={form.discussionEnabled}
-                  disabled={pending}
-                  onChange={(e) => { set('discussionEnabled', e.target.value); }}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium" htmlFor="allowDownloads">
-                  Allow downloads
-                </label>
-                <select
-                  id="allowDownloads"
-                  value={form.allowDownloads}
-                  disabled={pending}
-                  onChange={(e) => { set('allowDownloads', e.target.value); }}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium" htmlFor="allowPreview">
-                  Allow preview
-                </label>
-                <select
-                  id="allowPreview"
-                  value={form.allowPreview}
-                  disabled={pending}
-                  onChange={(e) => { set('allowPreview', e.target.value); }}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
-              </div>
-            </div>
-          </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Tags & dates
-            </h3>
-            {field('tags', 'Tags (comma-separated)', { rows: 2 })}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {field('publishDate', 'Publish date', { type: 'date' })}
-              {field('archiveDate', 'Archive date', { type: 'date' })}
-            </div>
-          </div>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  Tags & dates
+                </h3>
+                {field('tags', 'Tags (comma-separated)', { rows: 2 })}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {field('publishDate', 'Publish date', { type: 'date' })}
+                  {field('archiveDate', 'Archive date', { type: 'date' })}
+                </div>
+              </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              SEO
-            </h3>
-            {field('seoTitle', 'SEO title')}
-            {field('seoDescription', 'SEO description', { rows: 3 })}
-            {field('seoKeywords', 'SEO keywords (comma-separated)', { rows: 2 })}
-          </div>
-          </>
+              <div className="space-y-3">
+                <h3 className="text-muted-foreground text-sm font-semibold uppercase tracking-wide">
+                  SEO
+                </h3>
+                {field('seoTitle', 'SEO title')}
+                {field('seoDescription', 'SEO description', { rows: 3 })}
+                {field('seoKeywords', 'SEO keywords (comma-separated)', { rows: 2 })}
+              </div>
+            </>
           ) : null}
         </CardContent>
         <CardFooter className="flex flex-wrap gap-3">
           <FormStepperNav
             currentStep={currentStep}
             totalSteps={COURSE_FORM_STEPS.length}
-            onPrevious={() => { setCurrentStep((s) => Math.max(0, s - 1)); }}
-            onNext={() => { setCurrentStep((s) => Math.min(COURSE_FORM_STEPS.length - 1, s + 1)); }}
+            onPrevious={() => {
+              setCurrentStep((s) => Math.max(0, s - 1));
+            }}
+            onNext={() => {
+              setCurrentStep((s) => Math.min(COURSE_FORM_STEPS.length - 1, s + 1));
+            }}
             onSubmit={() => void onSubmit()}
             isSubmitting={pending}
             canProceed={canProceed}
@@ -561,7 +596,9 @@ export function CourseForm({ mode, initial }: CourseFormProps) {
                 variant="outline"
                 className="rounded-xl"
                 disabled={pending}
-                onClick={() => { router.push(APP_ROUTES.INSTITUTION_COURSES); }}
+                onClick={() => {
+                  router.push(APP_ROUTES.INSTITUTION_COURSES);
+                }}
               >
                 Cancel
               </Button>

@@ -51,7 +51,12 @@ export interface LearnovaLogger {
   trace: PinoLogger['trace'];
   child: PinoLogger['child'];
   audit: (message: string, data?: Record<string, unknown>) => void;
-  domain: (domain: LogDomain, level: LogLevel, message: string, data?: Record<string, unknown>) => void;
+  domain: (
+    domain: LogDomain,
+    level: LogLevel,
+    message: string,
+    data?: Record<string, unknown>,
+  ) => void;
   raw: PinoLogger;
 }
 

@@ -1,7 +1,15 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from '@learnova/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+} from '@learnova/ui';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { CourseSelect, SemesterSelect } from '@/components/shared/entity-selects';
@@ -10,7 +18,10 @@ import { useCourseList } from '@/features/course';
 import { useEnrollmentList } from '@/features/enrollment';
 import { getApiErrorMessage } from '@/lib/api/client';
 import { cn } from '@/lib/utils';
-import { useCreateAssignmentMutation, usePublishAssignmentMutation } from '../hooks/use-assignment-queries';
+import {
+  useCreateAssignmentMutation,
+  usePublishAssignmentMutation,
+} from '../hooks/use-assignment-queries';
 
 export function GiveAssignmentForm() {
   const t = useTranslations('dashboard.faculty.assignments');
@@ -68,9 +79,7 @@ export function GiveAssignmentForm() {
       const published = await publishMutation.mutateAsync(created.id);
       reset();
       const count =
-        published.activeEnrollmentCount ??
-        enrollmentQuery.data?.meta?.total ??
-        enrollmentCount;
+        published.activeEnrollmentCount ?? enrollmentQuery.data?.meta?.total ?? enrollmentCount;
       if (published.noActiveEnrollments || count === 0) {
         setSuccess(t('givenNoEnrollments'));
       } else if (count === 1) {
@@ -101,13 +110,16 @@ export function GiveAssignmentForm() {
 
   return (
     <PermissionGate permission={PERMISSIONS.ASSIGNMENT_WRITE} fallback={null}>
-      <Card className="rounded-xl border-border/80 shadow-soft-md">
+      <Card className="border-border/80 shadow-soft-md rounded-xl">
         <CardHeader>
           <CardTitle className="text-card-title">{t('giveTitle')}</CardTitle>
           <CardDescription>{t('giveDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="grid gap-4 sm:grid-cols-2" onSubmit={(event) => void handleSubmit(event)}>
+          <form
+            className="grid gap-4 sm:grid-cols-2"
+            onSubmit={(event) => void handleSubmit(event)}
+          >
             <CourseSelect
               label={t('course')}
               value={courseId}
@@ -134,10 +146,10 @@ export function GiveAssignmentForm() {
                 setSuccess(null);
               }}
             />
-            <p className="text-xs text-muted-foreground sm:col-span-2">{t('semesterFilterHint')}</p>
+            <p className="text-muted-foreground text-xs sm:col-span-2">{t('semesterFilterHint')}</p>
             {courseOptions.length > 0 ? (
               <div className="space-y-2 sm:col-span-2">
-                <p className="text-xs font-medium text-muted-foreground">{t('yourCourses')}</p>
+                <p className="text-muted-foreground text-xs font-medium">{t('yourCourses')}</p>
                 <div className="flex flex-wrap gap-2">
                   {courseOptions.map((course) => (
                     <button
@@ -205,7 +217,7 @@ export function GiveAssignmentForm() {
               </label>
               <textarea
                 id="assignment-instructions"
-                className="min-h-24 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm"
+                className="border-input bg-background min-h-24 w-full rounded-xl border px-3 py-2 text-sm shadow-sm"
                 value={instructions}
                 placeholder={t('instructionsPlaceholder')}
                 onChange={(event) => {
@@ -213,8 +225,8 @@ export function GiveAssignmentForm() {
                 }}
               />
             </div>
-            {error ? <p className="text-sm text-destructive sm:col-span-2">{error}</p> : null}
-            {success ? <p className="text-sm text-primary sm:col-span-2">{success}</p> : null}
+            {error ? <p className="text-destructive text-sm sm:col-span-2">{error}</p> : null}
+            {success ? <p className="text-primary text-sm sm:col-span-2">{success}</p> : null}
             <div>
               <Button
                 type="submit"

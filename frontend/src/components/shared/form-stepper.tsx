@@ -36,7 +36,7 @@ export function FormStepper({ steps, currentStep, onStepChange, className }: For
                 aria-current={isActive ? 'step' : undefined}
                 className={cn(
                   'flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                  'focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
                   isActive && 'border-primary bg-primary/10 text-primary',
                   isComplete && 'border-success/40 bg-success/5 text-success',
                   !isActive && !isComplete && 'border-border text-muted-foreground',

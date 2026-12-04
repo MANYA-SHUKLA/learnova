@@ -9,9 +9,9 @@ const buttonVariants = cva(
     'box-border select-none whitespace-nowrap rounded-xl',
     'border-2 border-solid',
     'text-sm font-semibold leading-normal tracking-tight',
-    'no-underline hover:no-underline visited:no-underline',
+    'no-underline visited:no-underline hover:no-underline',
     'transition-[color,background-color,border-color,box-shadow] duration-200',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    'focus-visible:ring-ring/50 focus-visible:ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
   ].join(' '),
@@ -33,11 +33,11 @@ const buttonVariants = cva(
           'shadow-none',
           'hover:border-foreground/25 hover:bg-muted',
         ].join(' '),
-        ghost: 'border-transparent bg-transparent text-foreground shadow-none hover:bg-muted',
+        ghost: 'text-foreground hover:bg-muted border-transparent bg-transparent shadow-none',
         danger: 'border-danger bg-danger text-danger-foreground shadow-soft-sm hover:bg-danger/90',
         success:
           'border-success bg-success text-success-foreground shadow-soft-sm hover:bg-success/90',
-        link: 'rounded-none border-transparent bg-transparent px-0 py-0 text-primary shadow-none underline-offset-4 hover:underline',
+        link: 'text-primary rounded-none border-transparent bg-transparent px-0 py-0 underline-offset-4 shadow-none hover:underline',
       },
       size: {
         default: 'min-h-11 px-6 py-2.5',
@@ -54,8 +54,7 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

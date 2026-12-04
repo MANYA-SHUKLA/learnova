@@ -8,14 +8,14 @@ Students and faculty get a bell icon in the top bar plus a full page at `/notifi
 
 ## What triggers a notification
 
-| Type | When |
-| --- | --- |
-| `grade_published` | Official grades published for a course |
-| `certificate_issued` | Certificate generated (often right after grades + auto-issue) |
-| `assignment_due` | Assignment due within 24h (scheduler, every 6h) |
-| `project_deadline` | Project due within 24h (same scheduler) |
-| `exam_scheduled` | Exam scheduled for enrolled students |
-| `course_announcement` | Faculty/admin posts via API |
+| Type                  | When                                                          |
+| --------------------- | ------------------------------------------------------------- |
+| `grade_published`     | Official grades published for a course                        |
+| `certificate_issued`  | Certificate generated (often right after grades + auto-issue) |
+| `assignment_due`      | Assignment due within 24h (scheduler, every 6h)               |
+| `project_deadline`    | Project due within 24h (same scheduler)                       |
+| `exam_scheduled`      | Exam scheduled for enrolled students                          |
+| `course_announcement` | Faculty/admin posts via API                                   |
 
 Typical launch path: **grade published → certificate issued** — two notifications, in-app and optionally email.
 

@@ -85,7 +85,10 @@ async function main(): Promise<void> {
   const studentEmail = plusAlias(mailBase, `stu-${stamp}`);
   const importEmail = plusAlias(mailBase, `imp-${stamp}`);
 
-  logger.info({ API, adminEmail, facultyEmail, studentEmail, importEmail }, 'Smoke provision start');
+  logger.info(
+    { API, adminEmail, facultyEmail, studentEmail, importEmail },
+    'Smoke provision start',
+  );
 
   const login = await api<{
     accessToken: string;
@@ -117,7 +120,10 @@ async function main(): Promise<void> {
   if (!faculty.credentials?.temporaryPassword) {
     throw new Error('Faculty create did not return temporary credentials');
   }
-  logger.info({ facultyId: faculty.id, email: faculty.credentials.email }, 'Faculty created + credentials');
+  logger.info(
+    { facultyId: faculty.id, email: faculty.credentials.email },
+    'Faculty created + credentials',
+  );
 
   const student = await api<{
     id: string;
@@ -136,7 +142,10 @@ async function main(): Promise<void> {
   if (!student.credentials?.temporaryPassword) {
     throw new Error('Student create did not return temporary credentials');
   }
-  logger.info({ studentId: student.id, email: student.credentials.email }, 'Student created + credentials');
+  logger.info(
+    { studentId: student.id, email: student.credentials.email },
+    'Student created + credentials',
+  );
 
   const importResult = await api<{
     imported: number;

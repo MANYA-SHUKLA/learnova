@@ -26,15 +26,15 @@ Progress tracking · labs · assignments · quizzes · exams · certificates · 
 
 ## UI routes
 
-| Route | Audience |
-| --- | --- |
-| `/institution/enrollments` | Admin directory + stats |
-| `/institution/enrollments/create` | Manual enroll |
-| `/institution/enrollments/:id` | Detail + actions |
-| `/institution/enrollments/import` | CSV import |
-| `/institution/enrollments/export` | Export center |
-| `/faculty/enrollments` | Assigned-course enrollments + approvals |
-| `/student/enrollments` | Own enrollments, self-enroll, waitlist |
+| Route                             | Audience                                |
+| --------------------------------- | --------------------------------------- |
+| `/institution/enrollments`        | Admin directory + stats                 |
+| `/institution/enrollments/create` | Manual enroll                           |
+| `/institution/enrollments/:id`    | Detail + actions                        |
+| `/institution/enrollments/import` | CSV import                              |
+| `/institution/enrollments/export` | Export center                           |
+| `/faculty/enrollments`            | Assigned-course enrollments + approvals |
+| `/student/enrollments`            | Own enrollments, self-enroll, waitlist  |
 
 ## Status
 

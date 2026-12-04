@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  Badge,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Skeleton,
-} from '@learnova/ui';
+import { Badge, Card, CardDescription, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
 import type { ReactNode } from 'react';
 import { EmptyState, ErrorState } from '@/features/institution';
 
@@ -22,9 +15,11 @@ export function CertificatePageHeader({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-primary">{eyebrow}</p>
-      <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+      <p className="text-primary text-sm font-medium">{eyebrow}</p>
+      <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+        {title}
+      </h1>
+      <p className="text-muted-foreground mt-2 text-sm">{description}</p>
     </div>
   );
 }
@@ -65,7 +60,7 @@ export function CertificateStatGrid({
 
 export function CertificateStatCard({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+    <Card className="border-border/80 shadow-soft-sm rounded-2xl">
       <CardHeader>
         <CardDescription>{label}</CardDescription>
         <CardTitle className="text-2xl">{value}</CardTitle>
@@ -98,7 +93,7 @@ export function CertificateListCard({
   children?: ReactNode;
 }) {
   return (
-    <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+    <Card className="border-border/80 shadow-soft-sm rounded-2xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           {icon}
@@ -121,7 +116,7 @@ export function CertificateListCard({
           <EmptyState title={emptyTitle} description={emptyDescription ?? ''} />
         </div>
       ) : (
-        <div className="divide-y divide-border px-6 pb-6">{children}</div>
+        <div className="divide-border divide-y px-6 pb-6">{children}</div>
       )}
     </Card>
   );
@@ -142,7 +137,7 @@ export function CertificateListRow({
     <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
       <div className="min-w-0">
         <p className="font-medium">{primary}</p>
-        {secondary ? <p className="text-xs text-muted-foreground">{secondary}</p> : null}
+        {secondary ? <p className="text-muted-foreground text-xs">{secondary}</p> : null}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {actions}

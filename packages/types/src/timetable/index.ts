@@ -2,14 +2,7 @@ import type { ID } from '../common/index.js';
 
 export type TimetableStatus = 'draft' | 'published' | 'archived';
 
-export type TimetableDayOfWeek =
-  | 'mon'
-  | 'tue'
-  | 'wed'
-  | 'thu'
-  | 'fri'
-  | 'sat'
-  | 'sun';
+export type TimetableDayOfWeek = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
 export type TimetableSlotStatus = 'active' | 'cancelled';
 

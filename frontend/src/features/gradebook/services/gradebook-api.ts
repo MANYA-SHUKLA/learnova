@@ -146,17 +146,12 @@ export const gradebookApi = {
     ),
 
   facultyDashboard: (courseId: string) =>
-    apiClient.get<GradebookCourseDashboard>(
-      `${base}/dashboard/faculty${toQuery({ courseId })}`,
-    ),
+    apiClient.get<GradebookCourseDashboard>(`${base}/dashboard/faculty${toQuery({ courseId })}`),
 
-  studentDashboard: () =>
-    apiClient.get<GradebookStudentDashboard>(`${base}/dashboard/student`),
+  studentDashboard: () => apiClient.get<GradebookStudentDashboard>(`${base}/dashboard/student`),
 
   semesterGrades: (params?: { studentId?: string; semesterId?: string }) =>
-    apiClient.get<{ items: SemesterGradeRow[] }>(
-      `${base}/semester${toQuery(params ?? {})}`,
-    ),
+    apiClient.get<{ items: SemesterGradeRow[] }>(`${base}/semester${toQuery(params ?? {})}`),
 
   courseMatrix: (courseId: string) =>
     apiClient.get<Record<string, unknown>>(`${base}/courses/${courseId}/matrix`),
@@ -202,9 +197,7 @@ export const gradebookApi = {
     apiClient.post<{ computed: number }>(`${base}/standing/compute`, body ?? {}),
 
   listStanding: (params?: { studentId?: string; semesterId?: string }) =>
-    apiClient.get<{ items: AcademicStandingRow[] }>(
-      `${base}/standing${toQuery(params ?? {})}`,
-    ),
+    apiClient.get<{ items: AcademicStandingRow[] }>(`${base}/standing${toQuery(params ?? {})}`),
 
   createTranscriptRequest: (body: {
     requestType?: string;

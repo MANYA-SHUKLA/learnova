@@ -6,16 +6,16 @@ Unique on `(studentId, lessonId)`. Always scoped by `institutionId`, `courseId`,
 
 ## Fields
 
-| Field | Notes |
-| --- | --- |
-| `status` | `not_started` · `in_progress` · `completed` · `paused` |
-| `watchPercentage` | 0–100 (video / media) |
-| `readingPercentage` | 0–100 (text / scroll) |
-| `timeSpentSeconds` | Additive across updates |
-| `completed` / `completedAt` | True when completion rule met |
-| `lastPosition` | Numeric resume hint |
-| `lastAccessedAt` | Updated on open / progress |
-| `visitCount` | Incremented on open |
+| Field                       | Notes                                                  |
+| --------------------------- | ------------------------------------------------------ |
+| `status`                    | `not_started` · `in_progress` · `completed` · `paused` |
+| `watchPercentage`           | 0–100 (video / media)                                  |
+| `readingPercentage`         | 0–100 (text / scroll)                                  |
+| `timeSpentSeconds`          | Additive across updates                                |
+| `completed` / `completedAt` | True when completion rule met                          |
+| `lastPosition`              | Numeric resume hint                                    |
+| `lastAccessedAt`            | Updated on open / progress                             |
+| `visitCount`                | Incremented on open                                    |
 
 ## Completion rule
 
@@ -29,12 +29,12 @@ A lesson is complete when **any** of:
 
 Base: `/api/v1` — all writes need `progress:write` + active/approved enrollment.
 
-| Method | Path | Body |
-| --- | --- | --- |
-| POST | `/progress/lessons/open` | `courseId`, `moduleId`, `lessonId`, optional `position` |
-| PATCH | `/progress/lessons` | `courseId`, `moduleId`, `lessonId`, optional `watchPercentage`, `readingPercentage`, `lastPosition`, `timeSpentSeconds`, `resumePosition` |
-| POST | `/progress/lessons/complete` | `courseId`, `moduleId`, `lessonId`, optional `watchPercentage`, `readingPercentage` |
-| GET | `/progress/resume/:courseId` | — |
+| Method | Path                         | Body                                                                                                                                      |
+| ------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/progress/lessons/open`     | `courseId`, `moduleId`, `lessonId`, optional `position`                                                                                   |
+| PATCH  | `/progress/lessons`          | `courseId`, `moduleId`, `lessonId`, optional `watchPercentage`, `readingPercentage`, `lastPosition`, `timeSpentSeconds`, `resumePosition` |
+| POST   | `/progress/lessons/complete` | `courseId`, `moduleId`, `lessonId`, optional `watchPercentage`, `readingPercentage`                                                       |
+| GET    | `/progress/resume/:courseId` | —                                                                                                                                         |
 
 ### Open lesson
 
@@ -64,10 +64,10 @@ Returns `currentModuleId`, `currentLessonId`, `resumePosition`, `progressPercent
 
 ## Learning sessions
 
-| Method | Path | Body |
-| --- | --- | --- |
-| POST | `/progress/sessions/start` | `courseId`, optional `lessonId` |
-| POST | `/progress/sessions/end` | `sessionId`, `idleSeconds`, optional `activeSeconds` |
+| Method | Path                       | Body                                                 |
+| ------ | -------------------------- | ---------------------------------------------------- |
+| POST   | `/progress/sessions/start` | `courseId`, optional `lessonId`                      |
+| POST   | `/progress/sessions/end`   | `sessionId`, `idleSeconds`, optional `activeSeconds` |
 
 End computes elapsed time, records idle/active/total seconds, emits `session_ended` activity, and adds **active** minutes into course `timeSpentMinutes` via rollup.
 
@@ -75,13 +75,13 @@ End computes elapsed time, records idle/active/total seconds, emits `session_end
 
 Lesson-scoped text notes (`learning_notes`):
 
-| Method | Path | Permission |
-| --- | --- | --- |
-| GET | `/progress/notes` | `progress:read` |
-| POST | `/progress/notes` | `progress:write` |
-| PATCH | `/progress/notes/:id` | `progress:write` |
-| DELETE | `/progress/notes/:id` | `progress:write` |
-| GET | `/progress/notes/export?format=csv\|json` | `progress:read` |
+| Method | Path                                      | Permission       |
+| ------ | ----------------------------------------- | ---------------- |
+| GET    | `/progress/notes`                         | `progress:read`  |
+| POST   | `/progress/notes`                         | `progress:write` |
+| PATCH  | `/progress/notes/:id`                     | `progress:write` |
+| DELETE | `/progress/notes/:id`                     | `progress:write` |
+| GET    | `/progress/notes/export?format=csv\|json` | `progress:read`  |
 
 Create body: `courseId`, `lessonId`, `text` (max 20_000). Updates course `notesCount`. Emits `note_created` activity + `note.created` event.
 

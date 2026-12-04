@@ -326,10 +326,7 @@ export async function listExecutions(req: Request, res: Response, next: NextFunc
 
 export async function getProgress(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await practiceLabService.getProgress(
-      req.params.labId as string,
-      actorFrom(req),
-    );
+    const data = await practiceLabService.getProgress(req.params.labId as string, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

@@ -4,13 +4,13 @@ Port: `IMailer` in `backend/src/mail`.
 
 ## Drivers
 
-| Driver | Status |
-| --- | --- |
-| `console` | Logs email (default) |
+| Driver                | Status                                              |
+| --------------------- | --------------------------------------------------- |
+| `console`             | Logs email (default)                                |
 | `smtp` / `nodemailer` | Nodemailer transport (Gmail App Password supported) |
-| `resend` | HTTP abstraction (key required) |
-| `brevo` | HTTP abstraction (key required) |
-| `ses` | Reserved |
+| `resend`              | HTTP abstraction (key required)                     |
+| `brevo`               | HTTP abstraction (key required)                     |
+| `ses`                 | Reserved                                            |
 
 ## Gmail SMTP (local / institution admin mailbox)
 

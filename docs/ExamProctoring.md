@@ -4,32 +4,32 @@ Proctoring layer for Step **13**. Integrity policies are enforced in `examinatio
 
 ## Proctoring modes
 
-| Mode | Description |
-| --- | --- |
-| `none` | No proctoring |
-| `live` | Live invigilator monitoring |
+| Mode            | Description                           |
+| --------------- | ------------------------------------- |
+| `none`          | No proctoring                         |
+| `live`          | Live invigilator monitoring           |
 | `record_review` | Session recorded for post-exam review |
-| `ai_assisted` | AI flags + human review (placeholder) |
+| `ai_assisted`   | AI flags + human review (placeholder) |
 
 ## Secure browser
 
-| Policy | Behavior |
-| --- | --- |
-| `off` | No restriction |
-| `recommended` | Warn if not acknowledged |
-| `required` | Block attempt start without acknowledgement |
+| Policy        | Behavior                                    |
+| ------------- | ------------------------------------------- |
+| `off`         | No restriction                              |
+| `recommended` | Warn if not acknowledged                    |
+| `required`    | Block attempt start without acknowledgement |
 
 Configurable flags: block copy/paste · block right-click · block new tabs · require fullscreen · max tab switches · auto-terminate on violation.
 
 ## Proctor API
 
-| Method | Path | Permission |
-| --- | --- | --- |
-| POST | `/examinations/attempts/:id/proctor/session` | `examination:proctor` |
-| POST | `/examinations/proctor/events` | `examination:proctor` |
-| POST | `/examinations/attempts/:id/proctor/flag` | `examination:proctor` |
-| POST | `/examinations/attempts/:id/proctor/clear` | `examination:proctor` |
-| POST | `/examinations/attempts/:id/proctor/terminate` | `examination:proctor` |
+| Method | Path                                           | Permission            |
+| ------ | ---------------------------------------------- | --------------------- |
+| POST   | `/examinations/attempts/:id/proctor/session`   | `examination:proctor` |
+| POST   | `/examinations/proctor/events`                 | `examination:proctor` |
+| POST   | `/examinations/attempts/:id/proctor/flag`      | `examination:proctor` |
+| POST   | `/examinations/attempts/:id/proctor/clear`     | `examination:proctor` |
+| POST   | `/examinations/attempts/:id/proctor/terminate` | `examination:proctor` |
 
 ## Event types
 

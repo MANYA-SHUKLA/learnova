@@ -274,9 +274,7 @@ describe('assignment helpers', () => {
   it('parses dates leniently', () => {
     expect(parseDate(null)).toBeNull();
     expect(parseDate('not-a-date')).toBeNull();
-    expect(parseDate('2026-08-07T12:00:00.000Z')?.toISOString()).toBe(
-      '2026-08-07T12:00:00.000Z',
-    );
+    expect(parseDate('2026-08-07T12:00:00.000Z')?.toISOString()).toBe('2026-08-07T12:00:00.000Z');
   });
 
   it('maps content types to file extensions', () => {

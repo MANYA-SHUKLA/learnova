@@ -6,12 +6,7 @@ import type { ID } from '../common/index.js';
  */
 
 /** Product surface that participates in the assessment platform */
-export type AssessmentKind =
-  | 'assignment'
-  | 'lab'
-  | 'quiz'
-  | 'exam'
-  | 'project';
+export type AssessmentKind = 'assignment' | 'lab' | 'quiz' | 'exam' | 'project';
 
 /** Shared publish lifecycle for assessable activities */
 export type AssessmentLifecycleStatus = 'draft' | 'published' | 'archived' | 'closed';
@@ -20,22 +15,12 @@ export type AssessmentVisibility = 'institution' | 'enrolled' | 'faculty';
 
 /** Shared learner attempt / delivery status */
 export type AssessmentAttemptStatus =
-  | 'draft'
-  | 'submitted'
-  | 'late'
-  | 'returned'
-  | 'graded'
-  | 'missing';
+  'draft' | 'submitted' | 'late' | 'returned' | 'graded' | 'missing';
 
 export type AssessmentDeliveryType = 'text' | 'file' | 'link' | 'mixed' | 'code' | 'interactive';
 
 export type AssessmentGradingMethod =
-  | 'manual'
-  | 'rubric'
-  | 'pass_fail'
-  | 'marks'
-  | 'percentage'
-  | 'auto';
+  'manual' | 'rubric' | 'pass_fail' | 'marks' | 'percentage' | 'auto';
 
 export interface AssessmentFileRef {
   id: ID;
@@ -105,9 +90,7 @@ export interface AssessmentFeedbackItem {
 
 /** Common fields every assessable activity should expose */
 export interface AssessmentActivityBase
-  extends AssessmentDeadlinePolicy,
-    AssessmentAttemptPolicy,
-    AssessmentMarksPolicy {
+  extends AssessmentDeadlinePolicy, AssessmentAttemptPolicy, AssessmentMarksPolicy {
   id: ID;
   institutionId: ID;
   courseId: ID;
@@ -238,12 +221,7 @@ export interface TimedAttemptContext {
   durationMinutes: number | null;
 }
 
-export type TimedAttemptStatus =
-  | 'started'
-  | 'submitted'
-  | 'completed'
-  | 'expired'
-  | 'abandoned';
+export type TimedAttemptStatus = 'started' | 'submitted' | 'completed' | 'expired' | 'abandoned';
 
 export interface RenderedAssessmentQuestion {
   id: string;

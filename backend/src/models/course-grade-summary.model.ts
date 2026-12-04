@@ -1,9 +1,5 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
-import {
-  COURSE_GRADE_STATUSES,
-  GRADE_MODERATION_STAGES,
-  GRADE_RESULTS,
-} from '@learnova/constants';
+import { COURSE_GRADE_STATUSES, GRADE_MODERATION_STAGES, GRADE_RESULTS } from '@learnova/constants';
 
 const courseGradeSummarySchema = new Schema(
   {
@@ -57,10 +53,7 @@ const courseGradeSummarySchema = new Schema(
   { timestamps: true, collection: 'course_grade_summaries' },
 );
 
-courseGradeSummarySchema.index(
-  { institutionId: 1, courseId: 1, studentId: 1 },
-  { unique: true },
-);
+courseGradeSummarySchema.index({ institutionId: 1, courseId: 1, studentId: 1 }, { unique: true });
 courseGradeSummarySchema.index({ institutionId: 1, semesterId: 1, studentId: 1 });
 courseGradeSummarySchema.index({ institutionId: 1, courseId: 1, locked: 1, published: 1 });
 

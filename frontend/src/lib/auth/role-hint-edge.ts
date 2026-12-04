@@ -43,7 +43,9 @@ function timingSafeEqualHex(a: string, b: string): boolean {
 }
 
 /** Parse signed role hint (`role.exp.sig`) or legacy plain role when no secret is configured. */
-export async function parseRoleCookie(value: string | null | undefined): Promise<EdgeActiveRole | null> {
+export async function parseRoleCookie(
+  value: string | null | undefined,
+): Promise<EdgeActiveRole | null> {
   if (!value) return null;
 
   const parts = value.split('.');
@@ -64,8 +66,7 @@ export async function parseRoleCookie(value: string | null | undefined): Promise
   }
 
   // Legacy unsigned cookie — dev only when no signing secret is configured.
-  const allowLegacy =
-    process.env.NODE_ENV !== 'production' && !secret();
+  const allowLegacy = process.env.NODE_ENV !== 'production' && !secret();
   if (!allowLegacy) return null;
   return isActiveRoleValue(value) ? value : null;
 }

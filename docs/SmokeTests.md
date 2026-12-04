@@ -92,26 +92,26 @@ Course list should respond under 3s; pagination must cap at 100 items even if cl
 
 ## Other scripts (optional)
 
-| Script | When to use |
-| --- | --- |
-| `pnpm env:check` | Before first run — validates `.env` files exist |
-| `pnpm --filter @learnova/backend mail:test` | After configuring SMTP |
-| `backend/src/scripts/smoke-provision.ts` | Local E2E: create faculty/student, CSV import, password gate |
-| `backend/src/scripts/test-smtp.ts you@email.com` | One-off email send test |
+| Script                                           | When to use                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| `pnpm env:check`                                 | Before first run — validates `.env` files exist              |
+| `pnpm --filter @learnova/backend mail:test`      | After configuring SMTP                                       |
+| `backend/src/scripts/smoke-provision.ts`         | Local E2E: create faculty/student, CSV import, password gate |
+| `backend/src/scripts/test-smtp.ts you@email.com` | One-off email send test                                      |
 
 ---
 
 ## Fixing failures (quick reference)
 
-| Symptom | Likely cause | Fix |
-| --- | --- | --- |
-| All logins FAIL | Wrong password / no seed | `set-admin-password.ts`, `pnpm seed:complete` |
-| Page checks FAIL, API OK | Frontend not running or wrong `SMOKE_WEB_URL` | Start `pnpm dev:frontend`, check URL |
-| API checks FAIL | Backend down or wrong `SMOKE_API_URL` | Start `pnpm dev:backend` |
-| Faculty scoped courses FAIL | Faculty not assigned to courses | Re-run enrollment seed |
-| Certificates FAIL (0 count) | Gradebook/cert seed skipped | `pnpm seed:complete` without `SEED_SKIP_CERTIFICATES=1` |
-| RBAC FAIL | Real security bug | Fix before deploy — do not ignore |
-| Rate limited | Too many login attempts | Wait, re-run |
+| Symptom                     | Likely cause                                  | Fix                                                     |
+| --------------------------- | --------------------------------------------- | ------------------------------------------------------- |
+| All logins FAIL             | Wrong password / no seed                      | `set-admin-password.ts`, `pnpm seed:complete`           |
+| Page checks FAIL, API OK    | Frontend not running or wrong `SMOKE_WEB_URL` | Start `pnpm dev:frontend`, check URL                    |
+| API checks FAIL             | Backend down or wrong `SMOKE_API_URL`         | Start `pnpm dev:backend`                                |
+| Faculty scoped courses FAIL | Faculty not assigned to courses               | Re-run enrollment seed                                  |
+| Certificates FAIL (0 count) | Gradebook/cert seed skipped                   | `pnpm seed:complete` without `SEED_SKIP_CERTIFICATES=1` |
+| RBAC FAIL                   | Real security bug                             | Fix before deploy — do not ignore                       |
+| Rate limited                | Too many login attempts                       | Wait, re-run                                            |
 
 ---
 

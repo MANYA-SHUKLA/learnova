@@ -28,9 +28,7 @@ academicRecordVersionSchema.index(
   { unique: true },
 );
 
-export type AcademicRecordVersionDocument = InferSchemaType<
-  typeof academicRecordVersionSchema
-> & {
+export type AcademicRecordVersionDocument = InferSchemaType<typeof academicRecordVersionSchema> & {
   _id: Types.ObjectId;
 };
 

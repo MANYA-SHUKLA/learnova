@@ -1,7 +1,9 @@
 import { z } from 'zod';
 
 export const mailConfigSchema = z.object({
-  MAIL_DRIVER: z.enum(['console', 'smtp', 'ses', 'resend', 'brevo', 'nodemailer']).default('console'),
+  MAIL_DRIVER: z
+    .enum(['console', 'smtp', 'ses', 'resend', 'brevo', 'nodemailer'])
+    .default('console'),
   MAIL_FROM: z.string().email().default('shuklamanya99@gmail.com'),
   SMTP_HOST: z.string().optional(),
   SMTP_PORT: z.coerce.number().int().positive().optional(),

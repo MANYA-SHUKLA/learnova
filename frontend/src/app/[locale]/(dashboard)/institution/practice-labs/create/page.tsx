@@ -1,7 +1,15 @@
 'use client';
 
 import { APP_ROUTES, PERMISSIONS } from '@learnova/constants';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from '@learnova/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+} from '@learnova/ui';
 import { useState } from 'react';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { CourseSelect } from '@/components/shared/entity-selects';
@@ -20,9 +28,9 @@ export default function CreatePracticeLabPage() {
     <PermissionGate permission={PERMISSIONS.LAB_WRITE} enforce>
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">Practice Labs</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold">Create practice lab</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-primary text-sm font-medium">Practice Labs</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold">Create practice lab</h1>
+          <p className="text-muted-foreground mt-2 text-sm">
             Attach a coding lab to a course, then add problems and test cases.
           </p>
         </div>
@@ -33,24 +41,28 @@ export default function CreatePracticeLabPage() {
             <CardDescription>Draft labs stay private until published.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <CourseSelect
-              label="Course"
-              value={courseId}
-              onChange={setCourseId}
-            />
+            <CourseSelect label="Course" value={courseId} onChange={setCourseId} />
             <div className="space-y-2">
               <label className="text-sm font-medium">Title</label>
-              <Input value={title} onChange={(e) => { setTitle(e.target.value); }} placeholder="Intro to Python" />
+              <Input
+                value={title}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                }}
+                placeholder="Intro to Python"
+              />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">Description</label>
               <textarea
-                className="min-h-28 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-28 w-full rounded-md border px-3 py-2 text-sm"
                 value={description}
-                onChange={(e) => { setDescription(e.target.value); }}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                }}
               />
             </div>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p className="text-destructive text-sm">{error}</p> : null}
             <div className="flex gap-2">
               <Button
                 disabled={createMutation.isPending || !courseId || !title}

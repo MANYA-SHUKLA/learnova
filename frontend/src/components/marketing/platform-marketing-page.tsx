@@ -30,7 +30,7 @@ export function PlatformMarketingPage() {
   });
 
   if (isLoading || !marketing) {
-    return <div className={siteContainer('py-24 text-center text-muted-foreground')}>Loading…</div>;
+    return <div className={siteContainer('text-muted-foreground py-24 text-center')}>Loading…</div>;
   }
 
   return (
@@ -38,7 +38,7 @@ export function PlatformMarketingPage() {
       <section className="bg-hero py-20">
         <div className={siteContainer('max-w-3xl text-center')}>
           <h1 className="font-display text-4xl font-bold tracking-tight">{marketing.heroTitle}</h1>
-          <p className="mt-4 text-lg text-muted-foreground">{marketing.heroSubtitle}</p>
+          <p className="text-muted-foreground mt-4 text-lg">{marketing.heroSubtitle}</p>
           <Button asChild size="lg" className={`mt-8 ${ctaButtonClass}`}>
             <a href="#request-demo">{marketing.heroCtaLabel ?? 'Request a demo'}</a>
           </Button>
@@ -48,31 +48,41 @@ export function PlatformMarketingPage() {
       <section className={siteContainer('py-16')}>
         <div className="grid gap-6 md:grid-cols-3">
           {marketing.features.map((feature) => (
-            <div key={feature.title} className="rounded-2xl border border-border bg-card p-6 shadow-soft-md">
+            <div
+              key={feature.title}
+              className="border-border bg-card shadow-soft-md rounded-2xl border p-6"
+            >
               <h2 className="font-display text-lg font-semibold">{feature.title}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{feature.body}</p>
+              <p className="text-muted-foreground mt-2 text-sm">{feature.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {marketing.pricingBody ? (
-        <section className="border-y border-border bg-muted/30 py-16">
+        <section className="border-border bg-muted/30 border-y py-16">
           <div className={siteContainer('max-w-3xl')}>
-            <h2 className="font-display text-2xl font-bold">{marketing.pricingTitle ?? 'Pricing'}</h2>
-            <p className="mt-4 whitespace-pre-wrap text-muted-foreground">{marketing.pricingBody}</p>
+            <h2 className="font-display text-2xl font-bold">
+              {marketing.pricingTitle ?? 'Pricing'}
+            </h2>
+            <p className="text-muted-foreground mt-4 whitespace-pre-wrap">
+              {marketing.pricingBody}
+            </p>
           </div>
         </section>
       ) : null}
 
       <section id="request-demo" className={siteContainer('py-16')}>
-        <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-8 shadow-soft-md">
+        <div className="border-border bg-card shadow-soft-md mx-auto max-w-xl rounded-2xl border p-8">
           <h2 className="font-display text-2xl font-bold">Request a demo</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Tell us about your college. We will confirm a meeting by email — no payment on this site.
+          <p className="text-muted-foreground mt-2 text-sm">
+            Tell us about your college. We will confirm a meeting by email — no payment on this
+            site.
           </p>
           {submitted ? (
-            <p className="mt-6 text-sm font-medium text-primary">Thank you — we received your request.</p>
+            <p className="text-primary mt-6 text-sm font-medium">
+              Thank you — we received your request.
+            </p>
           ) : (
             <form
               className="mt-6 space-y-4"
@@ -107,13 +117,13 @@ export function PlatformMarketingPage() {
                 required
               />
               <textarea
-                className="flex min-h-[96px] w-full rounded-xl border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background flex min-h-[96px] w-full rounded-xl border px-3 py-2 text-sm"
                 placeholder="Message (optional)"
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
               />
               {demoMutation.error instanceof ApiClientError ? (
-                <p className="text-sm text-destructive">{demoMutation.error.message}</p>
+                <p className="text-destructive text-sm">{demoMutation.error.message}</p>
               ) : null}
               <Button type="submit" className={ctaButtonClass} disabled={demoMutation.isPending}>
                 {demoMutation.isPending ? 'Sending…' : 'Submit request'}
@@ -128,16 +138,16 @@ export function PlatformMarketingPage() {
           <h2 className="font-display text-2xl font-bold">FAQ</h2>
           <div className="mt-6 space-y-4">
             {marketing.faq.map((item) => (
-              <div key={item.title} className="rounded-xl border border-border p-5">
+              <div key={item.title} className="border-border rounded-xl border p-5">
                 <h3 className="font-medium">{item.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+                <p className="text-muted-foreground mt-2 text-sm">{item.body}</p>
               </div>
             ))}
           </div>
         </section>
       ) : null}
 
-      <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
+      <footer className="border-border text-muted-foreground border-t py-8 text-center text-xs">
         {marketing.footerNote ?? 'Learnova platform'} ·{' '}
         <Link href="/" className="text-primary hover:underline">
           Campus portals

@@ -27,7 +27,9 @@ describe('certificate eligibility', () => {
 
   it('requires matching standing for honors/distinction certificates', () => {
     expect(isStandingCertificateEligible('honors', { standing: 'honors' }).eligible).toBe(true);
-    expect(isStandingCertificateEligible('distinction', { standing: 'honors' }).eligible).toBe(false);
+    expect(isStandingCertificateEligible('distinction', { standing: 'honors' }).eligible).toBe(
+      false,
+    );
   });
 
   it('graduation eligibility reads standing from gradebook without computing GPA', () => {

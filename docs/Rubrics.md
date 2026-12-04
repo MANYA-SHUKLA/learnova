@@ -16,9 +16,7 @@ Reusable scoring frameworks for rubric-based grading.
 ```json
 {
   "gradingMethod": "rubric",
-  "rubricScores": [
-    { "criterionId": "…", "points": 8, "comment": "Strong analysis" }
-  ],
+  "rubricScores": [{ "criterionId": "…", "points": 8, "comment": "Strong analysis" }],
   "feedback": "Overall…"
 }
 ```

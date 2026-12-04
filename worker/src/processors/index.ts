@@ -26,8 +26,7 @@ type Processor = (job: Job) => Promise<void>;
 
 const processors: Record<QueueName, Processor> = {
   [QUEUE_NAMES.EMAIL]: (job) => processEmailJob(job as Job<EmailJobPayload>),
-  [QUEUE_NAMES.NOTIFICATIONS]: (job) =>
-    processNotificationJob(job as Job<NotificationJobPayload>),
+  [QUEUE_NAMES.NOTIFICATIONS]: (job) => processNotificationJob(job as Job<NotificationJobPayload>),
   [QUEUE_NAMES.GRADING]: (job) => processGradingJob(job as Job<GradingJobPayload>),
   [QUEUE_NAMES.ANALYTICS]: (job) => processAnalyticsJob(job as Job<AnalyticsJobPayload>),
   [QUEUE_NAMES.AUDIT]: (job) => processAuditJob(job as Job<AuditJobPayload>),

@@ -30,10 +30,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { DashboardPage } from '@/components/dashboard';
 import { PermissionGate } from '@/components/shared/protected-route';
-import {
-  ErrorState,
-  useOrgLabels,
-} from '@/features/institution';
+import { ErrorState, useOrgLabels } from '@/features/institution';
 import { useCourseList } from '@/features/course';
 import {
   formatDesignation,
@@ -91,9 +88,7 @@ export default function FacultyListPage() {
   const listQuery = useQuery({
     queryKey: [...facultyKeys.list(listFilters), 'directory'] as const,
     queryFn: () =>
-      fetchAllListPages((p, limit) =>
-        facultyApi.list({ ...listFilters, page: p, limit }),
-      ),
+      fetchAllListPages((p, limit) => facultyApi.list({ ...listFilters, page: p, limit })),
     staleTime: 30_000,
     refetchOnMount: 'always',
   });
@@ -212,7 +207,7 @@ export default function FacultyListPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl border-danger/40 text-danger hover:bg-danger/10"
+                  className="border-danger/40 text-danger hover:bg-danger/10 rounded-xl"
                   disabled={!selected.length || bulkArchive.isPending}
                   onClick={archiveSelected}
                 >
@@ -250,7 +245,11 @@ export default function FacultyListPage() {
                         variant="outline"
                         className="rounded-xl"
                         disabled={bulkActivate.isPending}
-                        onClick={() => void bulkActivate.mutateAsync(selected).then(() => { setSelected([]); })}
+                        onClick={() =>
+                          void bulkActivate.mutateAsync(selected).then(() => {
+                            setSelected([]);
+                          })
+                        }
                       >
                         Activate
                       </Button>
@@ -259,7 +258,11 @@ export default function FacultyListPage() {
                         variant="outline"
                         className="rounded-xl"
                         disabled={bulkSuspend.isPending}
-                        onClick={() => void bulkSuspend.mutateAsync(selected).then(() => { setSelected([]); })}
+                        onClick={() =>
+                          void bulkSuspend.mutateAsync(selected).then(() => {
+                            setSelected([]);
+                          })
+                        }
                       >
                         Suspend
                       </Button>
@@ -273,7 +276,12 @@ export default function FacultyListPage() {
                         {t('archiveSelected')}
                       </Button>
                     </PermissionGate>
-                    <Button size="sm" variant="ghost" className="rounded-xl" onClick={() => void downloadExport('csv')}>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="rounded-xl"
+                      onClick={() => void downloadExport('csv')}
+                    >
                       Export CSV
                     </Button>
                   </>
@@ -304,12 +312,14 @@ export default function FacultyListPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         placeholder={t('searchPlaceholder')}
                         value={q}
-                        onChange={(e) => { setQ(e.target.value); }}
+                        onChange={(e) => {
+                          setQ(e.target.value);
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             setSearch(q.trim());
@@ -361,19 +371,25 @@ export default function FacultyListPage() {
                     cell: (row) => (
                       <Link
                         href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}
-                        className="flex items-center gap-3 font-medium hover:text-primary"
+                        className="hover:text-primary flex items-center gap-3 font-medium"
                       >
-                        <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <span className="bg-primary/10 text-primary inline-flex size-9 items-center justify-center rounded-xl">
                           {row.profilePhoto ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={row.profilePhoto} alt="" className="size-9 rounded-xl object-cover" />
+                            <img
+                              src={row.profilePhoto}
+                              alt=""
+                              className="size-9 rounded-xl object-cover"
+                            />
                           ) : (
                             <UserRound className="size-4" />
                           )}
                         </span>
                         <span>
                           <span className="block">{row.fullName}</span>
-                          <span className="block text-xs font-normal text-muted-foreground">{row.email}</span>
+                          <span className="text-muted-foreground block text-xs font-normal">
+                            {row.email}
+                          </span>
                         </span>
                       </Link>
                     ),
@@ -398,7 +414,7 @@ export default function FacultyListPage() {
                     id: 'branches',
                     header: t('columns.branches'),
                     cell: (row) => (
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-muted-foreground text-sm">
                         {row.programIds?.length
                           ? labels.programs(row.programIds)
                           : t('columns.unassigned')}
@@ -415,7 +431,7 @@ export default function FacultyListPage() {
                           .filter(Boolean)
                           .join(', ') || t('columns.unassigned');
                       return (
-                        <span className="line-clamp-2 max-w-[14rem] text-sm text-muted-foreground">
+                        <span className="text-muted-foreground line-clamp-2 max-w-[14rem] text-sm">
                           {names}
                         </span>
                       );
@@ -434,7 +450,9 @@ export default function FacultyListPage() {
                   {
                     id: 'status',
                     header: 'Status',
-                    cell: (row) => <Badge variant="secondary">{formatFacultyStatus(row.status)}</Badge>,
+                    cell: (row) => (
+                      <Badge variant="secondary">{formatFacultyStatus(row.status)}</Badge>
+                    ),
                   },
                 ]}
                 rowActions={(row) => (
@@ -468,18 +486,18 @@ export default function FacultyListPage() {
                   </>
                 )}
                 mobileRow={(row) => (
-                  <div className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-soft-sm">
+                  <div className="border-border bg-card shadow-soft-sm space-y-3 rounded-xl border p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-medium">{row.fullName}</p>
-                        <p className="text-xs text-muted-foreground">{row.email}</p>
+                        <p className="text-muted-foreground text-xs">{row.email}</p>
                       </div>
                       <Badge variant="secondary">{formatFacultyStatus(row.status)}</Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-muted-foreground text-sm">
                       {row.employeeId} · {formatDesignation(row.designation, row.customDesignation)}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-muted-foreground text-xs">
                       {labels.department(row.departmentId)}
                       {row.programIds?.length ? ` · ${labels.programs(row.programIds)}` : ''}
                     </p>
@@ -496,12 +514,13 @@ export default function FacultyListPage() {
           </CardContent>
         </Card>
 
-        {statsQuery.data && (statsQuery.data.byDepartment.length > 0 || statsQuery.data.byEmploymentType.length > 0) ? (
+        {statsQuery.data &&
+        (statsQuery.data.byDepartment.length > 0 || statsQuery.data.byEmploymentType.length > 0) ? (
           <div className="grid gap-6 lg:grid-cols-2">
             <Card className="rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <Users className="size-4 text-primary" />
+                  <Users className="text-primary size-4" />
                   Department distribution
                 </CardTitle>
               </CardHeader>
@@ -509,10 +528,10 @@ export default function FacultyListPage() {
                 {statsQuery.data.byDepartment.map((d) => (
                   <div
                     key={d.departmentId ?? 'none'}
-                    className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm"
+                    className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
                   >
                     <span>{d.label}</span>
-                    <span className="tabular-nums font-medium">{d.count}</span>
+                    <span className="font-medium tabular-nums">{d.count}</span>
                   </div>
                 ))}
               </CardContent>
@@ -525,14 +544,14 @@ export default function FacultyListPage() {
                 {statsQuery.data.byEmploymentType.map((d) => (
                   <div
                     key={d.employmentType}
-                    className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm"
+                    className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
                   >
                     <span>
                       {formatEmploymentType(
                         d.employmentType as Parameters<typeof formatEmploymentType>[0],
                       )}
                     </span>
-                    <span className="tabular-nums font-medium">{d.count}</span>
+                    <span className="font-medium tabular-nums">{d.count}</span>
                   </div>
                 ))}
               </CardContent>
@@ -551,13 +570,13 @@ export default function FacultyListPage() {
                 <Link
                   key={row.id}
                   href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}
-                  className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm transition-colors hover:bg-muted/40"
+                  className="border-border/70 hover:bg-muted/40 flex items-center justify-between rounded-xl border px-3 py-2 text-sm transition-colors"
                 >
                   <span>
                     <span className="font-medium">{row.fullName}</span>
-                    <span className="ml-2 text-muted-foreground">{row.employeeId}</span>
+                    <span className="text-muted-foreground ml-2">{row.employeeId}</span>
                   </span>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-muted-foreground text-xs">
                     {row.joiningDate?.slice(0, 10) ?? '—'} · {row.designation}
                   </span>
                 </Link>

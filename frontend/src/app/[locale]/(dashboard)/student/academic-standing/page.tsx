@@ -15,20 +15,20 @@ export default function StudentAcademicStandingPage() {
     <PermissionGate permission={PERMISSIONS.GRADEBOOK_READ} enforce>
       <div className="space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         {standingQuery.isLoading ? (
           <Skeleton className="h-32 w-full rounded-2xl" />
         ) : rows.length === 0 ? (
-          <Card className="rounded-2xl border-border/80 p-6">
+          <Card className="border-border/80 rounded-2xl p-6">
             <CardDescription>{t('empty')}</CardDescription>
           </Card>
         ) : (
           rows.map((row) => (
-            <Card key={row.id} className="rounded-2xl border-border/80">
+            <Card key={row.id} className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base capitalize">
                   {(row.standing ?? '—').replaceAll('_', ' ')}

@@ -12,9 +12,7 @@ import {
 import { createId, toIso } from '@learnova/utils';
 import { logger } from '../utils/logger/index.js';
 
-export type EventHandler<T = unknown> = (
-  event: DomainEvent<T>,
-) => void | Promise<void>;
+export type EventHandler<T = unknown> = (event: DomainEvent<T>) => void | Promise<void>;
 
 /**
  * In-process domain event bus with typed publish/subscribe.

@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  createTranscriptRequestSchema,
-  reviewTranscriptRequestSchema,
-} from '@learnova/validation';
+import { createTranscriptRequestSchema, reviewTranscriptRequestSchema } from '@learnova/validation';
 
 describe('transcript requests', () => {
   it('accepts student transcript request', () => {

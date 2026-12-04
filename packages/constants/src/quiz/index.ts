@@ -1,10 +1,4 @@
-export const QUIZ_TYPES = [
-  'practice',
-  'lesson',
-  'module',
-  'course',
-  'revision',
-] as const;
+export const QUIZ_TYPES = ['practice', 'lesson', 'module', 'course', 'revision'] as const;
 
 export const QUIZ_STATUSES = ['draft', 'published', 'archived', 'closed'] as const;
 

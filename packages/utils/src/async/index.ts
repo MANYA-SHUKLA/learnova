@@ -1,6 +1,4 @@
-export type AsyncResult<T> =
-  | { ok: true; value: T }
-  | { ok: false; error: unknown };
+export type AsyncResult<T> = { ok: true; value: T } | { ok: false; error: unknown };
 
 /** Wrap async fn to never throw — returns Result */
 export async function asyncTry<T>(fn: () => Promise<T>): Promise<AsyncResult<T>> {

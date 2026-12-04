@@ -11,7 +11,10 @@ import {
 import { logger } from '../utils/logger/index.js';
 
 function frontendBaseUrl(): string {
-  return (env.CORS_ORIGINS ?? 'http://localhost:3000').split(',')[0]?.trim().replace(/\/$/, '') || 'http://localhost:3000';
+  return (
+    (env.CORS_ORIGINS ?? 'http://localhost:3000').split(',')[0]?.trim().replace(/\/$/, '') ||
+    'http://localhost:3000'
+  );
 }
 
 export async function sendDemoRequestSuperAdminNotifyEmail(input: {
@@ -108,7 +111,9 @@ export async function sendDemoConfirmedEmails(input: {
         `Your demo for <strong>${mailEscape(input.institutionName)}</strong> is confirmed for <strong>${mailEscape(when)}</strong>.`,
       ),
       notesBlock,
-      mailParagraph('Learnova helps colleges run academic operations with a branded campus portal for students and faculty.'),
+      mailParagraph(
+        'Learnova helps colleges run academic operations with a branded campus portal for students and faculty.',
+      ),
       mailButton(platformUrl, 'About Learnova'),
     ].join('\n'),
     { preheader: `Demo confirmed — ${when}` },
@@ -118,7 +123,9 @@ export async function sendDemoConfirmedEmails(input: {
   const adminSubject = `[Learnova] Demo confirmed — ${input.institutionName}`;
   const adminHtml = mailHtml(
     [
-      mailParagraph(`Demo confirmed with ${mailEscape(input.contactName)} (${mailEscape(input.requesterEmail)}).`),
+      mailParagraph(
+        `Demo confirmed with ${mailEscape(input.contactName)} (${mailEscape(input.requesterEmail)}).`,
+      ),
       mailParagraph(`Institution: <strong>${mailEscape(input.institutionName)}</strong>`),
       mailParagraph(`When: <strong>${mailEscape(when)}</strong>`),
       notesBlock,

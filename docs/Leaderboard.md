@@ -8,14 +8,14 @@ Rank learners by practice performance.
 
 ## Metrics
 
-| Field | Meaning |
-| --- | --- |
-| rank | 1-based position |
+| Field       | Meaning                                                   |
+| ----------- | --------------------------------------------------------- |
+| rank        | 1-based position                                          |
 | solvedCount | Distinct accepted problems (or accepts for problem scope) |
-| attempts | Total submissions considered |
-| accuracy | Success rate % |
-| totalTimeMS | Aggregate execution / time spent |
-| score | Ranking score (solved count in v1) |
+| attempts    | Total submissions considered                              |
+| accuracy    | Success rate %                                            |
+| totalTimeMS | Aggregate execution / time spent                          |
+| score       | Ranking score (solved count in v1)                        |
 
 ## API
 

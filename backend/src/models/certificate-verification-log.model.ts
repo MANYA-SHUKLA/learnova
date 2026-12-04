@@ -10,7 +10,10 @@ const certificateVerificationLogSchema = new Schema(
     userAgent: { type: String, default: null },
     valid: { type: Boolean, default: false },
   },
-  { timestamps: { createdAt: true, updatedAt: false }, collection: 'certificate_verification_logs' },
+  {
+    timestamps: { createdAt: true, updatedAt: false },
+    collection: 'certificate_verification_logs',
+  },
 );
 
 certificateVerificationLogSchema.index({ createdAt: -1 });

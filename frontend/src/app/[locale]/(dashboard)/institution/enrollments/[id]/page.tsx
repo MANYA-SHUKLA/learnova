@@ -63,9 +63,7 @@ export default function EnrollmentDetailPage() {
     return (
       <ErrorState
         message={
-          query.error instanceof Error
-            ? query.error.message
-            : 'Failed to load enrollment details.'
+          query.error instanceof Error ? query.error.message : 'Failed to load enrollment details.'
         }
         onRetry={() => void query.refetch()}
       />
@@ -74,8 +72,7 @@ export default function EnrollmentDetailPage() {
 
   const canApprove = enrollment.approvalStatus === 'pending';
   const canReject = enrollment.approvalStatus === 'pending';
-  const canWithdraw =
-    enrollment.status === 'active' || enrollment.status === 'approved';
+  const canWithdraw = enrollment.status === 'active' || enrollment.status === 'approved';
   const canComplete = enrollment.status === 'active';
 
   return (
@@ -91,11 +88,11 @@ export default function EnrollmentDetailPage() {
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-primary">Enrollment Details</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">Enrollment Details</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {enrollment.enrollmentNumber}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-2 text-sm">
             Enrolled on {enrollment.enrollmentDate.slice(0, 10)}
           </p>
         </div>
@@ -105,16 +102,12 @@ export default function EnrollmentDetailPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Student information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <InfoRow
-              icon={UserRound}
-              label="Student"
-              value={studentQuery.data?.fullName ?? '—'}
-            />
+            <InfoRow icon={UserRound} label="Student" value={studentQuery.data?.fullName ?? '—'} />
             {studentQuery.data?.studentId ? (
               <InfoRow label="Student ID" value={studentQuery.data.studentId} />
             ) : null}
@@ -131,7 +124,7 @@ export default function EnrollmentDetailPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Course information</CardTitle>
           </CardHeader>
@@ -146,7 +139,11 @@ export default function EnrollmentDetailPage() {
               }
             />
             {enrollment.facultyId ? (
-              <InfoRow icon={UserRound} label="Faculty" value={facultyQuery.data?.fullName ?? '—'} />
+              <InfoRow
+                icon={UserRound}
+                label="Faculty"
+                value={facultyQuery.data?.fullName ?? '—'}
+              />
             ) : null}
             {enrollment.sectionId ? (
               <InfoRow label="Section" value={labels.section(enrollment.sectionId) ?? '—'} />
@@ -154,19 +151,25 @@ export default function EnrollmentDetailPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Academic references</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {enrollment.departmentId ? (
-              <InfoRow label="Department" value={labels.department(enrollment.departmentId) ?? '—'} />
+              <InfoRow
+                label="Department"
+                value={labels.department(enrollment.departmentId) ?? '—'}
+              />
             ) : null}
             {enrollment.programId ? (
               <InfoRow label="Program" value={labels.program(enrollment.programId) ?? '—'} />
             ) : null}
             {enrollment.academicYearId ? (
-              <InfoRow label="Academic year" value={labels.year(enrollment.academicYearId) ?? '—'} />
+              <InfoRow
+                label="Academic year"
+                value={labels.year(enrollment.academicYearId) ?? '—'}
+              />
             ) : null}
             {enrollment.semesterId ? (
               <InfoRow label="Semester" value={labels.semester(enrollment.semesterId) ?? '—'} />
@@ -175,20 +178,17 @@ export default function EnrollmentDetailPage() {
             !enrollment.programId &&
             !enrollment.academicYearId &&
             !enrollment.semesterId ? (
-              <p className="text-sm text-muted-foreground">No references set</p>
+              <p className="text-muted-foreground text-sm">No references set</p>
             ) : null}
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Status information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <InfoRow
-              label="Status"
-              value={formatEnrollmentStatus(enrollment.status)}
-            />
+            <InfoRow label="Status" value={formatEnrollmentStatus(enrollment.status)} />
             <InfoRow
               label="Approval"
               value={formatEnrollmentApprovalStatus(enrollment.approvalStatus)}
@@ -209,25 +209,23 @@ export default function EnrollmentDetailPage() {
       </div>
 
       {enrollment.notes ? (
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Notes</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="whitespace-pre-wrap text-sm text-muted-foreground">
-              {enrollment.notes}
-            </p>
+            <p className="text-muted-foreground whitespace-pre-wrap text-sm">{enrollment.notes}</p>
           </CardContent>
         </Card>
       ) : null}
 
       {enrollment.withdrawReason ? (
-        <Card className="rounded-2xl border-danger/20 bg-danger/5">
+        <Card className="border-danger/20 bg-danger/5 rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-base text-danger">Withdraw reason</CardTitle>
+            <CardTitle className="text-danger text-base">Withdraw reason</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="whitespace-pre-wrap text-sm text-danger/90">
+            <p className="text-danger/90 whitespace-pre-wrap text-sm">
               {enrollment.withdrawReason}
             </p>
           </CardContent>
@@ -235,7 +233,7 @@ export default function EnrollmentDetailPage() {
       ) : null}
 
       <PermissionGate permission={PERMISSIONS.ENROLLMENT_MANAGE}>
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Actions</CardTitle>
             <CardDescription>Manage enrollment status and approval</CardDescription>
@@ -290,23 +288,29 @@ export default function EnrollmentDetailPage() {
         </Card>
       </PermissionGate>
 
-      <Card className="rounded-2xl border-border/80">
+      <Card className="border-border/80 rounded-2xl">
         <CardHeader>
           <CardTitle className="text-base">Metadata</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm">
           <div className="flex justify-between">
             <span>Created</span>
-            <span className="tabular-nums">{enrollment.createdAt.slice(0, 19).replace('T', ' ')}</span>
+            <span className="tabular-nums">
+              {enrollment.createdAt.slice(0, 19).replace('T', ' ')}
+            </span>
           </div>
           <div className="flex justify-between">
             <span>Updated</span>
-            <span className="tabular-nums">{enrollment.updatedAt.slice(0, 19).replace('T', ' ')}</span>
+            <span className="tabular-nums">
+              {enrollment.updatedAt.slice(0, 19).replace('T', ' ')}
+            </span>
           </div>
           {enrollment.deletedAt ? (
             <div className="flex justify-between">
               <span>Deleted</span>
-              <span className="tabular-nums">{enrollment.deletedAt.slice(0, 19).replace('T', ' ')}</span>
+              <span className="tabular-nums">
+                {enrollment.deletedAt.slice(0, 19).replace('T', ' ')}
+              </span>
             </div>
           ) : null}
         </CardContent>
@@ -326,7 +330,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-start justify-between gap-3 text-sm">
-      <span className="flex items-center gap-2 text-muted-foreground">
+      <span className="text-muted-foreground flex items-center gap-2">
         {Icon ? <Icon className="size-4" /> : null}
         {label}
       </span>

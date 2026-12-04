@@ -18,10 +18,10 @@ interface GeminiPart {
 }
 
 interface GeminiResponse {
-  candidates?: Array<{
+  candidates?: {
     content?: { parts?: GeminiPart[] };
     finishReason?: string;
-  }>;
+  }[];
   error?: { message?: string; status?: string };
 }
 
@@ -65,7 +65,7 @@ export function parseJsonFromModelText(text: string): unknown {
   if (!trimmed) {
     throw new AIError('AI returned an empty response');
   }
-  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
   const raw = fenced?.[1]?.trim() ?? trimmed;
   try {
     return JSON.parse(raw) as unknown;
@@ -93,6 +93,77 @@ function extractText(payload: GeminiResponse): string {
     .map((part) => part.text ?? '')
     .join('')
     .trim();
+}
+
+export interface GeminiChatTurn {
+  role: 'user' | 'model';
+  text: string;
+}
+
+export async function generateGeminiText(options: {
+  system: string;
+  turns: GeminiChatTurn[];
+  temperature?: number;
+  maxOutputTokens?: number;
+  timeoutMs?: number;
+}): Promise<string> {
+  const { apiKey, model } = ensureGeminiEnabled();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      signal: AbortSignal.timeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: options.system }] },
+        contents: options.turns.map((turn) => ({
+          role: turn.role,
+          parts: [{ text: turn.text }],
+        })),
+        generationConfig: {
+          temperature: options.temperature ?? 0.7,
+          maxOutputTokens: options.maxOutputTokens ?? 512,
+        },
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
+        ],
+      }),
+    });
+  } catch (err) {
+    logger.warn({ err }, 'Gemini chat request failed');
+    throw new AIError('Could not reach the AI service. Try again.');
+  }
+
+  let payload: GeminiResponse;
+  try {
+    payload = (await response.json()) as GeminiResponse;
+  } catch {
+    throw new AIError('AI service returned an unexpected error');
+  }
+
+  if (!response.ok) {
+    logger.warn(
+      { status: response.status, message: payload.error?.message },
+      'AI chat request failed',
+    );
+    throw new AIError('AI request failed. Try again.');
+  }
+
+  const finishReason = payload.candidates?.[0]?.finishReason;
+  const text = extractText(payload);
+  if (!text) {
+    logger.warn({ finishReason }, 'Gemini chat returned no text');
+    throw new AIError('AI returned an empty response');
+  }
+  return text;
 }
 
 export async function generateGeminiJson(options: GeminiGenerateOptions): Promise<unknown> {
@@ -131,10 +202,7 @@ export async function generateGeminiJson(options: GeminiGenerateOptions): Promis
   }
 
   if (!response.ok) {
-    logger.warn(
-      { status: response.status, message: payload.error?.message },
-      'AI request failed',
-    );
+    logger.warn({ status: response.status, message: payload.error?.message }, 'AI request failed');
     throw new AIError('AI request failed. Try again.');
   }
 

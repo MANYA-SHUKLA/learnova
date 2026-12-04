@@ -16,10 +16,10 @@ The course needs a description, short description, or at least one learning obje
 
 ## What you can generate
 
-| Action | Who | Saved as |
-| --- | --- | --- |
-| Outline | `course:write` | Draft modules and rich-text lessons, appended to the course |
-| Quiz | `quiz:write` | Questions in a `{courseCode} AI` bank, plus one draft quiz |
+| Action         | Who                 | Saved as                                                          |
+| -------------- | ------------------- | ----------------------------------------------------------------- |
+| Outline        | `course:write`      | Draft modules and rich-text lessons, appended to the course       |
+| Quiz           | `quiz:write`        | Questions in a `{courseCode} AI` bank, plus one draft quiz        |
 | Exam blueprint | `examination:write` | A blueprint. Optional apply onto a draft exam you already created |
 
 Faculty can generate only for courses they teach. Open **Courses** in the faculty sidebar, then the course builder. Institution admins use the same **Generate with AI** button on the institution course builder.

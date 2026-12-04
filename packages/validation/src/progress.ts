@@ -5,22 +5,12 @@ const objectIdSchema = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
 
 const paginationShape = {
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
   sortBy: z.string().optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
 };
 
-export const learningStatusSchema = z.enum([
-  'not_started',
-  'in_progress',
-  'completed',
-  'paused',
-]);
+export const learningStatusSchema = z.enum(['not_started', 'in_progress', 'completed', 'paused']);
 
 export const bookmarkTargetTypeSchema = z.enum(['module', 'lesson', 'resource']);
 
@@ -115,10 +105,18 @@ export const createBookmarkSchema = z
   })
   .superRefine((val, ctx) => {
     if (val.targetType === 'module' && !val.moduleId) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'moduleId required', path: ['moduleId'] });
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'moduleId required',
+        path: ['moduleId'],
+      });
     }
     if (val.targetType === 'lesson' && !val.lessonId) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'lessonId required', path: ['lessonId'] });
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'lessonId required',
+        path: ['lessonId'],
+      });
     }
     if (val.targetType === 'resource' && !val.resourceId) {
       ctx.addIssue({

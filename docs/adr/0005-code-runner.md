@@ -36,12 +36,12 @@ Flags: `ENABLE_CODE_RUNNER`, future `ENABLE_GPU`
 
 ## Alternatives considered
 
-| Option | Why not (v1) |
-| --- | --- |
-| Custom Docker-per-submission | High security/ops burden |
-| Piston / Sphere Engine | Viable; Judge0 has wider community docs for our stack |
-| Client-side only (WASM) | Insufficient for proctored exams and server grading |
-| Separate runner per module | Duplicates security surface and scoring drift |
+| Option                       | Why not (v1)                                          |
+| ---------------------------- | ----------------------------------------------------- |
+| Custom Docker-per-submission | High security/ops burden                              |
+| Piston / Sphere Engine       | Viable; Judge0 has wider community docs for our stack |
+| Client-side only (WASM)      | Insufficient for proctored exams and server grading   |
+| Separate runner per module   | Duplicates security surface and scoring drift         |
 
 ## Related
 

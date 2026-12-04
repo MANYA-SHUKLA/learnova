@@ -1,13 +1,7 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import {
-  Button,
-  FormField,
-  PageHeader,
-  StatCard,
-  StatGrid,
-} from '@learnova/ui';
+import { Button, FormField, PageHeader, StatCard, StatGrid } from '@learnova/ui';
 import { GraduationCap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
@@ -26,7 +20,11 @@ export default function FacultyGradebookPage() {
   const t = useTranslations('dashboard.faculty.gradebook');
   const [activeCourseId, setActiveCourseId] = useState('');
 
-  const entriesQuery = useCourseGradebookEntries(activeCourseId, undefined, Boolean(activeCourseId));
+  const entriesQuery = useCourseGradebookEntries(
+    activeCourseId,
+    undefined,
+    Boolean(activeCourseId),
+  );
   const dashQuery = useFacultyGradebookDashboard(activeCourseId, Boolean(activeCourseId));
   const syncMutation = useSyncCourseGradebookMutation();
 
@@ -37,7 +35,11 @@ export default function FacultyGradebookPage() {
     () => [
       { label: t('stats.enrollments'), value: dash?.enrollmentCount, accent: 'primary' as const },
       { label: t('stats.entries'), value: dash?.entryCount, accent: 'accent' as const },
-      { label: t('stats.pendingProjects'), value: dash?.pendingProjectGrades, accent: 'warning' as const },
+      {
+        label: t('stats.pendingProjects'),
+        value: dash?.pendingProjectGrades,
+        accent: 'warning' as const,
+      },
       {
         label: t('stats.average'),
         value:
@@ -53,13 +55,9 @@ export default function FacultyGradebookPage() {
   return (
     <PermissionGate permission={PERMISSIONS.GRADEBOOK_READ} enforce>
       <div className="space-y-8">
-        <PageHeader
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
 
-        <div className="rounded-xl border border-border/80 bg-card p-6 shadow-soft-sm">
+        <div className="border-border/80 bg-card shadow-soft-sm rounded-xl border p-6">
           <FormField label={t('courseScope')} hint={t('courseScopeDescription')}>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
               <CourseSelect
@@ -72,7 +70,9 @@ export default function FacultyGradebookPage() {
                   variant="outline"
                   className="rounded-xl sm:mb-0.5"
                   disabled={syncMutation.isPending}
-                  onClick={() => { syncMutation.mutate(activeCourseId); }}
+                  onClick={() => {
+                    syncMutation.mutate(activeCourseId);
+                  }}
                 >
                   {t('sync')}
                 </Button>
@@ -98,7 +98,7 @@ export default function FacultyGradebookPage() {
         <div>
           <div className="mb-4">
             <h2 className="text-section-title">{t('listTitle')}</h2>
-            <p className="mt-1 text-caption">{t('listDescription')}</p>
+            <p className="text-caption mt-1">{t('listDescription')}</p>
           </div>
 
           {!activeCourseId ? (

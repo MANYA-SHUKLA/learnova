@@ -16,19 +16,18 @@ export function MadeWithLoveFooter({ className }: MadeWithLoveFooterProps) {
   return (
     <footer
       className={cn(
-        'mt-auto w-full shrink-0 border-t border-border bg-muted/30 py-4 text-center print:hidden',
+        'border-border bg-muted/30 mt-auto w-full shrink-0 border-t py-4 text-center print:hidden',
         siteGutter,
         className,
       )}
     >
-      <p className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground sm:text-sm">
+      <p className="text-muted-foreground inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs sm:text-sm">
         <span className="inline-flex items-center gap-1 whitespace-nowrap">
           {t('madeWith')}
-          <Heart className="size-3.5 shrink-0 fill-danger text-danger" aria-hidden />
+          <Heart className="fill-danger text-danger size-3.5 shrink-0" aria-hidden />
         </span>
         <span className="text-center">
-          {t('by')}{' '}
-          <ManyaShuklaWhatsAppLink className="font-medium text-foreground" />
+          {t('by')} <ManyaShuklaWhatsAppLink className="text-foreground font-medium" />
           {' · '}
           {t('project')}
         </span>

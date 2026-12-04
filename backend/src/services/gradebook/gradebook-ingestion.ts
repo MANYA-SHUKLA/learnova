@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { type Types } from 'mongoose';
 import type { AssessmentKind, GradebookAttemptPolicy } from '@learnova/types';
 import { AssignmentGradeModel } from '../../models/assignment-grade.model.js';
 import { AssignmentModel } from '../../models/assignment.model.js';
@@ -71,18 +71,18 @@ export async function ingestAssignmentGrade(sourceRefId: string): Promise<Ingest
   if (!assignment) return null;
 
   const enrollmentId = await resolveEnrollmentId(
-    grade.institutionId as Types.ObjectId,
-    assignment.courseId as Types.ObjectId,
-    grade.studentId as Types.ObjectId,
+    grade.institutionId,
+    assignment.courseId,
+    grade.studentId,
   );
 
   return {
-    institutionId: grade.institutionId as Types.ObjectId,
-    courseId: assignment.courseId as Types.ObjectId,
-    studentId: grade.studentId as Types.ObjectId,
+    institutionId: grade.institutionId,
+    courseId: assignment.courseId,
+    studentId: grade.studentId,
     enrollmentId,
     activityKind: 'assignment',
-    activityId: grade.assignmentId as Types.ObjectId,
+    activityId: grade.assignmentId,
     activityTitle: assignment.title,
     sourceCollection: 'assignment_grades',
     sourceRefId: grade._id,
@@ -122,28 +122,28 @@ export async function ingestQuizResult(
 
   const picked = pickAttemptByPolicy(
     allAttempts.map((row) => ({
-      sourceRefId: row._id as Types.ObjectId,
+      sourceRefId: row._id,
       percentage: row.percentage ?? 0,
       score: row.score ?? 0,
-      createdAt: row.createdAt as Date,
+      createdAt: row.createdAt,
     })),
     attemptPolicy,
   );
   if (!picked) return null;
 
   const enrollmentId = await resolveEnrollmentId(
-    result.institutionId as Types.ObjectId,
-    quiz.courseId as Types.ObjectId,
-    result.studentId as Types.ObjectId,
+    result.institutionId,
+    quiz.courseId,
+    result.studentId,
   );
 
   return {
-    institutionId: result.institutionId as Types.ObjectId,
-    courseId: quiz.courseId as Types.ObjectId,
-    studentId: result.studentId as Types.ObjectId,
+    institutionId: result.institutionId,
+    courseId: quiz.courseId,
+    studentId: result.studentId,
     enrollmentId,
     activityKind: 'quiz',
-    activityId: result.quizId as Types.ObjectId,
+    activityId: result.quizId,
     activityTitle: quiz.title,
     sourceCollection: 'quiz_results',
     sourceRefId: picked.sourceRefId,
@@ -173,21 +173,21 @@ export async function ingestExamResult(sourceRefId: string): Promise<IngestDraft
   if (!exam) return null;
 
   const enrollmentId = await resolveEnrollmentId(
-    result.institutionId as Types.ObjectId,
-    exam.courseId as Types.ObjectId,
-    result.studentId as Types.ObjectId,
+    result.institutionId,
+    exam.courseId,
+    result.studentId,
   );
 
   const rules = exam.rules as { totalMarks?: number; passingMarks?: number };
   const examType = (exam as { examType?: string }).examType ?? 'internal';
 
   return {
-    institutionId: result.institutionId as Types.ObjectId,
-    courseId: exam.courseId as Types.ObjectId,
-    studentId: result.studentId as Types.ObjectId,
+    institutionId: result.institutionId,
+    courseId: exam.courseId,
+    studentId: result.studentId,
     enrollmentId,
     activityKind: 'exam',
-    activityId: result.examId as Types.ObjectId,
+    activityId: result.examId,
     activityTitle: exam.title,
     sourceCollection: 'exam_results',
     sourceRefId: result._id,
@@ -222,21 +222,21 @@ export async function ingestLabProgress(sourceRefId: string): Promise<IngestDraf
   if (!lab) return null;
 
   const enrollmentId = await resolveEnrollmentId(
-    progress.institutionId as Types.ObjectId,
-    lab.courseId as Types.ObjectId,
-    progress.studentId as Types.ObjectId,
+    progress.institutionId,
+    lab.courseId,
+    progress.studentId,
   );
 
   const totalProblems = progress.totalProblems ?? lab.problemCount ?? 0;
   const percentage = progress.successRate ?? 0;
 
   return {
-    institutionId: progress.institutionId as Types.ObjectId,
-    courseId: lab.courseId as Types.ObjectId,
-    studentId: progress.studentId as Types.ObjectId,
+    institutionId: progress.institutionId,
+    courseId: lab.courseId,
+    studentId: progress.studentId,
     enrollmentId,
     activityKind: 'lab',
-    activityId: progress.practiceLabId as Types.ObjectId,
+    activityId: progress.practiceLabId,
     activityTitle: lab.title,
     sourceCollection: 'lab_progress',
     sourceRefId: progress._id,
@@ -272,19 +272,15 @@ export async function ingestProjectGrade(sourceRefId: string): Promise<IngestDra
   const studentId = grade.studentId as Types.ObjectId | null;
   if (!studentId) return null;
 
-  const enrollmentId = await resolveEnrollmentId(
-    grade.institutionId as Types.ObjectId,
-    project.courseId as Types.ObjectId,
-    studentId,
-  );
+  const enrollmentId = await resolveEnrollmentId(grade.institutionId, project.courseId, studentId);
 
   return {
-    institutionId: grade.institutionId as Types.ObjectId,
-    courseId: project.courseId as Types.ObjectId,
+    institutionId: grade.institutionId,
+    courseId: project.courseId,
     studentId,
     enrollmentId,
     activityKind: 'project',
-    activityId: grade.projectId as Types.ObjectId,
+    activityId: grade.projectId,
     activityTitle: project.title,
     sourceCollection: 'project_grades',
     sourceRefId: grade._id,

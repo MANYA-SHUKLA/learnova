@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Types } from 'mongoose';
 import { pickAttemptByPolicy } from '../../services/gradebook/gradebook.helpers.js';
-import {
-  aggregateWeightedPercentage,
-  letterGradeFromPercentage,
-  sumMarks,
-} from '@learnova/shared';
+import { aggregateWeightedPercentage, letterGradeFromPercentage, sumMarks } from '@learnova/shared';
 
 describe('gradebook helpers', () => {
   it('picks best quiz attempt', () => {
@@ -41,9 +37,11 @@ describe('gradebook helpers', () => {
   });
 
   it('sums consumed marks only', () => {
-    expect(sumMarks([
-      { marksObtained: 8, totalMarks: 10 },
-      { marksObtained: 15, totalMarks: 20 },
-    ])).toEqual({ earned: 23, possible: 30 });
+    expect(
+      sumMarks([
+        { marksObtained: 8, totalMarks: 10 },
+        { marksObtained: 15, totalMarks: 20 },
+      ]),
+    ).toEqual({ earned: 23, possible: 30 });
   });
 });

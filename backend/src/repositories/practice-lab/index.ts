@@ -1,4 +1,1 @@
-export {
-  PracticeLabRepository,
-  practiceLabRepository,
-} from './practice-lab.repository.js';
+export { PracticeLabRepository, practiceLabRepository } from './practice-lab.repository.js';

@@ -1,14 +1,9 @@
 import type { ID } from '../common/index.js';
 
-export type ExamType =
-  | 'midterm'
-  | 'final'
-  | 'internal'
-  | 'external'
-  | 'practical'
-  | 'viva';
+export type ExamType = 'midterm' | 'final' | 'internal' | 'external' | 'practical' | 'viva';
 
-export type ExamStatus = 'draft' | 'scheduled' | 'published' | 'in_progress' | 'completed' | 'archived' | 'cancelled';
+export type ExamStatus =
+  'draft' | 'scheduled' | 'published' | 'in_progress' | 'completed' | 'archived' | 'cancelled';
 
 export type ExamVisibility = 'institution' | 'enrolled' | 'faculty';
 

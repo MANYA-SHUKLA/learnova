@@ -26,13 +26,13 @@
 
 ## Naming
 
-| Kind | Convention |
-| --- | --- |
-| Files | `kebab-case.ts` / `kebab-case.tsx` |
-| React components | `PascalCase` |
-| Functions / variables | `camelCase` |
-| Constants | `SCREAMING_SNAKE` or `as const` objects |
-| Types / interfaces | `PascalCase`; interfaces may use `I` prefix for ports only |
+| Kind                  | Convention                                                 |
+| --------------------- | ---------------------------------------------------------- |
+| Files                 | `kebab-case.ts` / `kebab-case.tsx`                         |
+| React components      | `PascalCase`                                               |
+| Functions / variables | `camelCase`                                                |
+| Constants             | `SCREAMING_SNAKE` or `as const` objects                    |
+| Types / interfaces    | `PascalCase`; interfaces may use `I` prefix for ports only |
 
 ## Commits
 

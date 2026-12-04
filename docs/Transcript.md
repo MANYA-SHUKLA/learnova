@@ -16,10 +16,10 @@ Step 15 may attach AcademicTranscript document
 
 ## API
 
-| Method | Path | Role |
-| --- | --- | --- |
-| `POST` | `/api/v1/gradebook/transcript-requests` | Student |
-| `GET` | `/api/v1/gradebook/transcript-requests` | All (scoped) |
+| Method | Path                                           | Role            |
+| ------ | ---------------------------------------------- | --------------- |
+| `POST` | `/api/v1/gradebook/transcript-requests`        | Student         |
+| `GET`  | `/api/v1/gradebook/transcript-requests`        | All (scoped)    |
 | `POST` | `/api/v1/gradebook/transcript-requests/review` | Faculty / admin |
 
 ## Model

@@ -12,11 +12,8 @@ const passwordResetTokenSchema = new Schema(
 
 passwordResetTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-export type PasswordResetTokenDocument = InferSchemaType<
-  typeof passwordResetTokenSchema
-> & { _id: Types.ObjectId };
+export type PasswordResetTokenDocument = InferSchemaType<typeof passwordResetTokenSchema> & {
+  _id: Types.ObjectId;
+};
 
-export const PasswordResetTokenModel = model(
-  'PasswordResetToken',
-  passwordResetTokenSchema,
-);
+export const PasswordResetTokenModel = model('PasswordResetToken', passwordResetTokenSchema);

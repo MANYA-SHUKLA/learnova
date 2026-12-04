@@ -26,10 +26,7 @@ export function encodeCursor(payload: Record<string, unknown>): string {
 
 export function decodeCursor(cursor: string): Record<string, unknown> | null {
   try {
-    return JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')) as Record<
-      string,
-      unknown
-    >;
+    return JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')) as Record<string, unknown>;
   } catch {
     return null;
   }

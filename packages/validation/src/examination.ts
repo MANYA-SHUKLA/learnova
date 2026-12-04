@@ -138,7 +138,10 @@ export const examListQuerySchema = z.object({
 
 export const examIdParamsSchema = z.object({ id: objectIdField });
 
-export const checkInExamSchema = z.object({ examId: objectIdField, seatNumber: optionalString(20) });
+export const checkInExamSchema = z.object({
+  examId: objectIdField,
+  seatNumber: optionalString(20),
+});
 
 export const startExamAttemptSchema = z.object({
   examId: objectIdField,

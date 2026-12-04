@@ -17,12 +17,7 @@ export const studentStatusSchema = z.enum([
   'archived',
 ]);
 
-export const studentGenderSchema = z.enum([
-  'male',
-  'female',
-  'other',
-  'prefer_not_to_say',
-]);
+export const studentGenderSchema = z.enum(['male', 'female', 'other', 'prefer_not_to_say']);
 
 export const studentListQuerySchema = z.object({
   q: z.string().trim().min(1).max(200).optional(),
@@ -42,12 +37,7 @@ export const studentListQuerySchema = z.object({
   yearOfStudy: z.coerce.number().int().min(1).max(10).optional(),
   scholarship: z.coerce.boolean().optional(),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
   sortBy: z.string().optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
 });
@@ -55,12 +45,7 @@ export const studentListQuerySchema = z.object({
 export const studentSearchQuerySchema = z.object({
   q: z.string().trim().min(1).max(200),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
 });
 
 export const studentIdParamsSchema = z.object({

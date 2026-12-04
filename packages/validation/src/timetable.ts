@@ -3,15 +3,7 @@ import { PAGINATION, REGEX } from '@learnova/constants';
 
 const objectIdField = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
 
-export const timetableDayOfWeekSchema = z.enum([
-  'mon',
-  'tue',
-  'wed',
-  'thu',
-  'fri',
-  'sat',
-  'sun',
-]);
+export const timetableDayOfWeekSchema = z.enum(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
 
 export const timetableStatusSchema = z.enum(['draft', 'published', 'archived']);
 
@@ -34,12 +26,7 @@ export const timetableListQuerySchema = z.object({
   semesterId: objectIdField.optional(),
   status: timetableStatusSchema.optional(),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
 });
 
 export const timetableSlotListQuerySchema = z.object({
@@ -49,12 +36,7 @@ export const timetableSlotListQuerySchema = z.object({
   courseId: objectIdField.optional(),
   status: timetableSlotStatusSchema.optional(),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(500)
-    .default(PAGINATION.MAX_LIMIT),
+  limit: z.coerce.number().int().min(1).max(500).default(PAGINATION.MAX_LIMIT),
   sortBy: z.enum(['dayOfWeek', 'startTime', 'courseTitle', 'sectionName']).optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
 });
@@ -92,15 +74,13 @@ const timetableSlotFieldsSchema = z.object({
   status: timetableSlotStatusSchema.optional(),
 });
 
-export const updateTimetableSlotSchema = timetableSlotFieldsSchema
-  .partial()
-  .refine(
-    (v) => {
-      if (v.startTime && v.endTime) return v.startTime < v.endTime;
-      return true;
-    },
-    { message: 'End time must be after start time', path: ['endTime'] },
-  );
+export const updateTimetableSlotSchema = timetableSlotFieldsSchema.partial().refine(
+  (v) => {
+    if (v.startTime && v.endTime) return v.startTime < v.endTime;
+    return true;
+  },
+  { message: 'End time must be after start time', path: ['endTime'] },
+);
 
 export const timetableIdParamsSchema = z.object({
   id: objectIdField,

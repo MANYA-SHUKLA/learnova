@@ -27,10 +27,7 @@ import {
 } from '@/features/practice-lab';
 import { Link } from '@/lib/i18n/routing';
 
-function isSuccessfulRun(
-  result: RunCodeResult,
-  sampleOutput: string | null | undefined,
-): boolean {
+function isSuccessfulRun(result: RunCodeResult, sampleOutput: string | null | undefined): boolean {
   if (result.status !== 'accepted') return false;
   if (sampleOutput != null && sampleOutput !== '') {
     return outputsMatch(result.stdout, sampleOutput);
@@ -73,7 +70,7 @@ export default function StudentPracticeProblemPage({
   useEffect(() => {
     if (!problem) return;
     const langs = problem.allowedLanguages;
-    const nextLang = langs.includes(language) ? language : langs[0] ?? 'python';
+    const nextLang = langs.includes(language) ? language : (langs[0] ?? 'python');
     if (nextLang !== language) setLanguage(nextLang);
     const bp = problem.boilerplates.find((b) => b.language === nextLang);
     if (bp?.code) setSourceCode(bp.code);
@@ -116,7 +113,7 @@ export default function StudentPracticeProblemPage({
                 {problem.inputFormat ? (
                   <div>
                     <p className="font-medium">Input format</p>
-                    <p className="mt-1 whitespace-pre-wrap text-muted-foreground">
+                    <p className="text-muted-foreground mt-1 whitespace-pre-wrap">
                       {problem.inputFormat}
                     </p>
                   </div>
@@ -124,7 +121,7 @@ export default function StudentPracticeProblemPage({
                 {problem.outputFormat ? (
                   <div>
                     <p className="font-medium">Output format</p>
-                    <p className="mt-1 whitespace-pre-wrap text-muted-foreground">
+                    <p className="text-muted-foreground mt-1 whitespace-pre-wrap">
                       {problem.outputFormat}
                     </p>
                   </div>
@@ -132,7 +129,7 @@ export default function StudentPracticeProblemPage({
                 {problem.sampleInput != null ? (
                   <div>
                     <p className="font-medium">Sample input</p>
-                    <pre className="mt-1 overflow-x-auto rounded-md bg-muted p-3 text-xs">
+                    <pre className="bg-muted mt-1 overflow-x-auto rounded-md p-3 text-xs">
                       {problem.sampleInput}
                     </pre>
                   </div>
@@ -140,7 +137,7 @@ export default function StudentPracticeProblemPage({
                 {problem.sampleOutput != null ? (
                   <div>
                     <p className="font-medium">Sample output</p>
-                    <pre className="mt-1 overflow-x-auto rounded-md bg-muted p-3 text-xs">
+                    <pre className="bg-muted mt-1 overflow-x-auto rounded-md p-3 text-xs">
                       {problem.sampleOutput}
                     </pre>
                   </div>
@@ -151,7 +148,7 @@ export default function StudentPracticeProblemPage({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <select
-                  className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+                  className="border-input bg-background h-9 rounded-md border px-2 text-sm"
                   value={language}
                   onChange={(e) => {
                     const next = e.target.value as PracticeLanguage;
@@ -169,21 +166,27 @@ export default function StudentPracticeProblemPage({
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => { setFontSize(Math.max(12, fontSize - 1)); }}
+                  onClick={() => {
+                    setFontSize(Math.max(12, fontSize - 1));
+                  }}
                 >
                   A-
                 </Button>
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => { setFontSize(Math.min(22, fontSize + 1)); }}
+                  onClick={() => {
+                    setFontSize(Math.min(22, fontSize + 1));
+                  }}
                 >
                   A+
                 </Button>
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => { setTheme(theme === 'vs-dark' ? 'light' : 'vs-dark'); }}
+                  onClick={() => {
+                    setTheme(theme === 'vs-dark' ? 'light' : 'vs-dark');
+                  }}
                 >
                   Theme
                 </Button>
@@ -267,7 +270,7 @@ export default function StudentPracticeProblemPage({
               </div>
 
               {!verifiedRunExecutionId ? (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-muted-foreground text-xs">
                   Run your code with the sample input and pass before submitting.
                 </p>
               ) : (
@@ -276,23 +279,31 @@ export default function StudentPracticeProblemPage({
                 </p>
               )}
 
-              <CodeEditor language={language} value={sourceCode} onChange={setSourceCode} height="380px" />
+              <CodeEditor
+                language={language}
+                value={sourceCode}
+                onChange={setSourceCode}
+                height="380px"
+              />
 
               <div className="grid gap-3 md:grid-cols-2">
                 <div>
-                  <p className="mb-1 text-xs font-medium text-muted-foreground">stdin</p>
+                  <p className="text-muted-foreground mb-1 text-xs font-medium">stdin</p>
                   <textarea
-                    className="min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs"
+                    className="border-input bg-background min-h-24 w-full rounded-md border px-3 py-2 font-mono text-xs"
                     value={stdin}
-                    onChange={(e) => { setStdin(e.target.value); }}
+                    onChange={(e) => {
+                      setStdin(e.target.value);
+                    }}
                   />
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium text-muted-foreground">
+                  <p className="text-muted-foreground mb-1 text-xs font-medium">
                     output {verdict ? `· ${formatVerdict(verdict as never)}` : ''}
                   </p>
-                  <pre className="min-h-24 overflow-auto rounded-md border border-border/60 bg-muted/40 p-3 font-mono text-xs">
-                    {output || 'Run your code to see results. Submit unlocks after a successful run.'}
+                  <pre className="border-border/60 bg-muted/40 min-h-24 overflow-auto rounded-md border p-3 font-mono text-xs">
+                    {output ||
+                      'Run your code to see results. Submit unlocks after a successful run.'}
                   </pre>
                 </div>
               </div>

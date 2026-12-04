@@ -38,9 +38,7 @@ describe('practice lab helpers', () => {
     ).toBe('partial');
 
     expect(
-      computeSubmissionScore([
-        { passed: false, weight: 1, status: 'compilation_error' },
-      ]).verdict,
+      computeSubmissionScore([{ passed: false, weight: 1, status: 'compilation_error' }]).verdict,
     ).toBe('compilation_error');
   });
 
@@ -68,9 +66,7 @@ describe('practice lab helpers', () => {
 describe('coding engine shared scoring (reusable by exams)', () => {
   it('re-exports the same pure scoring contract from @learnova/shared', () => {
     expect(engineMatch('ok\n', 'ok')).toBe(true);
-    expect(
-      engineScore([{ passed: true, weight: 1, status: 'accepted' }]).verdict,
-    ).toBe('accepted');
+    expect(engineScore([{ passed: true, weight: 1, status: 'accepted' }]).verdict).toBe('accepted');
     expect(engineMap(3)).toBe('accepted');
     expect(verdictToExecutionStatus('partial')).toBe('wrong_answer');
     expect(verdictToExecutionStatus('accepted')).toBe('accepted');

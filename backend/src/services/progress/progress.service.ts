@@ -19,26 +19,17 @@ import { EnrollmentModel } from '../../models/enrollment.model.js';
 import { StudentModel } from '../../models/student.model.js';
 import { CourseModel } from '../../models/course.model.js';
 import { CourseModuleModel } from '../../models/course-module.model.js';
-import {
-  LessonProgressModel,
-} from '../../models/lesson-progress.model.js';
+import { LessonProgressModel } from '../../models/lesson-progress.model.js';
 import { CourseLessonModel } from '../../models/course-lesson.model.js';
 import { CourseResourceModel } from '../../models/course-resource.model.js';
 import { LabProgressModel } from '../../models/lab-progress.model.js';
 import { PracticeLabModel } from '../../models/practice-lab.model.js';
 import { LabProblemModel } from '../../models/lab-problem.model.js';
 import { LearningActivityModel } from '../../models/learning-activity.model.js';
-import {
-  ForbiddenError,
-  NotFoundError,
-  ValidationError,
-} from '../../utils/errors/index.js';
+import { ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
 import { progressRepository } from '../../repositories/progress/index.js';
 import { enrollmentService } from '../enrollment/enrollment.service.js';
-import {
-  facultyCanAccessCourse,
-  facultyCanAccessStudent,
-} from '../access/faculty-scope.js';
+import { facultyCanAccessCourse, facultyCanAccessStudent } from '../access/faculty-scope.js';
 import {
   clampPercent,
   computeCompletionPercentage,
@@ -55,16 +46,16 @@ export interface ActorContext {
   role: string;
 }
 
-type StartSessionInput = {
+interface StartSessionInput {
   courseId: string;
   lessonId?: string;
-};
+}
 
-type EndSessionInput = {
+interface EndSessionInput {
   sessionId: string;
   idleSeconds: number;
   activeSeconds?: number;
-};
+}
 
 function requireTenant(actor: ActorContext): string {
   if (!actor.institutionId) {
@@ -306,7 +297,7 @@ export class ProgressService {
       lessonProgress.filter((l) => l.completed).map((l) => String(l.lessonId)),
     );
 
-    let modulesJustCompleted: string[] = [];
+    const modulesJustCompleted: string[] = [];
     let courseJustCompleted = false;
 
     const existingModuleProgressList = await progressRepository.listModuleProgress(
@@ -317,7 +308,9 @@ export class ProgressService {
     const moduleProgressById = new Map(
       existingModuleProgressList.map((doc) => [String(doc.moduleId), doc]),
     );
-    let completedModules = existingModuleProgressList.filter((m) => m.status === 'completed').length;
+    let completedModules = existingModuleProgressList.filter(
+      (m) => m.status === 'completed',
+    ).length;
 
     for (const mod of publishedModules) {
       const moduleId = String(mod._id);
@@ -330,9 +323,9 @@ export class ProgressService {
       const status = deriveLearningStatus({
         completedCount: completedInModule,
         totalCount: totalInModule,
-        previouslyStarted: completedInModule > 0 || lessonProgress.some(
-          (lp) => String(lp.moduleId) === moduleId && lp.visitCount > 0,
-        ),
+        previouslyStarted:
+          completedInModule > 0 ||
+          lessonProgress.some((lp) => String(lp.moduleId) === moduleId && lp.visitCount > 0),
       });
 
       const existing = moduleProgressById.get(moduleId);
@@ -400,10 +393,9 @@ export class ProgressService {
       previouslyStarted: true,
     });
 
-    const totalEstimated = publishedLessons.reduce(
-      (sum, l) => sum + (l.estimatedMinutes ?? 0),
-      0,
-    ) || publishedModules.reduce((sum, m) => sum + (m.estimatedMinutes ?? 0), 0);
+    const totalEstimated =
+      publishedLessons.reduce((sum, l) => sum + (l.estimatedMinutes ?? 0), 0) ||
+      publishedModules.reduce((sum, m) => sum + (m.estimatedMinutes ?? 0), 0);
 
     const existingCourse = await progressRepository.findCourseProgress(
       institutionId,
@@ -412,8 +404,7 @@ export class ProgressService {
     );
     const wasCourseCompleted = existingCourse?.status === 'completed';
 
-    const timeSpentMinutes =
-      (existingCourse?.timeSpentMinutes ?? 0) + (opts.extraTimeMinutes ?? 0);
+    const timeSpentMinutes = (existingCourse?.timeSpentMinutes ?? 0) + (opts.extraTimeMinutes ?? 0);
 
     const courseDoc = await progressRepository.upsertCourseProgress(
       { institutionId, studentId, courseId },
@@ -427,9 +418,7 @@ export class ProgressService {
         startedAt: existingCourse?.startedAt ?? new Date(),
         lastAccessedAt: new Date(),
         completedAt:
-          courseStatus === 'completed'
-            ? (existingCourse?.completedAt ?? new Date())
-            : null,
+          courseStatus === 'completed' ? (existingCourse?.completedAt ?? new Date()) : null,
         estimatedRemainingMinutes: estimateRemainingMinutes(totalEstimated, progressPercentage),
         timeSpentMinutes,
         currentModuleId: opts.currentModuleId
@@ -745,11 +734,7 @@ export class ProgressService {
   async openLesson(input: OpenLessonInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const studentId = await this.resolveStudentId(actor, institutionId);
-    const enrollment = await this.requireActiveEnrollment(
-      institutionId,
-      studentId,
-      input.courseId,
-    );
+    const enrollment = await this.requireActiveEnrollment(institutionId, studentId, input.courseId);
 
     const existing = await progressRepository.findLessonProgress(studentId, input.lessonId);
     const now = new Date();
@@ -762,11 +747,7 @@ export class ProgressService {
         lessonId: new Types.ObjectId(input.lessonId),
         moduleId: new Types.ObjectId(input.moduleId),
         courseId: new Types.ObjectId(input.courseId),
-        status: existing?.completed
-          ? 'completed'
-          : existing
-            ? 'in_progress'
-            : 'in_progress',
+        status: existing?.completed ? 'completed' : existing ? 'in_progress' : 'in_progress',
         lastPosition: input.position ?? existing?.lastPosition ?? 0,
         lastAccessedAt: now,
         visitCount: (existing?.visitCount ?? 0) + 1,
@@ -829,16 +810,10 @@ export class ProgressService {
   async completeLesson(input: CompleteLessonInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const studentId = await this.resolveStudentId(actor, institutionId);
-    const enrollment = await this.requireActiveEnrollment(
-      institutionId,
-      studentId,
-      input.courseId,
-    );
+    const enrollment = await this.requireActiveEnrollment(institutionId, studentId, input.courseId);
 
     const existing = await progressRepository.findLessonProgress(studentId, input.lessonId);
-    const watchPercentage = clampPercent(
-      input.watchPercentage ?? existing?.watchPercentage ?? 100,
-    );
+    const watchPercentage = clampPercent(input.watchPercentage ?? existing?.watchPercentage ?? 100);
     const readingPercentage = clampPercent(
       input.readingPercentage ?? existing?.readingPercentage ?? 100,
     );
@@ -907,16 +882,10 @@ export class ProgressService {
   async updateLessonProgress(input: UpdateLessonProgressInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const studentId = await this.resolveStudentId(actor, institutionId);
-    const enrollment = await this.requireActiveEnrollment(
-      institutionId,
-      studentId,
-      input.courseId,
-    );
+    const enrollment = await this.requireActiveEnrollment(institutionId, studentId, input.courseId);
 
     const existing = await progressRepository.findLessonProgress(studentId, input.lessonId);
-    const watchPercentage = clampPercent(
-      input.watchPercentage ?? existing?.watchPercentage ?? 0,
-    );
+    const watchPercentage = clampPercent(input.watchPercentage ?? existing?.watchPercentage ?? 0);
     const readingPercentage = clampPercent(
       input.readingPercentage ?? existing?.readingPercentage ?? 0,
     );
@@ -926,8 +895,7 @@ export class ProgressService {
       manuallyCompleted: existing?.completed,
     });
     const now = new Date();
-    const timeSpentSeconds =
-      (existing?.timeSpentSeconds ?? 0) + (input.timeSpentSeconds ?? 0);
+    const timeSpentSeconds = (existing?.timeSpentSeconds ?? 0) + (input.timeSpentSeconds ?? 0);
 
     const wasCompleted = existing?.completed === true;
 
@@ -944,9 +912,11 @@ export class ProgressService {
         lastPosition: input.lastPosition ?? existing?.lastPosition ?? 0,
         timeSpentSeconds,
         completed,
-        status: completed ? 'completed' : watchPercentage > 0 || readingPercentage > 0
-          ? 'in_progress'
-          : (existing?.status ?? 'not_started'),
+        status: completed
+          ? 'completed'
+          : watchPercentage > 0 || readingPercentage > 0
+            ? 'in_progress'
+            : (existing?.status ?? 'not_started'),
         completedAt: completed ? (existing?.completedAt ?? now) : null,
         lastAccessedAt: now,
         visitCount: existing?.visitCount ?? 1,
@@ -982,7 +952,7 @@ export class ProgressService {
       enrollmentId: String(enrollment._id),
       currentModuleId: input.moduleId,
       currentLessonId: input.lessonId,
-      resumePosition: input.resumePosition as Record<string, unknown> | undefined,
+      resumePosition: input.resumePosition,
       extraTimeMinutes: secondsToMinutes(input.timeSpentSeconds ?? 0),
     });
 
@@ -994,15 +964,11 @@ export class ProgressService {
     const studentId = await this.resolveStudentId(actor, institutionId);
     await this.requireActiveEnrollment(institutionId, studentId, input.courseId);
 
-    const existing = await progressRepository.findResourceProgress(
-      studentId,
-      input.resourceId,
-    );
+    const existing = await progressRepository.findResourceProgress(studentId, input.resourceId);
     const viewed = input.viewed ?? existing?.viewed ?? false;
     const downloaded = input.downloaded ?? existing?.downloaded ?? false;
     const completed = input.completed ?? existing?.completed ?? false;
-    const timeSpentSeconds =
-      (existing?.timeSpentSeconds ?? 0) + (input.timeSpentSeconds ?? 0);
+    const timeSpentSeconds = (existing?.timeSpentSeconds ?? 0) + (input.timeSpentSeconds ?? 0);
 
     let status: 'not_started' | 'in_progress' | 'completed' = 'not_started';
     if (completed) status = 'completed';
@@ -1107,8 +1073,7 @@ export class ProgressService {
     const startedAt = existing.startedAt ? new Date(existing.startedAt) : endedAt;
     const elapsed = Math.max(0, Math.floor((endedAt.getTime() - startedAt.getTime()) / 1000));
     const idleSeconds = input.idleSeconds ?? 0;
-    const activeSeconds =
-      input.activeSeconds ?? Math.max(0, elapsed - idleSeconds);
+    const activeSeconds = input.activeSeconds ?? Math.max(0, elapsed - idleSeconds);
     const totalSeconds = idleSeconds + activeSeconds;
 
     const session = await progressRepository.updateSession(institutionId, input.sessionId, {
@@ -1158,11 +1123,7 @@ export class ProgressService {
   async createBookmark(input: CreateBookmarkInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const studentId = await this.resolveStudentId(actor, institutionId);
-    const enrollment = await this.requireActiveEnrollment(
-      institutionId,
-      studentId,
-      input.courseId,
-    );
+    const enrollment = await this.requireActiveEnrollment(institutionId, studentId, input.courseId);
 
     await this.ensureCourseProgress(
       institutionId,
@@ -1182,11 +1143,7 @@ export class ProgressService {
       note: input.note ?? null,
     });
 
-    const count = await progressRepository.countBookmarks(
-      institutionId,
-      studentId,
-      input.courseId,
-    );
+    const count = await progressRepository.countBookmarks(institutionId, studentId, input.courseId);
     await progressRepository.upsertCourseProgress(
       { institutionId, studentId, courseId: input.courseId },
       { bookmarksCount: count },
@@ -1261,11 +1218,7 @@ export class ProgressService {
   async createNote(input: CreateNoteInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const studentId = await this.resolveStudentId(actor, institutionId);
-    const enrollment = await this.requireActiveEnrollment(
-      institutionId,
-      studentId,
-      input.courseId,
-    );
+    const enrollment = await this.requireActiveEnrollment(institutionId, studentId, input.courseId);
 
     await this.ensureCourseProgress(
       institutionId,
@@ -1451,11 +1404,7 @@ export class ProgressService {
     });
   }
 
-  async onLabCompleted(payload: {
-    institutionId: string;
-    studentId: string;
-    labId: string;
-  }) {
+  async onLabCompleted(payload: { institutionId: string; studentId: string; labId: string }) {
     const lab = await PracticeLabModel.findOne({
       _id: payload.labId,
       institutionId: payload.institutionId,
@@ -1791,10 +1740,7 @@ export class ProgressService {
     const studentId = await this.resolveStudentId(actor, institutionId);
     await this.syncEnrollmentCourseProgress(institutionId, studentId, actor.userId);
     await this.syncLabProgressForStudent(institutionId, studentId);
-    const counts = await progressRepository.getStudentDashboardCounts(
-      institutionId,
-      studentId,
-    );
+    const counts = await progressRepository.getStudentDashboardCounts(institutionId, studentId);
     const coursesEnrolled = await EnrollmentModel.countDocuments({
       institutionId: new Types.ObjectId(institutionId),
       studentId: new Types.ObjectId(studentId),
@@ -1885,9 +1831,7 @@ export class ProgressService {
       throw new ForbiddenError('Access denied');
     }
     const studentId =
-      actor.role === 'student'
-        ? await this.resolveStudentId(actor, institutionId)
-        : null;
+      actor.role === 'student' ? await this.resolveStudentId(actor, institutionId) : null;
     return progressRepository.getStats(institutionId, studentId);
   }
 
@@ -1897,9 +1841,7 @@ export class ProgressService {
       throw new ForbiddenError('Access denied');
     }
     const studentId =
-      actor.role === 'student'
-        ? await this.resolveStudentId(actor, institutionId)
-        : null;
+      actor.role === 'student' ? await this.resolveStudentId(actor, institutionId) : null;
     const result = await progressRepository.searchCourseProgress(
       institutionId,
       studentId,

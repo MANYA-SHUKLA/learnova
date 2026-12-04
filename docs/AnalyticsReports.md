@@ -6,11 +6,11 @@ Step 16 is **read-only reporting** — aggregation over data that already exists
 
 ## Who sees what
 
-| Role | Page | API |
-| --- | --- | --- |
-| Institution admin | `/institution/reports` | `GET /reports/institution` |
-| Faculty | `/faculty/reports` | `GET /reports/faculty?courseId=...` (course required) |
-| Student | `/student/reports` | `GET /reports/student` |
+| Role              | Page                   | API                                                   |
+| ----------------- | ---------------------- | ----------------------------------------------------- |
+| Institution admin | `/institution/reports` | `GET /reports/institution`                            |
+| Faculty           | `/faculty/reports`     | `GET /reports/faculty?courseId=...` (course required) |
+| Student           | `/student/reports`     | `GET /reports/student`                                |
 
 Exports (CSV, Excel, PDF): `GET /reports/export?scope=...&format=csv|excel|pdf`
 

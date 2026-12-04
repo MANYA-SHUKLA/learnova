@@ -1,7 +1,15 @@
 'use client';
 
 import { APP_ROUTES } from '@learnova/constants';
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@learnova/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@learnova/ui';
 import { ArrowRight, Clock3, PlayCircle } from 'lucide-react';
 import { Link } from '@/lib/i18n/routing';
 import { formatMinutes, formatPercent } from '../lib/labels';
@@ -31,35 +39,35 @@ export function ContinueLearningCard({
   resumeLabel = 'Resume',
 }: ContinueLearningCardProps) {
   return (
-    <Card className="rounded-2xl border-border/80">
+    <Card className="border-border/80 rounded-2xl">
       <CardHeader className="pb-3">
         <CardTitle className="text-base">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {items.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{emptyLabel}</p>
+          <p className="text-muted-foreground text-sm">{emptyLabel}</p>
         ) : (
           items.map((item) => {
             const href = APP_ROUTES.STUDENT_PROGRESS_COURSE.replace(':id', item.courseId);
             return (
               <div
                 key={item.courseId}
-                className="flex flex-col gap-3 rounded-xl border border-border/70 bg-muted/20 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="border-border/70 bg-muted/20 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate font-medium">{item.courseTitle}</p>
                     <Badge variant="secondary">{formatPercent(item.progressPercentage)}</Badge>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                  <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-xs">
                     <span className="inline-flex items-center gap-1">
                       <Clock3 className="size-3.5" />
                       {formatMinutes(item.estimatedRemainingMinutes)} remaining
                     </span>
-                    <div className="h-1.5 w-28 overflow-hidden rounded-full bg-muted">
+                    <div className="bg-muted h-1.5 w-28 overflow-hidden rounded-full">
                       <div
-                        className="h-full rounded-full bg-primary transition-all"
+                        className="bg-primary h-full rounded-full transition-all"
                         style={{ width: `${Math.min(100, Math.max(0, item.progressPercentage))}%` }}
                       />
                     </div>

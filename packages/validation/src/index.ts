@@ -1,14 +1,7 @@
 import { z } from 'zod';
-import {
-  PAGINATION,
-  REGEX,
-  ROLES,
-  SUPPORTED_LOCALES,
-} from '@learnova/constants';
+import { PAGINATION, REGEX, ROLES, SUPPORTED_LOCALES } from '@learnova/constants';
 
-export const objectIdSchema = z
-  .string()
-  .regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
+export const objectIdSchema = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
 
 export const uuidSchema = z.string().regex(REGEX.UUID, 'Invalid UUID');
 
@@ -28,12 +21,7 @@ export const roleSchema = z.enum([
 
 export const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
   sortBy: z.string().optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
 });
@@ -86,4 +74,5 @@ export * from './reports.js';
 export * from './notification.js';
 export * from './timetable.js';
 export * from './ai-content.js';
+export * from './support.js';
 export * from './platform.js';

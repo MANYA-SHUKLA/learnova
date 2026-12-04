@@ -95,13 +95,11 @@ export default function FacultyEnrollmentsPage() {
         <PageHeader
           eyebrow={t('eyebrow')}
           title={t('title')}
-          description={
-            yearLabel ? t('descriptionWithYear', { year: yearLabel }) : t('description')
-          }
+          description={yearLabel ? t('descriptionWithYear', { year: yearLabel }) : t('description')}
         />
 
         {pendingCount > 0 ? (
-          <Card className="rounded-xl border-primary/30 bg-primary/5 shadow-soft-sm">
+          <Card className="border-primary/30 bg-primary/5 shadow-soft-sm rounded-xl">
             <CardContent className="py-4">
               <p className="text-sm font-medium">
                 {pendingCount} enrollment{pendingCount === 1 ? '' : 's'} pending approval
@@ -156,12 +154,14 @@ export default function FacultyEnrollmentsPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         placeholder={t('searchPlaceholder')}
                         value={q}
-                        onChange={(e) => { setQ(e.target.value); }}
+                        onChange={(e) => {
+                          setQ(e.target.value);
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             setSearch(q.trim());
@@ -208,7 +208,7 @@ export default function FacultyEnrollmentsPage() {
                     header: 'Student',
                     cell: (row) => (
                       <span className="flex items-center gap-2 text-sm">
-                        <UserRound className="size-4 text-muted-foreground" aria-hidden />
+                        <UserRound className="text-muted-foreground size-4" aria-hidden />
                         {studentLabel(row.studentId)}
                       </span>
                     ),
@@ -218,7 +218,7 @@ export default function FacultyEnrollmentsPage() {
                     header: 'Course',
                     cell: (row) => (
                       <span className="flex items-center gap-2 text-sm">
-                        <BookOpen className="size-4 text-muted-foreground" aria-hidden />
+                        <BookOpen className="text-muted-foreground size-4" aria-hidden />
                         {courseLabel(row.courseId)}
                       </span>
                     ),
@@ -227,7 +227,9 @@ export default function FacultyEnrollmentsPage() {
                     id: 'date',
                     header: 'Date',
                     cell: (row) => (
-                      <span className="tabular-nums text-sm">{row.enrollmentDate.slice(0, 10)}</span>
+                      <span className="text-sm tabular-nums">
+                        {row.enrollmentDate.slice(0, 10)}
+                      </span>
                     ),
                   },
                   {
@@ -272,13 +274,13 @@ export default function FacultyEnrollmentsPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="font-medium">{row.enrollmentNumber}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-muted-foreground text-xs">
                             {row.enrollmentDate.slice(0, 10)}
                           </p>
                         </div>
                         <Badge variant="secondary">{formatEnrollmentStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         {studentLabel(row.studentId)} · {courseLabel(row.courseId)}
                       </p>
                       {row.approvalStatus === 'pending' ? (

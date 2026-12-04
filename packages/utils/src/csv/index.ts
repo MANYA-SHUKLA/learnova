@@ -24,8 +24,6 @@ export function toCsv(rows: Record<string, unknown>[], columns?: string[]): stri
   if (!first) return '';
   const cols = columns ?? Object.keys(first);
   const header = cols.map(escapeCsvCell).join(',');
-  const body = rows
-    .map((row) => cols.map((c) => escapeCsvCell(row[c])).join(','))
-    .join('\n');
+  const body = rows.map((row) => cols.map((c) => escapeCsvCell(row[c])).join(',')).join('\n');
   return `${header}\n${body}`;
 }

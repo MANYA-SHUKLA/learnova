@@ -123,7 +123,9 @@ export default function FacultyAssignmentsPage() {
             size="sm"
             variant="outline"
             className="rounded-lg"
-            onClick={() => { setExtendTarget(row); }}
+            onClick={() => {
+              setExtendTarget(row);
+            }}
           >
             {t('extend')}
           </Button>
@@ -132,7 +134,9 @@ export default function FacultyAssignmentsPage() {
             variant="danger"
             className="rounded-lg"
             disabled={deleteMutation.isPending}
-            onClick={() => { handleDelete(row); }}
+            onClick={() => {
+              handleDelete(row);
+            }}
           >
             {t('delete')}
           </Button>
@@ -209,7 +213,9 @@ export default function FacultyAssignmentsPage() {
                     <Input
                       className="rounded-xl sm:w-56"
                       value={q}
-                      onChange={(e) => { setQ(e.target.value); }}
+                      onChange={(e) => {
+                        setQ(e.target.value);
+                      }}
                       placeholder={t('searchPlaceholder')}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
@@ -253,7 +259,7 @@ export default function FacultyAssignmentsPage() {
                     cell: (row) => (
                       <Link
                         href={`${APP_ROUTES.FACULTY_ASSIGNMENTS}/${row.id}`}
-                        className="font-medium hover:text-primary"
+                        className="hover:text-primary font-medium"
                       >
                         {row.title}
                       </Link>
@@ -265,7 +271,7 @@ export default function FacultyAssignmentsPage() {
                     cell: (row) => {
                       const c = courseById.get(row.courseId);
                       return (
-                        <span className="text-sm text-muted-foreground">
+                        <span className="text-muted-foreground text-sm">
                           {c ? `${c.courseCode}` : row.courseId}
                         </span>
                       );
@@ -289,7 +295,7 @@ export default function FacultyAssignmentsPage() {
                     id: 'due',
                     header: t('due'),
                     cell: (row) => (
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-muted-foreground text-sm">
                         {formatDueDate(row.dueDate)}
                       </span>
                     ),
@@ -302,13 +308,13 @@ export default function FacultyAssignmentsPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`${APP_ROUTES.FACULTY_ASSIGNMENTS}/${row.id}`}
-                          className="font-medium hover:text-primary"
+                          className="hover:text-primary font-medium"
                         >
                           {row.title}
                         </Link>
                         <Badge variant="secondary">{formatAssignmentStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {courseById.get(row.courseId)?.courseCode ?? row.courseId} · {t('due')}:{' '}
                         {formatDueDate(row.dueDate)}
                       </p>
@@ -322,26 +328,26 @@ export default function FacultyAssignmentsPage() {
         </Card>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="rounded-xl border-border/80 shadow-soft-md">
+          <Card className="border-border/80 shadow-soft-md rounded-xl">
             <CardHeader>
               <CardTitle className="text-card-title">{t('pendingTitle')}</CardTitle>
               <CardDescription>{t('pendingDescription')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {pending.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t('noPending')}</p>
+                <p className="text-muted-foreground text-sm">{t('noPending')}</p>
               ) : (
                 pending.map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex flex-col gap-2 rounded-xl border border-border/80 p-3"
+                    className="border-border/80 flex flex-col gap-2 rounded-xl border p-3"
                   >
                     <p className="text-sm font-medium">
                       {assignmentTitleById.get(sub.assignmentId) ?? t('titleLabel')}
                     </p>
                     <div className="flex items-center justify-between gap-2">
                       <Badge variant="outline">{formatSubmissionStatus(sub.status)}</Badge>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-muted-foreground text-xs">
                         {formatSubmissionStudentLabel(sub)} · #{sub.attemptNumber}
                       </span>
                     </div>
@@ -349,9 +355,9 @@ export default function FacultyAssignmentsPage() {
                       type="number"
                       placeholder={t('marksPlaceholder')}
                       value={gradeMarks[sub.id] ?? ''}
-                      onChange={(e) =>
-                        { setGradeMarks((prev) => ({ ...prev, [sub.id]: e.target.value })); }
-                      }
+                      onChange={(e) => {
+                        setGradeMarks((prev) => ({ ...prev, [sub.id]: e.target.value }));
+                      }}
                     />
                     <Button
                       size="sm"
@@ -376,13 +382,13 @@ export default function FacultyAssignmentsPage() {
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl border-border/80 shadow-soft-md">
+          <Card className="border-border/80 shadow-soft-md rounded-xl">
             <CardHeader>
               <CardTitle className="text-card-title">{t('lateTitle')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {late.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t('noLate')}</p>
+                <p className="text-muted-foreground text-sm">{t('noLate')}</p>
               ) : (
                 late.map((sub) => (
                   <div

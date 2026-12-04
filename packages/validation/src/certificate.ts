@@ -21,12 +21,7 @@ export const certificateListQuerySchema = z.object({
   status: z.enum(CERTIFICATE_STATUSES).optional(),
   q: z.string().trim().max(200).optional(),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
 });
 
 export const upsertCertificateTemplateSchema = z.object({

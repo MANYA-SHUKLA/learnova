@@ -60,10 +60,10 @@ export async function syncTimetableSectionEnrollments(
     const key = `${String(slot.sectionId)}|${String(slot.courseId)}`;
     if (sectionCourse.has(key)) continue;
     sectionCourse.set(key, {
-      courseId: slot.courseId as Types.ObjectId,
-      sectionId: slot.sectionId as Types.ObjectId,
-      facultyId: slot.facultyId as Types.ObjectId,
-      semesterId: slot.semesterId as Types.ObjectId,
+      courseId: slot.courseId,
+      sectionId: slot.sectionId,
+      facultyId: slot.facultyId,
+      semesterId: slot.semesterId,
       academicYearId:
         (academicYearByTimetable.get(String(slot.timetableId)) as Types.ObjectId | null) ?? null,
     });
@@ -90,7 +90,7 @@ export async function syncTimetableSectionEnrollments(
     ).exec();
     if (linkResult.modifiedCount > 0) coursesLinked += 1;
 
-    const programId = (course.programIds?.[0] as Types.ObjectId | undefined) ?? null;
+    const programId = course.programIds?.[0] ?? null;
 
     const students = await StudentModel.find({
       institutionId: institutionOid,
@@ -148,7 +148,13 @@ export async function syncTimetableSectionEnrollments(
   }
 
   logger.info(
-    { institutionId, enrollmentsCreated, enrollmentsUpdated, coursesLinked, pairs: sectionCourse.size },
+    {
+      institutionId,
+      enrollmentsCreated,
+      enrollmentsUpdated,
+      coursesLinked,
+      pairs: sectionCourse.size,
+    },
     'Synced timetable section enrollments',
   );
 

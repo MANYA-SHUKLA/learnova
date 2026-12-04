@@ -2,12 +2,12 @@
 
 Uses existing `examination:*` permissions (defined before Step 13).
 
-| Permission | Institution | Faculty | Student |
-| --- | --- | --- | --- |
-| `examination:read` | ✓ | ✓ | ✓ |
-| `examination:write` | ✓ | ✓ | ✓ (attempts only) |
-| `examination:manage` | ✓ | — | — |
-| `examination:proctor` | ✓ | ✓ | — |
+| Permission            | Institution | Faculty | Student           |
+| --------------------- | ----------- | ------- | ----------------- |
+| `examination:read`    | ✓           | ✓       | ✓                 |
+| `examination:write`   | ✓           | ✓       | ✓ (attempts only) |
+| `examination:manage`  | ✓           | —       | —                 |
+| `examination:proctor` | ✓           | ✓       | —                 |
 
 ## Scoping
 

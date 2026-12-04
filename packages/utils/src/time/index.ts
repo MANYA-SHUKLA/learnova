@@ -13,20 +13,8 @@ export function ms(parts: {
   seconds?: number;
   milliseconds?: number;
 }): number {
-  const {
-    days = 0,
-    hours = 0,
-    minutes = 0,
-    seconds = 0,
-    milliseconds = 0,
-  } = parts;
-  return (
-    days * 86_400_000 +
-    hours * 3_600_000 +
-    minutes * 60_000 +
-    seconds * 1_000 +
-    milliseconds
-  );
+  const { days = 0, hours = 0, minutes = 0, seconds = 0, milliseconds = 0 } = parts;
+  return days * 86_400_000 + hours * 3_600_000 + minutes * 60_000 + seconds * 1_000 + milliseconds;
 }
 
 /** Parse simple TTL strings like `15m`, `7d`, `1h` */

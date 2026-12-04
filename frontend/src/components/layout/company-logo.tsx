@@ -38,7 +38,7 @@ export function CompanyLogo({
       {showName ? (
         <span
           className={cn(
-            'truncate font-display font-bold tracking-tight text-foreground transition-all duration-200',
+            'font-display text-foreground truncate font-bold tracking-tight transition-all duration-200',
             nameSize[size],
             collapsed ? 'w-0 overflow-hidden opacity-0' : 'w-auto opacity-100',
           )}
@@ -57,7 +57,7 @@ export function CompanyLogo({
         href={href}
         className={cn(
           classes,
-          'rounded-xl outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring',
+          'focus-visible:ring-ring rounded-xl outline-none transition-opacity hover:opacity-90 focus-visible:ring-2',
         )}
         aria-label={APP_CONFIG.name}
       >
@@ -66,5 +66,9 @@ export function CompanyLogo({
     );
   }
 
-  return <div className={classes} aria-label={APP_CONFIG.name}>{content}</div>;
+  return (
+    <div className={classes} aria-label={APP_CONFIG.name}>
+      {content}
+    </div>
+  );
 }

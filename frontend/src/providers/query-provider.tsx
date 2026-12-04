@@ -13,8 +13,7 @@ export function QueryProvider({ children }: { children: ReactNode }) {
             retry: 1,
             refetchOnWindowFocus: false,
             // After a backend outage/fix, remount must not keep a cached error forever
-            refetchOnMount: (query) =>
-              query.state.status === 'error' ? 'always' : true,
+            refetchOnMount: (query) => (query.state.status === 'error' ? 'always' : true),
             retryOnMount: true,
           },
           mutations: {

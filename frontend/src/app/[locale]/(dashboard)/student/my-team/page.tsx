@@ -41,14 +41,14 @@ export default function StudentMyTeamPage() {
           <Button asChild variant="ghost" size="sm" className="-ml-2 mb-2">
             <Link href={APP_ROUTES.STUDENT_PROJECTS}>{t('back')}</Link>
           </Button>
-          <p className="text-sm font-medium text-primary">{t('teamsPageEyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('teamsPageEyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('teamsPageTitle')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('teamsPageDescription')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('teamsPageDescription')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('teamsListTitle')}</CardTitle>
             <CardDescription>{t('teamsListDescription')}</CardDescription>
@@ -65,7 +65,7 @@ export default function StudentMyTeamPage() {
                 description={t('noTeamsPageDescription')}
               />
             ) : (
-              <ul className="divide-y divide-border rounded-xl border">
+              <ul className="divide-border divide-y rounded-xl border">
                 {entries.map((entry) => (
                   <li
                     key={`${entry.projectId}-${entry.teamId}`}
@@ -74,11 +74,11 @@ export default function StudentMyTeamPage() {
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <p className="font-medium">{entry.teamName}</p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-muted-foreground text-xs">
                           {entry.projectTitle} · {entry.memberCount} {t('members')}
                         </p>
                         {entry.members?.length ? (
-                          <p className="mt-1 text-xs text-muted-foreground">
+                          <p className="text-muted-foreground mt-1 text-xs">
                             {t('memberList', {
                               count: entry.members.length,
                             })}
@@ -86,9 +86,7 @@ export default function StudentMyTeamPage() {
                         ) : null}
                       </div>
                       <div className="flex items-center gap-2">
-                        <Badge variant="outline">
-                          {formatTeamStatus(entry.status)}
-                        </Badge>
+                        <Badge variant="outline">{formatTeamStatus(entry.status)}</Badge>
                         <Button asChild size="sm" variant="outline">
                           <Link href={`${APP_ROUTES.STUDENT_PROJECTS}/${entry.projectId}`}>
                             {t('openProject')}
@@ -98,16 +96,13 @@ export default function StudentMyTeamPage() {
                     </div>
 
                     {entry.pendingInvitations?.length ? (
-                      <div className="rounded-lg border border-dashed border-border/80 p-3">
-                        <p className="mb-2 text-xs font-medium text-muted-foreground">
+                      <div className="border-border/80 rounded-lg border border-dashed p-3">
+                        <p className="text-muted-foreground mb-2 text-xs font-medium">
                           {t('pendingInvitations')}
                         </p>
                         <ul className="space-y-2">
                           {entry.pendingInvitations.map((inv) => (
-                            <li
-                              key={inv.id}
-                              className="flex flex-wrap items-center gap-2 text-sm"
-                            >
+                            <li key={inv.id} className="flex flex-wrap items-center gap-2 text-sm">
                               <span className="text-muted-foreground">{inv.id.slice(-6)}</span>
                               <Button
                                 size="sm"
@@ -140,18 +135,22 @@ export default function StudentMyTeamPage() {
                   variant="outline"
                   size="sm"
                   disabled={!meta.hasPrevPage}
-                  onClick={() => { setPage((p) => Math.max(1, p - 1)); }}
+                  onClick={() => {
+                    setPage((p) => Math.max(1, p - 1));
+                  }}
                 >
                   {t('previous')}
                 </Button>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-muted-foreground text-sm">
                   {meta.page} / {meta.totalPages}
                 </span>
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={!meta.hasNextPage}
-                  onClick={() => { setPage((p) => p + 1); }}
+                  onClick={() => {
+                    setPage((p) => p + 1);
+                  }}
                 >
                   {t('next')}
                 </Button>
@@ -160,7 +159,7 @@ export default function StudentMyTeamPage() {
           </CardContent>
         </Card>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           <Link href={STUDENT_MY_TEAM} className="sr-only">
             {t('teamsPageTitle')}
           </Link>

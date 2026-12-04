@@ -3,20 +3,9 @@ import { REGEX } from '@learnova/constants';
 
 const objectIdField = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
 
-export const gradebookActivityKindSchema = z.enum([
-  'assignment',
-  'lab',
-  'quiz',
-  'exam',
-  'project',
-]);
+export const gradebookActivityKindSchema = z.enum(['assignment', 'lab', 'quiz', 'exam', 'project']);
 
-export const gradebookEntryStatusSchema = z.enum([
-  'pending',
-  'final',
-  'exported',
-  'superseded',
-]);
+export const gradebookEntryStatusSchema = z.enum(['pending', 'final', 'exported', 'superseded']);
 
 export const courseGradeStatusSchema = z.enum([
   'draft',
@@ -27,12 +16,7 @@ export const courseGradeStatusSchema = z.enum([
   'finalized',
 ]);
 
-export const gradeAppealStatusSchema = z.enum([
-  'pending',
-  'under_review',
-  'accepted',
-  'rejected',
-]);
+export const gradeAppealStatusSchema = z.enum(['pending', 'under_review', 'accepted', 'rejected']);
 
 export const gradeCommentVisibilitySchema = z.enum(['internal', 'faculty', 'student']);
 
@@ -163,10 +147,16 @@ export const upsertAcademicPolicySchema = z.object({
   creditBasedGrading: z.boolean().default(true),
   passingCriteria: z.enum(['marks', 'grade', 'both']).default('both'),
   passingPercentage: z.number().min(0).max(100).default(60),
-  passingGradeLetters: z.array(z.string()).default(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-']),
+  passingGradeLetters: z
+    .array(z.string())
+    .default(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-']),
   gradingScheme: z.enum(['absolute', 'relative']).default('absolute'),
-  gpaFormula: z.enum(['credit_weighted', 'arithmetic_mean', 'cumulative_credits']).default('credit_weighted'),
-  cgpaFormula: z.enum(['credit_weighted', 'arithmetic_mean', 'cumulative_credits']).default('credit_weighted'),
+  gpaFormula: z
+    .enum(['credit_weighted', 'arithmetic_mean', 'cumulative_credits'])
+    .default('credit_weighted'),
+  cgpaFormula: z
+    .enum(['credit_weighted', 'arithmetic_mean', 'cumulative_credits'])
+    .default('credit_weighted'),
   gradeReplacementPolicy: z
     .enum(['best', 'latest', 'replace_if_higher', 'keep_original'])
     .default('replace_if_higher'),

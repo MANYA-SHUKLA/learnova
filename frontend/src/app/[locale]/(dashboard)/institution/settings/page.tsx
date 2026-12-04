@@ -178,7 +178,7 @@ export default function InstitutionSettingsPage() {
             </label>
             <select
               id="theme"
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground"
+              className="border-input bg-background text-foreground flex h-10 w-full rounded-lg border px-3 text-sm"
               value={theme}
               onChange={(e) => {
                 onThemeChange(normalizeTheme(e.target.value));
@@ -205,7 +205,7 @@ export default function InstitutionSettingsPage() {
               </label>
               <textarea
                 id={key}
-                className="min-h-24 w-full rounded-lg border border-input bg-background px-3 py-2 font-mono text-xs text-foreground"
+                className="border-input bg-background text-foreground min-h-24 w-full rounded-lg border px-3 py-2 font-mono text-xs"
                 value={policies[key]}
                 onChange={(e) => {
                   setPolicies((prev) => ({ ...prev, [key]: e.target.value }));
@@ -230,8 +230,8 @@ export default function InstitutionSettingsPage() {
         </Button>
       </PermissionGate>
 
-      {message ? <p className="mt-4 text-sm text-success">{message}</p> : null}
-      {formError ? <p className="mt-4 text-sm text-danger">{formError}</p> : null}
+      {message ? <p className="text-success mt-4 text-sm">{message}</p> : null}
+      {formError ? <p className="text-danger mt-4 text-sm">{formError}</p> : null}
     </div>
   );
 }

@@ -23,26 +23,26 @@ Practice Lab is a **consumer** of the [Coding Assessment Engine](./CodingEngine.
 
 ## Models
 
-| Collection | Purpose |
-| --- | --- |
-| `practice_labs` | Lab metadata, course linkage, languages, limits |
-| `lab_problems` | Problem bank entries |
-| `problem_test_cases` | Public + hidden cases |
-| `student_code_submissions` | Graded submissions |
-| `execution_histories` | Run/submit snapshots |
-| `practice_languages` | Language catalog (Judge0 + Monaco ids) |
-| `lab_progress` | Per-student lab progress |
-| `practice_lab_audit_logs` | Module audit trail |
+| Collection                 | Purpose                                         |
+| -------------------------- | ----------------------------------------------- |
+| `practice_labs`            | Lab metadata, course linkage, languages, limits |
+| `lab_problems`             | Problem bank entries                            |
+| `problem_test_cases`       | Public + hidden cases                           |
+| `student_code_submissions` | Graded submissions                              |
+| `execution_histories`      | Run/submit snapshots                            |
+| `practice_languages`       | Language catalog (Judge0 + Monaco ids)          |
+| `lab_progress`             | Per-student lab progress                        |
+| `practice_lab_audit_logs`  | Module audit trail                              |
 
 ## Permissions
 
 Uses Assessment Core triad:
 
-| Permission | Roles |
-| --- | --- |
-| `lab:read` | student, faculty, institution_admin |
-| `lab:write` | student (run/submit), faculty (own labs), institution_admin |
-| `lab:manage` | institution_admin |
+| Permission   | Roles                                                       |
+| ------------ | ----------------------------------------------------------- |
+| `lab:read`   | student, faculty, institution_admin                         |
+| `lab:write`  | student (run/submit), faculty (own labs), institution_admin |
+| `lab:manage` | institution_admin                                           |
 
 Faculty may only mutate labs they created. Students only see **published** labs for enrolled courses and only their own attempts.
 

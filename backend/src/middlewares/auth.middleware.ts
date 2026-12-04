@@ -59,10 +59,7 @@ export function authenticate(options: AuthMiddlewareOptions = {}) {
           next(new UnauthorizedError('Session revoked'));
           return;
         }
-        if (
-          payload.institutionId &&
-          payload.role !== 'super_admin'
-        ) {
+        if (payload.institutionId && payload.role !== 'super_admin') {
           const campusState = await getInstitutionCampusState(payload.institutionId);
           if (campusState !== 'active') {
             next(new ForbiddenError(INSTITUTION_SUSPENDED_MESSAGE));

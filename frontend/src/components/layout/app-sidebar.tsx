@@ -31,6 +31,8 @@ import {
   Code2,
   FolderKanban,
   FileText,
+  Heart,
+  HeartPulse,
   ListChecks,
   Library,
   ShieldCheck,
@@ -51,7 +53,8 @@ import { Logo } from './logo';
 
 const SESSIONS_ROUTE = '/sessions';
 
-type SidebarGroupId = 'institution' | 'academics' | 'peopleAndLearning' | 'system' | 'facultyHome' | 'studentHome';
+type SidebarGroupId =
+  'institution' | 'academics' | 'peopleAndLearning' | 'system' | 'facultyHome' | 'studentHome';
 type SidebarItemId =
   | 'dashboard'
   | 'institution'
@@ -91,7 +94,9 @@ type SidebarItemId =
   | 'notes'
   | 'activity'
   | 'sessions'
-  | 'profile';
+  | 'profile'
+  | 'liora'
+  | 'care';
 
 interface NavItem {
   id: SidebarItemId;
@@ -111,7 +116,12 @@ const NAV_GROUPS: NavGroup[] = [
   {
     id: 'institution',
     items: [
-      { id: 'dashboard', href: APP_ROUTES.INSTITUTION_DASHBOARD, icon: LayoutDashboard, exact: true },
+      {
+        id: 'dashboard',
+        href: APP_ROUTES.INSTITUTION_DASHBOARD,
+        icon: LayoutDashboard,
+        exact: true,
+      },
       { id: 'institution', href: APP_ROUTES.INSTITUTION_PROFILE, icon: Building2, exact: true },
       { id: 'departments', href: APP_ROUTES.INSTITUTION_DEPARTMENTS, icon: Network },
       { id: 'branches', href: APP_ROUTES.INSTITUTION_PROGRAMS, icon: BookOpen },
@@ -134,6 +144,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'faculty', href: APP_ROUTES.INSTITUTION_FACULTY, icon: UserRound },
       { id: 'students', href: APP_ROUTES.INSTITUTION_STUDENTS, icon: Users },
+      { id: 'care', href: APP_ROUTES.INSTITUTION_CARE, icon: HeartPulse },
       { id: 'courses', href: APP_ROUTES.INSTITUTION_COURSES, icon: BookOpen },
       { id: 'enrollments', href: APP_ROUTES.INSTITUTION_ENROLLMENTS, icon: ClipboardList },
       { id: 'progress', href: APP_ROUTES.INSTITUTION_PROGRESS, icon: BarChart3 },
@@ -145,7 +156,11 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'examinations', href: APP_ROUTES.INSTITUTION_EXAMS, icon: ShieldCheck },
       { id: 'gradebook', href: APP_ROUTES.INSTITUTION_GRADEBOOK, icon: GraduationCap },
       { id: 'gradebookPolicies', href: APP_ROUTES.INSTITUTION_GRADEBOOK_POLICIES, icon: Settings },
-      { id: 'gradebookModeration', href: APP_ROUTES.INSTITUTION_GRADEBOOK_MODERATION, icon: ShieldCheck },
+      {
+        id: 'gradebookModeration',
+        href: APP_ROUTES.INSTITUTION_GRADEBOOK_MODERATION,
+        icon: ShieldCheck,
+      },
       { id: 'academicStanding', href: APP_ROUTES.INSTITUTION_ACADEMIC_STANDING, icon: BarChart3 },
       { id: 'reports', href: APP_ROUTES.INSTITUTION_REPORTS, icon: BarChart3 },
       { id: 'certificates', href: APP_ROUTES.INSTITUTION_CERTIFICATES, icon: Award },
@@ -190,6 +205,7 @@ const STUDENT_NAV_GROUPS: NavGroup[] = [
     id: 'studentHome',
     items: [
       { id: 'dashboard', href: APP_ROUTES.STUDENT_DASHBOARD, icon: LayoutDashboard, exact: true },
+      { id: 'liora', href: APP_ROUTES.STUDENT_LIORA, icon: Heart },
       { id: 'timetable', href: APP_ROUTES.STUDENT_TIMETABLE, icon: CalendarClock },
       { id: 'enrollments', href: APP_ROUTES.STUDENT_ENROLLMENTS, icon: ClipboardList },
       { id: 'assignments', href: APP_ROUTES.STUDENT_ASSIGNMENTS, icon: ClipboardCheck },
@@ -219,13 +235,7 @@ function isNavActive(pathname: string, href: string, exact?: boolean) {
   return pathname === href || pathname.startsWith(`${href}/`) || pathname.endsWith(href);
 }
 
-function SidebarNav({
-  collapsed,
-  onNavigate,
-}: {
-  collapsed: boolean;
-  onNavigate?: () => void;
-}) {
+function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
   const t = useTranslations('dashboard.sidebar');
   const { user, permissions } = useAuth();
@@ -249,7 +259,7 @@ function SidebarNav({
         return (
           <div key={group.id} className="space-y-1.5">
             {!collapsed ? (
-              <p className="px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="text-muted-foreground px-2 text-[11px] font-semibold uppercase tracking-wider">
                 {groupLabel}
               </p>
             ) : (
@@ -257,9 +267,7 @@ function SidebarNav({
             )}
             <ul className="space-y-1">
               {group.items.map((item) => {
-                const label = t.has(`items.${item.id}`)
-                  ? t(`items.${item.id}`)
-                  : item.id;
+                const label = t.has(`items.${item.id}`) ? t(`items.${item.id}`) : item.id;
                 const active = !item.comingSoon && isNavActive(pathname, item.href, item.exact);
                 const Icon = item.icon;
                 if (item.comingSoon) {
@@ -268,7 +276,7 @@ function SidebarNav({
                       <span
                         title={collapsed ? `${label} (${t('comingSoon')})` : undefined}
                         className={cn(
-                          'flex cursor-not-allowed items-center gap-3 rounded-xl px-2.5 py-2 text-sm text-muted-foreground/70',
+                          'text-muted-foreground/70 flex cursor-not-allowed items-center gap-3 rounded-xl px-2.5 py-2 text-sm',
                           collapsed && 'justify-center px-2',
                         )}
                       >
@@ -276,7 +284,7 @@ function SidebarNav({
                         {!collapsed ? (
                           <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
                             <span className="truncate">{label}</span>
-                            <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                            <span className="bg-muted text-muted-foreground shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
                               {t('comingSoon')}
                             </span>
                           </span>
@@ -294,21 +302,23 @@ function SidebarNav({
                       className={cn(
                         'group relative flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-all duration-200',
                         active
-                          ? 'bg-sidebar-accent font-medium text-sidebar-primary shadow-soft-sm'
+                          ? 'bg-sidebar-accent text-sidebar-primary shadow-soft-sm font-medium'
                           : 'text-sidebar-foreground/80 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground',
                         collapsed && 'justify-center px-2',
                       )}
                     >
                       {active ? (
                         <span
-                          className="absolute inset-y-1 left-0 w-1 rounded-full bg-sidebar-primary"
+                          className="bg-sidebar-primary absolute inset-y-1 left-0 w-1 rounded-full"
                           aria-hidden
                         />
                       ) : null}
                       <Icon
                         className={cn(
                           'size-4 shrink-0',
-                          active ? 'text-sidebar-primary' : 'text-muted-foreground group-hover:text-foreground',
+                          active
+                            ? 'text-sidebar-primary'
+                            : 'text-muted-foreground group-hover:text-foreground',
                         )}
                       />
                       {!collapsed ? <span className="truncate">{label}</span> : null}
@@ -331,9 +341,7 @@ function SidebarFooter({ collapsed }: { collapsed: boolean }) {
   const labels = useOrgLabels();
   const studentProfile = useMyStudentProfile(user?.role === 'student');
   const academicLine =
-    user?.role === 'student'
-      ? buildStudentAcademicSummary(studentProfile.data, labels)
-      : null;
+    user?.role === 'student' ? buildStudentAcademicSummary(studentProfile.data, labels) : null;
   const email = user?.email ?? tCommon('account');
   const roleKey = user?.role;
   const role =
@@ -347,22 +355,20 @@ function SidebarFooter({ collapsed }: { collapsed: boolean }) {
         : tCommon('account');
 
   return (
-    <div className="border-t border-sidebar-border p-3">
+    <div className="border-sidebar-border border-t p-3">
       <div
         className={cn(
-          'flex items-center gap-3 rounded-xl bg-sidebar-accent/50 p-2.5',
+          'bg-sidebar-accent/50 flex items-center gap-3 rounded-xl p-2.5',
           collapsed && 'justify-center',
         )}
       >
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+        <div className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
           {(user ? (user.firstName[0] ?? user.email[0] ?? 'L') : 'L').toUpperCase()}
         </div>
         {!collapsed ? (
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-sidebar-foreground">{email}</p>
-            <p className="truncate text-xs text-muted-foreground">
-              {academicLine ?? role}
-            </p>
+            <p className="text-sidebar-foreground truncate text-sm font-medium">{email}</p>
+            <p className="text-muted-foreground truncate text-xs">{academicLine ?? role}</p>
           </div>
         ) : null}
       </div>
@@ -386,11 +392,11 @@ function DesktopSidebar() {
       initial={false}
       animate={{ width: collapsed ? 72 : 272 }}
       transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-      className="sticky top-0 z-30 hidden h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex print:hidden"
+      className="border-sidebar-border bg-sidebar text-sidebar-foreground sticky top-0 z-30 hidden h-svh shrink-0 flex-col border-r lg:flex print:hidden"
     >
       <div
         className={cn(
-          'flex h-16 items-center border-b border-sidebar-border px-3',
+          'border-sidebar-border flex h-16 items-center border-b px-3',
           collapsed ? 'justify-center' : 'justify-between gap-2',
         )}
       >
@@ -399,8 +405,9 @@ function DesktopSidebar() {
           type="button"
           onClick={toggleSidebar}
           className={cn(
-            'inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground',
-            collapsed && 'absolute right-[-12px] top-5 z-10 border border-border bg-background shadow-soft-sm',
+            'text-muted-foreground hover:bg-sidebar-accent hover:text-foreground inline-flex size-8 items-center justify-center rounded-lg transition-colors',
+            collapsed &&
+              'border-border bg-background shadow-soft-sm absolute right-[-12px] top-5 z-10 border',
           )}
           aria-label={collapsed ? tCommon('openNav') : tCommon('closeNav')}
         >
@@ -441,7 +448,7 @@ function MobileDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-foreground/40 backdrop-blur-[2px] lg:hidden"
+            className="bg-foreground/40 fixed inset-0 z-40 backdrop-blur-[2px] lg:hidden"
             onClick={() => {
               setMobileNavOpen(false);
             }}
@@ -453,16 +460,16 @@ function MobileDrawer() {
             animate={{ x: 0 }}
             exit={{ x: -320 }}
             transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="fixed inset-y-0 left-0 z-50 flex w-[min(100vw-2.5rem,18rem)] max-w-full flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-soft-lg lg:hidden"
+            className="border-sidebar-border bg-sidebar text-sidebar-foreground shadow-soft-lg fixed inset-y-0 left-0 z-50 flex w-[min(100vw-2.5rem,18rem)] max-w-full flex-col border-r lg:hidden"
           >
-            <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
+            <div className="border-sidebar-border flex h-16 items-center justify-between border-b px-4">
               <SidebarBrand collapsed={false} />
               <button
                 type="button"
                 onClick={() => {
                   setMobileNavOpen(false);
                 }}
-                className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+                className="text-muted-foreground hover:bg-sidebar-accent hover:text-foreground inline-flex size-8 items-center justify-center rounded-lg"
                 aria-label={tCommon('closeNav')}
               >
                 <ChevronLeft className="size-4" />

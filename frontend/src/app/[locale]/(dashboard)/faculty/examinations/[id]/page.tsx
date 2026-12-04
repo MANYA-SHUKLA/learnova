@@ -75,9 +75,11 @@ export default function FacultyExamDetailPage() {
           <>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-                <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{exam.title}</h1>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+                <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+                  {exam.title}
+                </h1>
+                <p className="text-muted-foreground mt-2 text-sm">
                   {formatExamType(exam.examType)} ·{' '}
                   {formatExamWindow(exam.schedule.startsAt, exam.schedule.endsAt)}
                 </p>
@@ -104,7 +106,7 @@ export default function FacultyExamDetailPage() {
               </div>
             </div>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('announcementTitle')}</CardTitle>
                 <CardDescription>{t('announcementDescription')}</CardDescription>
@@ -129,7 +131,7 @@ export default function FacultyExamDetailPage() {
                   <textarea
                     id="ann-message"
                     rows={3}
-                    className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex min-h-[80px] w-full rounded-md border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2"
                     value={announcementMessage}
                     onChange={(e) => {
                       setAnnouncementMessage(e.target.value);

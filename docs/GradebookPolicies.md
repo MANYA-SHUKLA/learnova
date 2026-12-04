@@ -4,15 +4,15 @@ Institution-level academic policy configures how consumed assessment results bec
 
 ## Configuration
 
-| Setting | Description |
-|---------|-------------|
-| `creditBasedGrading` | Enables credit-weighted GPA/CGPA calculations |
-| `passingCriteria` | `marks`, `grade`, or `both` |
-| `passingPercentage` / `passingGradeLetters` | Thresholds for pass/fail |
-| `gradingScheme` | `absolute` (fixed scale) or `relative` (percentile-based letters) |
-| `gpaFormula` / `cgpaFormula` | `credit_weighted`, `arithmetic_mean`, or `cumulative_credits` |
-| `gradeReplacementPolicy` | How make-up/improvement attempts replace regular exam grades |
-| `makeupAttemptPolicy` / `improvementAttemptPolicy` | Best/latest/average within each attempt type |
+| Setting                                            | Description                                                       |
+| -------------------------------------------------- | ----------------------------------------------------------------- |
+| `creditBasedGrading`                               | Enables credit-weighted GPA/CGPA calculations                     |
+| `passingCriteria`                                  | `marks`, `grade`, or `both`                                       |
+| `passingPercentage` / `passingGradeLetters`        | Thresholds for pass/fail                                          |
+| `gradingScheme`                                    | `absolute` (fixed scale) or `relative` (percentile-based letters) |
+| `gpaFormula` / `cgpaFormula`                       | `credit_weighted`, `arithmetic_mean`, or `cumulative_credits`     |
+| `gradeReplacementPolicy`                           | How make-up/improvement attempts replace regular exam grades      |
+| `makeupAttemptPolicy` / `improvementAttemptPolicy` | Best/latest/average within each attempt type                      |
 
 ## API
 

@@ -41,13 +41,10 @@ import {
 import { useSuccessPopup } from '@/hooks/use-success-popup';
 import { Link } from '@/lib/i18n/routing';
 
-type StudentTab = 'overview' | 'timeline' | 'milestones' | 'team' | 'submit' | 'comments' | 'reviews';
+type StudentTab =
+  'overview' | 'timeline' | 'milestones' | 'team' | 'submit' | 'comments' | 'reviews';
 
-export default function StudentProjectDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function StudentProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const t = useTranslations('dashboard.student.projects');
   const tCommon = useTranslations('common');
@@ -92,7 +89,15 @@ export default function StudentProjectDetailPage({
   const comments = commentsQuery.data?.items ?? [];
   const myTeam = teams[0];
 
-  const tabs: StudentTab[] = ['overview', 'timeline', 'milestones', 'team', 'submit', 'comments', 'reviews'];
+  const tabs: StudentTab[] = [
+    'overview',
+    'timeline',
+    'milestones',
+    'team',
+    'submit',
+    'comments',
+    'reviews',
+  ];
 
   return (
     <PermissionGate permission={PERMISSIONS.PROJECT_WRITE} enforce>
@@ -115,20 +120,22 @@ export default function StudentProjectDetailPage({
                 </h1>
                 <Badge variant="outline">{formatProjectType(project.projectType)}</Badge>
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="text-muted-foreground mt-2 text-sm">
                 {t('due')}: {formatDueDate(project.dueDate)} · {project.totalMarks} {t('marks')}
               </p>
             </>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2 border-b border-border pb-2">
+        <div className="border-border flex flex-wrap gap-2 border-b pb-2">
           {tabs.map((key) => (
             <Button
               key={key}
               size="sm"
               variant={tab === key ? 'default' : 'ghost'}
-              onClick={() => { setTab(key); }}
+              onClick={() => {
+                setTab(key);
+              }}
             >
               {t(`tabs.${key}`)}
             </Button>
@@ -138,7 +145,7 @@ export default function StudentProjectDetailPage({
         {project ? (
           <>
             {tab === 'overview' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('instructions')}</CardTitle>
                   <CardDescription>{project.description ?? t('noDescription')}</CardDescription>
@@ -148,13 +155,15 @@ export default function StudentProjectDetailPage({
                   {project.problemStatement ? (
                     <p className="text-muted-foreground">{project.problemStatement}</p>
                   ) : null}
-                  <p className="whitespace-pre-wrap">{project.instructions ?? t('noInstructions')}</p>
+                  <p className="whitespace-pre-wrap">
+                    {project.instructions ?? t('noInstructions')}
+                  </p>
                 </CardContent>
               </Card>
             ) : null}
 
             {tab === 'timeline' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('tabs.timeline')}</CardTitle>
                 </CardHeader>
@@ -174,16 +183,16 @@ export default function StudentProjectDetailPage({
             ) : null}
 
             {tab === 'milestones' && project.allowMilestones ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('milestonesTitle')}</CardTitle>
                   <CardDescription>{t('milestonesDescription')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {milestones.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noMilestones')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noMilestones')}</p>
                   ) : (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {milestones.map((m) => (
                         <li
                           key={m.id}
@@ -200,7 +209,7 @@ export default function StudentProjectDetailPage({
             ) : null}
 
             {tab === 'team' && project.allowTeams ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('teamTitle')}</CardTitle>
                   <CardDescription>{t('teamDescription')}</CardDescription>
@@ -213,7 +222,7 @@ export default function StudentProjectDetailPage({
                       description={t('noTeamsDescription')}
                     />
                   ) : (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {teams.map((team) => (
                         <li
                           key={team.id}
@@ -221,7 +230,7 @@ export default function StudentProjectDetailPage({
                         >
                           <div>
                             <p className="font-medium">{team.teamName}</p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-muted-foreground text-xs">
                               {team.memberCount} / {project.maximumTeamSize} {t('members')}
                             </p>
                           </div>
@@ -237,7 +246,9 @@ export default function StudentProjectDetailPage({
                         <label className="text-sm font-medium">{t('createTeam')}</label>
                         <Input
                           value={teamName}
-                          onChange={(e) => { setTeamName(e.target.value); }}
+                          onChange={(e) => {
+                            setTeamName(e.target.value);
+                          }}
                           placeholder={t('teamNamePlaceholder')}
                         />
                         <Button
@@ -259,9 +270,11 @@ export default function StudentProjectDetailPage({
                       <div className="space-y-2">
                         <label className="text-sm font-medium">{t('joinTeam')}</label>
                         <select
-                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                          className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
                           value={selectedTeamId}
-                          onChange={(e) => { setSelectedTeamId(e.target.value); }}
+                          onChange={(e) => {
+                            setSelectedTeamId(e.target.value);
+                          }}
                         >
                           <option value="">{t('selectTeam')}</option>
                           {teams.map((team) => (
@@ -286,14 +299,16 @@ export default function StudentProjectDetailPage({
                   ) : null}
 
                   {myTeam ? (
-                    <div className="space-y-3 rounded-xl border border-border/80 p-3">
+                    <div className="border-border/80 space-y-3 rounded-xl border p-3">
                       <p className="text-sm font-medium">{t('manageTeam')}</p>
                       <div className="flex flex-wrap gap-2">
                         <Input
                           className="max-w-xs"
                           placeholder={t('inviteStudentId')}
                           value={inviteStudentId}
-                          onChange={(e) => { setInviteStudentId(e.target.value); }}
+                          onChange={(e) => {
+                            setInviteStudentId(e.target.value);
+                          }}
                         />
                         <Button
                           size="sm"
@@ -316,7 +331,9 @@ export default function StudentProjectDetailPage({
                           className="max-w-xs"
                           placeholder={t('transferStudentId')}
                           value={transferStudentId}
-                          onChange={(e) => { setTransferStudentId(e.target.value); }}
+                          onChange={(e) => {
+                            setTransferStudentId(e.target.value);
+                          }}
                         />
                         <Button
                           size="sm"
@@ -352,34 +369,42 @@ export default function StudentProjectDetailPage({
             ) : null}
 
             {tab === 'submit' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('submitTitle')}</CardTitle>
                   <CardDescription>{t('submitDescription')}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <textarea
-                    className="min-h-[160px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    className="border-input bg-background min-h-[160px] w-full rounded-md border px-3 py-2 text-sm"
                     rows={8}
                     value={text}
-                    onChange={(e) => { setText(e.target.value); }}
+                    onChange={(e) => {
+                      setText(e.target.value);
+                    }}
                     placeholder={t('textPlaceholder')}
                   />
                   {project.allowRepoLink ? (
                     <Input
                       value={github}
-                      onChange={(e) => { setGithub(e.target.value); }}
+                      onChange={(e) => {
+                        setGithub(e.target.value);
+                      }}
                       placeholder={t('githubPlaceholder')}
                     />
                   ) : null}
                   <Input
                     value={demoVideo}
-                    onChange={(e) => { setDemoVideo(e.target.value); }}
+                    onChange={(e) => {
+                      setDemoVideo(e.target.value);
+                    }}
                     placeholder={t('demoVideoPlaceholder')}
                   />
                   <Input
                     value={liveDemoUrl}
-                    onChange={(e) => { setLiveDemoUrl(e.target.value); }}
+                    onChange={(e) => {
+                      setLiveDemoUrl(e.target.value);
+                    }}
                     placeholder={t('liveDemoPlaceholder')}
                   />
                   <div className="flex flex-wrap gap-2">
@@ -420,7 +445,7 @@ export default function StudentProjectDetailPage({
                     </Button>
                   </div>
                   {submissions.length > 0 ? (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-muted-foreground text-xs">
                       {t('submissionHistoryCount', { count: submissions.length })}
                     </p>
                   ) : null}
@@ -429,7 +454,7 @@ export default function StudentProjectDetailPage({
             ) : null}
 
             {tab === 'comments' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('commentsTitle')}</CardTitle>
                 </CardHeader>
@@ -437,7 +462,9 @@ export default function StudentProjectDetailPage({
                   <div className="flex gap-2">
                     <Input
                       value={commentBody}
-                      onChange={(e) => { setCommentBody(e.target.value); }}
+                      onChange={(e) => {
+                        setCommentBody(e.target.value);
+                      }}
                       placeholder={t('commentPlaceholder')}
                     />
                     <Button
@@ -455,7 +482,7 @@ export default function StudentProjectDetailPage({
                     </Button>
                   </div>
                   {comments.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noComments')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noComments')}</p>
                   ) : (
                     comments.map((c) => (
                       <div key={c.id} className="rounded-xl border p-3 text-sm">
@@ -468,7 +495,7 @@ export default function StudentProjectDetailPage({
             ) : null}
 
             {tab === 'reviews' && project.allowPeerReview ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('peerReviewTitle')}</CardTitle>
                   <CardDescription>{t('peerReviewDescription')}</CardDescription>
@@ -476,13 +503,17 @@ export default function StudentProjectDetailPage({
                 <CardContent className="space-y-3">
                   <Input
                     value={reviewSubmissionId}
-                    onChange={(e) => { setReviewSubmissionId(e.target.value); }}
+                    onChange={(e) => {
+                      setReviewSubmissionId(e.target.value);
+                    }}
                     placeholder={t('submissionIdPlaceholder')}
                   />
                   <textarea
-                    className="min-h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    className="border-input bg-background min-h-[100px] w-full rounded-md border px-3 py-2 text-sm"
                     value={reviewFeedback}
-                    onChange={(e) => { setReviewFeedback(e.target.value); }}
+                    onChange={(e) => {
+                      setReviewFeedback(e.target.value);
+                    }}
                     placeholder={t('reviewFeedbackPlaceholder')}
                   />
                   <Input
@@ -490,7 +521,9 @@ export default function StudentProjectDetailPage({
                     min={0}
                     max={10}
                     value={reviewRating}
-                    onChange={(e) => { setReviewRating(e.target.value); }}
+                    onChange={(e) => {
+                      setReviewRating(e.target.value);
+                    }}
                     placeholder={t('reviewRatingPlaceholder')}
                   />
                   <div className="flex flex-wrap gap-2">

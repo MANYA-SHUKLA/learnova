@@ -139,7 +139,13 @@ async function localExecute(input: CreateSubmissionInput): Promise<Judge0Result 
     }
     if (input.languageId === JUDGE0_LANGUAGE_IDS.javascript) {
       const wrapped = `${input.sourceCode}\n`;
-      return await runLocalProcess('node', ['-e', wrapped], input.stdin ?? '', timeoutMs, input.languageId);
+      return await runLocalProcess(
+        'node',
+        ['-e', wrapped],
+        input.stdin ?? '',
+        timeoutMs,
+        input.languageId,
+      );
     }
   } catch (err) {
     logger.domain('system', 'warn', 'Local code runner failed', {
@@ -302,9 +308,7 @@ class Judge0Client {
     return this.decodeResult(raw, token);
   }
 
-  private async remoteCreateSubmissionAndWait(
-    input: CreateSubmissionInput,
-  ): Promise<Judge0Result> {
+  private async remoteCreateSubmissionAndWait(input: CreateSubmissionInput): Promise<Judge0Result> {
     const { token } = await this.createSubmission(input);
     const started = Date.now();
     const pollMs = 400;
@@ -338,9 +342,7 @@ class Judge0Client {
       return await this.remoteCreateSubmissionAndWait(input);
     } catch (err) {
       if (!isConnectionError(err)) {
-        throw new CompilerError(
-          err instanceof Error ? err.message : 'Judge0 execution failed',
-        );
+        throw new CompilerError(err instanceof Error ? err.message : 'Judge0 execution failed');
       }
 
       logger.domain('system', 'warn', 'Judge0 unreachable — trying local runner', {
@@ -356,9 +358,7 @@ class Judge0Client {
     }
   }
 
-  async batchCreateSubmissions(
-    items: CreateSubmissionInput[],
-  ): Promise<{ token: string }[]> {
+  async batchCreateSubmissions(items: CreateSubmissionInput[]): Promise<{ token: string }[]> {
     if (!this.isConfigured()) {
       return items.map((item) => ({ token: mockExecute(item).token }));
     }

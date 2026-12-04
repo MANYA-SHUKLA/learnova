@@ -28,21 +28,11 @@ export const CERTIFICATE_STATUSES = [
   'expired',
 ] as const;
 
-export const TRANSCRIPT_TYPES = [
-  'semester',
-  'complete',
-  'course_wise',
-  'official',
-] as const;
+export const TRANSCRIPT_TYPES = ['semester', 'complete', 'course_wise', 'official'] as const;
 
 export const TRANSCRIPT_STATUSES = ['draft', 'issued', 'published', 'revoked', 'archived'] as const;
 
-export const CERTIFICATE_SIGNATURE_ROLES = [
-  'institution',
-  'registrar',
-  'dean',
-  'faculty',
-] as const;
+export const CERTIFICATE_SIGNATURE_ROLES = ['institution', 'registrar', 'dean', 'faculty'] as const;
 
 export const CERTIFICATE_SHARE_TYPES = ['download', 'share_link', 'verification_link'] as const;
 
@@ -58,11 +48,7 @@ export const CERTIFICATE_BULK_ACTIONS = [
 export const CERTIFICATE_REGISTRY_EXPORT_FORMATS = ['csv', 'zip'] as const;
 
 /** Standings allowed for graduation certificates — values come from gradebook `AcademicStanding`, never computed here */
-export const CERTIFICATE_GRADUATION_STANDINGS = [
-  'good_standing',
-  'honors',
-  'distinction',
-] as const;
+export const CERTIFICATE_GRADUATION_STANDINGS = ['good_standing', 'honors', 'distinction'] as const;
 
 export const CERTIFICATE_AUDIT_EVENTS = [
   'template.created',

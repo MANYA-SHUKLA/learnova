@@ -6,15 +6,7 @@ import { useEffect, useId, useState, type ReactNode, type SyntheticEvent } from 
 import { cn } from '@/lib/utils';
 
 export type FormFieldType =
-  | 'text'
-  | 'email'
-  | 'url'
-  | 'number'
-  | 'date'
-  | 'time'
-  | 'textarea'
-  | 'select'
-  | 'checkbox';
+  'text' | 'email' | 'url' | 'number' | 'date' | 'time' | 'textarea' | 'select' | 'checkbox';
 
 export interface FormField {
   name: string;
@@ -44,13 +36,13 @@ interface ResourceFormDialogProps {
 }
 
 const selectClassName = cn(
-  'flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm',
+  'border-input bg-background flex h-10 w-full rounded-lg border px-3 py-2 text-sm',
   'ring-offset-background focus-visible:outline-none focus-visible:ring-2',
   'focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
 );
 
 const textareaClassName = cn(
-  'flex min-h-24 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm',
+  'border-input bg-background flex min-h-24 w-full rounded-lg border px-3 py-2 text-sm',
   'ring-offset-background focus-visible:outline-none focus-visible:ring-2',
   'focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
 );
@@ -65,10 +57,10 @@ function buildDefaults(
     if (field.type === 'checkbox') {
       values[field.name] = Boolean(raw);
     } else if (field.type === 'number') {
-      values[field.name] =
-        raw === undefined || raw === null || raw === '' ? null : Number(raw);
+      values[field.name] = raw === undefined || raw === null || raw === '' ? null : Number(raw);
     } else if (raw === undefined || raw === null) {
-      values[field.name] = field.type === 'select' && field.options?.[0] ? field.options[0].value : '';
+      values[field.name] =
+        field.type === 'select' && field.options?.[0] ? field.options[0].value : '';
     } else {
       values[field.name] = String(raw);
     }
@@ -107,7 +99,9 @@ export function ResourceFormDialog({
       if (e.key === 'Escape' && !isSubmitting) onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); };
+    return () => {
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open, isSubmitting, onClose]);
 
   if (!open) return null;
@@ -127,7 +121,7 @@ export function ResourceFormDialog({
       <button
         type="button"
         aria-label={tCrud('closeDialog')}
-        className="absolute inset-0 bg-foreground/40"
+        className="bg-foreground/40 absolute inset-0"
         disabled={isSubmitting}
         onClick={onClose}
       />
@@ -135,15 +129,13 @@ export function ResourceFormDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 max-h-[min(90vh,100dvh)] w-full max-w-full overflow-y-auto rounded-t-2xl border border-border bg-background p-4 shadow-lg sm:max-w-2xl sm:rounded-2xl sm:p-6"
+        className="border-border bg-background relative z-10 max-h-[min(90vh,100dvh)] w-full max-w-full overflow-y-auto rounded-t-2xl border p-4 shadow-lg sm:max-w-2xl sm:rounded-2xl sm:p-6"
       >
         <div className="mb-5">
           <h2 id={titleId} className="font-display text-xl font-semibold tracking-tight">
             {title}
           </h2>
-          {description ? (
-            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-          ) : null}
+          {description ? <p className="text-muted-foreground mt-1 text-sm">{description}</p> : null}
         </div>
 
         <form className="space-y-4" onSubmit={(e) => void handleSubmit(e)}>
@@ -157,10 +149,10 @@ export function ResourceFormDialog({
                     type="checkbox"
                     checked={Boolean(values[field.name])}
                     disabled={isSubmitting}
-                    onChange={(e) =>
-                      { setValues((prev) => ({ ...prev, [field.name]: e.target.checked })); }
-                    }
-                    className="size-4 rounded border-input"
+                    onChange={(e) => {
+                      setValues((prev) => ({ ...prev, [field.name]: e.target.checked }));
+                    }}
+                    className="border-input size-4 rounded"
                   />
                   {field.label}
                 </label>
@@ -181,9 +173,9 @@ export function ResourceFormDialog({
                     disabled={isSubmitting}
                     placeholder={field.placeholder}
                     value={String(values[field.name] ?? '')}
-                    onChange={(e) =>
-                      { setValues((prev) => ({ ...prev, [field.name]: e.target.value })); }
-                    }
+                    onChange={(e) => {
+                      setValues((prev) => ({ ...prev, [field.name]: e.target.value }));
+                    }}
                   />
                 ) : field.type === 'select' ? (
                   <select
@@ -192,9 +184,9 @@ export function ResourceFormDialog({
                     required={field.required}
                     disabled={isSubmitting}
                     value={String(values[field.name] ?? '')}
-                    onChange={(e) =>
-                      { setValues((prev) => ({ ...prev, [field.name]: e.target.value })); }
-                    }
+                    onChange={(e) => {
+                      setValues((prev) => ({ ...prev, [field.name]: e.target.value }));
+                    }}
                   >
                     {(field.options ?? []).map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -228,16 +220,14 @@ export function ResourceFormDialog({
                     }}
                   />
                 )}
-                {field.hint ? (
-                  <p className="text-xs text-muted-foreground">{field.hint}</p>
-                ) : null}
+                {field.hint ? <p className="text-muted-foreground text-xs">{field.hint}</p> : null}
               </div>
             );
           })}
 
           {children}
 
-          {error ? <p className="text-sm text-danger">{error}</p> : null}
+          {error ? <p className="text-danger text-sm">{error}</p> : null}
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" disabled={isSubmitting} onClick={onClose}>

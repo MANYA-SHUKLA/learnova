@@ -75,14 +75,14 @@ function SectionHeading({
   return (
     <div className={cn('mx-auto w-full max-w-4xl text-center', className)}>
       {eyebrow ? (
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-primary sm:text-base">
+        <p className="font-display text-primary text-sm font-semibold uppercase tracking-[0.14em] sm:text-base">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl xl:text-[3.25rem] xl:leading-[1.1]">
+      <h2 className="font-display text-foreground mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl xl:text-[3.25rem] xl:leading-[1.1]">
         {title}
       </h2>
-      <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
+      <p className="text-muted-foreground mx-auto mt-4 max-w-3xl text-base leading-relaxed sm:text-lg lg:text-xl">
         {description}
       </p>
     </div>
@@ -100,13 +100,10 @@ function Hero() {
 
   return (
     <section className="relative overflow-hidden">
+      <div aria-hidden className="bg-hero pointer-events-none absolute inset-0" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-hero"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent"
+        className="from-background pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t to-transparent"
       />
 
       <div className={siteContainer('relative pb-20 pt-20 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-32')}>
@@ -116,13 +113,13 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="font-display text-5xl font-bold tracking-tight text-primary sm:text-6xl md:text-7xl lg:text-8xl">
+          <p className="font-display text-primary text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
             {t('brand')}
           </p>
-          <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="font-display text-foreground mt-6 text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
             {t('title')}
           </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
+          <p className="text-muted-foreground mx-auto mt-6 max-w-3xl text-base leading-relaxed sm:text-lg lg:text-xl">
             {t('subtitle')}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -167,24 +164,20 @@ function FeatureGrid() {
   return (
     <MotionSection id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className={siteContainer()}>
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <SectionHeading eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:gap-5">
           {FEATURE_KEYS.map(({ icon: Icon, key }) => (
             <div
               key={key}
-              className="card-interactive rounded-2xl border border-border bg-card p-6 shadow-soft-sm sm:p-7"
+              className="card-interactive border-border bg-card shadow-soft-sm rounded-2xl border p-6 sm:p-7"
             >
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="bg-primary/10 text-primary inline-flex size-11 items-center justify-center rounded-xl">
                 <Icon className="size-5" />
               </span>
-              <h3 className="mt-5 font-display text-lg font-semibold text-foreground">
+              <h3 className="font-display text-foreground mt-5 text-lg font-semibold">
                 {t(`${key}.title`)}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed sm:text-base">
                 {t(`${key}.description`)}
               </p>
             </div>
@@ -222,15 +215,11 @@ function DashboardPreview() {
   return (
     <MotionSection id="product" className="scroll-mt-24 py-20 sm:py-24">
       <div className={siteContainer()}>
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
-        <div className="card-interactive mt-12 overflow-hidden rounded-2xl border border-border bg-card shadow-soft-lg">
+        <SectionHeading eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
+        <div className="card-interactive border-border bg-card shadow-soft-lg mt-12 overflow-hidden rounded-2xl border">
           <div className="grid lg:grid-cols-[minmax(0,13.75rem)_minmax(0,1fr)]">
-            <aside className="hidden min-w-0 border-r border-border bg-muted/30 p-5 lg:block">
-              <p className="font-display text-sm font-semibold text-foreground">
+            <aside className="border-border bg-muted/30 hidden min-w-0 border-r p-5 lg:block">
+              <p className="font-display text-foreground text-sm font-semibold">
                 {tCommon('appName')}
               </p>
               <nav className="mt-6 space-y-1">
@@ -250,42 +239,50 @@ function DashboardPreview() {
             <div className="min-w-0 space-y-4 p-4 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-xl font-semibold text-foreground">
+                  <h3 className="font-display text-foreground text-xl font-semibold">
                     {t('welcomeBack')}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{t('institutionOverview')}</p>
+                  <p className="text-muted-foreground text-sm">{t('institutionOverview')}</p>
                 </div>
-                <span className="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+                <span className="bg-primary/10 text-primary rounded-lg px-3 py-1.5 text-xs font-medium">
                   {tCommon('liveSync')}
                 </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="card-interactive rounded-2xl border border-border bg-background p-4 shadow-soft-sm">
-                    <p className="text-xs text-muted-foreground">{stat.label}</p>
-                    <p className="mt-1 font-display text-2xl font-semibold text-foreground">{stat.value}</p>
+                  <div
+                    key={stat.label}
+                    className="card-interactive border-border bg-background shadow-soft-sm rounded-2xl border p-4"
+                  >
+                    <p className="text-muted-foreground text-xs">{stat.label}</p>
+                    <p className="font-display text-foreground mt-1 text-2xl font-semibold">
+                      {stat.value}
+                    </p>
                   </div>
                 ))}
               </div>
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="card-interactive rounded-2xl border border-border bg-background p-4 shadow-soft-sm">
-                  <p className="text-sm font-medium text-foreground">{t('engagementTrend')}</p>
+                <div className="card-interactive border-border bg-background shadow-soft-sm rounded-2xl border p-4">
+                  <p className="text-foreground text-sm font-medium">{t('engagementTrend')}</p>
                   <div className="mt-4 flex h-28 items-end gap-2">
                     {[35, 48, 42, 70, 58, 82, 76].map((h, i) => (
                       <div
                         key={i}
-                        className="flex-1 rounded-t-md bg-primary/70"
+                        className="bg-primary/70 flex-1 rounded-t-md"
                         style={{ height: `${String(h)}%` }}
                       />
                     ))}
                   </div>
                 </div>
-                <div className="card-interactive rounded-2xl border border-border bg-background p-4 shadow-soft-sm">
-                  <p className="text-sm font-medium text-foreground">{t('recentActivity')}</p>
+                <div className="card-interactive border-border bg-background shadow-soft-sm rounded-2xl border p-4">
+                  <p className="text-foreground text-sm font-medium">{t('recentActivity')}</p>
                   <ul className="mt-4 space-y-3">
                     {activities.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span className="size-1.5 rounded-full bg-primary" />
+                      <li
+                        key={item}
+                        className="text-muted-foreground flex items-center gap-2 text-sm"
+                      >
+                        <span className="bg-primary size-1.5 rounded-full" />
                         {item}
                       </li>
                     ))}
@@ -331,20 +328,22 @@ function ProductSection({
           )}
         >
           <div>
-            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <span className="bg-primary/10 text-primary inline-flex size-11 items-center justify-center rounded-xl">
               <Icon className="size-5" />
             </span>
-            <p className="mt-5 font-display text-sm font-semibold tracking-wide text-primary">{eyebrow}</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <p className="font-display text-primary mt-5 text-sm font-semibold tracking-wide">
+              {eyebrow}
+            </p>
+            <h2 className="font-display text-foreground mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               {title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="text-muted-foreground mt-4 text-base leading-relaxed sm:text-lg">
               {description}
             </p>
             <ul className="mt-6 space-y-3">
               {bullets.map((b) => (
-                <li key={b} className="flex items-start gap-2.5 text-sm text-foreground">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                <li key={b} className="text-foreground flex items-start gap-2.5 text-sm">
+                  <Check className="text-primary mt-0.5 size-4 shrink-0" />
                   {b}
                 </li>
               ))}
@@ -361,7 +360,7 @@ function MockPanel({ children, className }: { children: ReactNode; className?: s
   return (
     <div
       className={cn(
-        'card-interactive rounded-2xl border border-border bg-card p-5 shadow-soft-md sm:p-6',
+        'card-interactive border-border bg-card shadow-soft-md rounded-2xl border p-5 sm:p-6',
         className,
       )}
     >
@@ -384,17 +383,17 @@ function CodingLabsPreview() {
       visual={
         <MockPanel>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-display text-sm font-semibold text-foreground">lab-04 · sorting</p>
-            <span className="rounded-md bg-success/15 px-2 py-0.5 text-xs font-medium text-success">
+            <p className="font-display text-foreground text-sm font-semibold">lab-04 · sorting</p>
+            <span className="bg-success/15 text-success rounded-md px-2 py-0.5 text-xs font-medium">
               {t('passingStatus')}
             </span>
           </div>
-          <pre className="mt-4 overflow-x-auto rounded-xl bg-muted/60 p-4 font-mono text-xs leading-relaxed text-foreground">
+          <pre className="bg-muted/60 text-foreground mt-4 overflow-x-auto rounded-xl p-4 font-mono text-xs leading-relaxed">
             {`def merge_sort(arr):\n  if len(arr) <= 1:\n    return arr\n  mid = len(arr) // 2\n  return merge(\n    merge_sort(arr[:mid]),\n    merge_sort(arr[mid:])\n  )`}
           </pre>
           <div className="mt-4 flex gap-2">
-            <div className="h-8 flex-1 rounded-lg bg-primary/90" />
-            <div className="h-8 w-20 rounded-lg border border-border bg-background" />
+            <div className="bg-primary/90 h-8 flex-1 rounded-lg" />
+            <div className="border-border bg-background h-8 w-20 rounded-lg border" />
           </div>
         </MockPanel>
       }
@@ -416,21 +415,21 @@ function AiFeatures() {
       bullets={[t('bullet1'), t('bullet2'), t('bullet3')]}
       visual={
         <MockPanel>
-          <div className="flex items-center gap-2 text-primary">
+          <div className="text-primary flex items-center gap-2">
             <Sparkles className="size-4" />
             <p className="font-display text-sm font-semibold">{t('ideationTitle')}</p>
           </div>
           <div className="mt-4 space-y-3">
-            <div className="rounded-xl bg-muted/60 p-3 text-sm text-muted-foreground">
+            <div className="bg-muted/60 text-muted-foreground rounded-xl p-3 text-sm">
               {t('prompt')}
             </div>
-            <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
+            <div className="border-primary/20 bg-primary/5 text-foreground rounded-xl border p-3 text-sm">
               <p className="font-medium">{t('response1Title')}</p>
-              <p className="mt-1 text-muted-foreground">{t('response1Body')}</p>
+              <p className="text-muted-foreground mt-1">{t('response1Body')}</p>
             </div>
-            <div className="card-interactive rounded-xl border border-border bg-background p-3 text-sm text-foreground">
+            <div className="card-interactive border-border bg-background text-foreground rounded-xl border p-3 text-sm">
               <p className="font-medium">{t('response2Title')}</p>
-              <p className="mt-1 text-muted-foreground">{t('response2Body')}</p>
+              <p className="text-muted-foreground mt-1">{t('response2Body')}</p>
             </div>
           </div>
         </MockPanel>
@@ -458,17 +457,20 @@ function PracticeLabs() {
       bullets={[t('bullet1'), t('bullet2'), t('bullet3')]}
       visual={
         <MockPanel>
-          <p className="font-display text-sm font-semibold text-foreground">{t('trackTitle')}</p>
+          <p className="font-display text-foreground text-sm font-semibold">{t('trackTitle')}</p>
           <div className="mt-4 space-y-3">
             {tracks.map((track) => (
-              <div key={track.name} className="card-interactive rounded-xl border border-border bg-background p-3">
+              <div
+                key={track.name}
+                className="card-interactive border-border bg-background rounded-xl border p-3"
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-foreground">{track.name}</span>
-                  <span className="text-xs text-muted-foreground">{track.pct}%</span>
+                  <span className="text-foreground text-sm font-medium">{track.name}</span>
+                  <span className="text-muted-foreground text-xs">{track.pct}%</span>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full">
                   <div
-                    className="h-full rounded-full bg-brand-gradient"
+                    className="bg-brand-gradient h-full rounded-full"
                     style={{ width: `${String(track.pct)}%` }}
                   />
                 </div>
@@ -503,16 +505,21 @@ function ExamsSection() {
       visual={
         <MockPanel>
           <div className="flex items-center justify-between">
-            <p className="font-display text-sm font-semibold text-foreground">Midterm · CS301</p>
-            <span className="rounded-md bg-warning/15 px-2 py-0.5 text-xs font-medium text-warning">
+            <p className="font-display text-foreground text-sm font-semibold">Midterm · CS301</p>
+            <span className="bg-warning/15 text-warning rounded-md px-2 py-0.5 text-xs font-medium">
               {t('windowOpen')}
             </span>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-3">
             {meta.map((item) => (
-              <div key={item.label} className="card-interactive rounded-xl border border-border bg-background p-3">
-                <p className="text-xs text-muted-foreground">{item.label}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-foreground">{item.value}</p>
+              <div
+                key={item.label}
+                className="card-interactive border-border bg-background rounded-xl border p-3"
+              >
+                <p className="text-muted-foreground text-xs">{item.label}</p>
+                <p className="font-display text-foreground mt-1 text-lg font-semibold">
+                  {item.value}
+                </p>
               </div>
             ))}
           </div>
@@ -540,14 +547,14 @@ function ProjectsSection() {
       bullets={[t('bullet1'), t('bullet2'), t('bullet3')]}
       visual={
         <MockPanel>
-          <p className="font-display text-sm font-semibold text-foreground">{t('boardTitle')}</p>
+          <p className="font-display text-foreground text-sm font-semibold">{t('boardTitle')}</p>
           <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
             {columns.map((col) => (
-              <div key={col.key} className="rounded-xl bg-muted/50 p-2">
-                <p className="mb-2 font-medium text-muted-foreground">{col.label}</p>
+              <div key={col.key} className="bg-muted/50 rounded-xl p-2">
+                <p className="text-muted-foreground mb-2 font-medium">{col.label}</p>
                 <div className="space-y-2">
                   {Array.from({ length: col.cards }, (_, i) => (
-                    <div key={i} className="h-12 rounded-lg border border-border bg-card" />
+                    <div key={i} className="border-border bg-card h-12 rounded-lg border" />
                   ))}
                 </div>
               </div>
@@ -579,7 +586,7 @@ function AnalyticsSection() {
       bullets={[t('bullet1'), t('bullet2'), t('bullet3')]}
       visual={
         <MockPanel>
-          <p className="font-display text-sm font-semibold text-foreground">{t('masteryTitle')}</p>
+          <p className="font-display text-foreground text-sm font-semibold">{t('masteryTitle')}</p>
           <div className="mt-5 space-y-3">
             {modules.map((row) => (
               <div key={row.name}>
@@ -587,8 +594,11 @@ function AnalyticsSection() {
                   <span className="text-foreground">{row.name}</span>
                   <span className="text-muted-foreground">{row.pct}%</span>
                 </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full rounded-full bg-primary" style={{ width: `${String(row.pct)}%` }} />
+                <div className="bg-muted mt-1.5 h-2 overflow-hidden rounded-full">
+                  <div
+                    className="bg-primary h-full rounded-full"
+                    style={{ width: `${String(row.pct)}%` }}
+                  />
                 </div>
               </div>
             ))}
@@ -613,24 +623,22 @@ function Testimonials() {
   return (
     <MotionSection className="py-20 sm:py-24">
       <div className={siteContainer()}>
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <SectionHeading eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {items.map((item) => (
             <blockquote
               key={item.name}
-              className="card-interactive flex flex-col rounded-2xl border border-border bg-card p-6 shadow-soft-sm"
+              className="card-interactive border-border bg-card shadow-soft-sm flex flex-col rounded-2xl border p-6"
             >
-              <p className="flex-1 text-sm leading-relaxed text-foreground">&ldquo;{item.quote}&rdquo;</p>
-              <footer className="mt-6 border-t border-border pt-4">
+              <p className="text-foreground flex-1 text-sm leading-relaxed">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+              <footer className="border-border mt-6 border-t pt-4">
                 <cite className="not-italic">
-                  <span className="block font-display text-sm font-semibold text-foreground">
+                  <span className="font-display text-foreground block text-sm font-semibold">
                     {item.name}
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">{item.role}</span>
+                  <span className="text-muted-foreground mt-0.5 block text-xs">{item.role}</span>
                 </cite>
               </footer>
             </blockquote>
@@ -657,22 +665,18 @@ function Faq() {
   return (
     <MotionSection id="faq" className="scroll-mt-24 py-20 sm:py-24">
       <div className={siteContainer()}>
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <SectionHeading eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
         <div className="mx-auto mt-10 w-full max-w-5xl space-y-3">
           {items.map((item) => (
             <details
               key={item.q}
-              className="card-interactive group rounded-2xl border border-border bg-card px-5 py-1 shadow-soft-sm open:shadow-soft-md"
+              className="card-interactive border-border bg-card shadow-soft-sm open:shadow-soft-md group rounded-2xl border px-5 py-1"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-sm font-semibold text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
+              <summary className="font-display text-foreground flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                <ChevronDown className="text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-180" />
               </summary>
-              <p className="pb-4 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              <p className="text-muted-foreground pb-4 text-sm leading-relaxed">{item.a}</p>
             </details>
           ))}
         </div>
@@ -732,29 +736,25 @@ function Pricing() {
   return (
     <MotionSection id="pricing" className="scroll-mt-24 py-20 sm:py-24">
       <div className={siteContainer()}>
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <SectionHeading eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
         <div className="mt-12 grid gap-4 lg:grid-cols-3 xl:gap-6">
           {tiers.map((tier) => (
             <div
               key={tier.key}
               className={cn(
-                'card-interactive flex flex-col rounded-2xl border bg-card p-6 shadow-soft-sm sm:p-8',
+                'card-interactive bg-card shadow-soft-sm flex flex-col rounded-2xl border p-6 sm:p-8',
                 tier.highlighted
-                  ? 'border-primary shadow-soft-lg ring-1 ring-primary/30'
+                  ? 'border-primary shadow-soft-lg ring-primary/30 ring-1'
                   : 'border-border',
               )}
             >
-              <h3 className="font-display text-lg font-semibold text-foreground">{tier.name}</h3>
-              <p className="mt-2 font-display text-2xl font-bold text-foreground">{tier.price}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{tier.description}</p>
+              <h3 className="font-display text-foreground text-lg font-semibold">{tier.name}</h3>
+              <p className="font-display text-foreground mt-2 text-2xl font-bold">{tier.price}</p>
+              <p className="text-muted-foreground mt-2 text-sm">{tier.description}</p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {tier.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-foreground">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <li key={f} className="text-foreground flex items-start gap-2 text-sm">
+                    <Check className="text-primary mt-0.5 size-4 shrink-0" />
                     {f}
                   </li>
                 ))}
@@ -786,16 +786,16 @@ function FinalCta() {
   return (
     <MotionSection className="w-full pb-0 pt-8 sm:pb-28 sm:pt-10">
       <div className="w-full sm:px-[clamp(1rem,2.5vw,2.5rem)] xl:px-[clamp(1.5rem,3vw,3.5rem)]">
-        <div className="relative overflow-hidden border-y border-border bg-gradient-to-br from-primary/15 via-background to-accent/10 px-[clamp(1rem,3vw,3.5rem)] py-16 text-center sm:rounded-2xl sm:border sm:py-20 sm:shadow-soft-lg lg:py-24">
+        <div className="border-border from-primary/15 via-background to-accent/10 sm:shadow-soft-lg relative overflow-hidden border-y bg-gradient-to-br px-[clamp(1rem,3vw,3.5rem)] py-16 text-center sm:rounded-2xl sm:border sm:py-20 lg:py-24">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(var(--primary)/0.12),_transparent_65%)]"
           />
           <div className="relative mx-auto w-full max-w-4xl">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            <h2 className="font-display text-foreground text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               {t('title')}
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg lg:text-xl">
+            <p className="text-muted-foreground mx-auto mt-5 max-w-2xl text-base sm:text-lg lg:text-xl">
               {t('description')}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -812,7 +812,7 @@ function FinalCta() {
 
 export function LandingPage() {
   return (
-    <main className="w-full max-w-[100vw] overflow-x-clip font-body">
+    <main className="font-body w-full max-w-[100vw] overflow-x-clip">
       <Hero />
       <FeatureGrid />
       <DashboardPreview />

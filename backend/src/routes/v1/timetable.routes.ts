@@ -26,11 +26,7 @@ const manageAuth = [
   requirePermission(PERMISSIONS.TIMETABLE_MANAGE),
 ] as RequestHandler[];
 
-timetableRoutes.get(
-  '/timetables/today',
-  ...readAuth,
-  ctrl.todayClasses,
-);
+timetableRoutes.get('/timetables/today', ...readAuth, ctrl.todayClasses);
 
 timetableRoutes.get(
   '/timetables',

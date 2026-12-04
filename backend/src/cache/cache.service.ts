@@ -3,7 +3,6 @@ import { getRedis } from '../database/redis/connection.js';
 import { logger } from '../utils/logger/index.js';
 
 export interface CacheSetOptions {
-
   ttlSeconds?: number;
   /** Optional namespace override (appended under REDIS_KEYS.CACHE) */
   namespace?: string;
@@ -85,11 +84,7 @@ export class CacheService {
     return this.delByPrefix(pattern.replace(/\*$/, ''), namespace);
   }
 
-  async wrap<T>(
-    key: string,
-    fn: () => Promise<T>,
-    options: CacheSetOptions = {},
-  ): Promise<T> {
+  async wrap<T>(key: string, fn: () => Promise<T>, options: CacheSetOptions = {}): Promise<T> {
     const cached = await this.get<T>(key, options.namespace);
     if (cached !== null) return cached;
     const value = await fn();

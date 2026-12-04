@@ -45,7 +45,12 @@ import {
   NotFoundError,
   ValidationError,
 } from '../../utils/errors/index.js';
-import { certificateRepository, oid, pageMeta, toDto } from '../../repositories/certificate/certificate.repository.js';
+import {
+  certificateRepository,
+  oid,
+  pageMeta,
+  toDto,
+} from '../../repositories/certificate/certificate.repository.js';
 import {
   allocateCertificateNumber,
   allocateTranscriptNumber,
@@ -112,24 +117,40 @@ async function loadPartyInfo(
 ) {
   const [institution, student, course, program, semester] = await Promise.all([
     InstitutionModel.findById(institutionId).select('name logo').lean().exec(),
-    StudentModel.findOne({ _id: oid(studentId), institutionId: oid(institutionId), deletedAt: null })
+    StudentModel.findOne({
+      _id: oid(studentId),
+      institutionId: oid(institutionId),
+      deletedAt: null,
+    })
       .select('fullName rollNumber programId')
       .lean()
       .exec(),
     courseId
-      ? CourseModel.findOne({ _id: oid(courseId), institutionId: oid(institutionId), deletedAt: null })
+      ? CourseModel.findOne({
+          _id: oid(courseId),
+          institutionId: oid(institutionId),
+          deletedAt: null,
+        })
           .select('title courseCode certificateEnabled')
           .lean()
           .exec()
       : null,
     programId
-      ? ProgramModel.findOne({ _id: oid(programId), institutionId: oid(institutionId), deletedAt: null })
+      ? ProgramModel.findOne({
+          _id: oid(programId),
+          institutionId: oid(institutionId),
+          deletedAt: null,
+        })
           .select('name')
           .lean()
           .exec()
       : null,
     semesterId
-      ? SemesterModel.findOne({ _id: oid(semesterId), institutionId: oid(institutionId), deletedAt: null })
+      ? SemesterModel.findOne({
+          _id: oid(semesterId),
+          institutionId: oid(institutionId),
+          deletedAt: null,
+        })
           .select('name')
           .lean()
           .exec()
@@ -146,14 +167,14 @@ async function loadPartyInfo(
     program,
     semester,
     party: {
-      institutionName: institution.name as string,
+      institutionName: institution.name,
       institutionLogo: (institution.logo as string | null) ?? null,
-      studentName: student.fullName as string,
+      studentName: student.fullName,
       studentRollNumber: (student.rollNumber as string | null) ?? null,
-      programName: (program?.name as string | undefined) ?? null,
-      courseTitle: (course?.title as string | undefined) ?? null,
-      courseCode: (course?.courseCode as string | undefined) ?? null,
-      semesterLabel: semester ? `${semester.name ?? ''}`.trim() || null : null,
+      programName: program?.name ?? null,
+      courseTitle: course?.title ?? null,
+      courseCode: course?.courseCode ?? null,
+      semesterLabel: semester ? (semester.name ?? '').trim() || null : null,
     },
   };
 }
@@ -270,15 +291,21 @@ export class CertificateService {
 
     const normalizedType = normalizeDocumentType(input.documentType);
     if (
-      ['semester_completion', 'semester_record', 'program_completion', 'graduation', 'transcript'].includes(
-        normalizedType,
-      ) ||
+      [
+        'semester_completion',
+        'semester_record',
+        'program_completion',
+        'graduation',
+        'transcript',
+      ].includes(normalizedType) ||
       input.documentType === 'semester_record'
     ) {
       const summaries =
-        (eligibility.summaries as Awaited<ReturnType<typeof loadPublishedSummaries>>) ??
+        eligibility.summaries! ??
         (input.semesterId
-          ? await loadPublishedSummaries(institutionId, input.studentId, { semesterId: input.semesterId })
+          ? await loadPublishedSummaries(institutionId, input.studentId, {
+              semesterId: input.semesterId,
+            })
           : await loadPublishedSummaries(institutionId, input.studentId, {
               programId: input.programId,
               semesterId: input.semesterId,
@@ -308,13 +335,11 @@ export class CertificateService {
       academicStanding = standing?.standing ?? null;
     }
 
-    const payloadBuild = buildCertificatePayload(
-      input,
-      party,
-      eligibility as Record<string, unknown>,
-      transcriptRows,
-      { semesterGpa, cgpa, academicStanding },
-    );
+    const payloadBuild = buildCertificatePayload(input, party, eligibility, transcriptRows, {
+      semesterGpa,
+      cgpa,
+      academicStanding,
+    });
 
     const verificationCode = generateVerificationCode();
     const now = new Date();
@@ -323,7 +348,7 @@ export class CertificateService {
       : null;
     const certificateNumber = await allocateCertificateNumber(
       institutionId,
-      (template?.numberPrefix as string | null | undefined) ?? null,
+      template?.numberPrefix ?? null,
     );
     const verificationURL = buildVerificationUrl(getPublicBaseUrl(), verificationCode);
     const status = input.publish ? 'published' : 'issued';
@@ -365,12 +390,12 @@ export class CertificateService {
     });
 
     if (template?.signatures?.length) {
-      const templateSignatures = template.signatures as Array<{
+      const templateSignatures = template.signatures as {
         role: string;
         name: string;
         title: string;
         imageUrl?: string | null;
-      }>;
+      }[];
       await certificateRepository.createSignatures(
         templateSignatures.map((sig) => ({
           institutionId: oid(institutionId),
@@ -438,9 +463,7 @@ export class CertificateService {
       courseId: oid(courseId),
       published: true,
       result: 'pass',
-      ...(input.studentIds?.length
-        ? { studentId: { $in: input.studentIds.map(oid) } }
-        : {}),
+      ...(input.studentIds?.length ? { studentId: { $in: input.studentIds.map(oid) } } : {}),
     }).exec();
 
     const issued = [];
@@ -629,8 +652,7 @@ export class CertificateService {
       .lean()
       .exec();
 
-    const valid =
-      ACTIVE_CERTIFICATE_STATUSES.has(certificate.status) && certificate.revoked !== true;
+    const valid = ACTIVE_CERTIFICATE_STATUSES.has(certificate.status) && !certificate.revoked;
 
     return {
       valid,
@@ -638,8 +660,8 @@ export class CertificateService {
       status: certificate.status,
       documentType: certificate.documentType,
       title: certificate.title,
-      institutionName: (institution?.name as string | undefined) ?? null,
-      studentName: (student?.fullName as string | undefined) ?? null,
+      institutionName: institution?.name ?? null,
+      studentName: student?.fullName ?? null,
       studentRollNumber: (student?.rollNumber as string | undefined) ?? null,
       issuedAt: certificate.issuedAt?.toISOString() ?? null,
       verificationURL: certificate.verificationURL,
@@ -658,9 +680,11 @@ export class CertificateService {
         .select('name')
         .lean()
         .exec();
-      const student = await StudentModel.findById(certificate.studentId).select('fullName').lean().exec();
-      const valid =
-        ACTIVE_CERTIFICATE_STATUSES.has(certificate.status) && certificate.revoked !== true;
+      const student = await StudentModel.findById(certificate.studentId)
+        .select('fullName')
+        .lean()
+        .exec();
+      const valid = ACTIVE_CERTIFICATE_STATUSES.has(certificate.status) && !certificate.revoked;
 
       await certificateRepository.logVerification({
         institutionId: certificate.institutionId,
@@ -682,8 +706,8 @@ export class CertificateService {
         status: certificate.status,
         documentType: certificate.documentType,
         certificateNumber: certificate.certificateNumber,
-        institutionName: (institution?.name as string | undefined) ?? null,
-        studentName: (student?.fullName as string | undefined) ?? null,
+        institutionName: institution?.name ?? null,
+        studentName: student?.fullName ?? null,
         title: certificate.title,
         issuedAt: certificate.issuedAt?.toISOString() ?? null,
         revokedAt: certificate.revokedAt?.toISOString() ?? null,
@@ -698,7 +722,10 @@ export class CertificateService {
         .select('name')
         .lean()
         .exec();
-      const student = await StudentModel.findById(transcript.studentId).select('fullName').lean().exec();
+      const student = await StudentModel.findById(transcript.studentId)
+        .select('fullName')
+        .lean()
+        .exec();
       const valid = ACTIVE_CERTIFICATE_STATUSES.has(transcript.status);
 
       await certificateRepository.logVerification({
@@ -715,8 +742,8 @@ export class CertificateService {
         status: transcript.status,
         documentType: 'transcript',
         certificateNumber: transcript.transcriptNumber,
-        institutionName: (institution?.name as string | undefined) ?? null,
-        studentName: (student?.fullName as string | undefined) ?? null,
+        institutionName: institution?.name ?? null,
+        studentName: student?.fullName ?? null,
         title: 'Official Academic Transcript',
         issuedAt: transcript.issuedAt?.toISOString() ?? null,
         revokedAt: transcript.revokedAt?.toISOString() ?? null,
@@ -815,7 +842,11 @@ export class CertificateService {
       event: 'certificate.published',
       actorId: actor.userId,
     });
-    await eventBus.emit(EVENTS.CERTIFICATE_PUBLISHED, { certificateId: input.certificateId }, { actorId: actor.userId });
+    await eventBus.emit(
+      EVENTS.CERTIFICATE_PUBLISHED,
+      { certificateId: input.certificateId },
+      { actorId: actor.userId },
+    );
     return toDto(cert);
   }
 
@@ -902,7 +933,10 @@ export class CertificateService {
       if (studentId !== String(cert.studentId)) throw new ForbiddenError('Access denied');
     }
 
-    const institution = await InstitutionModel.findById(institutionId).select('name logo').lean().exec();
+    const institution = await InstitutionModel.findById(institutionId)
+      .select('name logo')
+      .lean()
+      .exec();
     const student = await StudentModel.findById(cert.studentId).select('fullName').lean().exec();
     const template = cert.templateId
       ? await certificateRepository.getTemplate(institutionId, String(cert.templateId))
@@ -917,18 +951,18 @@ export class CertificateService {
 
     const html = renderCertificateHtml({
       title: cert.title,
-      institutionName: (institution?.name as string) ?? 'Institution',
-      studentName: (student?.fullName as string) ?? 'Student',
+      institutionName: institution?.name! ?? 'Institution',
+      studentName: student?.fullName! ?? 'Student',
       bodyHtml,
       verificationCode: cert.verificationCode,
       verificationUrl: cert.verificationURL,
       certificateNumber: cert.certificateNumber,
       issuedAt: cert.issuedAt?.toISOString() ?? new Date().toISOString(),
-      logoUrl: (template?.logoUrl as string | null) ?? (institution?.logo as string | null) ?? null,
-      watermark: (template?.design as Record<string, unknown> | undefined)?.watermarkText as string | null,
+      logoUrl: template?.logoUrl ?? institution?.logo ?? null,
+      watermark: (template?.design as Record<string, unknown> | undefined)?.watermarkText as
+        string | null,
       primaryColor: (template?.design as Record<string, unknown> | undefined)?.primaryColor as
-        | string
-        | null,
+        string | null,
       signatures: signatures.map((sig) => ({
         name: sig.name,
         title: sig.title,
@@ -956,7 +990,7 @@ export class CertificateService {
       result: 'pass',
     }).exec();
 
-    const eligible: Array<{ studentId: string; courseGradeId: string }> = [];
+    const eligible: { studentId: string; courseGradeId: string }[] = [];
     for (const summary of summaries) {
       const active = await certificateRepository.findActiveCertificate({
         institutionId: oid(institutionId),
@@ -1045,7 +1079,7 @@ export class CertificateService {
 
     await certificateRepository.createAcademicRecordVersion({
       institutionId: oid(institutionId),
-      academicRecordId: record!._id,
+      academicRecordId: record._id,
       version: nextVersion,
       snapshot,
       frozenAt: new Date(),
@@ -1061,7 +1095,7 @@ export class CertificateService {
       details: { version: nextVersion },
     });
 
-    return toDto(record!);
+    return toDto(record);
   }
 
   async getAcademicRecord(actor: ActorContext, studentId?: string, programId?: string) {
@@ -1133,9 +1167,9 @@ export class CertificateService {
       const course = courseMap.get(String(summary.courseId));
       return {
         courseId: String(summary.courseId),
-        courseCode: (course?.courseCode as string | undefined) ?? null,
-        courseTitle: (course?.title as string | undefined) ?? 'Course',
-        credits: (course?.credits as number | undefined) ?? 0,
+        courseCode: course?.courseCode ?? null,
+        courseTitle: course?.title ?? 'Course',
+        credits: course?.credits ?? 0,
         letterGrade: summary.letterGrade ?? null,
         gradePoints: summary.gradePoints ?? null,
         percentage: summary.percentage ?? null,

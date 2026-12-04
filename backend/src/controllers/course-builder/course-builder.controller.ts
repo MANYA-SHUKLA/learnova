@@ -43,7 +43,7 @@ export async function searchBuilder(req: Request, res: Response, next: NextFunct
   try {
     const data = await courseBuilderService.searchBuilder(
       req.params.courseId as string,
-      req.query as unknown as BuilderSearchQuery,
+      req.query,
       actorFrom(req),
     );
     sendSuccess(res, data, { requestId: req.requestId });

@@ -134,24 +134,28 @@ export function selectGradeByReplacementPolicy(
 ): ReplacementCandidate | null {
   if (rows.length === 0) return null;
   if (policy === 'keep_original') {
-    return [...rows].sort(
-      (a, b) => new Date(a.consumedAt).getTime() - new Date(b.consumedAt).getTime(),
-    )[0] ?? null;
+    return (
+      [...rows].sort(
+        (a, b) => new Date(a.consumedAt).getTime() - new Date(b.consumedAt).getTime(),
+      )[0] ?? null
+    );
   }
   if (policy === 'latest') {
-    return [...rows].sort(
-      (a, b) => new Date(b.consumedAt).getTime() - new Date(a.consumedAt).getTime(),
-    )[0] ?? null;
+    return (
+      [...rows].sort(
+        (a, b) => new Date(b.consumedAt).getTime() - new Date(a.consumedAt).getTime(),
+      )[0] ?? null
+    );
   }
   if (policy === 'replace_if_higher' || policy === 'best') {
-    return [...rows].sort(
-      (a, b) => (b.percentage ?? 0) - (a.percentage ?? 0),
-    )[0] ?? null;
+    return [...rows].sort((a, b) => (b.percentage ?? 0) - (a.percentage ?? 0))[0] ?? null;
   }
   return rows[0] ?? null;
 }
 
-export function resolveAssessmentPurpose(examType?: string): 'regular' | 'supplementary' | 'improvement' {
+export function resolveAssessmentPurpose(
+  examType?: string,
+): 'regular' | 'supplementary' | 'improvement' {
   if (examType === 'supplementary') return 'supplementary';
   if (examType === 'mock') return 'improvement'; // improvement exams may use mock type in seeds
   return 'regular';

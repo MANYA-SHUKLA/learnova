@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} min-h-screen font-body antialiased`}>
+      <body className={`${inter.variable} font-body min-h-screen antialiased`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

@@ -6,15 +6,15 @@ Production performance guidelines for Learnova — indexes, caching, pagination,
 
 ## Platform phase status
 
-| Phase | Status |
-| --- | --- |
-| Enterprise UI/UX polish | Done |
-| RBAC & Security hardening | Done |
-| Seed data completion | Done |
-| **Performance optimization** | **Done** |
-| Notifications | Pending |
-| Analytics | Pending |
-| Deployment & production readiness | Pending |
+| Phase                             | Status   |
+| --------------------------------- | -------- |
+| Enterprise UI/UX polish           | Done     |
+| RBAC & Security hardening         | Done     |
+| Seed data completion              | Done     |
+| **Performance optimization**      | **Done** |
+| Notifications                     | Pending  |
+| Analytics                         | Pending  |
+| Deployment & production readiness | Pending  |
 
 ---
 
@@ -28,13 +28,13 @@ Production performance guidelines for Learnova — indexes, caching, pagination,
 
 ### Key compounds (ERP core)
 
-| Collection | Index |
-| --- | --- |
-| `courses` | `{ institutionId, deletedAt, status, createdAt }` |
-| `courses` | `{ facultyIds, deletedAt }` (faculty scoping) |
+| Collection | Index                                             |
+| ---------- | ------------------------------------------------- |
+| `courses`  | `{ institutionId, deletedAt, status, createdAt }` |
+| `courses`  | `{ facultyIds, deletedAt }` (faculty scoping)     |
 | `students` | `{ institutionId, deletedAt, status, createdAt }` |
-| `faculty` | `{ institutionId, deletedAt, status, createdAt }` |
-| `faculty` | `{ courseIds, deletedAt }` |
+| `faculty`  | `{ institutionId, deletedAt, status, createdAt }` |
+| `faculty`  | `{ courseIds, deletedAt }`                        |
 
 Domain models (gradebook, enrollments, quizzes, exams, etc.) already ship query-aligned compounds — see individual model files under `backend/src/models/`.
 
@@ -70,8 +70,8 @@ Runs `Model.syncIndexes()` for all registered Mongoose models.
 
 `CacheService` (`backend/src/cache/cache.service.ts`) wraps hot reads:
 
-| Key pattern | TTL | Invalidated on |
-| --- | --- | --- |
+| Key pattern                            | TTL    | Invalidated on  |
+| -------------------------------------- | ------ | --------------- |
 | `institution-settings:{institutionId}` | MEDIUM | settings update |
 
 Extend with org catalog lists and permission bundles as read patterns stabilize.
@@ -115,11 +115,11 @@ Global defaults in `query-provider.tsx`:
 
 `pnpm verify:platform` includes a **Performance** section:
 
-| Check | Budget |
-| --- | --- |
-| `GET /courses?page=1&limit=20` latency | < 3s (local dev) |
-| `limit=9999` request | capped at ≤ 100 items |
-| Course list compound index | present on `courses` |
+| Check                                  | Budget                |
+| -------------------------------------- | --------------------- |
+| `GET /courses?page=1&limit=20` latency | < 3s (local dev)      |
+| `limit=9999` request                   | capped at ≤ 100 items |
+| Course list compound index             | present on `courses`  |
 
 Run after seeds and with backend on `:4000`:
 

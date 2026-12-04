@@ -146,10 +146,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'faculty:read',
     'faculty:manage',
   ],
-  teaching_assistant: [
-    'project:read',
-    'project:write',
-  ],
+  teaching_assistant: ['project:read', 'project:write'],
   placement_officer: [],
   parent: [],
 } as const;
@@ -158,10 +155,7 @@ export function getPermissionsForRole(role: Role): readonly Permission[] {
   return ROLE_PERMISSIONS[role];
 }
 
-export function hasPermission(
-  permissions: readonly Permission[],
-  required: Permission,
-): boolean {
+export function hasPermission(permissions: readonly Permission[], required: Permission): boolean {
   return permissions.includes(required);
 }
 

@@ -21,11 +21,7 @@ import {
   SemesterSelect,
   StudentSelect,
 } from '@/components/shared/entity-selects';
-import {
-  FormDraftStatus,
-  FormStepper,
-  FormStepperNav,
-} from '@/components/shared/form-stepper';
+import { FormDraftStatus, FormStepper, FormStepperNav } from '@/components/shared/form-stepper';
 import { PermissionGate } from '@/components/shared/protected-route';
 import {
   ENROLLMENT_METHOD_LABELS,
@@ -142,7 +138,7 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
 
   return (
     <PermissionGate permission={PERMISSIONS.ENROLLMENT_MANAGE} enforce>
-      <Card className="mx-auto w-full max-w-3xl rounded-2xl border-border/80 shadow-soft-md">
+      <Card className="border-border/80 shadow-soft-md mx-auto w-full max-w-3xl rounded-2xl">
         <CardHeader>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
@@ -162,7 +158,7 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
           />
 
           {error ? (
-            <p className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
+            <p className="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2 text-sm">
               {error}
             </p>
           ) : null}
@@ -174,14 +170,18 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 label="Student (required)"
                 value={form.studentId}
                 disabled={pending}
-                onChange={(value) => { set('studentId', value); }}
+                onChange={(value) => {
+                  set('studentId', value);
+                }}
               />
               <CourseSelect
                 id="courseId"
                 label="Course (required)"
                 value={form.courseId}
                 disabled={pending}
-                onChange={(value) => { set('courseId', value); }}
+                onChange={(value) => {
+                  set('courseId', value);
+                }}
               />
               <FacultySelect
                 id="facultyId"
@@ -190,7 +190,9 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 disabled={pending}
                 allowEmpty
                 emptyLabel="No faculty assigned"
-                onChange={(value) => { set('facultyId', value); }}
+                onChange={(value) => {
+                  set('facultyId', value);
+                }}
               />
             </div>
           ) : null}
@@ -201,7 +203,9 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 id="departmentId"
                 value={form.departmentId}
                 disabled={pending}
-                onChange={(value) => { set('departmentId', value); }}
+                onChange={(value) => {
+                  set('departmentId', value);
+                }}
               />
               <ProgramSelect
                 id="programId"
@@ -214,7 +218,9 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 id="academicYearId"
                 value={form.academicYearId}
                 disabled={pending}
-                onChange={(value) => { set('academicYearId', value); }}
+                onChange={(value) => {
+                  set('academicYearId', value);
+                }}
               />
               <SemesterSelect
                 id="semesterId"
@@ -228,7 +234,9 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 programId={form.programId}
                 semesterId={form.semesterId}
                 disabled={pending}
-                onChange={(value) => { set('sectionId', value); }}
+                onChange={(value) => {
+                  set('sectionId', value);
+                }}
               />
             </div>
           ) : null}
@@ -241,10 +249,12 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 </label>
                 <select
                   id="enrollmentMethod"
-                  className="flex h-11 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="border-input bg-background focus-visible:ring-ring flex h-11 w-full rounded-lg border px-3 text-sm focus-visible:outline-none focus-visible:ring-2"
                   value={form.enrollmentMethod ?? 'manual'}
                   disabled={pending}
-                  onChange={(e) => { set('enrollmentMethod', e.target.value); }}
+                  onChange={(e) => {
+                    set('enrollmentMethod', e.target.value);
+                  }}
                 >
                   {METHODS.map((m) => (
                     <option key={m} value={m}>
@@ -260,10 +270,12 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 </label>
                 <textarea
                   id="notes"
-                  className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="border-input bg-background focus-visible:ring-ring min-h-28 w-full rounded-lg border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2"
                   value={form.notes}
                   disabled={pending}
-                  onChange={(e) => { set('notes', e.target.value); }}
+                  onChange={(e) => {
+                    set('notes', e.target.value);
+                  }}
                   placeholder="Add any notes or comments about this enrollment"
                 />
               </div>
@@ -274,8 +286,12 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
           <FormStepperNav
             currentStep={currentStep}
             totalSteps={ENROLLMENT_FORM_STEPS.length}
-            onPrevious={() => { setCurrentStep((s) => Math.max(0, s - 1)); }}
-            onNext={() => { setCurrentStep((s) => Math.min(ENROLLMENT_FORM_STEPS.length - 1, s + 1)); }}
+            onPrevious={() => {
+              setCurrentStep((s) => Math.max(0, s - 1));
+            }}
+            onNext={() => {
+              setCurrentStep((s) => Math.min(ENROLLMENT_FORM_STEPS.length - 1, s + 1));
+            }}
             onSubmit={() => void onSubmit()}
             isSubmitting={pending}
             canProceed={canProceed}
@@ -286,7 +302,9 @@ export function EnrollmentForm(_props: EnrollmentFormProps) {
                 variant="outline"
                 className="rounded-xl"
                 disabled={pending}
-                onClick={() => { router.push(APP_ROUTES.INSTITUTION_ENROLLMENTS); }}
+                onClick={() => {
+                  router.push(APP_ROUTES.INSTITUTION_ENROLLMENTS);
+                }}
               >
                 Cancel
               </Button>

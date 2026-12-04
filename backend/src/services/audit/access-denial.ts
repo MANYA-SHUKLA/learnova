@@ -31,7 +31,7 @@ export async function logAccessDenial(
       email: user.email,
       ipAddress: req.ip ?? null,
       userAgent: req.headers['user-agent'] ?? null,
-      correlationId: (req.requestId as string | undefined) ?? null,
+      correlationId: req.requestId ?? null,
       metadata: payload,
     });
   } catch (err) {

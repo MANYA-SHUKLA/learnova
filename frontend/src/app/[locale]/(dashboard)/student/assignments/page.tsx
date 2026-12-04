@@ -110,7 +110,7 @@ export default function StudentAssignmentsPage() {
                     cell: (row) => (
                       <Link
                         href={`${APP_ROUTES.STUDENT_ASSIGNMENTS}/${row.id}`}
-                        className="font-medium hover:text-primary"
+                        className="hover:text-primary font-medium"
                       >
                         {row.title}
                       </Link>
@@ -140,7 +140,7 @@ export default function StudentAssignmentsPage() {
                     sortable: true,
                     sortValue: (row) => row.dueDate ?? '',
                     cell: (row) => (
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-muted-foreground text-sm">
                         {formatDueDate(row.dueDate)}
                       </span>
                     ),
@@ -173,7 +173,7 @@ export default function StudentAssignmentsPage() {
                             : t('notSubmitted')}
                         </Badge>
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {t('due')}: {formatDueDate(row.dueDate)}
                         {row.myMarksObtained != null
                           ? ` · ${t('yourGrade')}: ${row.myMarksObtained}/${row.totalMarks}`

@@ -11,17 +11,17 @@ Exam Management (scheduling · seating · proctoring · secure browser)
 
 ## What Examination owns (Step 13 only)
 
-| Capability | Owner |
-| --- | --- |
-| Question rendering & selection | `@learnova/shared` → `assessmentQuestionEngine` |
-| Auto-evaluation & scoring | `@learnova/shared` → `assessmentQuestionEngine` |
-| Analytics helpers | `@learnova/shared` |
-| Question bank storage | Quiz module (`Question`, `QuestionBank`) — **reused, not duplicated** |
-| Exam schedule & windows | Exam module |
-| Seating & check-in | Exam module |
-| Secure browser policy | Exam module |
-| Proctoring sessions & events | Exam module |
-| Invigilation (flag / clear / terminate) | Exam module |
+| Capability                              | Owner                                                                 |
+| --------------------------------------- | --------------------------------------------------------------------- |
+| Question rendering & selection          | `@learnova/shared` → `assessmentQuestionEngine`                       |
+| Auto-evaluation & scoring               | `@learnova/shared` → `assessmentQuestionEngine`                       |
+| Analytics helpers                       | `@learnova/shared`                                                    |
+| Question bank storage                   | Quiz module (`Question`, `QuestionBank`) — **reused, not duplicated** |
+| Exam schedule & windows                 | Exam module                                                           |
+| Seating & check-in                      | Exam module                                                           |
+| Secure browser policy                   | Exam module                                                           |
+| Proctoring sessions & events            | Exam module                                                           |
+| Invigilation (flag / clear / terminate) | Exam module                                                           |
 
 ## Exam types
 
@@ -50,11 +50,11 @@ import { examinationEngine } from '../examination-engine/index.js';
 
 ## UI routes
 
-| Role | Route |
-| --- | --- |
-| Institution | `/institution/examinations` |
-| Faculty | `/faculty/examinations` · `/faculty/proctoring` |
-| Student | `/student/examinations` · `/student/examinations/:id` |
+| Role        | Route                                                 |
+| ----------- | ----------------------------------------------------- |
+| Institution | `/institution/examinations`                           |
+| Faculty     | `/faculty/examinations` · `/faculty/proctoring`       |
+| Student     | `/student/examinations` · `/student/examinations/:id` |
 
 ## Seed
 

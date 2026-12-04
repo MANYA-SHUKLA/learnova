@@ -8,19 +8,11 @@ import { sendError } from '../utils/response/index.js';
 /**
  * Global error handler — last middleware in the chain.
  */
-export function errorHandler(
-  err: unknown,
-  req: Request,
-  res: Response,
-  _next: NextFunction,
-): void {
+export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const requestId = req.requestId;
 
   if (err instanceof AppError) {
-    logger.warn(
-      { err, requestId, code: err.code, metadata: err.metadata },
-      err.message,
-    );
+    logger.warn({ err, requestId, code: err.code, metadata: err.metadata }, err.message);
     sendError(res, {
       status: err.statusCode,
       code: err.code,

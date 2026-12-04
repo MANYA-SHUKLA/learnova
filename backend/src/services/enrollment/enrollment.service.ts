@@ -67,9 +67,7 @@ function toDto(doc: {
     } else if (value instanceof Date) {
       normalized[key] = value.toISOString();
     } else if (Array.isArray(value)) {
-      normalized[key] = value.map((item) =>
-        item instanceof Types.ObjectId ? String(item) : item,
-      );
+      normalized[key] = value.map((item) => (item instanceof Types.ObjectId ? String(item) : item));
     } else {
       normalized[key] = value;
     }
@@ -79,9 +77,7 @@ function toDto(doc: {
     id: String(_id),
     ...normalized,
     deletedAt:
-      rest.deletedAt instanceof Date
-        ? rest.deletedAt.toISOString()
-        : (rest.deletedAt ?? null),
+      rest.deletedAt instanceof Date ? rest.deletedAt.toISOString() : (rest.deletedAt ?? null),
   };
 }
 
@@ -121,7 +117,7 @@ function escapeCsv(value: unknown): string {
   return str;
 }
 
-function rowsToCsv(rows: Array<Record<string, unknown>>): string {
+function rowsToCsv(rows: Record<string, unknown>[]): string {
   const lines = [CSV_HEADERS.join(',')];
   for (const row of rows) {
     lines.push(CSV_HEADERS.map((h) => escapeCsv(row[h])).join(','));
@@ -203,9 +199,7 @@ export class EnrollmentService {
       academicYearId: input.academicYearId
         ? new Types.ObjectId(input.academicYearId)
         : (student.academicYearId ?? null),
-      semesterId: input.semesterId
-        ? new Types.ObjectId(input.semesterId)
-        : student.semesterId,
+      semesterId: input.semesterId ? new Types.ObjectId(input.semesterId) : student.semesterId,
       sectionId: input.sectionId ? new Types.ObjectId(input.sectionId) : student.sectionId,
       facultyId: input.facultyId ? new Types.ObjectId(input.facultyId) : null,
       enrollmentNumber: generateEnrollmentNumber(),
@@ -214,7 +208,14 @@ export class EnrollmentService {
       createdBy: new Types.ObjectId(actor.userId),
     });
 
-    await this.audit('enrollment_created', actor, institutionId, String(doc._id), input.studentId, input.courseId);
+    await this.audit(
+      'enrollment_created',
+      actor,
+      institutionId,
+      String(doc._id),
+      input.studentId,
+      input.courseId,
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_CREATED, {
       enrollmentId: String(doc._id),
@@ -289,10 +290,7 @@ export class EnrollmentService {
         _id: doc.courseId,
         institutionId: new Types.ObjectId(institutionId),
         deletedAt: null,
-        $or: [
-          { facultyIds: facultyRecord._id },
-          { coordinatorId: facultyRecord._id },
-        ],
+        $or: [{ facultyIds: facultyRecord._id }, { coordinatorId: facultyRecord._id }],
       }).exec();
       if (!course) throw new ForbiddenError('Access denied');
     }
@@ -317,7 +315,14 @@ export class EnrollmentService {
     const doc = await enrollmentRepository.updateById(institutionId, id, updates);
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_updated', actor, institutionId, id, String(doc.studentId), String(doc.courseId));
+    await this.audit(
+      'enrollment_updated',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_UPDATED, {
       enrollmentId: id,
@@ -332,7 +337,14 @@ export class EnrollmentService {
     const doc = await enrollmentRepository.softDelete(institutionId, id);
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_deleted', actor, institutionId, id, String(doc.studentId), String(doc.courseId));
+    await this.audit(
+      'enrollment_deleted',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_DELETED, {
       enrollmentId: id,
@@ -347,7 +359,14 @@ export class EnrollmentService {
     const doc = await enrollmentRepository.restore(institutionId, id);
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_restored', actor, institutionId, id, String(doc.studentId), String(doc.courseId));
+    await this.audit(
+      'enrollment_restored',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+    );
 
     return toDto(doc);
   }
@@ -365,7 +384,14 @@ export class EnrollmentService {
     });
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_approved', actor, institutionId, id, String(doc.studentId), String(doc.courseId));
+    await this.audit(
+      'enrollment_approved',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_APPROVED, {
       enrollmentId: id,
@@ -403,7 +429,15 @@ export class EnrollmentService {
     });
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_rejected', actor, institutionId, id, String(doc.studentId), String(doc.courseId), { reason });
+    await this.audit(
+      'enrollment_rejected',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+      { reason },
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_REJECTED, {
       enrollmentId: id,
@@ -445,7 +479,15 @@ export class EnrollmentService {
     });
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_withdrawn', actor, institutionId, id, String(doc.studentId), String(doc.courseId), { reason });
+    await this.audit(
+      'enrollment_withdrawn',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+      { reason },
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_WITHDRAWN, {
       enrollmentId: id,
@@ -470,7 +512,14 @@ export class EnrollmentService {
     });
     if (!doc) throw new NotFoundError('Enrollment not found');
 
-    await this.audit('enrollment_completed', actor, institutionId, id, String(doc.studentId), String(doc.courseId));
+    await this.audit(
+      'enrollment_completed',
+      actor,
+      institutionId,
+      id,
+      String(doc.studentId),
+      String(doc.courseId),
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_COMPLETED, {
       enrollmentId: id,
@@ -537,7 +586,14 @@ export class EnrollmentService {
             String(studentRecord._id),
             input.courseId,
           );
-          await this.audit('waitlist_joined', actor, institutionId, null, String(studentRecord._id), input.courseId);
+          await this.audit(
+            'waitlist_joined',
+            actor,
+            institutionId,
+            null,
+            String(studentRecord._id),
+            input.courseId,
+          );
           return { waitlisted: true, position: waitlistEntry.position };
         }
         throw new ForbiddenError('Course is full');
@@ -565,7 +621,14 @@ export class EnrollmentService {
       createdBy: new Types.ObjectId(actor.userId),
     });
 
-    await this.audit('enrollment_created', actor, institutionId, String(doc._id), String(studentRecord._id), input.courseId);
+    await this.audit(
+      'enrollment_created',
+      actor,
+      institutionId,
+      String(doc._id),
+      String(studentRecord._id),
+      input.courseId,
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_CREATED, {
       enrollmentId: String(doc._id),
@@ -620,7 +683,14 @@ export class EnrollmentService {
       courseId,
     );
 
-    await this.audit('waitlist_joined', actor, institutionId, null, String(studentRecord._id), courseId);
+    await this.audit(
+      'waitlist_joined',
+      actor,
+      institutionId,
+      null,
+      String(studentRecord._id),
+      courseId,
+    );
 
     return { position: entry.position, status: entry.status };
   }
@@ -649,7 +719,14 @@ export class EnrollmentService {
       throw new NotFoundError('Waitlist entry not found');
     }
 
-    await this.audit('waitlist_left', actor, institutionId, null, String(studentRecord._id), courseId);
+    await this.audit(
+      'waitlist_left',
+      actor,
+      institutionId,
+      null,
+      String(studentRecord._id),
+      courseId,
+    );
 
     return { success: true };
   }
@@ -706,8 +783,22 @@ export class EnrollmentService {
       createdBy: new Types.ObjectId(actor.userId),
     });
 
-    await this.audit('waitlist_promoted', actor, institutionId, String(doc._id), String(next.studentId), courseId);
-    await this.audit('enrollment_created', actor, institutionId, String(doc._id), String(next.studentId), courseId);
+    await this.audit(
+      'waitlist_promoted',
+      actor,
+      institutionId,
+      String(doc._id),
+      String(next.studentId),
+      courseId,
+    );
+    await this.audit(
+      'enrollment_created',
+      actor,
+      institutionId,
+      String(doc._id),
+      String(next.studentId),
+      courseId,
+    );
 
     eventBus.emit(EVENTS.ENROLLMENT_CREATED, {
       enrollmentId: String(doc._id),
@@ -719,7 +810,12 @@ export class EnrollmentService {
 
   async bulkEnroll(input: EnrollmentBulkEnrollInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const results: Array<{ studentId: string; courseId: string; success: boolean; error?: string }> = [];
+    const results: {
+      studentId: string;
+      courseId: string;
+      success: boolean;
+      error?: string;
+    }[] = [];
 
     for (const studentId of input.studentIds) {
       try {
@@ -750,7 +846,9 @@ export class EnrollmentService {
       }
     }
 
-    await this.audit('enrollment_bulk_created', actor, institutionId, null, null, null, { count: results.filter((r) => r.success).length });
+    await this.audit('enrollment_bulk_created', actor, institutionId, null, null, null, {
+      count: results.filter((r) => r.success).length,
+    });
 
     return { results };
   }
@@ -810,7 +908,10 @@ export class EnrollmentService {
       input.facultyId ?? null,
     );
 
-    await this.audit('enrollment_bulk_faculty_assigned', actor, institutionId, null, null, null, { count, facultyId: input.facultyId });
+    await this.audit('enrollment_bulk_faculty_assigned', actor, institutionId, null, null, null, {
+      count,
+      facultyId: input.facultyId,
+    });
 
     return { count };
   }
@@ -834,14 +935,18 @@ export class EnrollmentService {
 
   async import(input: EnrollmentImportConfirmInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const results: Array<{ row: number; success: boolean; error?: string }> = [];
+    const results: { row: number; success: boolean; error?: string }[] = [];
     const created: string[] = [];
 
     if (input.dryRun) {
       for (let i = 0; i < input.rows.length; i++) {
         const row = input.rows[i];
         if (!row?.studentId || !row?.courseId) {
-          results.push({ row: i + 1, success: false, error: 'studentId and courseId are required' });
+          results.push({
+            row: i + 1,
+            success: false,
+            error: 'studentId and courseId are required',
+          });
         } else {
           results.push({ row: i + 1, success: true });
         }
@@ -914,7 +1019,10 @@ export class EnrollmentService {
     const format = query.format ?? 'csv';
     if (format === 'csv') {
       const csv = rowsToCsv(result.items);
-      await this.audit('enrollment_exported', actor, institutionId, null, null, null, { format, count: result.items.length });
+      await this.audit('enrollment_exported', actor, institutionId, null, null, null, {
+        format,
+        count: result.items.length,
+      });
       eventBus.emit(EVENTS.ENROLLMENT_EXPORTED, { institutionId });
       return { data: csv, format: 'csv' };
     }
@@ -1006,8 +1114,7 @@ export class EnrollmentService {
         }
         if (
           student.departmentId &&
-          (!existing.departmentId ||
-            String(existing.departmentId) !== String(student.departmentId))
+          (!existing.departmentId || String(existing.departmentId) !== String(student.departmentId))
         ) {
           patch.departmentId = student.departmentId;
         }

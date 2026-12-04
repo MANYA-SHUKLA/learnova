@@ -78,8 +78,8 @@ export function RichTextEditor({ content, onChange, placeholder }: RichTextEdito
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background">
-      <div className="flex flex-wrap items-center gap-1 border-b border-border bg-muted/30 px-2 py-1.5">
+    <div className="border-border bg-background overflow-hidden rounded-xl border">
+      <div className="border-border bg-muted/30 flex flex-wrap items-center gap-1 border-b px-2 py-1.5">
         <Button
           type="button"
           variant="ghost"
@@ -107,7 +107,7 @@ export function RichTextEditor({ content, onChange, placeholder }: RichTextEdito
         >
           <Code className="size-4" />
         </Button>
-        <div className="mx-1 h-6 w-px bg-border" />
+        <div className="bg-border mx-1 h-6 w-px" />
         <Button
           type="button"
           variant="ghost"
@@ -135,14 +135,14 @@ export function RichTextEditor({ content, onChange, placeholder }: RichTextEdito
         >
           <Quote className="size-4" />
         </Button>
-        <div className="mx-1 h-6 w-px bg-border" />
+        <div className="bg-border mx-1 h-6 w-px" />
         <Button type="button" variant="ghost" size="sm" onClick={addLink}>
           <Link2 className="size-4" />
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={addImage}>
           <ImageIcon className="size-4" />
         </Button>
-        <div className="mx-1 h-6 w-px bg-border" />
+        <div className="bg-border mx-1 h-6 w-px" />
         <Button
           type="button"
           variant="ghost"

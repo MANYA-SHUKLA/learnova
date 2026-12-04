@@ -4,23 +4,23 @@ Standing is computed from **published** gradebook summaries only — never from 
 
 ## Standing types
 
-| Value | Meaning |
-| --- | --- |
-| `good_standing` | Meets minimum GPA thresholds |
-| `academic_warning` | Below warning GPA |
-| `probation` | Below probation GPA or repeated failures |
-| `failed_semester` | Too many failed courses |
-| `honors` | High semester/CGPA |
-| `distinction` | Top tier GPA |
+| Value              | Meaning                                  |
+| ------------------ | ---------------------------------------- |
+| `good_standing`    | Meets minimum GPA thresholds             |
+| `academic_warning` | Below warning GPA                        |
+| `probation`        | Below probation GPA or repeated failures |
+| `failed_semester`  | Too many failed courses                  |
+| `honors`           | High semester/CGPA                       |
+| `distinction`      | Top tier GPA                             |
 
 Thresholds are configurable via **Academic Policy** (`GET/PUT /api/v1/gradebook/policy`).
 
 ## API
 
-| Method | Path |
-| --- | --- |
+| Method | Path                                 |
+| ------ | ------------------------------------ |
 | `POST` | `/api/v1/gradebook/standing/compute` |
-| `GET` | `/api/v1/gradebook/standing` |
+| `GET`  | `/api/v1/gradebook/standing`         |
 
 ## Events
 

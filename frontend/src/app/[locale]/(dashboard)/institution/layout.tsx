@@ -64,8 +64,8 @@ export default function InstitutionLayout({ children }: { children: ReactNode })
       permission={PERMISSIONS.INSTITUTION_READ}
       enforce
       fallback={
-        <Card className="rounded-2xl shadow-soft-md">
-          <CardContent className="pt-6 text-sm text-muted-foreground">
+        <Card className="shadow-soft-md rounded-2xl">
+          <CardContent className="text-muted-foreground pt-6 text-sm">
             {t('accessDenied')}
           </CardContent>
         </Card>
@@ -77,7 +77,7 @@ export default function InstitutionLayout({ children }: { children: ReactNode })
         </div>
         <nav
           aria-label={t('navAriaLabel')}
-          className="flex w-full max-w-full gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-border/80 bg-muted/40 p-1 shadow-soft-sm [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="border-border/80 bg-muted/40 shadow-soft-sm flex w-full max-w-full gap-1 overflow-x-auto overscroll-x-contain rounded-full border p-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item.href, 'exact' in item && item.exact);
@@ -88,7 +88,7 @@ export default function InstitutionLayout({ children }: { children: ReactNode })
                 className={cn(
                   'shrink-0 rounded-full px-3.5 py-1.5 text-sm transition-colors',
                   active
-                    ? 'bg-background font-medium text-foreground shadow-soft-sm'
+                    ? 'bg-background text-foreground shadow-soft-sm font-medium'
                     : 'text-muted-foreground hover:bg-background/70 hover:text-foreground',
                 )}
               >

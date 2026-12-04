@@ -34,7 +34,10 @@ const examPolicySchema = new Schema(
   { timestamps: true, collection: 'exam_policies' },
 );
 
-examPolicySchema.index({ institutionId: 1, name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } });
+examPolicySchema.index(
+  { institutionId: 1, name: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } },
+);
 
 export type ExamPolicyDocument = InferSchemaType<typeof examPolicySchema> & { _id: Types.ObjectId };
 

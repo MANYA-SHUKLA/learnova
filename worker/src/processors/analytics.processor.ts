@@ -2,9 +2,7 @@ import type { Job } from 'bullmq';
 import type { AnalyticsJobPayload } from '../jobs/index.js';
 import { logger } from '../utils/logger.js';
 
-export function processAnalyticsJob(
-  job: Job<AnalyticsJobPayload>,
-): Promise<void> {
+export function processAnalyticsJob(job: Job<AnalyticsJobPayload>): Promise<void> {
   logger.info(
     {
       jobId: job.id,

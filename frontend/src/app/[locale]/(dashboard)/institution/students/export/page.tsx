@@ -33,9 +33,9 @@ export default function StudentExportPage() {
     <PermissionGate permission={PERMISSIONS.STUDENT_READ} enforce>
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <Card className="rounded-2xl">
@@ -56,7 +56,13 @@ export default function StudentExportPage() {
               <Download className="size-4" />
               PDF
             </Button>
-            <Button type="button" variant="secondary" onClick={() => { window.print(); }}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                window.print();
+              }}
+            >
               <Printer className="size-4" />
               {tCrud('printPdf')}
             </Button>

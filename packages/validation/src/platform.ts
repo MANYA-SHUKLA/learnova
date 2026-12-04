@@ -5,12 +5,7 @@ const slugSchema = z.string().regex(REGEX.SLUG, 'Invalid slug');
 
 const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
 });
 
 export const createDemoRequestSchema = z.object({
@@ -60,10 +55,7 @@ export const provisionCampusSchema = z.object({
       .optional(),
   ),
   contactEmail: emailSchema,
-  phone: z.preprocess(
-    emptyToUndefined,
-    z.string().trim().min(6).max(30).optional(),
-  ),
+  phone: z.preprocess(emptyToUndefined, z.string().trim().min(6).max(30).optional()),
   adminFirstName: z.string().trim().min(1).max(80),
   adminLastName: z.string().trim().min(1).max(80),
   adminEmail: emailSchema,

@@ -4,16 +4,16 @@ Student work against a published assignment. Gated by enrollment on the assignme
 
 ## Model highlights
 
-| Field | Notes |
-| --- | --- |
-| `attemptNumber` | Unique with assignmentId + studentId |
-| `status` | draft · submitted · late · returned · graded · missing |
-| `submissionType` | text · file · link · mixed |
-| `files[]` | Stored via `IStorage` (base64 upload) |
-| `textSubmission` | Rich/plain text body |
-| `links[]` | External URLs |
-| `lateSubmission` | Set when submitted after `dueDate` |
-| `gradeId` | Linked `AssignmentGrade` after grading |
+| Field            | Notes                                                  |
+| ---------------- | ------------------------------------------------------ |
+| `attemptNumber`  | Unique with assignmentId + studentId                   |
+| `status`         | draft · submitted · late · returned · graded · missing |
+| `submissionType` | text · file · link · mixed                             |
+| `files[]`        | Stored via `IStorage` (base64 upload)                  |
+| `textSubmission` | Rich/plain text body                                   |
+| `links[]`        | External URLs                                          |
+| `lateSubmission` | Set when submitted after `dueDate`                     |
+| `gradeId`        | Linked `AssignmentGrade` after grading                 |
 
 ## Flow
 

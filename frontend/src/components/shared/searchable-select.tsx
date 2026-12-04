@@ -130,7 +130,9 @@ export function SearchableSelect({
   const openDropdown = () => {
     if (isDisabled || open) return;
     setOpen(true);
-    window.requestAnimationFrame(() => { setPanelVisible(true); });
+    window.requestAnimationFrame(() => {
+      setPanelVisible(true);
+    });
   };
 
   const toggleDropdown = () => {
@@ -182,7 +184,7 @@ export function SearchableSelect({
           {label}
         </label>
       ) : null}
-      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      {hint ? <p className="text-muted-foreground text-xs">{hint}</p> : null}
 
       <div ref={containerRef} className="relative">
         <button
@@ -193,7 +195,10 @@ export function SearchableSelect({
           aria-controls={listboxId}
           aria-haspopup="listbox"
           disabled={isDisabled}
-          className={cn(triggerClassName, open && 'border-primary/50 bg-muted/20 ring-2 ring-primary/15')}
+          className={cn(
+            triggerClassName,
+            open && 'border-primary/50 bg-muted/20 ring-primary/15 ring-2',
+          )}
           onClick={toggleDropdown}
         >
           <span
@@ -209,8 +214,8 @@ export function SearchableSelect({
           ) : (
             <ChevronDown
               className={cn(
-                'h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out',
-                open && 'rotate-180 text-primary',
+                'text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200 ease-out',
+                open && 'text-primary rotate-180',
               )}
             />
           )}
@@ -218,91 +223,105 @@ export function SearchableSelect({
 
         {open
           ? createPortal(
-          <div
-            ref={panelRef}
-            style={{ position: 'fixed', top: panelStyle.top, left: panelStyle.left, width: panelStyle.width }}
-            className={cn(
-              panelClassName,
-              'origin-top transition-all duration-200 ease-out',
-              panelVisible ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0',
-            )}
-          >
-            <div className="border-b border-border/60 bg-muted/20 p-2">
-              <Input
-                ref={searchRef}
-                value={query}
-                onChange={(e) => { setQuery(e.target.value); }}
-                placeholder={searchPlaceholder}
-                autoComplete="off"
-                className="h-9 rounded-lg border-border/70 bg-background"
-                aria-label={searchPlaceholder}
-              />
-            </div>
-
-            <ul
-              id={listboxId}
-              role="listbox"
-              className="overflow-y-auto py-1"
-              style={{ maxHeight: `${visibleRows * 2.5}rem` }}
-            >
-              {allowEmpty ? (
-                <li
-                  role="option"
-                  aria-selected={value === ''}
-                  className={cn(
-                    optionClassName,
-                    value === '' && 'bg-primary/10 pl-4 font-medium text-primary',
-                  )}
-                  onMouseDown={(e) => { e.preventDefault(); }}
-                  onClick={() => { selectOption(''); }}
-                >
-                  <Check
-                    className={cn(
-                      'h-4 w-4 shrink-0 transition-opacity duration-150',
-                      value === '' ? 'opacity-100' : 'opacity-0',
-                    )}
+              <div
+                ref={panelRef}
+                style={{
+                  position: 'fixed',
+                  top: panelStyle.top,
+                  left: panelStyle.left,
+                  width: panelStyle.width,
+                }}
+                className={cn(
+                  panelClassName,
+                  'origin-top transition-all duration-200 ease-out',
+                  panelVisible ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0',
+                )}
+              >
+                <div className="border-border/60 bg-muted/20 border-b p-2">
+                  <Input
+                    ref={searchRef}
+                    value={query}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                    }}
+                    placeholder={searchPlaceholder}
+                    autoComplete="off"
+                    className="border-border/70 bg-background h-9 rounded-lg"
+                    aria-label={searchPlaceholder}
                   />
-                  <span className="truncate">{emptyLabel}</span>
-                </li>
-              ) : null}
-              {loading ? (
-                <li className="px-3 py-3 text-sm text-muted-foreground">Loading options…</li>
-              ) : filtered.length === 0 ? (
-                <li className="px-3 py-3 text-sm text-muted-foreground">{emptyMessage}</li>
-              ) : (
-                filtered.map((option) => {
-                  const selected = option.value === value;
-                  return (
+                </div>
+
+                <ul
+                  id={listboxId}
+                  role="listbox"
+                  className="overflow-y-auto py-1"
+                  style={{ maxHeight: `${visibleRows * 2.5}rem` }}
+                >
+                  {allowEmpty ? (
                     <li
-                      key={option.value}
                       role="option"
-                      aria-selected={selected}
-                      aria-disabled={option.disabled}
+                      aria-selected={value === ''}
                       className={cn(
                         optionClassName,
-                        selected && 'bg-primary/10 pl-4 font-medium text-primary',
-                        option.disabled && 'cursor-not-allowed opacity-50 hover:pl-3 hover:bg-transparent',
+                        value === '' && 'bg-primary/10 text-primary pl-4 font-medium',
                       )}
-                      onMouseDown={(e) => { e.preventDefault(); }}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                      }}
                       onClick={() => {
-                        if (!option.disabled) selectOption(option.value);
+                        selectOption('');
                       }}
                     >
                       <Check
                         className={cn(
                           'h-4 w-4 shrink-0 transition-opacity duration-150',
-                          selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-30',
+                          value === '' ? 'opacity-100' : 'opacity-0',
                         )}
                       />
-                      <span className="truncate">{option.label}</span>
+                      <span className="truncate">{emptyLabel}</span>
                     </li>
-                  );
-                })
-              )}
-            </ul>
-          </div>,
-          document.body,
-        )
+                  ) : null}
+                  {loading ? (
+                    <li className="text-muted-foreground px-3 py-3 text-sm">Loading options…</li>
+                  ) : filtered.length === 0 ? (
+                    <li className="text-muted-foreground px-3 py-3 text-sm">{emptyMessage}</li>
+                  ) : (
+                    filtered.map((option) => {
+                      const selected = option.value === value;
+                      return (
+                        <li
+                          key={option.value}
+                          role="option"
+                          aria-selected={selected}
+                          aria-disabled={option.disabled}
+                          className={cn(
+                            optionClassName,
+                            selected && 'bg-primary/10 text-primary pl-4 font-medium',
+                            option.disabled &&
+                              'cursor-not-allowed opacity-50 hover:bg-transparent hover:pl-3',
+                          )}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                          }}
+                          onClick={() => {
+                            if (!option.disabled) selectOption(option.value);
+                          }}
+                        >
+                          <Check
+                            className={cn(
+                              'h-4 w-4 shrink-0 transition-opacity duration-150',
+                              selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-30',
+                            )}
+                          />
+                          <span className="truncate">{option.label}</span>
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              </div>,
+              document.body,
+            )
           : null}
       </div>
     </div>

@@ -200,11 +200,11 @@ export default function InstitutionSetupPage() {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-8">
       <div>
-        <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-        <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+        <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
           {t('title')}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+        <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
       </div>
 
       <ol className="grid gap-3 sm:grid-cols-3">
@@ -247,7 +247,7 @@ export default function InstitutionSetupPage() {
         <Card className="border-border/80 shadow-soft-md">
           <CardHeader>
             <div className="flex items-start gap-3">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="bg-primary/10 text-primary inline-flex size-11 items-center justify-center rounded-xl">
                 <Building2 className="size-5" />
               </span>
               <div>
@@ -260,7 +260,7 @@ export default function InstitutionSetupPage() {
             {error ? (
               <p
                 role="alert"
-                className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger"
+                className="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2 text-sm"
               >
                 {error}
               </p>
@@ -271,7 +271,9 @@ export default function InstitutionSetupPage() {
                 id="institution-name"
                 label={t('fields.name')}
                 value={form.name}
-                onChange={(v) => { setField('name', v); }}
+                onChange={(v) => {
+                  setField('name', v);
+                }}
                 disabled={saving}
                 required
               />
@@ -279,7 +281,9 @@ export default function InstitutionSetupPage() {
                 id="short-name"
                 label={t('fields.shortName')}
                 value={form.shortName}
-                onChange={(v) => { setField('shortName', v); }}
+                onChange={(v) => {
+                  setField('shortName', v);
+                }}
                 disabled={saving}
                 required
               />
@@ -287,7 +291,9 @@ export default function InstitutionSetupPage() {
                 id="institution-code"
                 label={t('fields.code')}
                 value={form.code}
-                onChange={(v) => { setField('code', v); }}
+                onChange={(v) => {
+                  setField('code', v);
+                }}
                 disabled={saving || Boolean(institution)}
                 required
               />
@@ -296,7 +302,9 @@ export default function InstitutionSetupPage() {
                 label={t('fields.email')}
                 type="email"
                 value={form.email}
-                onChange={(v) => { setField('email', v); }}
+                onChange={(v) => {
+                  setField('email', v);
+                }}
                 disabled={saving}
                 required
               />
@@ -305,7 +313,9 @@ export default function InstitutionSetupPage() {
                 label={t('fields.phone')}
                 type="tel"
                 value={form.phone}
-                onChange={(v) => { setField('phone', v); }}
+                onChange={(v) => {
+                  setField('phone', v);
+                }}
                 disabled={saving}
                 placeholder={t('fields.phonePlaceholder')}
               />
@@ -315,10 +325,12 @@ export default function InstitutionSetupPage() {
                 </label>
                 <select
                   id="timezone"
-                  className="flex h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="border-input bg-background flex h-11 w-full rounded-lg border px-3 text-sm"
                   value={form.timezone}
                   disabled={saving}
-                  onChange={(e) => { setField('timezone', e.target.value); }}
+                  onChange={(e) => {
+                    setField('timezone', e.target.value);
+                  }}
                 >
                   {TIMEZONES.map((tz) => (
                     <option key={tz} value={tz}>
@@ -331,7 +343,9 @@ export default function InstitutionSetupPage() {
                 id="country"
                 label={t('fields.country')}
                 value={form.country}
-                onChange={(v) => { setField('country', v); }}
+                onChange={(v) => {
+                  setField('country', v);
+                }}
                 disabled={saving}
                 required
               />
@@ -339,14 +353,18 @@ export default function InstitutionSetupPage() {
                 id="city"
                 label={t('fields.city')}
                 value={form.city}
-                onChange={(v) => { setField('city', v); }}
+                onChange={(v) => {
+                  setField('city', v);
+                }}
                 disabled={saving}
               />
               <Field
                 id="state"
                 label={t('fields.state')}
                 value={form.state}
-                onChange={(v) => { setField('state', v); }}
+                onChange={(v) => {
+                  setField('state', v);
+                }}
                 disabled={saving}
               />
               <div className="space-y-1.5 sm:col-span-2">
@@ -357,13 +375,15 @@ export default function InstitutionSetupPage() {
                   id="address"
                   value={form.address}
                   disabled={saving}
-                  onChange={(e) => { setField('address', e.target.value); }}
+                  onChange={(e) => {
+                    setField('address', e.target.value);
+                  }}
                   placeholder={t('fields.addressPlaceholder')}
                 />
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-border pt-5">
+            <div className="border-border space-y-3 border-t pt-5">
               <p className="text-sm font-medium">{t('branding')}</p>
               <BrandingUpload
                 logo={branding.logo}
@@ -430,7 +450,9 @@ function Field({
         value={value}
         disabled={disabled}
         placeholder={placeholder}
-        onChange={(e) => { onChange(e.target.value); }}
+        onChange={(e) => {
+          onChange(e.target.value);
+        }}
       />
     </div>
   );

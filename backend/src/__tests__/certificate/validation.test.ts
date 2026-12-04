@@ -4,7 +4,10 @@ import {
   revokeCertificateSchema,
   verifyCertificateQuerySchema,
 } from '@learnova/validation';
-import { generateVerificationCode, normalizeVerificationCode } from '@learnova/shared/certificate/crypto';
+import {
+  generateVerificationCode,
+  normalizeVerificationCode,
+} from '@learnova/shared/certificate/crypto';
 
 describe('certificate validation', () => {
   it('validates issue certificate payload', () => {

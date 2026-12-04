@@ -29,18 +29,18 @@ export interface EnrollmentStats {
   dropped: number;
   expired: number;
   waitlisted: number;
-  byDepartment: Array<{ departmentId: string | null; label: string; count: number }>;
-  byCourse: Array<{ courseId: string; courseCode: string; title: string; count: number }>;
-  byStatus: Array<{ status: EnrollmentStatus; count: number }>;
-  trend: Array<{ date: string; count: number }>;
-  recent: Array<{
+  byDepartment: { departmentId: string | null; label: string; count: number }[];
+  byCourse: { courseId: string; courseCode: string; title: string; count: number }[];
+  byStatus: { status: EnrollmentStatus; count: number }[];
+  trend: { date: string; count: number }[];
+  recent: {
     id: string;
     enrollmentNumber: string;
     studentId: string;
     courseId: string;
     status: EnrollmentStatus;
     enrollmentDate: string;
-  }>;
+  }[];
 }
 
 function escapeRegex(value: string) {
@@ -81,13 +81,7 @@ export class EnrollmentRepository {
 
   async list(institutionId: string, query: EnrollmentListQuery): Promise<EnrollmentListResult> {
     const filter = this.buildFilter(institutionId, query);
-    return this.listByFilter(
-      filter,
-      query.page,
-      query.limit,
-      query.sortBy,
-      query.sortOrder,
-    );
+    return this.listByFilter(filter, query.page, query.limit, query.sortBy, query.sortOrder);
   }
 
   async listByFilter(
@@ -192,11 +186,7 @@ export class EnrollmentRepository {
     return res.deletedCount > 0;
   }
 
-  async bulkUpdateStatus(
-    institutionId: string,
-    ids: string[],
-    status: string,
-  ): Promise<number> {
+  async bulkUpdateStatus(institutionId: string, ids: string[], status: string): Promise<number> {
     const res = await EnrollmentModel.updateMany(
       {
         _id: { $in: ids },
@@ -466,7 +456,7 @@ export class EnrollmentRepository {
       enrollmentNumber: doc.enrollmentNumber,
       studentId: String(doc.studentId),
       courseId: String(doc.courseId),
-      status: doc.status as EnrollmentStatus,
+      status: doc.status,
       enrollmentDate:
         doc.enrollmentDate instanceof Date
           ? doc.enrollmentDate.toISOString()

@@ -40,7 +40,10 @@ export async function unreadCount(req: Request, res: Response, next: NextFunctio
 
 export async function markRead(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await notificationService.markRead(req.params.notificationId as string, actorFrom(req));
+    const data = await notificationService.markRead(
+      req.params.notificationId as string,
+      actorFrom(req),
+    );
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

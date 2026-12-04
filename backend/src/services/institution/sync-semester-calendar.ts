@@ -1,9 +1,6 @@
 import { Types } from 'mongoose';
 import { AcademicYearModel, SectionModel, SemesterModel } from '../../models/index.js';
-import {
-  semesterDateRange,
-  termWindowsForDate,
-} from '../../utils/timetable/academic-calendar.js';
+import { semesterDateRange, termWindowsForDate } from '../../utils/timetable/academic-calendar.js';
 import { archiveLegacyYearSections } from './archive-legacy-year-sections.js';
 import { mergeJointTimetableSlots } from './merge-joint-timetable-slots.js';
 import { pruneMinimalOrgStructure } from './prune-minimal-org-structure.js';
@@ -72,7 +69,9 @@ export async function syncSemesterCalendar(
     if ((err as { code?: number }).code !== 11000) throw err;
     await AcademicYearModel.updateOne(
       { _id: yearId, institutionId: institutionOid, deletedAt: null },
-      { $set: { startDate: odd.startDate, endDate: even.endDate, isActive: true, status: 'active' } },
+      {
+        $set: { startDate: odd.startDate, endDate: even.endDate, isActive: true, status: 'active' },
+      },
     );
   }
 
@@ -101,12 +100,8 @@ async function syncSectionTermStatus(
     .exec();
   if (semesters.length === 0) return;
 
-  const activeSemesterIds = semesters
-    .filter((s) => s.term === currentTerm)
-    .map((s) => s._id);
-  const inactiveSemesterIds = semesters
-    .filter((s) => s.term !== currentTerm)
-    .map((s) => s._id);
+  const activeSemesterIds = semesters.filter((s) => s.term === currentTerm).map((s) => s._id);
+  const inactiveSemesterIds = semesters.filter((s) => s.term !== currentTerm).map((s) => s._id);
 
   const baseFilter = {
     institutionId: institutionOid,

@@ -79,7 +79,9 @@ export function useCreateStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: StudentCreateBody) => studentApi.create(body),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -111,7 +113,9 @@ export function useArchiveStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => studentApi.archive(id),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -119,7 +123,9 @@ export function useRestoreStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => studentApi.restore(id),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -127,7 +133,9 @@ export function useActivateStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => studentApi.activate(id),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -135,7 +143,9 @@ export function useDeactivateStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => studentApi.deactivate(id),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -143,7 +153,9 @@ export function useBulkArchiveStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) => studentApi.bulkArchive({ ids }),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -151,7 +163,9 @@ export function useBulkActivateStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) => studentApi.bulkActivate({ ids }),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -159,7 +173,9 @@ export function useBulkSuspendStudentMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) => studentApi.bulkSuspend({ ids }),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 
@@ -173,7 +189,9 @@ export function useStudentImportMutation() {
       rows: Record<string, string>[];
       mode?: 'create_only' | 'upsert';
     }) => studentApi.import(rows, false, mode),
-    onSuccess: () => { invalidateStudent(queryClient); },
+    onSuccess: () => {
+      invalidateStudent(queryClient);
+    },
   });
 }
 

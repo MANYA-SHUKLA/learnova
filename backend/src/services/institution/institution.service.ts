@@ -1,9 +1,5 @@
 import { Types } from 'mongoose';
-import {
-  CACHE_TTL,
-  INSTITUTION_MAX_FACULTY,
-  INSTITUTION_MAX_STUDENTS,
-} from '@learnova/constants';
+import { CACHE_TTL, INSTITUTION_MAX_FACULTY, INSTITUTION_MAX_STUDENTS } from '@learnova/constants';
 import { createId } from '@learnova/utils';
 import type {
   CreateAcademicCalendarInput,
@@ -125,9 +121,7 @@ function toDto(doc: {
     maxStudents: INSTITUTION_MAX_STUDENTS,
     maxFaculty: INSTITUTION_MAX_FACULTY,
     deletedAt:
-      rest.deletedAt instanceof Date
-        ? rest.deletedAt.toISOString()
-        : (rest.deletedAt ?? null),
+      rest.deletedAt instanceof Date ? rest.deletedAt.toISOString() : (rest.deletedAt ?? null),
   };
 }
 
@@ -344,7 +338,12 @@ export class InstitutionService {
       list: (
         institutionId: string,
         query: OrgListQuery,
-      ) => Promise<{ items: { _id: Types.ObjectId }[]; total: number; page: number; limit: number }>;
+      ) => Promise<{
+        items: { _id: Types.ObjectId }[];
+        total: number;
+        page: number;
+        limit: number;
+      }>;
     },
     actor: ActorContext,
     query: OrgListQuery,
@@ -392,10 +391,7 @@ export class InstitutionService {
 
   private async archiveTenantResource(
     repo: {
-      softDelete: (
-        institutionId: string,
-        id: string,
-      ) => Promise<{ _id: Types.ObjectId } | null>;
+      softDelete: (institutionId: string, id: string) => Promise<{ _id: Types.ObjectId } | null>;
     },
     actor: ActorContext,
     id: string,
@@ -410,10 +406,7 @@ export class InstitutionService {
 
   private async restoreTenantResource(
     repo: {
-      restore: (
-        institutionId: string,
-        id: string,
-      ) => Promise<{ _id: Types.ObjectId } | null>;
+      restore: (institutionId: string, id: string) => Promise<{ _id: Types.ObjectId } | null>;
     },
     actor: ActorContext,
     id: string,
@@ -434,13 +427,7 @@ export class InstitutionService {
   getCampus = (id: string, actor: ActorContext) =>
     this.getTenantResource(campusRepository, actor, id);
   updateCampus = (id: string, input: UpdateCampusInput, actor: ActorContext) =>
-    this.updateTenantResource(
-      campusRepository,
-      actor,
-      id,
-      input,
-      'campus.updated',
-    );
+    this.updateTenantResource(campusRepository, actor, id, input, 'campus.updated');
   archiveCampus = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(campusRepository, actor, id, 'campus');
   restoreCampus = (id: string, actor: ActorContext) =>
@@ -454,13 +441,7 @@ export class InstitutionService {
   getSchool = (id: string, actor: ActorContext) =>
     this.getTenantResource(schoolRepository, actor, id);
   updateSchool = (id: string, input: UpdateSchoolInput, actor: ActorContext) =>
-    this.updateTenantResource(
-      schoolRepository,
-      actor,
-      id,
-      input,
-      'school.updated',
-    );
+    this.updateTenantResource(schoolRepository, actor, id, input, 'school.updated');
   archiveSchool = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(schoolRepository, actor, id, 'school');
   restoreSchool = (id: string, actor: ActorContext) =>
@@ -502,13 +483,7 @@ export class InstitutionService {
   getDepartment = (id: string, actor: ActorContext) =>
     this.getTenantResource(departmentRepository, actor, id);
   updateDepartment = (id: string, input: UpdateDepartmentInput, actor: ActorContext) =>
-    this.updateTenantResource(
-      departmentRepository,
-      actor,
-      id,
-      input,
-      'department.updated',
-    );
+    this.updateTenantResource(departmentRepository, actor, id, input, 'department.updated');
   archiveDepartment = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(departmentRepository, actor, id, 'department');
   restoreDepartment = async (id: string, actor: ActorContext) => {
@@ -532,14 +507,11 @@ export class InstitutionService {
       );
     }
     if (!input.code.trim().toUpperCase().startsWith('BT-') || input.level !== 'undergraduate') {
-      throw new ValidationError('Branches must be undergraduate B.Tech programs (code prefix BT-).');
+      throw new ValidationError(
+        'Branches must be undergraduate B.Tech programs (code prefix BT-).',
+      );
     }
-    return this.createTenantResource(
-      programRepository,
-      actor,
-      input,
-      'program.created',
-    );
+    return this.createTenantResource(programRepository, actor, input, 'program.created');
   }
   listPrograms = async (query: OrgListQuery, actor: ActorContext) => {
     if (actor.institutionId) await syncSemesterCalendar(actor.institutionId);
@@ -562,18 +534,12 @@ export class InstitutionService {
     const existing = await programRepository.findById(institutionId, id);
     if (!existing) throw new NotFoundError('Resource not found');
     const programRow = existing as unknown as { code: string; level: string };
-    const code = (input.code ?? programRow.code) as string;
-    const level = (input.level ?? programRow.level) as string;
+    const code = input.code ?? programRow.code;
+    const level = input.level ?? programRow.level;
     if (isOptionalSoeProgram(code, level)) {
       throw new ValidationError('M.Tech and Ph.D branches cannot be updated or re-enabled.');
     }
-    return this.updateTenantResource(
-      programRepository,
-      actor,
-      id,
-      input,
-      'program.updated',
-    );
+    return this.updateTenantResource(programRepository, actor, id, input, 'program.updated');
   };
   archiveProgram = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(programRepository, actor, id, 'program');
@@ -599,25 +565,14 @@ export class InstitutionService {
         { $set: { isActive: false } },
       ).exec();
     }
-    return this.createTenantResource(
-      academicYearRepository,
-      actor,
-      input,
-      'academic_year.created',
-    );
+    return this.createTenantResource(academicYearRepository, actor, input, 'academic_year.created');
   }
   listAcademicYears = (query: OrgListQuery, actor: ActorContext) =>
     this.listTenantResource(academicYearRepository, actor, query);
   getAcademicYear = (id: string, actor: ActorContext) =>
     this.getTenantResource(academicYearRepository, actor, id);
   updateAcademicYear = (id: string, input: UpdateAcademicYearInput, actor: ActorContext) =>
-    this.updateTenantResource(
-      academicYearRepository,
-      actor,
-      id,
-      input,
-      'academic_year.updated',
-    );
+    this.updateTenantResource(academicYearRepository, actor, id, input, 'academic_year.updated');
   archiveAcademicYear = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(academicYearRepository, actor, id, 'academic_year');
   restoreAcademicYear = (id: string, actor: ActorContext) =>
@@ -628,12 +583,7 @@ export class InstitutionService {
     const institutionId = requireTenant(actor);
     const year = await academicYearRepository.findById(institutionId, input.academicYearId);
     if (!year) throw new ValidationError('Invalid academicYearId');
-    return this.createTenantResource(
-      semesterRepository,
-      actor,
-      input,
-      'semester.created',
-    );
+    return this.createTenantResource(semesterRepository, actor, input, 'semester.created');
   }
   listSemesters = async (query: OrgListQuery, actor: ActorContext) => {
     if (actor.institutionId) await syncSemesterCalendar(actor.institutionId);
@@ -642,13 +592,7 @@ export class InstitutionService {
   getSemester = (id: string, actor: ActorContext) =>
     this.getTenantResource(semesterRepository, actor, id);
   updateSemester = (id: string, input: UpdateSemesterInput, actor: ActorContext) =>
-    this.updateTenantResource(
-      semesterRepository,
-      actor,
-      id,
-      input,
-      'semester.updated',
-    );
+    this.updateTenantResource(semesterRepository, actor, id, input, 'semester.updated');
   archiveSemester = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(semesterRepository, actor, id, 'semester');
   restoreSemester = (id: string, actor: ActorContext) =>
@@ -664,12 +608,7 @@ export class InstitutionService {
     if (!program || !semester) {
       throw new ValidationError('Invalid programId or semesterId');
     }
-    return this.createTenantResource(
-      sectionRepository,
-      actor,
-      input,
-      'section.created',
-    );
+    return this.createTenantResource(sectionRepository, actor, input, 'section.created');
   }
   listSections = async (query: OrgListQuery, actor: ActorContext) => {
     if (actor.institutionId) await syncSemesterCalendar(actor.institutionId);
@@ -678,13 +617,7 @@ export class InstitutionService {
   getSection = (id: string, actor: ActorContext) =>
     this.getTenantResource(sectionRepository, actor, id);
   updateSection = (id: string, input: UpdateSectionInput, actor: ActorContext) =>
-    this.updateTenantResource(
-      sectionRepository,
-      actor,
-      id,
-      input,
-      'section.updated',
-    );
+    this.updateTenantResource(sectionRepository, actor, id, input, 'section.updated');
   archiveSection = (id: string, actor: ActorContext) =>
     this.archiveTenantResource(sectionRepository, actor, id, 'section');
   restoreSection = (id: string, actor: ActorContext) =>
@@ -695,12 +628,7 @@ export class InstitutionService {
     const institutionId = requireTenant(actor);
     const program = await programRepository.findById(institutionId, input.programId);
     if (!program) throw new ValidationError('Invalid programId');
-    return this.createTenantResource(
-      batchRepository,
-      actor,
-      input,
-      'batch.created',
-    );
+    return this.createTenantResource(batchRepository, actor, input, 'batch.created');
   }
   listBatches = async (query: OrgListQuery, actor: ActorContext) => {
     if (actor.institutionId) await syncSemesterCalendar(actor.institutionId);
@@ -775,10 +703,7 @@ export class InstitutionService {
 
   async updateSettings(input: UpdateInstitutionSettingsInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const doc = await institutionSettingsRepository.update(
-      institutionId,
-      input,
-    );
+    const doc = await institutionSettingsRepository.update(institutionId, input);
     await cache.invalidate(`institution-settings:${institutionId}`, 'institution');
     await audit('settings.updated', actor, institutionId, { fields: Object.keys(input) });
     return toDto(doc);

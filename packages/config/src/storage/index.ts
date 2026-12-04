@@ -11,7 +11,11 @@ export const storageConfigSchema = z.object({
   S3_ENDPOINT: z.string().url().optional(),
   /** MinIO / R2 often need path-style + custom endpoint */
   S3_FORCE_PATH_STYLE: z.enum(['true', 'false']).default('false'),
-  MAX_UPLOAD_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
+  MAX_UPLOAD_BYTES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(10 * 1024 * 1024),
 });
 
 export type StorageConfig = z.infer<typeof storageConfigSchema>;

@@ -2,14 +2,14 @@
 
 ## Report types
 
-| Type | Scope |
-| --- | --- |
-| `student` | Single student across courses |
-| `course` | All students in a course |
-| `department` | Department filter (via enrollment) |
-| `semester` | Semester rollup |
-| `program` | Program filter |
-| `institution` | Institution-wide |
+| Type          | Scope                              |
+| ------------- | ---------------------------------- |
+| `student`     | Single student across courses      |
+| `course`      | All students in a course           |
+| `department`  | Department filter (via enrollment) |
+| `semester`    | Semester rollup                    |
+| `program`     | Program filter                     |
+| `institution` | Institution-wide                   |
 
 ## API
 

@@ -15,10 +15,7 @@ export default [
     },
   },
   {
-    files: [
-      'src/middlewares/auth.middleware.ts',
-      'src/middlewares/request-id.middleware.ts',
-    ],
+    files: ['src/middlewares/auth.middleware.ts', 'src/middlewares/request-id.middleware.ts'],
     rules: {
       '@typescript-eslint/no-namespace': 'off',
     },

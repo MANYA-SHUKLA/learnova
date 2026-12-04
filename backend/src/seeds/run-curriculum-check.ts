@@ -42,22 +42,32 @@ const CHECK_PASSWORD = 'Learnova@2026';
 const FACULTY_EMAIL = 'faculty.year1@learnova.test';
 const STUDENT_EMAIL = 'student.year1@learnova.test';
 
-type Subject = {
+interface Subject {
   code: string;
   title: string;
   credits: number;
   category: string;
   lab?: boolean;
-};
+}
 
-const YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
+const YEARS: { year: number; odd: Subject[]; even: Subject[] }[] = [
   {
     year: 1,
     odd: [
       { code: 'CSE101', title: 'Engineering Mathematics I', credits: 4, category: 'mathematics' },
-      { code: 'CSE102', title: 'Programming for Problem Solving', credits: 3, category: 'programming' },
+      {
+        code: 'CSE102',
+        title: 'Programming for Problem Solving',
+        credits: 3,
+        category: 'programming',
+      },
       { code: 'CSE103', title: 'Applied Physics', credits: 3, category: 'general' },
-      { code: 'CSE104', title: 'Basic Electrical Engineering', credits: 3, category: 'electronics' },
+      {
+        code: 'CSE104',
+        title: 'Basic Electrical Engineering',
+        credits: 3,
+        category: 'electronics',
+      },
       { code: 'CSE105', title: 'Programming Lab', credits: 2, category: 'programming', lab: true },
     ],
     even: [
@@ -65,7 +75,13 @@ const YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
       { code: 'CSE202', title: 'Data Structures', credits: 3, category: 'programming' },
       { code: 'CSE203', title: 'Digital Logic', credits: 3, category: 'electronics' },
       { code: 'CSE204', title: 'Professional Communication', credits: 2, category: 'general' },
-      { code: 'CSE205', title: 'Data Structures Lab', credits: 2, category: 'programming', lab: true },
+      {
+        code: 'CSE205',
+        title: 'Data Structures Lab',
+        credits: 2,
+        category: 'programming',
+        lab: true,
+      },
     ],
   },
   {
@@ -78,7 +94,12 @@ const YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
       { code: 'CSE305', title: 'Database Lab', credits: 2, category: 'database', lab: true },
     ],
     even: [
-      { code: 'CSE401', title: 'Design and Analysis of Algorithms', credits: 4, category: 'programming' },
+      {
+        code: 'CSE401',
+        title: 'Design and Analysis of Algorithms',
+        credits: 4,
+        category: 'programming',
+      },
       { code: 'CSE402', title: 'Operating Systems', credits: 3, category: 'general' },
       { code: 'CSE403', title: 'Computer Networks', credits: 3, category: 'networking' },
       { code: 'CSE404', title: 'Software Engineering', credits: 3, category: 'general' },
@@ -98,7 +119,12 @@ const YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
       { code: 'CSE601', title: 'Artificial Intelligence', credits: 3, category: 'ai' },
       { code: 'CSE602', title: 'Information Security', credits: 3, category: 'cyber_security' },
       { code: 'CSE603', title: 'Cloud Computing', credits: 3, category: 'cloud' },
-      { code: 'CSE604', title: 'Mobile Application Development', credits: 3, category: 'programming' },
+      {
+        code: 'CSE604',
+        title: 'Mobile Application Development',
+        credits: 3,
+        category: 'programming',
+      },
       { code: 'CSE605', title: 'Security Lab', credits: 2, category: 'cyber_security', lab: true },
     ],
   },
@@ -114,14 +140,19 @@ const YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
     even: [
       { code: 'CSE801', title: 'Internet of Things', credits: 3, category: 'electronics' },
       { code: 'CSE802', title: 'Natural Language Processing', credits: 3, category: 'ai' },
-      { code: 'CSE803', title: 'Ethics and Intellectual Property', credits: 2, category: 'general' },
+      {
+        code: 'CSE803',
+        title: 'Ethics and Intellectual Property',
+        credits: 2,
+        category: 'general',
+      },
       { code: 'CSE804', title: 'Major Project', credits: 4, category: 'general' },
       { code: 'CSE805', title: 'IoT Lab', credits: 2, category: 'electronics', lab: true },
     ],
   },
 ];
 
-const ECE_YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
+const ECE_YEARS: { year: number; odd: Subject[]; even: Subject[] }[] = [
   {
     year: 1,
     odd: [
@@ -136,7 +167,13 @@ const ECE_YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
       { code: 'ECE202', title: 'Signals and Systems', credits: 3, category: 'electronics' },
       { code: 'ECE203', title: 'Analog Electronics', credits: 3, category: 'electronics' },
       { code: 'ECE204', title: 'Network Analysis', credits: 3, category: 'electronics' },
-      { code: 'ECE205', title: 'Analog Electronics Lab', credits: 2, category: 'electronics', lab: true },
+      {
+        code: 'ECE205',
+        title: 'Analog Electronics Lab',
+        credits: 2,
+        category: 'electronics',
+        lab: true,
+      },
     ],
   },
   {
@@ -146,14 +183,31 @@ const ECE_YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
       { code: 'ECE302', title: 'Microprocessors', credits: 3, category: 'electronics' },
       { code: 'ECE303', title: 'Analog Communication', credits: 3, category: 'electronics' },
       { code: 'ECE304', title: 'Control Systems', credits: 3, category: 'electronics' },
-      { code: 'ECE305', title: 'Microprocessor Lab', credits: 2, category: 'electronics', lab: true },
+      {
+        code: 'ECE305',
+        title: 'Microprocessor Lab',
+        credits: 2,
+        category: 'electronics',
+        lab: true,
+      },
     ],
     even: [
       { code: 'ECE401', title: 'Digital Communication', credits: 3, category: 'electronics' },
       { code: 'ECE402', title: 'VLSI Design', credits: 3, category: 'electronics' },
       { code: 'ECE403', title: 'Linear Integrated Circuits', credits: 3, category: 'electronics' },
-      { code: 'ECE404', title: 'Probability and Random Processes', credits: 4, category: 'mathematics' },
-      { code: 'ECE405', title: 'Communication Lab', credits: 2, category: 'electronics', lab: true },
+      {
+        code: 'ECE404',
+        title: 'Probability and Random Processes',
+        credits: 4,
+        category: 'mathematics',
+      },
+      {
+        code: 'ECE405',
+        title: 'Communication Lab',
+        credits: 2,
+        category: 'electronics',
+        lab: true,
+      },
     ],
   },
   {
@@ -161,7 +215,12 @@ const ECE_YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
     odd: [
       { code: 'ECE501', title: 'Embedded Systems', credits: 3, category: 'electronics' },
       { code: 'ECE502', title: 'Digital Signal Processing', credits: 3, category: 'electronics' },
-      { code: 'ECE503', title: 'Antennas and Wave Propagation', credits: 3, category: 'electronics' },
+      {
+        code: 'ECE503',
+        title: 'Antennas and Wave Propagation',
+        credits: 3,
+        category: 'electronics',
+      },
       { code: 'ECE504', title: 'Computer Networks', credits: 3, category: 'networking' },
       { code: 'ECE505', title: 'DSP Lab', credits: 2, category: 'electronics', lab: true },
     ],
@@ -180,11 +239,22 @@ const ECE_YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
       { code: 'ECE702', title: 'Machine Learning for Signals', credits: 3, category: 'ai' },
       { code: 'ECE703', title: 'Satellite Communication', credits: 3, category: 'electronics' },
       { code: 'ECE704', title: 'ECE Project Seminar', credits: 2, category: 'general' },
-      { code: 'ECE705', title: 'Embedded Systems Lab', credits: 2, category: 'electronics', lab: true },
+      {
+        code: 'ECE705',
+        title: 'Embedded Systems Lab',
+        credits: 2,
+        category: 'electronics',
+        lab: true,
+      },
     ],
     even: [
       { code: 'ECE801', title: 'Robotics and Automation', credits: 3, category: 'electronics' },
-      { code: 'ECE802', title: 'Information Theory and Coding', credits: 3, category: 'electronics' },
+      {
+        code: 'ECE802',
+        title: 'Information Theory and Coding',
+        credits: 3,
+        category: 'electronics',
+      },
       { code: 'ECE803', title: 'Professional Ethics', credits: 2, category: 'general' },
       { code: 'ECE804', title: 'ECE Major Project', credits: 4, category: 'general' },
       { code: 'ECE805', title: 'Robotics Lab', credits: 2, category: 'electronics', lab: true },
@@ -192,31 +262,91 @@ const ECE_YEARS: Array<{ year: number; odd: Subject[]; even: Subject[] }> = [
   },
 ];
 
-type FacultyPlan = {
+interface FacultyPlan {
   branch: 'CSE' | 'ECE';
   email: string;
   firstName: string;
   lastName: string;
-};
+}
 
 /** Department pools. A teacher is not locked to one year or one term. */
 const FACULTY_PLAN: FacultyPlan[] = [
   { branch: 'CSE', email: FACULTY_EMAIL, firstName: 'Ananya', lastName: 'Rao' },
   { branch: 'CSE', email: 'faculty.year2.odd@learnova.test', firstName: 'Rohan', lastName: 'Iyer' },
   { branch: 'CSE', email: 'faculty.year3.odd@learnova.test', firstName: 'Meera', lastName: 'Nair' },
-  { branch: 'CSE', email: 'faculty.year4.odd@learnova.test', firstName: 'Vikram', lastName: 'Shah' },
-  { branch: 'CSE', email: 'faculty.year1.even@learnova.test', firstName: 'Kavya', lastName: 'Menon' },
+  {
+    branch: 'CSE',
+    email: 'faculty.year4.odd@learnova.test',
+    firstName: 'Vikram',
+    lastName: 'Shah',
+  },
+  {
+    branch: 'CSE',
+    email: 'faculty.year1.even@learnova.test',
+    firstName: 'Kavya',
+    lastName: 'Menon',
+  },
   { branch: 'CSE', email: 'faculty.year2.even@learnova.test', firstName: 'Arjun', lastName: 'Das' },
-  { branch: 'CSE', email: 'faculty.year3.even@learnova.test', firstName: 'Neha', lastName: 'Kapoor' },
-  { branch: 'CSE', email: 'faculty.year4.even@learnova.test', firstName: 'Suresh', lastName: 'Patel' },
-  { branch: 'ECE', email: 'faculty.ece.year1@learnova.test', firstName: 'Priya', lastName: 'Krishnan' },
-  { branch: 'ECE', email: 'faculty.ece.year2.odd@learnova.test', firstName: 'Karthik', lastName: 'Reddy' },
-  { branch: 'ECE', email: 'faculty.ece.year3.odd@learnova.test', firstName: 'Divya', lastName: 'Joshi' },
-  { branch: 'ECE', email: 'faculty.ece.year4.odd@learnova.test', firstName: 'Amit', lastName: 'Verma' },
-  { branch: 'ECE', email: 'faculty.ece.year1.even@learnova.test', firstName: 'Lakshmi', lastName: 'Nair' },
-  { branch: 'ECE', email: 'faculty.ece.year2.even@learnova.test', firstName: 'Rahul', lastName: 'Ghosh' },
-  { branch: 'ECE', email: 'faculty.ece.year3.even@learnova.test', firstName: 'Sneha', lastName: 'Kulkarni' },
-  { branch: 'ECE', email: 'faculty.ece.year4.even@learnova.test', firstName: 'Imran', lastName: 'Qureshi' },
+  {
+    branch: 'CSE',
+    email: 'faculty.year3.even@learnova.test',
+    firstName: 'Neha',
+    lastName: 'Kapoor',
+  },
+  {
+    branch: 'CSE',
+    email: 'faculty.year4.even@learnova.test',
+    firstName: 'Suresh',
+    lastName: 'Patel',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year1@learnova.test',
+    firstName: 'Priya',
+    lastName: 'Krishnan',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year2.odd@learnova.test',
+    firstName: 'Karthik',
+    lastName: 'Reddy',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year3.odd@learnova.test',
+    firstName: 'Divya',
+    lastName: 'Joshi',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year4.odd@learnova.test',
+    firstName: 'Amit',
+    lastName: 'Verma',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year1.even@learnova.test',
+    firstName: 'Lakshmi',
+    lastName: 'Nair',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year2.even@learnova.test',
+    firstName: 'Rahul',
+    lastName: 'Ghosh',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year3.even@learnova.test',
+    firstName: 'Sneha',
+    lastName: 'Kulkarni',
+  },
+  {
+    branch: 'ECE',
+    email: 'faculty.ece.year4.even@learnova.test',
+    firstName: 'Imran',
+    lastName: 'Qureshi',
+  },
 ];
 
 const BRANCHES = [
@@ -225,7 +355,10 @@ const BRANCHES = [
 ];
 
 function slugify(code: string, title: string): string {
-  return `${code}-${title}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `${code}-${title}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 function sharedTitleKey(title: string): string {
@@ -237,7 +370,13 @@ function sharedTitleKey(title: string): string {
     .trim();
 }
 
-async function setLoginPassword(email: string, firstName: string, lastName: string, role: 'faculty' | 'student', institutionId: string) {
+async function setLoginPassword(
+  email: string,
+  firstName: string,
+  lastName: string,
+  role: 'faculty' | 'student',
+  institutionId: string,
+) {
   const provisioned = await provisionLoginUser({
     email,
     firstName,
@@ -265,12 +404,26 @@ async function main(): Promise<void> {
 
   await connectMongo();
 
-  const semesters = await SemesterModel.find({ institutionId: institutionOid, deletedAt: null }).lean();
-  const branchRecords = new Map<string, { departmentId: Types.ObjectId; programId: Types.ObjectId }>();
+  const semesters = await SemesterModel.find({
+    institutionId: institutionOid,
+    deletedAt: null,
+  }).lean();
+  const branchRecords = new Map<
+    string,
+    { departmentId: Types.ObjectId; programId: Types.ObjectId }
+  >();
   for (const branch of BRANCHES) {
     const [department, program] = await Promise.all([
-      DepartmentModel.findOne({ institutionId: institutionOid, code: branch.departmentCode, deletedAt: null }).lean(),
-      ProgramModel.findOne({ institutionId: institutionOid, code: branch.programCode, deletedAt: null }).lean(),
+      DepartmentModel.findOne({
+        institutionId: institutionOid,
+        code: branch.departmentCode,
+        deletedAt: null,
+      }).lean(),
+      ProgramModel.findOne({
+        institutionId: institutionOid,
+        code: branch.programCode,
+        deletedAt: null,
+      }).lean(),
     ]);
     if (!department || !program) {
       throw new Error(`${branch.branch} department or program missing`);
@@ -290,7 +443,7 @@ async function main(): Promise<void> {
     { $set: { isActive: false, status: 'archived' } },
   );
 
-  const teachers: Array<{ id: string; name: string; branch: 'CSE' | 'ECE'; departmentId: string }> = [];
+  const teachers: { id: string; name: string; branch: 'CSE' | 'ECE'; departmentId: string }[] = [];
   const branchCounts = new Map<string, number>();
   for (const plan of FACULTY_PLAN) {
     const fullName = `${plan.firstName} ${plan.lastName}`;
@@ -334,13 +487,13 @@ async function main(): Promise<void> {
   const courseIdsByTeacher = new Map<string, string[]>();
   const coordinatorByCourseId = new Map<string, string>();
 
-  type Offering = {
+  interface Offering {
     branch: 'CSE' | 'ECE';
     year: number;
     term: 'odd' | 'even';
     semesterNumber: number;
     subject: Subject;
-  };
+  }
   const offerings: Offering[] = [];
   for (const branchPlan of BRANCHES) {
     for (const yearPlan of branchPlan.years) {
@@ -348,7 +501,13 @@ async function main(): Promise<void> {
         const semesterNumber = (yearPlan.year - 1) * 2 + (term === 'odd' ? 1 : 2);
         const subjects = term === 'odd' ? yearPlan.odd : yearPlan.even;
         for (const subject of subjects) {
-          offerings.push({ branch: branchPlan.branch, year: yearPlan.year, term, semesterNumber, subject });
+          offerings.push({
+            branch: branchPlan.branch,
+            year: yearPlan.year,
+            term,
+            semesterNumber,
+            subject,
+          });
         }
       }
     }
@@ -474,9 +633,7 @@ async function main(): Promise<void> {
     deletedAt: null,
   });
   if (!section) {
-    throw new Error(
-      `${bTechSectionLabel('CSE', 1)} section missing — run Monsoon seed first`,
-    );
+    throw new Error(`${bTechSectionLabel('CSE', 1)} section missing — run Monsoon seed first`);
   }
 
   await StudentModel.updateMany(
@@ -521,7 +678,13 @@ async function main(): Promise<void> {
   }
 
   const checkFaculty = FACULTY_PLAN.find((row) => row.email === FACULTY_EMAIL)!;
-  await setLoginPassword(FACULTY_EMAIL, checkFaculty.firstName, checkFaculty.lastName, 'faculty', institutionId);
+  await setLoginPassword(
+    FACULTY_EMAIL,
+    checkFaculty.firstName,
+    checkFaculty.lastName,
+    'faculty',
+    institutionId,
+  );
   await setLoginPassword(STUDENT_EMAIL, 'Aarav', 'Mehta', 'student', institutionId);
 
   const sem1CourseIds = courseIdsByBranchSemester.get('CSE-1') ?? [];
@@ -537,7 +700,7 @@ async function main(): Promise<void> {
       programId: cse.programId,
       academicYearId: sem1.academicYearId,
       semesterId: sem1._id,
-      sectionId: section!._id,
+      sectionId: section._id,
       facultyId: new Types.ObjectId(coordinatorByCourseId.get(courseId) ?? fallbackTeacher.id),
       enrollmentNumber: `ENR-Y1-${String(index + 1).padStart(2, '0')}`,
       enrollmentDate: new Date(),
@@ -571,7 +734,10 @@ async function main(): Promise<void> {
       category: doc.category ?? null,
     }));
     const teachingIds = new Set(
-      courses.flatMap((course) => [...course.facultyIds, ...(course.coordinatorId ? [course.coordinatorId] : [])]),
+      courses.flatMap((course) => [
+        ...course.facultyIds,
+        ...(course.coordinatorId ? [course.coordinatorId] : []),
+      ]),
     );
     const faculty: FacultyRecord[] = teachers
       .filter((teacher) => teachingIds.has(teacher.id))
@@ -581,16 +747,17 @@ async function main(): Promise<void> {
         departmentId: teacher.departmentId,
         specialization: null,
         courseIds: courses
-          .filter((course) => course.facultyIds.includes(teacher.id) || course.coordinatorId === teacher.id)
+          .filter(
+            (course) =>
+              course.facultyIds.includes(teacher.id) || course.coordinatorId === teacher.id,
+          )
           .map((course) => course.id),
       }));
     const sectionDocs = await SectionModel.find({
       institutionId: institutionOid,
       semesterId: semester._id,
       name: {
-        $in: BRANCHES.map((branchPlan) =>
-          bTechSectionLabel(branchPlan.branch, semesterNumber),
-        ),
+        $in: BRANCHES.map((branchPlan) => bTechSectionLabel(branchPlan.branch, semesterNumber)),
       },
       deletedAt: null,
     }).lean();

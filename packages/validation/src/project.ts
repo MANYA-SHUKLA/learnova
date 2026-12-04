@@ -119,7 +119,16 @@ export const projectListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(20),
   sortBy: z
-    .enum(['createdAt', 'dueDate', 'title', 'status', 'updatedAt', 'publishDate', 'difficulty', 'deadline'])
+    .enum([
+      'createdAt',
+      'dueDate',
+      'title',
+      'status',
+      'updatedAt',
+      'publishDate',
+      'difficulty',
+      'deadline',
+    ])
     .optional()
     .default('createdAt'),
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
@@ -439,7 +448,10 @@ export const teamListQuerySchema = z.object({
   status: projectTeamStatusSchema.optional(),
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(20),
-  sortBy: z.enum(['createdAt', 'teamName', 'memberCount', 'updatedAt']).optional().default('createdAt'),
+  sortBy: z
+    .enum(['createdAt', 'teamName', 'memberCount', 'updatedAt'])
+    .optional()
+    .default('createdAt'),
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
 });
 

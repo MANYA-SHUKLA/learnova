@@ -23,7 +23,7 @@ import type {
   ProctorEventType,
   SecureBrowserPolicy,
 } from '@learnova/types';
-import { EXAM_VIOLATION_TYPES, EXAM_ANNOUNCEMENT_TYPES } from '@learnova/constants';
+import { type EXAM_VIOLATION_TYPES, EXAM_ANNOUNCEMENT_TYPES } from '@learnova/constants';
 import { eventBus } from '../../events/index.js';
 import { emitAttemptLive, emitExamLive } from '../../socket/exam-live.js';
 import { CourseModel } from '../../models/course.model.js';
@@ -131,8 +131,8 @@ function toEvaluableQuestion(question: {
   questionType: string;
   marks: number;
   negativeMarks: number;
-  options?: Array<{ id: string; isCorrect: boolean }>;
-  matchPairs?: Array<{ id: string; left: string; right: string }>;
+  options?: { id: string; isCorrect: boolean }[];
+  matchPairs?: { id: string; left: string; right: string }[];
   fillBlankAnswers?: string[];
 }) {
   return {
@@ -183,7 +183,7 @@ function scheduleFromDoc(exam: {
     gracePeriodMinutes: number;
   };
 }): ExamSchedule {
-  return toExamScheduleDto(exam.schedule) as ExamSchedule;
+  return toExamScheduleDto(exam.schedule);
 }
 
 function scheduleFromExamContext(exam: { schedule: Record<string, unknown> }): ExamSchedule {
@@ -457,11 +457,7 @@ export class ExaminationService {
       updatedBy: oid(actor.userId),
     });
 
-    const sectionIds = await this.createSectionsForExam(
-      institutionId,
-      doc._id,
-      input.sections,
-    );
+    const sectionIds = await this.createSectionsForExam(institutionId, doc._id, input.sections);
     if (sectionIds.length > 0) {
       await examinationRepository.updateExamById(institutionId, String(doc._id), { sectionIds });
     }
@@ -588,7 +584,7 @@ export class ExaminationService {
     if (!existing) throw new NotFoundError('Exam not found');
     await this.assertExamWriteAccess(existing, actor, institutionId);
 
-    const from = existing.status as ExamStatus;
+    const from = existing.status;
     if (!canTransitionExamStatus(from, to)) {
       throw new ConflictError(`Cannot change exam status from ${from} to ${to}`);
     }
@@ -765,10 +761,7 @@ export class ExaminationService {
         return { action: input.action, modified };
       }
       case 'delete': {
-        const modified = await examinationRepository.bulkSoftDeleteExams(
-          institutionId,
-          input.ids,
-        );
+        const modified = await examinationRepository.bulkSoftDeleteExams(institutionId, input.ids);
         return { action: input.action, modified };
       }
       case 'duplicate': {
@@ -954,9 +947,7 @@ export class ExaminationService {
       input.examId,
       String(student._id),
     );
-    if (
-      !examinationEngine.canStartQuestionAttempt(existingCount, examRules.attemptLimit)
-    ) {
+    if (!examinationEngine.canStartQuestionAttempt(existingCount, examRules.attemptLimit)) {
       throw new ConflictError('Maximum attempt limit reached');
     }
 
@@ -1020,10 +1011,7 @@ export class ExaminationService {
       });
     }
 
-    const questions = await examinationRepository.findQuestionsByIds(
-      institutionId,
-      selectedIds,
-    );
+    const questions = await examinationRepository.findQuestionsByIds(institutionId, selectedIds);
     const rendered = questions.map((q) =>
       examinationEngine.renderQuestionForAttempt(q, {
         shuffleOptions: examRules.shuffleOptions,
@@ -1128,10 +1116,7 @@ export class ExaminationService {
       throw new ConflictError('Attempt is no longer active');
     }
 
-    const exam = await examinationRepository.findExamById(
-      institutionId,
-      String(attempt.examId),
-    );
+    const exam = await examinationRepository.findExamById(institutionId, String(attempt.examId));
     if (!exam) throw new NotFoundError('Exam not found');
 
     const expired = examinationEngine.isTimedAttemptExpired(
@@ -1140,8 +1125,7 @@ export class ExaminationService {
         attemptId,
         studentId: String(student._id),
         startedAt: attempt.startedAt!,
-        durationMinutes:
-          exam.rules.durationMinutes + (attempt.extendedDurationMinutes ?? 0),
+        durationMinutes: exam.rules.durationMinutes + (attempt.extendedDurationMinutes ?? 0),
       },
       new Date(),
     );
@@ -1188,10 +1172,7 @@ export class ExaminationService {
       throw new ForbiddenError('Only students can submit exams');
     }
 
-    const attempt = await examinationRepository.findAttemptById(
-      institutionId,
-      input.attemptId,
-    );
+    const attempt = await examinationRepository.findAttemptById(institutionId, input.attemptId);
     if (!attempt) throw new NotFoundError('Attempt not found');
 
     const student = await this.resolveStudent(actor, institutionId);
@@ -1203,10 +1184,7 @@ export class ExaminationService {
       throw new ConflictError('Attempt has already been submitted');
     }
 
-    const exam = await examinationRepository.findExamById(
-      institutionId,
-      String(attempt.examId),
-    );
+    const exam = await examinationRepository.findExamById(institutionId, String(attempt.examId));
     if (!exam) throw new NotFoundError('Exam not found');
 
     for (const answerInput of input.answers ?? []) {
@@ -1215,10 +1193,7 @@ export class ExaminationService {
 
     const savedAnswers = await examinationRepository.listAnswersByAttempt(input.attemptId);
     const questionIds = [...new Set(savedAnswers.map((a) => String(a.questionId)))];
-    const questions = await examinationRepository.findQuestionsByIds(
-      institutionId,
-      questionIds,
-    );
+    const questions = await examinationRepository.findQuestionsByIds(institutionId, questionIds);
 
     const evaluable = questions.map(toEvaluableQuestion);
     const answerInputs = savedAnswers.map((a) => ({
@@ -1266,8 +1241,7 @@ export class ExaminationService {
       percentage: result.percentage,
       passed: result.passed,
       rank: null,
-      releasedAt:
-        exam.rules.showResultsAfter === 'immediate' ? submittedAt : null,
+      releasedAt: exam.rules.showResultsAfter === 'immediate' ? submittedAt : null,
     });
 
     await this.audit('attempt.submitted', actor, institutionId, {
@@ -1414,16 +1388,10 @@ export class ExaminationService {
 
   async logProctorEvent(input: ProctorEventInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const attempt = await examinationRepository.findAttemptById(
-      institutionId,
-      input.attemptId,
-    );
+    const attempt = await examinationRepository.findAttemptById(institutionId, input.attemptId);
     if (!attempt) throw new NotFoundError('Attempt not found');
 
-    const exam = await examinationRepository.findExamById(
-      institutionId,
-      String(attempt.examId),
-    );
+    const exam = await examinationRepository.findExamById(institutionId, String(attempt.examId));
     if (!exam) throw new NotFoundError('Exam not found');
 
     const event = await examinationRepository.createProctorEvent({
@@ -1494,7 +1462,11 @@ export class ExaminationService {
       }
 
       if (violation.terminate) {
-        await this.terminateAttempt(input.attemptId, violation.reason ?? 'Proctor violation', actor);
+        await this.terminateAttempt(
+          input.attemptId,
+          violation.reason ?? 'Proctor violation',
+          actor,
+        );
       }
     }
 
@@ -1731,8 +1703,7 @@ export class ExaminationService {
       upcomingExams,
       checkedInExams,
       completedExams,
-      averageScore:
-        avgScore[0]?.avg != null ? Math.round(avgScore[0].avg * 100) / 100 : 0,
+      averageScore: avgScore[0]?.avg != null ? Math.round(avgScore[0].avg * 100) / 100 : 0,
       recentAttempts: recentAttempts.map(
         (a) => toDto(a) as unknown as ExamStudentDashboard['recentAttempts'][number],
       ),
@@ -2011,7 +1982,10 @@ export class ExaminationService {
     return toDto(doc);
   }
 
-  async createBlueprint(input: import('@learnova/validation').CreateExamBlueprintInput, actor: ActorContext) {
+  async createBlueprint(
+    input: import('@learnova/validation').CreateExamBlueprintInput,
+    actor: ActorContext,
+  ) {
     return enterprise.createBlueprint(input, actor);
   }
 
@@ -2019,11 +1993,17 @@ export class ExaminationService {
     return enterprise.listBlueprints(actor);
   }
 
-  async applyBlueprint(input: import('@learnova/validation').ApplyExamBlueprintInput, actor: ActorContext) {
+  async applyBlueprint(
+    input: import('@learnova/validation').ApplyExamBlueprintInput,
+    actor: ActorContext,
+  ) {
     return enterprise.applyBlueprint(input, actor);
   }
 
-  async createTemplate(input: import('@learnova/validation').CreateExamTemplateInput, actor: ActorContext) {
+  async createTemplate(
+    input: import('@learnova/validation').CreateExamTemplateInput,
+    actor: ActorContext,
+  ) {
     return enterprise.createTemplate(input, actor);
   }
 
@@ -2040,7 +2020,10 @@ export class ExaminationService {
     );
   }
 
-  async assignInvigilators(input: import('@learnova/validation').AssignInvigilatorsInput, actor: ActorContext) {
+  async assignInvigilators(
+    input: import('@learnova/validation').AssignInvigilatorsInput,
+    actor: ActorContext,
+  ) {
     return enterprise.assignInvigilators(input, actor);
   }
 
@@ -2063,7 +2046,10 @@ export class ExaminationService {
     return enterprise.listAccessibility(examId, actor);
   }
 
-  async resumeAttempt(input: import('@learnova/validation').ResumeExamAttemptInput, actor: ActorContext) {
+  async resumeAttempt(
+    input: import('@learnova/validation').ResumeExamAttemptInput,
+    actor: ActorContext,
+  ) {
     return enterprise.resumeAttempt(input, actor);
   }
 

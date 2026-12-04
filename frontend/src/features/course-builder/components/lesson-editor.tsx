@@ -44,15 +44,14 @@ export function LessonEditor({ courseId, lesson }: LessonEditorProps) {
     setLocalContent(lesson.content ?? '');
   }, [lesson]);
 
-  const debouncedUpdate = useDebouncedCallback(
-    (body: Record<string, unknown>) => {
-      void updateMutation
-        .mutateAsync({ lessonId: lesson.id, body })
-        .then(() => { markSaved(); })
-        .catch(() => undefined);
-    },
-    800,
-  );
+  const debouncedUpdate = useDebouncedCallback((body: Record<string, unknown>) => {
+    void updateMutation
+      .mutateAsync({ lessonId: lesson.id, body })
+      .then(() => {
+        markSaved();
+      })
+      .catch(() => undefined);
+  }, 800);
 
   const handleFieldChange = useCallback(
     (field: string, value: string) => {
@@ -70,7 +69,7 @@ export function LessonEditor({ courseId, lesson }: LessonEditorProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-border bg-muted/30 px-6 py-3">
+      <div className="border-border bg-muted/30 flex items-center justify-between border-b px-6 py-3">
         <div className="flex items-center gap-3">
           <h2 className="font-display text-lg font-semibold">{lesson.title}</h2>
           <Badge variant="outline">{formatLessonType(lesson.lessonType)}</Badge>
@@ -79,14 +78,14 @@ export function LessonEditor({ courseId, lesson }: LessonEditorProps) {
           </Badge>
         </div>
         {isDirty ? (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-2 text-xs">
             <Save className="size-3 animate-pulse" />
             Saving…
           </div>
         ) : null}
       </div>
 
-      <div className="border-b border-border bg-background">
+      <div className="border-border bg-background border-b">
         <div className="flex gap-1 px-6">
           {tabs.map((tab) => (
             <Button
@@ -94,10 +93,12 @@ export function LessonEditor({ courseId, lesson }: LessonEditorProps) {
               type="button"
               variant="ghost"
               size="sm"
-              onClick={() => { setActiveTab(tab.id); }}
+              onClick={() => {
+                setActiveTab(tab.id);
+              }}
               className={
                 activeTab === tab.id
-                  ? 'relative rounded-b-none border-b-2 border-primary'
+                  ? 'border-primary relative rounded-b-none border-b-2'
                   : 'text-muted-foreground'
               }
             >

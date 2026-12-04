@@ -19,38 +19,29 @@ import type { OrgListQuery } from '@learnova/validation';
 // re-export Models for services that need direct queries
 export { AcademicYearModel };
 
-export const campusRepository = new TenantSoftDeleteRepository(
-  CampusModel as never,
-  ['name', 'code', 'city'],
-);
-export const schoolRepository = new TenantSoftDeleteRepository(
-  SchoolModel as never,
-  ['name', 'code'],
-);
-export const departmentRepository = new TenantSoftDeleteRepository(
-  DepartmentModel as never,
-  ['name', 'code'],
-);
-export const programRepository = new TenantSoftDeleteRepository(
-  ProgramModel as never,
-  ['name', 'code'],
-);
-export const academicYearRepository = new TenantSoftDeleteRepository(
-  AcademicYearModel as never,
-  ['name'],
-);
-export const semesterRepository = new TenantSoftDeleteRepository(
-  SemesterModel as never,
-  ['name'],
-);
-export const sectionRepository = new TenantSoftDeleteRepository(
-  SectionModel as never,
-  ['name'],
-);
-export const batchRepository = new TenantSoftDeleteRepository(
-  BatchModel as never,
-  ['name'],
-);
+export const campusRepository = new TenantSoftDeleteRepository(CampusModel as never, [
+  'name',
+  'code',
+  'city',
+]);
+export const schoolRepository = new TenantSoftDeleteRepository(SchoolModel as never, [
+  'name',
+  'code',
+]);
+export const departmentRepository = new TenantSoftDeleteRepository(DepartmentModel as never, [
+  'name',
+  'code',
+]);
+export const programRepository = new TenantSoftDeleteRepository(ProgramModel as never, [
+  'name',
+  'code',
+]);
+export const academicYearRepository = new TenantSoftDeleteRepository(AcademicYearModel as never, [
+  'name',
+]);
+export const semesterRepository = new TenantSoftDeleteRepository(SemesterModel as never, ['name']);
+export const sectionRepository = new TenantSoftDeleteRepository(SectionModel as never, ['name']);
+export const batchRepository = new TenantSoftDeleteRepository(BatchModel as never, ['name']);
 export const academicCalendarRepository = new TenantSoftDeleteRepository(
   AcademicCalendarModel as never,
   ['name'],
@@ -148,9 +139,7 @@ export class InstitutionAuditRepository {
   }) {
     return InstitutionAuditLogModel.create({
       event: input.event,
-      institutionId: input.institutionId
-        ? new Types.ObjectId(input.institutionId)
-        : null,
+      institutionId: input.institutionId ? new Types.ObjectId(input.institutionId) : null,
       userId: input.userId ? new Types.ObjectId(input.userId) : null,
       email: input.email ?? null,
       metadata: input.metadata ?? {},

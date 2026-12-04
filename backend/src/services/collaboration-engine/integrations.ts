@@ -47,10 +47,7 @@ export async function resolveFacultySupervisedCourseIds(
   return resolveFacultySupervisedCourseIdsFromScope(institutionId, email);
 }
 
-export async function assertCourseInTenant(
-  institutionId: string,
-  courseId: string,
-): Promise<void> {
+export async function assertCourseInTenant(institutionId: string, courseId: string): Promise<void> {
   const course = await CourseModel.findOne({
     _id: oid(courseId),
     institutionId: oid(institutionId),

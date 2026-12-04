@@ -27,7 +27,7 @@ export function FormField({
     <div className={cn('space-y-2', className)}>
       <label htmlFor={htmlFor} className="text-label text-foreground">
         {label}
-        {required ? <span className="ml-0.5 text-danger">*</span> : null}
+        {required ? <span className="text-danger ml-0.5">*</span> : null}
       </label>
       {children}
       {hint && !error ? (
@@ -52,13 +52,21 @@ export interface FormSectionProps {
   actions?: React.ReactNode;
 }
 
-export function FormSection({ title, description, children, className, actions }: FormSectionProps) {
+export function FormSection({
+  title,
+  description,
+  children,
+  className,
+  actions,
+}: FormSectionProps) {
   return (
-    <section className={cn('group card-static space-y-6 p-6', className)}>
+    <section className={cn('card-static group space-y-6 p-6', className)}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-section-title text-foreground">{title}</h2>
-          {description ? <p className="mt-1 text-caption text-muted-foreground">{description}</p> : null}
+          {description ? (
+            <p className="text-caption text-muted-foreground mt-1">{description}</p>
+          ) : null}
         </div>
         {actions}
       </div>

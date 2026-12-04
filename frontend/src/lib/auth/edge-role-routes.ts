@@ -33,10 +33,7 @@ export function requiredRoleForPath(pathWithoutLocale: string): EdgeActiveRole |
   if (normalized === '/sessions' || normalized.startsWith('/sessions/')) {
     return 'institution_admin';
   }
-  if (
-    normalized === INSTITUTION_PREFIX ||
-    normalized.startsWith(`${INSTITUTION_PREFIX}/`)
-  ) {
+  if (normalized === INSTITUTION_PREFIX || normalized.startsWith(`${INSTITUTION_PREFIX}/`)) {
     return 'institution_admin';
   }
   if (normalized.startsWith(FACULTY_PREFIX)) {

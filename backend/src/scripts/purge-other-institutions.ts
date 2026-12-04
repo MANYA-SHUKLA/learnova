@@ -88,10 +88,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  logger.info(
-    { count: others.length, names: others.map((i) => i.name) },
-    'Purging institutions',
-  );
+  logger.info({ count: others.length, names: others.map((i) => i.name) }, 'Purging institutions');
 
   for (const inst of others) {
     const id = String(inst._id);

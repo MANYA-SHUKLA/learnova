@@ -89,7 +89,7 @@ export async function SiteFooter({
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full shrink-0 bg-[#14243A] text-white dark:bg-[#152536] dark:ring-1 dark:ring-white/6">
+    <footer className="dark:ring-white/6 w-full shrink-0 bg-[#14243A] text-white dark:bg-[#152536] dark:ring-1">
       <div className={cn(marketingContainer, 'py-8 sm:py-9')}>
         <div
           className={
@@ -101,7 +101,7 @@ export async function SiteFooter({
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white sm:text-xl"
+              className="font-display inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white sm:text-xl"
             >
               <LogoMark />
               {campusPortal
@@ -109,9 +109,7 @@ export async function SiteFooter({
                 : tCommon('appName')}
             </Link>
             <p className="mt-2 max-w-sm text-sm leading-snug text-white/75">
-              {campusPortal
-                ? (campusTagline ?? tCampus?.('footerTagline'))
-                : t('tagline')}
+              {campusPortal ? (campusTagline ?? tCampus?.('footerTagline')) : t('tagline')}
             </p>
             {supportEmail?.includes('@') || !campusPortal ? (
               <p className="mt-2 text-sm text-white/75">
@@ -149,11 +147,15 @@ export async function SiteFooter({
                 links={[
                   {
                     href: '/#modules',
-                    label: t.has('productLineModules') ? t('productLineModules') : 'ERP · LMS · Exams',
+                    label: t.has('productLineModules')
+                      ? t('productLineModules')
+                      : 'ERP · LMS · Exams',
                   },
                   {
                     href: '/#modules',
-                    label: t.has('productLineLabs') ? t('productLineLabs') : 'Coding labs · Analytics',
+                    label: t.has('productLineLabs')
+                      ? t('productLineLabs')
+                      : 'Coding labs · Analytics',
                   },
                   { href: '/#pricing', label: headerLabel('pricing', 'Pricing') },
                   { href: '/#request-demo', label: headerLabel('requestDemo', 'Request a demo') },
@@ -196,8 +198,7 @@ export async function SiteFooter({
             {platformMarketing && t.has('builtBy') ? (
               <p className="text-sm font-medium text-white/90">
                 {t.has('builtByBefore') ? t('builtByBefore') : 'Built by'}{' '}
-                <ManyaShuklaWhatsAppLink className="font-semibold text-white hover:text-white/95" />
-                {' '}
+                <ManyaShuklaWhatsAppLink className="font-semibold text-white hover:text-white/95" />{' '}
                 {t.has('builtByAfter') ? t('builtByAfter') : '· SOE JNU Minor Project'}
               </p>
             ) : campusPortal ? (

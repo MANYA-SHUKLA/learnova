@@ -6,59 +6,59 @@ Permissions: `assignment:read` | `assignment:write` | `assignment:manage`
 
 ## Assignments
 
-| Method | Path | Perm | Description |
-| --- | --- | --- | --- |
-| GET | `/assignments` | read | List / filter |
-| GET | `/assignments/search` | read | Search |
-| GET | `/assignments/me` | read | Student enrolled published list |
-| GET | `/assignments/stats` | manage | Institution stats |
-| GET | `/assignments/export` | read | Export json/csv |
-| GET | `/assignments/audit` | manage | Audit log |
-| GET | `/assignments/:id` | read | Get one |
-| POST | `/assignments` | write | Create (draft) |
-| PATCH | `/assignments/:id` | write | Update |
-| DELETE | `/assignments/:id` | write | Soft delete |
-| POST | `/assignments/:id/publish` | write | Publish |
-| POST | `/assignments/:id/archive` | write | Archive |
-| POST | `/assignments/:id/close` | write | Close |
-| POST | `/assignments/:id/attachments` | write | Upload assignment file (base64) |
-| POST | `/assignments/import` | manage | Bulk import |
+| Method | Path                           | Perm   | Description                     |
+| ------ | ------------------------------ | ------ | ------------------------------- |
+| GET    | `/assignments`                 | read   | List / filter                   |
+| GET    | `/assignments/search`          | read   | Search                          |
+| GET    | `/assignments/me`              | read   | Student enrolled published list |
+| GET    | `/assignments/stats`           | manage | Institution stats               |
+| GET    | `/assignments/export`          | read   | Export json/csv                 |
+| GET    | `/assignments/audit`           | manage | Audit log                       |
+| GET    | `/assignments/:id`             | read   | Get one                         |
+| POST   | `/assignments`                 | write  | Create (draft)                  |
+| PATCH  | `/assignments/:id`             | write  | Update                          |
+| DELETE | `/assignments/:id`             | write  | Soft delete                     |
+| POST   | `/assignments/:id/publish`     | write  | Publish                         |
+| POST   | `/assignments/:id/archive`     | write  | Archive                         |
+| POST   | `/assignments/:id/close`       | write  | Close                           |
+| POST   | `/assignments/:id/attachments` | write  | Upload assignment file (base64) |
+| POST   | `/assignments/import`          | manage | Bulk import                     |
 
 ## Dashboards
 
-| Method | Path | Perm |
-| --- | --- | --- |
-| GET | `/assignments/dashboard/faculty` | read |
-| GET | `/assignments/dashboard/student` | read |
-| GET | `/assignments/dashboard/institution` | manage |
+| Method | Path                                 | Perm   |
+| ------ | ------------------------------------ | ------ |
+| GET    | `/assignments/dashboard/faculty`     | read   |
+| GET    | `/assignments/dashboard/student`     | read   |
+| GET    | `/assignments/dashboard/institution` | manage |
 
 ## Submissions
 
-| Method | Path | Perm | Description |
-| --- | --- | --- | --- |
-| GET | `/assignments/submissions` | read | List / filter |
-| GET | `/assignments/submissions/:id` | read | Get one |
-| POST | `/assignments/submissions/draft` | write | Save draft |
-| POST | `/assignments/submissions/submit` | write | Submit attempt |
-| POST | `/assignments/submissions/:id/grade` | write | Grade |
-| POST | `/assignments/submissions/:id/files` | write | Upload submission file |
+| Method | Path                                 | Perm  | Description            |
+| ------ | ------------------------------------ | ----- | ---------------------- |
+| GET    | `/assignments/submissions`           | read  | List / filter          |
+| GET    | `/assignments/submissions/:id`       | read  | Get one                |
+| POST   | `/assignments/submissions/draft`     | write | Save draft             |
+| POST   | `/assignments/submissions/submit`    | write | Submit attempt         |
+| POST   | `/assignments/submissions/:id/grade` | write | Grade                  |
+| POST   | `/assignments/submissions/:id/files` | write | Upload submission file |
 
 ## Rubrics
 
-| Method | Path | Perm |
-| --- | --- | --- |
-| GET | `/assignments/rubrics` | read |
-| POST | `/assignments/rubrics` | write |
-| GET | `/assignments/rubrics/:id` | read |
-| PATCH | `/assignments/rubrics/:id` | write |
+| Method | Path                       | Perm  |
+| ------ | -------------------------- | ----- |
+| GET    | `/assignments/rubrics`     | read  |
+| POST   | `/assignments/rubrics`     | write |
+| GET    | `/assignments/rubrics/:id` | read  |
+| PATCH  | `/assignments/rubrics/:id` | write |
 | DELETE | `/assignments/rubrics/:id` | write |
 
 ## Comments
 
-| Method | Path | Perm |
-| --- | --- | --- |
-| GET | `/assignments/:id/comments` | read |
-| POST | `/assignments/:id/comments` | write |
+| Method | Path                        | Perm  |
+| ------ | --------------------------- | ----- |
+| GET    | `/assignments/:id/comments` | read  |
+| POST   | `/assignments/:id/comments` | write |
 
 ## Query filters (list)
 

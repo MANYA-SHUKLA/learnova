@@ -55,11 +55,7 @@ export class SmtpMailer implements IMailer {
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
       logger.error({ err, host: env.SMTP_HOST, port }, 'SMTP verify failed');
-      throw new AppError(
-        'SERVICE_UNAVAILABLE',
-        `SMTP connection failed: ${detail}`,
-        503,
-      );
+      throw new AppError('SERVICE_UNAVAILABLE', `SMTP connection failed: ${detail}`, 503);
     }
 
     const info = await transporter.sendMail({

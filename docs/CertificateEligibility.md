@@ -14,13 +14,13 @@ Published Gradebook + Institution Policy (already applied) + Standing + Completi
 
 ## Allowed inputs
 
-| Source | What is read | What is never done |
-|--------|----------------|---------------------|
-| **Published gradebook** | `CourseGradeSummary.published`, `result`, snapshot metadata | Recompute percentage, letter grade, or pass/fail |
-| **Gradebook entries** | Activity rows (`passed`, `status`, `activityKind`) for lab/project/quiz/exam certs | Re-score assessments |
-| **Institutional policy** | Outcomes already stored by gradebook (`result`, standing thresholds applied upstream) | Call `evaluatePassFail`, GPA formulas, or relative grading |
-| **Academic standing** | `AcademicStanding.standing` from gradebook | Call `computeAcademicStanding` |
-| **Completion requirements** | Enrollment counts, published course coverage | Infer grades from enrollments alone |
+| Source                      | What is read                                                                          | What is never done                                         |
+| --------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **Published gradebook**     | `CourseGradeSummary.published`, `result`, snapshot metadata                           | Recompute percentage, letter grade, or pass/fail           |
+| **Gradebook entries**       | Activity rows (`passed`, `status`, `activityKind`) for lab/project/quiz/exam certs    | Re-score assessments                                       |
+| **Institutional policy**    | Outcomes already stored by gradebook (`result`, standing thresholds applied upstream) | Call `evaluatePassFail`, GPA formulas, or relative grading |
+| **Academic standing**       | `AcademicStanding.standing` from gradebook                                            | Call `computeAcademicStanding`                             |
+| **Completion requirements** | Enrollment counts, published course coverage                                          | Infer grades from enrollments alone                        |
 
 ## Forbidden operations
 
@@ -35,23 +35,23 @@ GPA and standing on transcripts are **copied** from `SemesterGrade`, `CGPARecord
 
 ## Implementation map
 
-| Layer | Location | Role |
-|-------|----------|------|
-| Pure rules | `packages/shared/src/certificate/eligibility.ts` | Stateless eligibility predicates |
+| Layer        | Location                                                              | Role                                              |
+| ------------ | --------------------------------------------------------------------- | ------------------------------------------------- |
+| Pure rules   | `packages/shared/src/certificate/eligibility.ts`                      | Stateless eligibility predicates                  |
 | Data loading | `backend/src/services/certificate/certificate-eligibility.service.ts` | Loads gradebook/enrollment rows, calls pure rules |
-| Issuance | `certificate.service.ts` | Builds documents from eligible facts only |
+| Issuance     | `certificate.service.ts`                                              | Builds documents from eligible facts only         |
 
 ## Eligibility by document type
 
-| Type | Primary checks |
-|------|----------------|
-| Course completion | Published summary, `result: pass`, course `certificateEnabled` |
-| Lab / project / quiz / exam | Published course summary + matching gradebook entry |
-| Semester completion | All enrolled courses have published grades; no failed courses |
-| Program / graduation | All program enrollments have published passing grades; graduation also requires allowed standing |
-| Merit / honors / distinction | Standing value from gradebook matches certificate type |
-| Participation / custom | Published gradebook record exists |
-| Transcript | At least one published grade row |
+| Type                         | Primary checks                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Course completion            | Published summary, `result: pass`, course `certificateEnabled`                                   |
+| Lab / project / quiz / exam  | Published course summary + matching gradebook entry                                              |
+| Semester completion          | All enrolled courses have published grades; no failed courses                                    |
+| Program / graduation         | All program enrollments have published passing grades; graduation also requires allowed standing |
+| Merit / honors / distinction | Standing value from gradebook matches certificate type                                           |
+| Participation / custom       | Published gradebook record exists                                                                |
+| Transcript                   | At least one published grade row                                                                 |
 
 ## Graduation standing
 

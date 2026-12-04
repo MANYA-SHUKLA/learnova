@@ -1,5 +1,10 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
-import { EXAM_TYPES, EXAM_VISIBILITIES, PROCTORING_MODES, SECURE_BROWSER_POLICIES } from '@learnova/constants';
+import {
+  EXAM_TYPES,
+  EXAM_VISIBILITIES,
+  PROCTORING_MODES,
+  SECURE_BROWSER_POLICIES,
+} from '@learnova/constants';
 
 const templateSectionSchema = new Schema(
   {
@@ -45,8 +50,13 @@ const examTemplateSchema = new Schema(
   { timestamps: true, collection: 'exam_templates' },
 );
 
-examTemplateSchema.index({ institutionId: 1, name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } });
+examTemplateSchema.index(
+  { institutionId: 1, name: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } },
+);
 
-export type ExamTemplateDocument = InferSchemaType<typeof examTemplateSchema> & { _id: Types.ObjectId };
+export type ExamTemplateDocument = InferSchemaType<typeof examTemplateSchema> & {
+  _id: Types.ObjectId;
+};
 
 export const ExamTemplateModel = model('ExamTemplate', examTemplateSchema);

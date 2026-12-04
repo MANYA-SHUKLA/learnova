@@ -12,10 +12,7 @@ function oid(id: string): Types.ObjectId {
 }
 
 /** Guaranteed zero-match Mongo filter (safer than `_id: null`). */
-function emptyScopeFilter(
-  filter: Record<string, unknown>,
-  field: string,
-): Record<string, unknown> {
+function emptyScopeFilter(filter: Record<string, unknown>, field: string): Record<string, unknown> {
   filter[field] = { $in: [] };
   return filter;
 }

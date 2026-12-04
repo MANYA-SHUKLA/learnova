@@ -19,7 +19,7 @@ export function Logo({ collapsed = false, href, branding, className }: LogoProps
     <Link
       href={href}
       className={cn(
-        'flex min-w-0 items-center gap-3 rounded-xl outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring',
+        'focus-visible:ring-ring flex min-w-0 items-center gap-3 rounded-xl outline-none transition-opacity hover:opacity-90 focus-visible:ring-2',
         className,
       )}
       aria-label={label}
@@ -27,7 +27,7 @@ export function Logo({ collapsed = false, href, branding, className }: LogoProps
       <InstitutionMark branding={branding} size="md" />
       <span
         className={cn(
-          'truncate font-display text-lg font-semibold tracking-tight text-foreground transition-all duration-200',
+          'font-display text-foreground truncate text-lg font-semibold tracking-tight transition-all duration-200',
           collapsed ? 'w-0 overflow-hidden opacity-0' : 'w-auto opacity-100',
         )}
       >

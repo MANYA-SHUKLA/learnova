@@ -30,7 +30,11 @@ export function InstitutionMark({ branding, size = 'md', className }: Institutio
       <img
         src={logo}
         alt=""
-        className={cn(dims, 'shrink-0 rounded-xl object-contain bg-background/80 p-1 shadow-soft-sm', className)}
+        className={cn(
+          dims,
+          'bg-background/80 shadow-soft-sm shrink-0 rounded-xl object-contain p-1',
+          className,
+        )}
       />
     );
   }

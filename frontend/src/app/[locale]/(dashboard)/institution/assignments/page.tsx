@@ -75,11 +75,7 @@ export default function InstitutionAssignmentsPage() {
   return (
     <PermissionGate permission={PERMISSIONS.ASSIGNMENT_READ} enforce>
       <DashboardPage>
-        <PageHeader
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
 
         <StatGrid className="sm:grid-cols-2 xl:grid-cols-4">
           {[
@@ -140,11 +136,13 @@ export default function InstitutionAssignmentsPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         value={q}
-                        onChange={(e) => { setQ(e.target.value); }}
+                        onChange={(e) => {
+                          setQ(e.target.value);
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             setSearch(q.trim());
@@ -208,7 +206,7 @@ export default function InstitutionAssignmentsPage() {
                     sortable: true,
                     sortValue: (row) => row.dueDate ?? '',
                     cell: (row) => (
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-muted-foreground text-sm">
                         {formatDueDate(row.dueDate)}
                       </span>
                     ),
@@ -262,7 +260,7 @@ export default function InstitutionAssignmentsPage() {
                         <p className="font-medium">{row.title}</p>
                         <Badge variant="secondary">{formatAssignmentStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {t('due')}: {formatDueDate(row.dueDate)} · {row.totalMarks} {t('marks')}
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -295,9 +293,9 @@ export default function InstitutionAssignmentsPage() {
         </Card>
 
         {dash?.byDepartment?.length ? (
-          <Card className="rounded-xl border-border/80 shadow-soft-md">
+          <Card className="border-border/80 shadow-soft-md rounded-xl">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-card-title">
+              <CardTitle className="text-card-title flex items-center gap-2">
                 <ClipboardCheck className="size-4" aria-hidden />
                 {t('departmentComparison')}
               </CardTitle>
@@ -314,7 +312,10 @@ export default function InstitutionAssignmentsPage() {
         ) : null}
 
         <p className="text-caption">
-          <Link href={APP_ROUTES.FACULTY_ASSIGNMENTS} className="underline-offset-2 hover:underline">
+          <Link
+            href={APP_ROUTES.FACULTY_ASSIGNMENTS}
+            className="underline-offset-2 hover:underline"
+          >
             {t('facultyLink')}
           </Link>
         </p>

@@ -10,10 +10,7 @@ import type { OrgEntityStatus, OrgListParams, OrgListResult } from '../types';
 import { EmptyState, ErrorState } from './empty-state';
 import { ExportMenu } from './export-menu';
 import { PageHeader } from './page-header';
-import {
-  ResourceFormDialog,
-  type FormField,
-} from './resource-form-dialog';
+import { ResourceFormDialog, type FormField } from './resource-form-dialog';
 import {
   PaginationControls,
   ResourceTable,
@@ -21,7 +18,11 @@ import {
   type ResourceColumn,
 } from './resource-table';
 
-interface SoftRow { id: string; status: OrgEntityStatus; deletedAt: string | null }
+interface SoftRow {
+  id: string;
+  status: OrgEntityStatus;
+  deletedAt: string | null;
+}
 
 interface ResourceCrudPageProps<T extends SoftRow> {
   title: string;
@@ -168,9 +169,7 @@ export function ResourceCrudPage<T extends SoftRow>({
     setDialogOpen(true);
   };
 
-  const handleSubmit = async (
-    values: Record<string, string | number | boolean | null>,
-  ) => {
+  const handleSubmit = async (values: Record<string, string | number | boolean | null>) => {
     setFormError(null);
     try {
       const body = mapValuesToBody(values);
@@ -216,21 +215,23 @@ export function ResourceCrudPage<T extends SoftRow>({
       <Card className="print:hidden">
         <CardContent className="grid gap-3 pt-6 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto] lg:items-end">
           <div className="min-w-0 space-y-1.5 sm:col-span-2 lg:col-span-1">
-            <label className="text-xs font-medium text-muted-foreground">{t('search')}</label>
+            <label className="text-muted-foreground text-xs font-medium">{t('search')}</label>
             <Input
               value={q}
               placeholder={t('searchPlaceholder')}
               className="w-full min-w-0"
-              onChange={(e) => { setQ(e.target.value); }}
+              onChange={(e) => {
+                setQ(e.target.value);
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') applySearch();
               }}
             />
           </div>
           <div className="min-w-0 space-y-1.5">
-            <label className="text-xs font-medium text-muted-foreground">{t('status')}</label>
+            <label className="text-muted-foreground text-xs font-medium">{t('status')}</label>
             <select
-              className="flex h-10 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm"
+              className="border-input bg-background flex h-10 w-full min-w-0 rounded-lg border px-3 text-sm"
               value={status}
               onChange={(e) => {
                 setStatus(e.target.value as '' | OrgEntityStatus);
@@ -244,7 +245,7 @@ export function ResourceCrudPage<T extends SoftRow>({
               ))}
             </select>
           </div>
-          <label className="flex items-center gap-2 text-sm text-muted-foreground lg:pb-2">
+          <label className="text-muted-foreground flex items-center gap-2 text-sm lg:pb-2">
             <input
               type="checkbox"
               checked={includeDeleted}
@@ -252,14 +253,19 @@ export function ResourceCrudPage<T extends SoftRow>({
                 setIncludeDeleted(e.target.checked);
                 setPage(1);
               }}
-              className="size-4 shrink-0 rounded border-input"
+              className="border-input size-4 shrink-0 rounded"
             />
             {t('includeArchived')}
           </label>
           {extraFilters ? (
             <div className="min-w-0 sm:col-span-2 lg:col-span-full">{extraFilters}</div>
           ) : null}
-          <Button type="button" variant="secondary" className="w-full sm:w-auto" onClick={applySearch}>
+          <Button
+            type="button"
+            variant="secondary"
+            className="w-full sm:w-auto"
+            onClick={applySearch}
+          >
             {t('apply')}
           </Button>
         </CardContent>
@@ -303,7 +309,14 @@ export function ResourceCrudPage<T extends SoftRow>({
             rowActions={(row) => (
               <PermissionGate permission={PERMISSIONS.INSTITUTION_MANAGE} enforce>
                 <>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => { openEdit(row); }}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      openEdit(row);
+                    }}
+                  >
                     {tCommon('edit')}
                   </Button>
                   {row.deletedAt || row.status === 'archived' ? (
@@ -355,7 +368,9 @@ export function ResourceCrudPage<T extends SoftRow>({
         initialValues={editing ? getEditValues?.(editing) : undefined}
         isSubmitting={create.isPending || update.isPending}
         error={formError}
-        onClose={() => { setDialogOpen(false); }}
+        onClose={() => {
+          setDialogOpen(false);
+        }}
         onSubmit={handleSubmit}
         submitLabel={editing ? t('update') : tCommon('create')}
       />

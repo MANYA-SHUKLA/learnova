@@ -17,16 +17,14 @@ export default function FacultyCoursesPage() {
       <div className="mx-auto max-w-4xl space-y-4 p-6">
         <div>
           <h1 className="font-display text-2xl font-semibold">{t('myCourses')}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{t('myCoursesDescription')}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t('myCoursesDescription')}</p>
         </div>
         {courses.isLoading ? <Skeleton className="h-24 w-full" /> : null}
-        {courses.isError ? (
-          <p className="text-sm text-destructive">{t('failed')}</p>
-        ) : null}
+        {courses.isError ? <p className="text-destructive text-sm">{t('failed')}</p> : null}
         <div className="grid gap-3">
           {(courses.data?.items ?? []).map((course) => (
             <Link key={course.id} href={`${APP_ROUTES.FACULTY_COURSES}/${course.id}/builder`}>
-              <Card className="transition hover:border-primary">
+              <Card className="hover:border-primary transition">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <BookOpen className="size-4" />

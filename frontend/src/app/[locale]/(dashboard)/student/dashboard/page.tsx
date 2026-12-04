@@ -9,6 +9,7 @@ import {
   CalendarClock,
   Flame,
   GraduationCap,
+  Heart,
   TrendingUp,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -27,14 +28,15 @@ import {
   useStudentAssignmentDashboard,
 } from '@/features/assignment';
 import { useStudentExamDashboard } from '@/features/examination';
-import { formatActivityKind, formatPercentage, useStudentGradebookDashboard } from '@/features/gradebook';
+import {
+  formatActivityKind,
+  formatPercentage,
+  useStudentGradebookDashboard,
+} from '@/features/gradebook';
 import { useStudentProjectDashboard } from '@/features/project';
 import { useOrgLabels } from '@/features/institution';
 import { useStudentProgressDashboard } from '@/features/progress';
-import {
-  buildStudentAcademicSummary,
-  useMyStudentProfile,
-} from '@/features/student';
+import { buildStudentAcademicSummary, useMyStudentProfile } from '@/features/student';
 import { Link } from '@/lib/i18n/routing';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -47,6 +49,7 @@ function displayName(firstName?: string | null, lastName?: string | null, email?
 
 export default function StudentDashboardPage() {
   const t = useTranslations('dashboard.studentHome');
+  const liora = useTranslations('dashboard.student.liora');
   const { user } = useAuth();
   const labels = useOrgLabels();
   const studentProfile = useMyStudentProfile(user?.role === 'student');
@@ -157,9 +160,7 @@ export default function StudentDashboardPage() {
             label="Courses active"
             value={progress?.coursesEnrolled ?? progress?.coursesInProgress ?? '—'}
             hint={
-              progress != null &&
-              progress.coursesEnrolled > 0 &&
-              progress.coursesInProgress > 0
+              progress != null && progress.coursesEnrolled > 0 && progress.coursesInProgress > 0
                 ? `${progress.coursesInProgress} in progress · ${progress.lessonsCompleted} lessons done`
                 : `${progress?.lessonsCompleted ?? 0} lessons done`
             }
@@ -176,6 +177,25 @@ export default function StudentDashboardPage() {
             loading={examDash.isLoading}
           />
         </StatGrid>
+      </motion.div>
+
+      <motion.div {...fadeUp} transition={{ duration: 0.35, delay: 0.06 }}>
+        <Card className="via-background overflow-hidden border-indigo-200/70 bg-gradient-to-br from-indigo-50 to-rose-50/40 dark:border-indigo-400/20 dark:from-indigo-400/10 dark:to-rose-400/5">
+          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-200">
+                <Heart className="size-5" />
+              </span>
+              <div>
+                <p className="font-display text-lg font-semibold">{liora('cardTitle')}</p>
+                <p className="text-muted-foreground mt-1 max-w-xl text-sm">{liora('cardBody')}</p>
+              </div>
+            </div>
+            <Button asChild className="rounded-2xl">
+              <Link href={APP_ROUTES.STUDENT_LIORA}>{liora('cardAction')}</Link>
+            </Button>
+          </CardContent>
+        </Card>
       </motion.div>
 
       <motion.div
@@ -220,30 +240,33 @@ export default function StudentDashboardPage() {
         </div>
 
         <div className="space-y-6">
-          <Card interactive className="overflow-hidden border-accent/20 bg-gradient-to-br from-accent/5 via-background to-background">
+          <Card
+            interactive
+            className="border-accent/20 from-accent/5 via-background to-background overflow-hidden bg-gradient-to-br"
+          >
             <CardContent className="space-y-4 p-6">
               <div className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <span className="bg-accent/10 text-accent flex size-10 shrink-0 items-center justify-center rounded-xl">
                   <Flame className="size-5" />
                 </span>
                 <div>
                   <p className="text-section-title">Learning momentum</p>
-                  <p className="mt-1 text-caption">
+                  <p className="text-caption mt-1">
                     {progress?.hoursLearned ?? 0} hours learned · {progress?.modulesCompleted ?? 0}{' '}
                     modules completed
                   </p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-border/60 bg-background/80 p-3">
+                <div className="border-border/60 bg-background/80 rounded-xl border p-3">
                   <p className="text-caption">Submitted</p>
-                  <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                  <p className="font-display mt-1 text-2xl font-semibold tabular-nums">
                     {assignments?.submitted ?? '—'}
                   </p>
                 </div>
-                <div className="rounded-xl border border-border/60 bg-background/80 p-3">
+                <div className="border-border/60 bg-background/80 rounded-xl border p-3">
                   <p className="text-caption">Grades received</p>
-                  <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                  <p className="font-display mt-1 text-2xl font-semibold tabular-nums">
                     {assignments?.gradesReceived ?? '—'}
                   </p>
                 </div>
@@ -251,7 +274,10 @@ export default function StudentDashboardPage() {
             </CardContent>
           </Card>
 
-          <DashboardPanel title="Upcoming deadlines" description="Projects and milestones on your radar">
+          <DashboardPanel
+            title="Upcoming deadlines"
+            description="Projects and milestones on your radar"
+          >
             <DashboardTaskList
               items={upcomingDeadlines}
               emptyTitle="No deadlines soon"
@@ -264,14 +290,22 @@ export default function StudentDashboardPage() {
             <CardContent className="space-y-4 p-6">
               <div>
                 <p className="text-section-title">Explore</p>
-                <p className="mt-1 text-caption">Pick up where you left off across Learnova</p>
+                <p className="text-caption mt-1">Pick up where you left off across Learnova</p>
               </div>
               <DashboardQuickActions
                 actions={[
                   { label: 'Learning', href: APP_ROUTES.STUDENT_ENROLLMENTS, icon: BookOpen },
-                  { label: 'Assignments', href: APP_ROUTES.STUDENT_ASSIGNMENTS, icon: CalendarClock },
+                  {
+                    label: 'Assignments',
+                    href: APP_ROUTES.STUDENT_ASSIGNMENTS,
+                    icon: CalendarClock,
+                  },
                   { label: 'Grades', href: APP_ROUTES.STUDENT_GRADES, icon: Award },
-                  { label: 'Certificates', href: APP_ROUTES.STUDENT_CERTIFICATES, icon: GraduationCap },
+                  {
+                    label: 'Certificates',
+                    href: APP_ROUTES.STUDENT_CERTIFICATES,
+                    icon: GraduationCap,
+                  },
                 ]}
               />
             </CardContent>

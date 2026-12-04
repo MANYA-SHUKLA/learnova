@@ -82,8 +82,7 @@ export const quizApi = {
 
   duplicate: (id: string) => apiClient.post<Quiz>(`${base}/${id}/duplicate`, {}),
 
-  bulk: (body: BulkActionBody) =>
-    apiClient.post<{ affected: number }>(`${base}/bulk`, body),
+  bulk: (body: BulkActionBody) => apiClient.post<{ affected: number }>(`${base}/bulk`, body),
 
   facultyDashboard: () => apiClient.get<QuizFacultyDashboard>(`${base}/dashboard/faculty`),
 
@@ -112,16 +111,14 @@ export const quizApi = {
     return { items: data.items, meta: meta ?? emptyMeta(params.page, params.limit) };
   },
 
-  createQuestion: (body: QuestionCreateBody) =>
-    apiClient.post<Question>('/questions', body),
+  createQuestion: (body: QuestionCreateBody) => apiClient.post<Question>('/questions', body),
 
   updateQuestion: (id: string, body: QuestionUpdateBody) =>
     apiClient.patch<Question>(`/questions/${id}`, body),
 
   deleteQuestion: (id: string) => apiClient.delete<{ id: string }>(`/questions/${id}`),
 
-  duplicateQuestion: (id: string) =>
-    apiClient.post<Question>(`/questions/${id}/duplicate`, {}),
+  duplicateQuestion: (id: string) => apiClient.post<Question>(`/questions/${id}/duplicate`, {}),
 
   listCategories: () => apiClient.get<{ items: QuestionCategory[] }>('/question-categories'),
 
@@ -139,7 +136,5 @@ export const quizApi = {
   getAttempt: (id: string) => apiClient.get<QuizAttempt>(`/attempts/${id}`),
 
   listAttempts: (params: { quizId?: string; page?: number; limit?: number } = {}) =>
-    apiClient.getWithMeta<{ items: QuizAttempt[] }>(
-      `/attempts${toQuery(params)}`,
-    ),
+    apiClient.getWithMeta<{ items: QuizAttempt[] }>(`/attempts${toQuery(params)}`),
 };

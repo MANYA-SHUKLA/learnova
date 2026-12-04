@@ -2,8 +2,7 @@ import { z } from 'zod';
 import { PAGINATION, REGEX } from '@learnova/constants';
 
 const objectIdField = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
-const optionalString = (max: number) =>
-  z.string().trim().max(max).optional().nullable();
+const optionalString = (max: number) => z.string().trim().max(max).optional().nullable();
 
 export const enrollmentMethodSchema = z.enum([
   'manual',
@@ -24,11 +23,7 @@ export const enrollmentStatusSchema = z.enum([
   'expired',
 ]);
 
-export const enrollmentCompletionStatusSchema = z.enum([
-  'not_started',
-  'in_progress',
-  'completed',
-]);
+export const enrollmentCompletionStatusSchema = z.enum(['not_started', 'in_progress', 'completed']);
 
 export const enrollmentApprovalStatusSchema = z.enum([
   'pending',
@@ -173,9 +168,7 @@ export type EnrollmentWithdrawInput = z.infer<typeof enrollmentWithdrawSchema>;
 export type EnrollmentCompleteInput = z.infer<typeof enrollmentCompleteSchema>;
 export type EnrollmentBulkIdsInput = z.infer<typeof enrollmentBulkIdsSchema>;
 export type EnrollmentBulkEnrollInput = z.infer<typeof enrollmentBulkEnrollSchema>;
-export type EnrollmentBulkAssignFacultyInput = z.infer<
-  typeof enrollmentBulkAssignFacultySchema
->;
+export type EnrollmentBulkAssignFacultyInput = z.infer<typeof enrollmentBulkAssignFacultySchema>;
 export type EnrollmentSelfEnrollInput = z.infer<typeof enrollmentSelfEnrollSchema>;
 export type EnrollmentWaitlistJoinInput = z.infer<typeof enrollmentWaitlistJoinSchema>;
 export type EnrollmentImportConfirmInput = z.infer<typeof enrollmentImportConfirmSchema>;

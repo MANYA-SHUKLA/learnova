@@ -1,9 +1,4 @@
-import type {
-  Student,
-  StudentStatus,
-  StudentGender,
-  PaginatedMeta,
-} from '@learnova/types';
+import type { Student, StudentStatus, StudentGender, PaginatedMeta } from '@learnova/types';
 
 export type {
   Student,

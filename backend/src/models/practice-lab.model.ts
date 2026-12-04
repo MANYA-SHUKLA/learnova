@@ -1,5 +1,9 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
-import { PRACTICE_DIFFICULTIES, PRACTICE_LANGUAGES, PRACTICE_LAB_STATUSES } from '@learnova/constants';
+import {
+  PRACTICE_DIFFICULTIES,
+  PRACTICE_LANGUAGES,
+  PRACTICE_LAB_STATUSES,
+} from '@learnova/constants';
 
 export const PRACTICE_LAB_VISIBILITIES = ['institution', 'enrolled', 'faculty'] as const;
 

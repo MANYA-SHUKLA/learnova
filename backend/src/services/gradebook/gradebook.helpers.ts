@@ -70,8 +70,7 @@ export function pickAttemptByPolicy(
     return [...rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0] ?? null;
   }
   if (policy === 'average') {
-    const avgPct =
-      rows.reduce((sum, row) => sum + row.percentage, 0) / Math.max(rows.length, 1);
+    const avgPct = rows.reduce((sum, row) => sum + row.percentage, 0) / Math.max(rows.length, 1);
     const avgScore = rows.reduce((sum, row) => sum + row.score, 0) / Math.max(rows.length, 1);
     const latest = [...rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
     if (!latest) return null;
@@ -129,16 +128,16 @@ export function kindWeightKey(
 }
 
 export function distributeWeightage(
-  entries: Array<{
+  entries: {
     _id: Types.ObjectId;
     activityKind: string;
     metadata?: Record<string, unknown>;
-  }>,
+  }[],
   scheme: Record<string, number>,
 ): Map<string, number> {
   const buckets = new Map<string, Types.ObjectId[]>();
   for (const entry of entries) {
-    const key = resolveWeightBucket(entry.activityKind, entry.metadata as Record<string, unknown>);
+    const key = resolveWeightBucket(entry.activityKind, entry.metadata);
     const list = buckets.get(key) ?? [];
     list.push(entry._id);
     buckets.set(key, list);
@@ -155,7 +154,7 @@ export function distributeWeightage(
   return weights;
 }
 
-export function rowsToCsv(headers: string[], rows: Array<Record<string, unknown>>): string {
+export function rowsToCsv(headers: string[], rows: Record<string, unknown>[]): string {
   const escape = (value: unknown): string => {
     const str = value == null ? '' : String(value);
     return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;

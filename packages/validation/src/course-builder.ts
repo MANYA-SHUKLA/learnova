@@ -2,35 +2,15 @@ import { z } from 'zod';
 import { REGEX } from '@learnova/constants';
 
 const objectIdField = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
-const optionalString = (max: number) =>
-  z.string().trim().max(max).optional().nullable();
+const optionalString = (max: number) => z.string().trim().max(max).optional().nullable();
 
-export const courseModuleStatusSchema = z.enum([
-  'draft',
-  'published',
-  'hidden',
-  'archived',
-]);
+export const courseModuleStatusSchema = z.enum(['draft', 'published', 'hidden', 'archived']);
 
-export const courseModuleVisibilitySchema = z.enum([
-  'private',
-  'enrolled',
-  'public',
-]);
+export const courseModuleVisibilitySchema = z.enum(['private', 'enrolled', 'public']);
 
-export const courseLessonStatusSchema = z.enum([
-  'draft',
-  'published',
-  'hidden',
-  'archived',
-]);
+export const courseLessonStatusSchema = z.enum(['draft', 'published', 'hidden', 'archived']);
 
-export const courseLessonVisibilitySchema = z.enum([
-  'private',
-  'enrolled',
-  'public',
-  'preview',
-]);
+export const courseLessonVisibilitySchema = z.enum(['private', 'enrolled', 'public', 'preview']);
 
 export const courseLessonTypeSchema = z.enum([
   'video',
@@ -58,11 +38,7 @@ export const courseResourceTypeSchema = z.enum([
   'presentation',
 ]);
 
-export const courseResourceVisibilitySchema = z.enum([
-  'private',
-  'enrolled',
-  'public',
-]);
+export const courseResourceVisibilitySchema = z.enum(['private', 'enrolled', 'public']);
 
 export const builderCourseParamsSchema = z.object({
   courseId: objectIdField,
@@ -151,7 +127,13 @@ export const createCourseResourceSchema = z.object({
   url: z.string().url().max(2000).optional().nullable(),
   fileName: optionalString(260),
   mimeType: optionalString(120),
-  size: z.coerce.number().int().min(0).max(200 * 1024 * 1024).optional().nullable(),
+  size: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(200 * 1024 * 1024)
+    .optional()
+    .nullable(),
   orderIndex: z.coerce.number().int().min(0).optional(),
   visibility: courseResourceVisibilitySchema.optional().default('enrolled'),
   contentType: z

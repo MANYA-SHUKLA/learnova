@@ -10,7 +10,7 @@ export function Avatar({ className, fallback, children, ...props }: AvatarProps)
   return (
     <AvatarPrimitive.Root
       className={cn(
-        'relative flex size-9 shrink-0 overflow-hidden rounded-full border border-border/80 bg-muted',
+        'border-border/80 bg-muted relative flex size-9 shrink-0 overflow-hidden rounded-full border',
         className,
       )}
       {...props}
@@ -18,7 +18,7 @@ export function Avatar({ className, fallback, children, ...props }: AvatarProps)
       {children}
       {fallback ? (
         <AvatarPrimitive.Fallback
-          className="flex size-full items-center justify-center bg-primary/10 text-xs font-semibold text-primary"
+          className="bg-primary/10 text-primary flex size-full items-center justify-center text-xs font-semibold"
           delayMs={0}
         >
           {fallback}

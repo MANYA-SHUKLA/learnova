@@ -4,37 +4,37 @@ Append-only learner activity feed for Step **8.5**. Records notable progress act
 
 ## Event types
 
-| Type | When |
-| --- | --- |
-| `course_started` | First learning action on a not-started course |
-| `lesson_opened` | Lesson open |
-| `lesson_completed` | Lesson newly completed |
-| `module_completed` | Module newly rolled up to completed |
-| `course_completed` | Course newly rolled up to completed |
-| `resource_viewed` | Resource first marked viewed |
-| `resource_downloaded` | Resource first marked downloaded |
-| `bookmark_created` | Bookmark created |
-| `note_created` | Note created |
-| `session_started` | Learning session started |
-| `session_ended` | Learning session ended (`durationSeconds` = active time) |
+| Type                  | When                                                     |
+| --------------------- | -------------------------------------------------------- |
+| `course_started`      | First learning action on a not-started course            |
+| `lesson_opened`       | Lesson open                                              |
+| `lesson_completed`    | Lesson newly completed                                   |
+| `module_completed`    | Module newly rolled up to completed                      |
+| `course_completed`    | Course newly rolled up to completed                      |
+| `resource_viewed`     | Resource first marked viewed                             |
+| `resource_downloaded` | Resource first marked downloaded                         |
+| `bookmark_created`    | Bookmark created                                         |
+| `note_created`        | Note created                                             |
+| `session_started`     | Learning session started                                 |
+| `session_ended`       | Learning session ended (`durationSeconds` = active time) |
 
 ## Model
 
-| Field | Notes |
-| --- | --- |
-| `type` | One of the event types above |
-| `courseId` / `moduleId` / `lessonId` / `resourceId` | Optional context |
-| `durationSeconds` | Used for sessions |
-| `metadata` | Optional mixed payload |
-| `occurredAt` | Event time (indexed) |
+| Field                                               | Notes                        |
+| --------------------------------------------------- | ---------------------------- |
+| `type`                                              | One of the event types above |
+| `courseId` / `moduleId` / `lessonId` / `resourceId` | Optional context             |
+| `durationSeconds`                                   | Used for sessions            |
+| `metadata`                                          | Optional mixed payload       |
+| `occurredAt`                                        | Event time (indexed)         |
 
 Collection: `learning_activities`. Not soft-deleted.
 
 ## API
 
-| Method | Path | Permission |
-| --- | --- | --- |
-| GET | `/progress/activity` | `progress:read` |
+| Method | Path                 | Permission      |
+| ------ | -------------------- | --------------- |
+| GET    | `/progress/activity` | `progress:read` |
 
 ### Query
 

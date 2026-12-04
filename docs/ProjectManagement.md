@@ -14,14 +14,14 @@ Project Management is an **independent collaboration system** implemented via th
 
 It integrates with:
 
-| Module | Integration |
-| --- | --- |
-| **Courses** | Every project belongs to a course; enrollment-gated participation |
-| **Students** | Individual or team work via `ProjectMember` |
-| **Faculty** | Supervision, team approval, reviews — not final grading |
-| **Assignments** (future) | Optional `linkedAssignmentId` only |
-| **Learning Progress** (future) | Milestone events reserved for progress bridge |
-| **Gradebook** (Step 13) | Consumes `evaluationStatus: ready` submissions |
+| Module                         | Integration                                                       |
+| ------------------------------ | ----------------------------------------------------------------- |
+| **Courses**                    | Every project belongs to a course; enrollment-gated participation |
+| **Students**                   | Individual or team work via `ProjectMember`                       |
+| **Faculty**                    | Supervision, team approval, reviews — not final grading           |
+| **Assignments** (future)       | Optional `linkedAssignmentId` only                                |
+| **Learning Progress** (future) | Milestone events reserved for progress bridge                     |
+| **Gradebook** (Step 13)        | Consumes `evaluationStatus: ready` submissions                    |
 
 **Step 11 does not implement grading or certificates.** Faculty mark submissions **evaluation ready**; Gradebook assigns marks later.
 
@@ -52,36 +52,36 @@ Collaboration Engine → Project Management → evaluation ready → Gradebook (
 
 ## Project types
 
-| Type | Description |
-| --- | --- |
-| `mini_project` | Short scoped project |
-| `major_project` | Semester-long major deliverable |
-| `capstone` | Final-year capstone |
-| `research` | Research-oriented work |
-| `case_study` | Case analysis project |
-| `industry_project` | Industry-sponsored project |
-| `innovation_challenge` | Innovation / hackathon style |
-| `open_project` | Open-ended exploration |
+| Type                   | Description                     |
+| ---------------------- | ------------------------------- |
+| `mini_project`         | Short scoped project            |
+| `major_project`        | Semester-long major deliverable |
+| `capstone`             | Final-year capstone             |
+| `research`             | Research-oriented work          |
+| `case_study`           | Case analysis project           |
+| `industry_project`     | Industry-sponsored project      |
+| `innovation_challenge` | Innovation / hackathon style    |
+| `open_project`         | Open-ended exploration          |
 
 Participation is controlled via `allowIndividual` and `allowTeams` on each project (students may work alone, in teams, or both).
 
 ## Status (activity lifecycle)
 
-| Status | Meaning |
-| --- | --- |
-| `draft` | Editable, not visible to students |
-| `published` | Visible to enrolled students |
-| `open` | Accepting submissions |
-| `closed` | No new submissions |
-| `archived` | Soft-retired |
+| Status      | Meaning                           |
+| ----------- | --------------------------------- |
+| `draft`     | Editable, not visible to students |
+| `published` | Visible to enrolled students      |
+| `open`      | Accepting submissions             |
+| `closed`    | No new submissions                |
+| `archived`  | Soft-retired                      |
 
 ## UI routes
 
-| Role | Path |
-| --- | --- |
+| Role        | Path                                                                                                                         |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Institution | `/institution/projects`, `/institution/projects/create`, `/institution/projects/:id`, `/institution/projects/:id/milestones` |
-| Faculty | `/faculty/projects`, `/faculty/projects/:id` |
-| Student | `/student/projects`, `/student/projects/:id`, `/student/my-team` |
+| Faculty     | `/faculty/projects`, `/faculty/projects/:id`                                                                                 |
+| Student     | `/student/projects`, `/student/projects/:id`, `/student/my-team`                                                             |
 
 ## Architecture
 

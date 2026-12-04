@@ -29,9 +29,7 @@ describe('auth validation schemas', () => {
   });
 
   it('validates login payload', () => {
-    expect(
-      loginSchema.safeParse({ email: 'admin@school.edu', password: 'x' }).success,
-    ).toBe(true);
+    expect(loginSchema.safeParse({ email: 'admin@school.edu', password: 'x' }).success).toBe(true);
     expect(loginSchema.safeParse({ email: 'bad', password: 'x' }).success).toBe(false);
   });
 

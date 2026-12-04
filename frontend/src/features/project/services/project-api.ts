@@ -108,8 +108,7 @@ export const projectApi = {
 
   create: (body: ProjectCreateBody) => apiClient.post<Project>(base, body),
 
-  update: (id: string, body: ProjectUpdateBody) =>
-    apiClient.patch<Project>(`${base}/${id}`, body),
+  update: (id: string, body: ProjectUpdateBody) => apiClient.patch<Project>(`${base}/${id}`, body),
 
   remove: (id: string) => apiClient.delete<{ id: string }>(`${base}/${id}`),
 
@@ -121,17 +120,13 @@ export const projectApi = {
 
   duplicate: (id: string) => apiClient.post<Project>(`${base}/${id}/duplicate`, {}),
 
-  bulkPublish: (body: BulkIdsBody) =>
-    apiClient.post<BulkResult>(`${base}/bulk/publish`, body),
+  bulkPublish: (body: BulkIdsBody) => apiClient.post<BulkResult>(`${base}/bulk/publish`, body),
 
-  bulkArchive: (body: BulkIdsBody) =>
-    apiClient.post<BulkResult>(`${base}/bulk/archive`, body),
+  bulkArchive: (body: BulkIdsBody) => apiClient.post<BulkResult>(`${base}/bulk/archive`, body),
 
-  bulkDelete: (body: BulkIdsBody) =>
-    apiClient.post<BulkResult>(`${base}/bulk/delete`, body),
+  bulkDelete: (body: BulkIdsBody) => apiClient.post<BulkResult>(`${base}/bulk/delete`, body),
 
-  bulkDuplicate: (body: BulkIdsBody) =>
-    apiClient.post<BulkResult>(`${base}/bulk/duplicate`, body),
+  bulkDuplicate: (body: BulkIdsBody) => apiClient.post<BulkResult>(`${base}/bulk/duplicate`, body),
 
   bulkAssignFaculty: (body: BulkAssignFacultyBody) =>
     apiClient.post<BulkResult>(`${base}/bulk/assign-faculty`, body),
@@ -149,8 +144,7 @@ export const projectApi = {
   updateMilestone: (id: string, body: MilestoneUpdateBody) =>
     apiClient.patch<ProjectMilestone>(`${base}/milestones/${id}`, body),
 
-  deleteMilestone: (id: string) =>
-    apiClient.delete<{ id: string }>(`${base}/milestones/${id}`),
+  deleteMilestone: (id: string) => apiClient.delete<{ id: string }>(`${base}/milestones/${id}`),
 
   completeMilestone: (id: string) =>
     apiClient.post<ProjectMilestone>(`${base}/milestones/${id}/complete`, {}),
@@ -210,8 +204,7 @@ export const projectApi = {
     return { items: data.items, meta: meta ?? emptyMeta(params.page, params.limit) };
   },
 
-  getSubmission: (id: string) =>
-    apiClient.get<ProjectSubmission>(`${base}/submissions/${id}`),
+  getSubmission: (id: string) => apiClient.get<ProjectSubmission>(`${base}/submissions/${id}`),
 
   saveDraft: (body: SubmitBody) =>
     apiClient.post<ProjectSubmission>(`${base}/submissions/draft`, body),
@@ -225,8 +218,7 @@ export const projectApi = {
       body,
     ),
 
-  createReview: (body: ReviewCreateBody) =>
-    apiClient.post<ProjectReview>(`${base}/reviews`, body),
+  createReview: (body: ReviewCreateBody) => apiClient.post<ProjectReview>(`${base}/reviews`, body),
 
   getReview: (id: string) => apiClient.get<ProjectReview>(`${base}/reviews/${id}`),
 
@@ -247,17 +239,14 @@ export const projectApi = {
   updateComment: (id: string, body: CommentUpdateBody) =>
     apiClient.patch<ProjectComment>(`${base}/comments/${id}`, body),
 
-  deleteComment: (id: string) =>
-    apiClient.delete<{ id: string }>(`${base}/comments/${id}`),
+  deleteComment: (id: string) => apiClient.delete<{ id: string }>(`${base}/comments/${id}`),
 
   resolveComment: (id: string) =>
     apiClient.post<ProjectComment>(`${base}/comments/${id}/resolve`, {}),
 
-  facultyDashboard: () =>
-    apiClient.get<ProjectFacultyDashboard>(`${base}/dashboard/faculty`),
+  facultyDashboard: () => apiClient.get<ProjectFacultyDashboard>(`${base}/dashboard/faculty`),
 
-  studentDashboard: () =>
-    apiClient.get<ProjectStudentDashboard>(`${base}/dashboard/student`),
+  studentDashboard: () => apiClient.get<ProjectStudentDashboard>(`${base}/dashboard/student`),
 
   institutionDashboard: () =>
     apiClient.get<ProjectInstitutionDashboard>(`${base}/dashboard/institution`),

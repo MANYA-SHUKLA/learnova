@@ -19,8 +19,7 @@ export function useCurrentAcademicSession() {
   const { user, permissions } = useAuth();
   const t = useTranslations('dashboard.institution.session');
   const tTerms = useTranslations('dashboard.institution.terms');
-  const enabled =
-    Boolean(user?.institutionId) && can(permissions, PERMISSIONS.INSTITUTION_READ);
+  const enabled = Boolean(user?.institutionId) && can(permissions, PERMISSIONS.INSTITUTION_READ);
 
   const yearsQuery = useAcademicYears(LIST, enabled);
   const activeYear = useMemo(
@@ -53,8 +52,7 @@ export function useCurrentAcademicSession() {
   );
 
   const isLoading =
-    enabled &&
-    (yearsQuery.isLoading || (Boolean(activeYear?.id) && semestersQuery.isLoading));
+    enabled && (yearsQuery.isLoading || (Boolean(activeYear?.id) && semestersQuery.isLoading));
 
   return {
     enabled,
@@ -63,10 +61,6 @@ export function useCurrentAcademicSession() {
     currentSemester,
     label,
     needsSetup: enabled && !yearsQuery.isLoading && !activeYear,
-    needsSemester:
-      enabled &&
-      Boolean(activeYear) &&
-      !semestersQuery.isLoading &&
-      !currentSemester,
+    needsSemester: enabled && Boolean(activeYear) && !semestersQuery.isLoading && !currentSemester,
   };
 }

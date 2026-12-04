@@ -38,10 +38,10 @@ import { CourseModel } from '../../models/course.model.js';
 import { ValidationError } from '../../utils/errors/index.js';
 import { oid } from '../../repositories/certificate/certificate.repository.js';
 
-function toPublishedGrade(row: {
+function toPublishedGrade(row: { published: boolean; result?: string | null }): {
   published: boolean;
-  result?: string | null;
-}): { published: boolean; result: string | null } {
+  result: string | null;
+} {
   return { published: row.published, result: row.result ?? null };
 }
 
@@ -67,7 +67,10 @@ export async function assertCertificateEligible(ctx: EligibilityContext) {
       published: true,
     }).exec();
     if (!summary) throw new ValidationError('Published course grade not found');
-    const course = await CourseModel.findById(ctx.courseId).select('certificateEnabled').lean().exec();
+    const course = await CourseModel.findById(ctx.courseId)
+      .select('certificateEnabled')
+      .lean()
+      .exec();
     const result = isCourseCompletionEligible(
       toPublishedGrade(summary),
       course?.certificateEnabled !== false,
@@ -140,7 +143,10 @@ export async function assertCertificateEligible(ctx: EligibilityContext) {
       ...(ctx.programId ? { programId: oid(ctx.programId) } : {}),
       deletedAt: null,
     }).exec();
-    const result = isProgramCompletionEligible(summaries.map(toPublishedGrade), Math.max(1, enrollmentCount));
+    const result = isProgramCompletionEligible(
+      summaries.map(toPublishedGrade),
+      Math.max(1, enrollmentCount),
+    );
     if (!result.eligible) throw new ValidationError(result.reasons.join('; '));
     if (type === 'graduation') {
       const standing = await AcademicStandingModel.findOne({
@@ -165,7 +171,8 @@ export async function assertCertificateEligible(ctx: EligibilityContext) {
   }
 
   if (type === 'participation') {
-    if (!ctx.courseId) throw new ValidationError('courseId is required for participation certificates');
+    if (!ctx.courseId)
+      throw new ValidationError('courseId is required for participation certificates');
     const summary = await CourseGradeSummaryModel.findOne({
       institutionId: oid(ctx.institutionId),
       courseId: oid(ctx.courseId),
@@ -191,9 +198,7 @@ export async function assertCertificateEligible(ctx: EligibilityContext) {
           studentId: oid(ctx.studentId),
           published: true,
         }).exec();
-    const result = isCustomCertificateEligible(
-      summary ? toPublishedGrade(summary) : null,
-    );
+    const result = isCustomCertificateEligible(summary ? toPublishedGrade(summary) : null);
     if (!result.eligible) throw new ValidationError(result.reasons.join('; '));
     return { summary };
   }

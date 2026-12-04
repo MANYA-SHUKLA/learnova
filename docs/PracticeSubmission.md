@@ -27,10 +27,10 @@ Submit → attempt check (maxSubmissions)
 
 ## API
 
-| Method | Path |
-| --- | --- |
-| POST | `/practice-labs/submit` |
-| GET | `/practice-labs/submissions` |
-| GET | `/practice-labs/submissions/:id` |
+| Method | Path                             |
+| ------ | -------------------------------- |
+| POST   | `/practice-labs/submit`          |
+| GET    | `/practice-labs/submissions`     |
+| GET    | `/practice-labs/submissions/:id` |
 
 See also [Execution.md](./Execution.md) and [Judge0.md](./Judge0.md).

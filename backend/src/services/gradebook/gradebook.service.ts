@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { type Types } from 'mongoose';
 import { EVENTS } from '@learnova/events';
 import { GRADEBOOK_DEFAULTS } from '@learnova/constants';
 import {
@@ -151,16 +151,12 @@ async function resolveStudentScope(
   return explicitStudentId;
 }
 
-async function recomputeStudentSummary(
-  institutionId: string,
-  courseId: string,
-  studentId: string,
-) {
+async function recomputeStudentSummary(institutionId: string, courseId: string, studentId: string) {
   const existing = await gradebookRepository.getSummary(institutionId, courseId, studentId);
   if (existing?.locked) return existing;
 
   const policyDoc = await loadInstitutionPolicy(institutionId);
-  const policy = policyConfigFromDoc(policyDoc as Record<string, unknown> | null);
+  const policy = policyConfigFromDoc(policyDoc);
 
   const entries = await gradebookRepository.listEntriesForStudentCourse(
     institutionId,
@@ -184,15 +180,15 @@ async function recomputeStudentSummary(
     entries.map((entry) => ({
       _id: entry._id,
       activityKind: entry.activityKind,
-      activityId: entry.activityId as Types.ObjectId,
+      activityId: entry.activityId,
       activityTitle: entry.activityTitle,
-      sourceRefId: entry.sourceRefId as Types.ObjectId,
+      sourceRefId: entry.sourceRefId,
       percentage: entry.percentage ?? null,
       marksObtained: entry.marksObtained ?? null,
       totalMarks: entry.totalMarks ?? null,
       weightage: entry.weightage,
       status: entry.status,
-      consumedAt: entry.consumedAt as Date,
+      consumedAt: entry.consumedAt,
       metadata: entry.metadata as Record<string, unknown>,
     })),
     policy,
@@ -241,15 +237,11 @@ async function recomputeStudentSummary(
     .exec();
 
   const letterGrade =
-    policy.gradingScheme === 'relative'
-      ? null
-      : letterGradeFromPercentage(weightedPercentage);
+    policy.gradingScheme === 'relative' ? null : letterGradeFromPercentage(weightedPercentage);
   const gradePoints =
     policy.gradingScheme === 'relative' ? null : gradePointsFromPercentage(weightedPercentage);
   const passingMarks =
-    marks.possible > 0
-      ? (marks.possible * policy.passingPercentage) / 100
-      : null;
+    marks.possible > 0 ? (marks.possible * policy.passingPercentage) / 100 : null;
   const result = evaluatePassFail(
     {
       percentage: weightedPercentage,
@@ -265,9 +257,9 @@ async function recomputeStudentSummary(
     institutionId: oid(institutionId),
     courseId: oid(courseId),
     studentId: oid(studentId),
-    enrollmentId: (enrollment?._id as Types.ObjectId | undefined) ?? null,
-    semesterId: (enrollment?.semesterId as Types.ObjectId | undefined) ?? null,
-    facultyId: (enrollment?.facultyId as Types.ObjectId | undefined) ?? null,
+    enrollmentId: enrollment?._id ?? null,
+    semesterId: enrollment?.semesterId ?? null,
+    facultyId: enrollment?.facultyId ?? null,
     weightedPercentage,
     finalMarks: marks.earned,
     percentage: weightedPercentage,
@@ -279,17 +271,14 @@ async function recomputeStudentSummary(
     entryCount: collapsedEntries.length,
   });
 
-  await eventBus.emit(
-    EVENTS.GRADE_CALCULATED,
-    { courseId, studentId, institutionId },
-  );
+  await eventBus.emit(EVENTS.GRADE_CALCULATED, { courseId, studentId, institutionId });
 
   return summary;
 }
 
 async function applyRelativeGradesForCourse(institutionId: string, courseId: string) {
   const policyDoc = await loadInstitutionPolicy(institutionId);
-  const policy = policyConfigFromDoc(policyDoc as Record<string, unknown> | null);
+  const policy = policyConfigFromDoc(policyDoc);
   if (policy.gradingScheme !== 'relative') return;
 
   const summaries = await gradebookRepository.listSummariesForCourse(institutionId, courseId);
@@ -372,9 +361,7 @@ export class GradebookService {
       scopedStudent,
     );
     const filtered =
-      actor.role === 'student'
-        ? summaries.filter((row) => row.published)
-        : summaries;
+      actor.role === 'student' ? summaries.filter((row) => row.published) : summaries;
     return filtered.map(toDto);
   }
 
@@ -411,9 +398,7 @@ export class GradebookService {
     const institutionId = requireTenant(actor);
     await assertCourseAccess(actor, institutionId, input.courseId);
 
-    const examWeight =
-      input.examWeight ??
-      input.midtermWeight + input.finalExamWeight;
+    const examWeight = input.examWeight ?? input.midtermWeight + input.finalExamWeight;
     const total =
       input.assignmentWeight +
       input.labWeight +
@@ -466,10 +451,7 @@ export class GradebookService {
 
     await assertCourseAccess(actor, institutionId, String(draft.courseId));
 
-    const scheme = await gradebookRepository.getWeightScheme(
-      institutionId,
-      String(draft.courseId),
-    );
+    const scheme = await gradebookRepository.getWeightScheme(institutionId, String(draft.courseId));
     const refinedDraft =
       input.activityKind === 'quiz'
         ? await ingestBySource(
@@ -637,11 +619,7 @@ export class GradebookService {
     if (!draft) throw new ValidationError('Failed to consume project grade');
 
     await gradebookRepository.upsertEntry(draft, 0);
-    await recomputeStudentSummary(
-      institutionId,
-      String(submission.courseId),
-      String(studentId),
-    );
+    await recomputeStudentSummary(institutionId, String(submission.courseId), String(studentId));
 
     await gradebookRepository.appendAudit({
       institutionId,
@@ -715,8 +693,7 @@ export class GradebookService {
       entryCount: stats.entryCount,
       finalizedSummaries: stats.finalizedSummaries,
       pendingProjectGrades: stats.pendingProjectGrades,
-      averageWeightedPercentage:
-        Math.round((stats.averageWeightedPercentage ?? 0) * 100) / 100,
+      averageWeightedPercentage: Math.round((stats.averageWeightedPercentage ?? 0) * 100) / 100,
     };
   }
 
@@ -805,7 +782,9 @@ export class GradebookService {
       semesterGpa: semesterRows[0]?.semesterGpa ?? null,
       cgpa: cgpaRecord?.cgpa ?? null,
       pendingAppeals,
-      recentEntries: recentEntries.map(toDto) as unknown as GradebookStudentDashboard['recentEntries'],
+      recentEntries: recentEntries.map(
+        toDto,
+      ) as unknown as GradebookStudentDashboard['recentEntries'],
     };
   }
 

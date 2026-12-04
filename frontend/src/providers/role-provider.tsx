@@ -7,12 +7,7 @@
 
 import type { ModuleName, Role } from '@learnova/types';
 import { isActiveRole, roleHasModuleAccess } from '@learnova/shared/roles';
-import {
-  createContext,
-  useContext,
-  useMemo,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useAuth } from './auth-provider';
 
 interface RoleContextValue {
@@ -32,8 +27,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     () => ({
       role,
       isActive: role ? isActiveRole(role) : false,
-      hasModuleAccess: (module: ModuleName) =>
-        role ? roleHasModuleAccess(role, module) : false,
+      hasModuleAccess: (module: ModuleName) => (role ? roleHasModuleAccess(role, module) : false),
       isRole: (...roles: Role[]) => (role ? roles.includes(role) : false),
     }),
     [role],

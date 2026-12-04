@@ -18,7 +18,11 @@ export default function FacultyLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isLoading || !isAuthenticated || !user) return;
     if (user.role !== 'faculty') {
-      router.replace(user.role === 'student' ? '/forbidden?from=' + encodeURIComponent(pathname) : dashboardPathForRole(user.role));
+      router.replace(
+        user.role === 'student'
+          ? '/forbidden?from=' + encodeURIComponent(pathname)
+          : dashboardPathForRole(user.role),
+      );
     }
   }, [isLoading, isAuthenticated, user, pathname, router]);
 
@@ -28,8 +32,8 @@ export default function FacultyLayout({ children }: { children: ReactNode }) {
 
   if (!allowed) {
     return (
-      <Card className="rounded-2xl shadow-soft-md">
-        <CardContent className="pt-6 text-sm text-muted-foreground">Access denied.</CardContent>
+      <Card className="shadow-soft-md rounded-2xl">
+        <CardContent className="text-muted-foreground pt-6 text-sm">Access denied.</CardContent>
       </Card>
     );
   }

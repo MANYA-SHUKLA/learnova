@@ -26,8 +26,7 @@ const CATALOG_READ = [
 
 export function useOrgLabels() {
   const { user, permissions } = useAuth();
-  const catalogEnabled =
-    Boolean(user?.institutionId) && canAny(permissions, CATALOG_READ);
+  const catalogEnabled = Boolean(user?.institutionId) && canAny(permissions, CATALOG_READ);
 
   const campuses = useCampuses(LIST, catalogEnabled);
   const schools = useSchools(LIST, catalogEnabled);
@@ -47,8 +46,7 @@ export function useOrgLabels() {
       displayName(departments.data?.items, id, (row) => `${row.name} (${row.code})`),
     program: (id: string | null | undefined) =>
       displayName(programs.data?.items, id, (row) => `${row.name} (${row.code})`),
-    year: (id: string | null | undefined) =>
-      displayName(years.data?.items, id, (row) => row.name),
+    year: (id: string | null | undefined) => displayName(years.data?.items, id, (row) => row.name),
     semester: (id: string | null | undefined) =>
       displayName(semesters.data?.items, id, (row) => row.name),
     section: (id: string | null | undefined) =>

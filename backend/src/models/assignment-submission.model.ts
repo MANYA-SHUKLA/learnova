@@ -65,7 +65,4 @@ export type AssignmentSubmissionDocument = InferSchemaType<typeof assignmentSubm
   _id: Types.ObjectId;
 };
 
-export const AssignmentSubmissionModel = model(
-  'AssignmentSubmission',
-  assignmentSubmissionSchema,
-);
+export const AssignmentSubmissionModel = model('AssignmentSubmission', assignmentSubmissionSchema);

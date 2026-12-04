@@ -142,9 +142,9 @@ describe('assignment validation', () => {
   });
 
   it('requires a non-empty comment body', () => {
-    expect(
-      createCommentSchema.safeParse({ assignmentId: OBJECT_ID, body: '' }).success,
-    ).toBe(false);
+    expect(createCommentSchema.safeParse({ assignmentId: OBJECT_ID, body: '' }).success).toBe(
+      false,
+    );
     expect(
       createCommentSchema.safeParse({ assignmentId: OBJECT_ID, body: 'Looks good' }).success,
     ).toBe(true);

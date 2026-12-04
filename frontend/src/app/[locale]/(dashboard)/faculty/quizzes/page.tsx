@@ -33,7 +33,13 @@ export default function FacultyQuizzesPage() {
   const [page, setPage] = useState(1);
 
   const params = useMemo(
-    () => ({ q: search || undefined, page, limit: 20, sortBy: 'createdAt' as const, sortOrder: 'desc' as const }),
+    () => ({
+      q: search || undefined,
+      page,
+      limit: 20,
+      sortBy: 'createdAt' as const,
+      sortOrder: 'desc' as const,
+    }),
     [search, page],
   );
 
@@ -48,11 +54,11 @@ export default function FacultyQuizzesPage() {
       <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <Button asChild variant="outline">
             <Link href={APP_ROUTES.FACULTY_QUESTION_BANK}>{t('questionBank')}</Link>
@@ -72,7 +78,7 @@ export default function FacultyQuizzesPage() {
               value: dash ? `${Math.round(dash.completionRate * 100)}%` : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -83,7 +89,7 @@ export default function FacultyQuizzesPage() {
           ))}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <CardTitle className="text-base">{t('listTitle')}</CardTitle>
@@ -93,7 +99,9 @@ export default function FacultyQuizzesPage() {
               <Input
                 className="sm:w-56"
                 value={q}
-                onChange={(e) => { setQ(e.target.value); }}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                }}
                 placeholder={t('searchPlaceholder')}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -125,10 +133,14 @@ export default function FacultyQuizzesPage() {
             </div>
           ) : rows.length === 0 ? (
             <div className="p-6">
-              <EmptyState icon={ListChecks} title={t('emptyTitle')} description={t('emptyDescription')} />
+              <EmptyState
+                icon={ListChecks}
+                title={t('emptyTitle')}
+                description={t('emptyDescription')}
+              />
             </div>
           ) : (
-            <div className="divide-y divide-border/60">
+            <div className="divide-border/60 divide-y">
               {rows.map((quiz) => (
                 <div
                   key={quiz.id}
@@ -140,7 +152,7 @@ export default function FacultyQuizzesPage() {
                       <Badge variant="outline">{formatQuizStatus(quiz.status)}</Badge>
                       <Badge variant="secondary">{formatQuizType(quiz.quizType)}</Badge>
                     </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="text-muted-foreground mt-1 text-sm">
                       {formatDuration(quiz.durationMinutes)} · {quiz.totalMarks} {t('marks')}
                     </p>
                   </div>
@@ -149,7 +161,9 @@ export default function FacultyQuizzesPage() {
                       <Button
                         size="sm"
                         disabled={publishMutation.isPending}
-                        onClick={() => { publishMutation.mutate(quiz.id); }}
+                        onClick={() => {
+                          publishMutation.mutate(quiz.id);
+                        }}
                       >
                         {t('publish')}
                       </Button>

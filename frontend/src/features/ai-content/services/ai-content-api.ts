@@ -25,10 +25,12 @@ export const aiContentApi = {
   generateQuiz: (courseId: string, body: GenerateQuizInput) =>
     apiClient.post<AiQuizProposal>(`${base(courseId)}/quiz`, body),
   acceptQuiz: (courseId: string, body: AcceptQuizInput) =>
-    apiClient.post<{ questionBankId: string; questionIds: string[]; quizId: string; status: string }>(
-      `${base(courseId)}/quiz/accept`,
-      body,
-    ),
+    apiClient.post<{
+      questionBankId: string;
+      questionIds: string[];
+      quizId: string;
+      status: string;
+    }>(`${base(courseId)}/quiz/accept`, body),
   generateBlueprint: (courseId: string, body: GenerateBlueprintInput) =>
     apiClient.post<AiBlueprintProposal>(`${base(courseId)}/exam-blueprint`, body),
   acceptBlueprint: (courseId: string, body: AcceptBlueprintInput) =>

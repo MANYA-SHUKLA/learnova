@@ -17,11 +17,7 @@ import {
 import { timetableRepository } from '../../repositories/timetable/index.js';
 import { buildClassReminderEmail } from '../../mail/class-reminder-email.js';
 import { notificationService } from '../notification/notification.service.js';
-import {
-  ConflictError,
-  ForbiddenError,
-  NotFoundError,
-} from '../../utils/errors/index.js';
+import { ConflictError, ForbiddenError, NotFoundError } from '../../utils/errors/index.js';
 import {
   dayOfWeekFromDate,
   formatDateInTimeZone,
@@ -38,14 +34,18 @@ export interface ActorContext {
   role: string;
 }
 
-function collapseCombinedClasses<T extends TimetableTodayClass | {
-  startTime: string;
-  endTime: string;
-  courseTitle: string;
-  sectionName: string;
-  facultyName: string;
-  room: string;
-}>(classes: T[]): T[] {
+function collapseCombinedClasses<
+  T extends
+    | TimetableTodayClass
+    | {
+        startTime: string;
+        endTime: string;
+        courseTitle: string;
+        sectionName: string;
+        facultyName: string;
+        room: string;
+      },
+>(classes: T[]): T[] {
   const order: string[] = [];
   const groups = new Map<string, T>();
   for (const item of classes) {
@@ -139,15 +139,27 @@ async function resolveSlotDenormalized(
   input: { courseId: string; sectionId: string; facultyId: string },
 ) {
   const [course, section, faculty] = await Promise.all([
-    CourseModel.findOne({ _id: oid(input.courseId), institutionId: oid(institutionId), deletedAt: null })
+    CourseModel.findOne({
+      _id: oid(input.courseId),
+      institutionId: oid(institutionId),
+      deletedAt: null,
+    })
       .select('title')
       .lean()
       .exec(),
-    SectionModel.findOne({ _id: oid(input.sectionId), institutionId: oid(institutionId), deletedAt: null })
+    SectionModel.findOne({
+      _id: oid(input.sectionId),
+      institutionId: oid(institutionId),
+      deletedAt: null,
+    })
       .select('name')
       .lean()
       .exec(),
-    FacultyModel.findOne({ _id: oid(input.facultyId), institutionId: oid(institutionId), deletedAt: null })
+    FacultyModel.findOne({
+      _id: oid(input.facultyId),
+      institutionId: oid(institutionId),
+      deletedAt: null,
+    })
       .select('fullName firstName lastName')
       .lean()
       .exec(),
@@ -156,11 +168,9 @@ async function resolveSlotDenormalized(
   if (!section) throw new NotFoundError('Section not found');
   if (!faculty) throw new NotFoundError('Faculty not found');
   return {
-    courseTitle: course.title as string,
-    sectionName: section.name as string,
-    facultyName:
-      (faculty.fullName as string) ||
-      `${faculty.firstName as string} ${faculty.lastName as string}`.trim(),
+    courseTitle: course.title,
+    sectionName: section.name,
+    facultyName: faculty.fullName || `${faculty.firstName} ${faculty.lastName}`.trim(),
   };
 }
 
@@ -637,14 +647,12 @@ export class TimetableService {
         );
         if (facultySlots.length === 0) continue;
 
-        const email = (faculty.email as string).toLowerCase();
+        const email = faculty.email.toLowerCase();
         const userMap = await notificationService.userIdsFromEmails([email], institutionId);
         const userId = userMap.get(email);
         if (!userId) continue;
 
-        const name =
-          (faculty.fullName as string) ||
-          `${faculty.firstName as string} ${faculty.lastName as string}`.trim();
+        const name = faculty.fullName || `${faculty.firstName} ${faculty.lastName}`.trim();
         const rows = collapseCombinedClasses(
           facultySlots.map((s) => ({
             startTime: s.startTime,
@@ -658,8 +666,7 @@ export class TimetableService {
         const mail = buildClassReminderEmail(name, dateLabel, rows);
         const bodyText = rows
           .map(
-            (r) =>
-              `${r.startTime}-${r.endTime} ${r.courseTitle} (${r.sectionName}) Room ${r.room}`,
+            (r) => `${r.startTime}-${r.endTime} ${r.courseTitle} (${r.sectionName}) Room ${r.room}`,
           )
           .join('\n');
 
@@ -701,14 +708,12 @@ export class TimetableService {
         );
         if (studentSlots.length === 0) continue;
 
-        const email = (student.email as string).toLowerCase();
+        const email = student.email.toLowerCase();
         const userMap = await notificationService.userIdsFromEmails([email], institutionId);
         const userId = userMap.get(email);
         if (!userId) continue;
 
-        const name =
-          (student.fullName as string) ||
-          `${student.firstName as string} ${student.lastName as string}`.trim();
+        const name = student.fullName || `${student.firstName} ${student.lastName}`.trim();
         const rows = studentSlots.map((s) => ({
           startTime: s.startTime,
           endTime: s.endTime,
@@ -720,8 +725,7 @@ export class TimetableService {
         const mail = buildClassReminderEmail(name, dateLabel, rows);
         const bodyText = rows
           .map(
-            (r) =>
-              `${r.startTime}-${r.endTime} ${r.courseTitle} (${r.sectionName}) Room ${r.room}`,
+            (r) => `${r.startTime}-${r.endTime} ${r.courseTitle} (${r.sectionName}) Room ${r.room}`,
           )
           .join('\n');
 

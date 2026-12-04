@@ -24,7 +24,11 @@ export default async function CampusSlugPage({ params }: CampusSlugPageProps) {
     <>
       <SiteHeader campusPortal campusSlug={portal.slug} campusName={portal.name} />
       <CampusPortalPage portal={portal} campusSlug={portal.slug} />
-      <SiteFooter campusPortal campusSlug={portal.slug} supportEmail={portal.portalSettings?.supportEmail} />
+      <SiteFooter
+        campusPortal
+        campusSlug={portal.slug}
+        supportEmail={portal.portalSettings?.supportEmail}
+      />
     </>
   );
 }

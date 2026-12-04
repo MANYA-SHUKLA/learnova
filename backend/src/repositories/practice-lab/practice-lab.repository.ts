@@ -228,9 +228,7 @@ export class PracticeLabRepository {
     ).exec();
   }
 
-  async createSubmission(
-    data: Record<string, unknown>,
-  ): Promise<StudentCodeSubmissionDocument> {
+  async createSubmission(data: Record<string, unknown>): Promise<StudentCodeSubmissionDocument> {
     return StudentCodeSubmissionModel.create(data);
   }
 
@@ -356,7 +354,7 @@ export class PracticeLabRepository {
       },
       { $setOnInsert: { institutionId, practiceLabId, studentId }, $set: update, $inc: {} },
       { upsert: true, new: true },
-    ).exec() as Promise<LabProgressDocument>;
+    ).exec();
   }
 
   async findProgress(

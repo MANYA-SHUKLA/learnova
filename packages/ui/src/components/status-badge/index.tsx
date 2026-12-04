@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 
 const statusBadgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium capitalize',
+  'text-caption inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium capitalize',
   {
     variants: {
       variant: {
@@ -50,17 +50,20 @@ export interface StatusBadgeProps extends React.HTMLAttributes<HTMLSpanElement> 
   dot?: boolean;
 }
 
-export function StatusBadge({ status, variant, dot = true, className, ...props }: StatusBadgeProps) {
+export function StatusBadge({
+  status,
+  variant,
+  dot = true,
+  className,
+  ...props
+}: StatusBadgeProps) {
   const normalized = status.trim().toLowerCase().replace(/\s+/g, '_');
   const resolved = variant ?? STATUS_ALIASES[normalized] ?? 'default';
 
   return (
     <span className={cn(statusBadgeVariants({ variant: resolved }), className)} {...props}>
       {dot ? (
-        <span
-          className="size-1.5 shrink-0 rounded-full bg-current opacity-80"
-          aria-hidden
-        />
+        <span className="size-1.5 shrink-0 rounded-full bg-current opacity-80" aria-hidden />
       ) : null}
       {status.replace(/_/g, ' ')}
     </span>

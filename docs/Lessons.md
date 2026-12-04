@@ -12,18 +12,18 @@ Course lessons nested under modules (Step 7.5).
 
 ## Status / visibility
 
-Status: `draft` · `published` · `hidden` · `archived`  
+Status: `draft` · `published` · `hidden` · `archived`
 
 Visibility: `private` · `enrolled` · `public` · `preview`
 
 ## APIs (under `/api/v1/courses/:courseId`)
 
-| Method | Path |
-| --- | --- |
-| GET/POST | `/lessons` |
-| GET/PATCH/DELETE | `/lessons/:lessonId` |
-| POST | `/lessons/:lessonId/restore` · `/duplicate` · `/archive` · `/move` |
-| GET | `/lessons/:lessonId/versions` |
+| Method           | Path                                                               |
+| ---------------- | ------------------------------------------------------------------ |
+| GET/POST         | `/lessons`                                                         |
+| GET/PATCH/DELETE | `/lessons/:lessonId`                                               |
+| POST             | `/lessons/:lessonId/restore` · `/duplicate` · `/archive` · `/move` |
+| GET              | `/lessons/:lessonId/versions`                                      |
 
 Autosave updates lesson content and writes a version snapshot (view-only; restore later).
 

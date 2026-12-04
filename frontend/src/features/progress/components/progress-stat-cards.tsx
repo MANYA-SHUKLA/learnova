@@ -34,22 +34,22 @@ export function ProgressStatCards({ items, loading = false, className }: Progres
       {items.map((item) => {
         const Icon = item.icon;
         return (
-          <Card key={item.id} className="rounded-2xl border-border/80">
+          <Card key={item.id} className="border-border/80 rounded-2xl">
             <CardContent className="flex items-start gap-3 p-4">
               {Icon ? (
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-xl">
                   <Icon className="size-4" />
                 </div>
               ) : null}
               <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                   {item.label}
                 </p>
-                <p className="mt-1 font-display text-2xl font-semibold tracking-tight">
+                <p className="font-display mt-1 text-2xl font-semibold tracking-tight">
                   {item.value}
                 </p>
                 {item.hint ? (
-                  <p className="mt-0.5 text-xs text-muted-foreground">{item.hint}</p>
+                  <p className="text-muted-foreground mt-0.5 text-xs">{item.hint}</p>
                 ) : null}
               </div>
             </CardContent>

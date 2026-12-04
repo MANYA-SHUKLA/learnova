@@ -20,7 +20,11 @@ export interface ClassReminderRow {
   room: string;
 }
 
-export function buildClassReminderEmail(name: string, dateLabel: string, classes: ClassReminderRow[]) {
+export function buildClassReminderEmail(
+  name: string,
+  dateLabel: string,
+  classes: ClassReminderRow[],
+) {
   const rows = classes
     .map(
       (c) => `
@@ -50,7 +54,9 @@ export function buildClassReminderEmail(name: string, dateLabel: string, classes
 
   const bodyHtml = [
     mailGreeting(name),
-    mailParagraph(`You have <strong>${classes.length}</strong> class${classes.length === 1 ? '' : 'es'} scheduled for <strong>${mailEscape(dateLabel)}</strong>.`),
+    mailParagraph(
+      `You have <strong>${classes.length}</strong> class${classes.length === 1 ? '' : 'es'} scheduled for <strong>${mailEscape(dateLabel)}</strong>.`,
+    ),
     table,
     mailButton(mailLoginUrl(), 'Open Learnova'),
   ].join('');

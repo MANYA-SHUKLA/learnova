@@ -49,17 +49,13 @@ export function StudentBookmarksList({
             <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Bookmark className="size-4 shrink-0 text-primary" />
+                  <Bookmark className="text-primary size-4 shrink-0" />
                   <p className="font-medium">{courseLabel(item.courseId)}</p>
                   <Badge variant="secondary">{formatBookmarkTarget(item.targetType)}</Badge>
                 </div>
-                {targetLabel ? (
-                  <p className="text-sm text-foreground/90">{targetLabel}</p>
-                ) : null}
-                {item.note ? (
-                  <p className="text-sm text-muted-foreground">{item.note}</p>
-                ) : null}
-                <p className="text-xs text-muted-foreground">{item.createdAt.slice(0, 10)}</p>
+                {targetLabel ? <p className="text-foreground/90 text-sm">{targetLabel}</p> : null}
+                {item.note ? <p className="text-muted-foreground text-sm">{item.note}</p> : null}
+                <p className="text-muted-foreground text-xs">{item.createdAt.slice(0, 10)}</p>
               </div>
               <div className="flex gap-2">
                 <Button asChild size="sm" variant="outline">

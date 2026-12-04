@@ -6,17 +6,17 @@ Learnova auth is production-ready for institution bootstrap, session lifecycle, 
 
 ## Overview
 
-| Layer | Location |
-| --- | --- |
-| Models | `backend/src/models/` |
-| Repositories | `backend/src/repositories/auth/` |
-| Services | `backend/src/services/auth/` |
-| Controllers | `backend/src/controllers/auth/` |
-| Routes | `backend/src/routes/v1/auth.routes.ts` |
-| Middleware | `backend/src/middlewares/auth.middleware.ts` |
-| Validation | `packages/validation/src/auth.ts` |
-| Seeds | `backend/src/seeds/auth.seed.ts` |
-| Frontend | `frontend/src/features/auth/` |
+| Layer        | Location                                     |
+| ------------ | -------------------------------------------- |
+| Models       | `backend/src/models/`                        |
+| Repositories | `backend/src/repositories/auth/`             |
+| Services     | `backend/src/services/auth/`                 |
+| Controllers  | `backend/src/controllers/auth/`              |
+| Routes       | `backend/src/routes/v1/auth.routes.ts`       |
+| Middleware   | `backend/src/middlewares/auth.middleware.ts` |
+| Validation   | `packages/validation/src/auth.ts`            |
+| Seeds        | `backend/src/seeds/auth.seed.ts`             |
+| Frontend     | `frontend/src/features/auth/`                |
 
 ## Collections
 
@@ -40,22 +40,22 @@ Seeds all permissions from `@learnova/constants` and roles from `@learnova/share
 
 ## API (`/api/v1/auth`)
 
-| Method | Path | Auth |
-| --- | --- | --- |
-| POST | `/register` | Public (institution bootstrap) |
-| POST | `/login` | Public |
-| POST | `/logout` | Bearer |
-| POST | `/logout-all` | Bearer |
-| POST | `/refresh` | Refresh cookie |
-| POST | `/forgot-password` | Public |
-| POST | `/reset-password` | Public |
-| POST | `/change-password` | Bearer |
-| POST | `/verify-email` | Public |
-| POST | `/resend-verification` | Public |
-| GET | `/me` | Bearer |
-| GET | `/session` | Bearer |
-| GET | `/sessions` | Bearer |
-| DELETE | `/sessions/:id` | Bearer |
+| Method | Path                   | Auth                           |
+| ------ | ---------------------- | ------------------------------ |
+| POST   | `/register`            | Public (institution bootstrap) |
+| POST   | `/login`               | Public                         |
+| POST   | `/logout`              | Bearer                         |
+| POST   | `/logout-all`          | Bearer                         |
+| POST   | `/refresh`             | Refresh cookie                 |
+| POST   | `/forgot-password`     | Public                         |
+| POST   | `/reset-password`      | Public                         |
+| POST   | `/change-password`     | Bearer                         |
+| POST   | `/verify-email`        | Public                         |
+| POST   | `/resend-verification` | Public                         |
+| GET    | `/me`                  | Bearer                         |
+| GET    | `/session`             | Bearer                         |
+| GET    | `/sessions`            | Bearer                         |
+| DELETE | `/sessions/:id`        | Bearer                         |
 
 ## Token model
 
@@ -82,11 +82,11 @@ Seeds all permissions from `@learnova/constants` and roles from `@learnova/share
 ## Middleware
 
 ```ts
-authenticate({ required: true })
-optionalAuthenticate()
-requireRole('institution_admin')
-requirePermission('users:manage')
-requireOwnership('userId')
+authenticate({ required: true });
+optionalAuthenticate();
+requireRole('institution_admin');
+requirePermission('users:manage');
+requireOwnership('userId');
 ```
 
 Authorization decisions use `@learnova/shared` permission matrix (`ROLE_PERMISSIONS`).
@@ -103,15 +103,15 @@ Templates are HTML placeholders suitable for console / SMTP / Resend / Brevo / S
 
 ## Frontend pages
 
-| Route | Purpose |
-| --- | --- |
-| `/login` | Sign in |
-| `/forgot-password` | Request reset |
-| `/reset-password` | Complete reset |
-| `/verify-email` | Verify email token |
-| `/sessions` | Active session management |
-| `/unauthorized` | 401 page |
-| `/forbidden` | 403 page |
+| Route              | Purpose                   |
+| ------------------ | ------------------------- |
+| `/login`           | Sign in                   |
+| `/forgot-password` | Request reset             |
+| `/reset-password`  | Complete reset            |
+| `/verify-email`    | Verify email token        |
+| `/sessions`        | Active session management |
+| `/unauthorized`    | 401 page                  |
+| `/forbidden`       | 403 page                  |
 
 Zustand store + TanStack Query hooks live under `features/auth`. API client sends cookies (`credentials: 'include'`).
 
@@ -129,15 +129,15 @@ Covers password validation, RBAC matrix, session/device parsing, lockout backoff
 
 ## Environment
 
-| Variable | Notes |
-| --- | --- |
-| `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` | ≥32 chars |
-| `JWT_ACCESS_TTL` | default `15m` |
-| `JWT_REFRESH_TTL` | default `30d` |
-| `COOKIE_SECURE` / `COOKIE_SAME_SITE` | production cookie flags |
-| `RATE_LIMIT_AUTH_MAX` | auth endpoint limiter |
-| `BCRYPT_ROUNDS` | default 12 |
-| `CORS_ORIGINS` | must include frontend origin (credentials) |
+| Variable                                   | Notes                                      |
+| ------------------------------------------ | ------------------------------------------ |
+| `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` | ≥32 chars                                  |
+| `JWT_ACCESS_TTL`                           | default `15m`                              |
+| `JWT_REFRESH_TTL`                          | default `30d`                              |
+| `COOKIE_SECURE` / `COOKIE_SAME_SITE`       | production cookie flags                    |
+| `RATE_LIMIT_AUTH_MAX`                      | auth endpoint limiter                      |
+| `BCRYPT_ROUNDS`                            | default 12                                 |
+| `CORS_ORIGINS`                             | must include frontend origin (credentials) |
 
 ## Register flow (bootstrap)
 

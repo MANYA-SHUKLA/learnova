@@ -17,9 +17,11 @@ export default function StudentReportsPage() {
       <div className="space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+              {t('title')}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <ReportExportMenu scope="student" />
         </div>
@@ -31,30 +33,36 @@ export default function StudentReportsPage() {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.completedCourses')}</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.completedCourses')}</p>
                 <p className="mt-1 text-2xl font-semibold">{data?.completedCourseCount ?? 0}</p>
               </Card>
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.inProgress')}</p>
-                <p className="mt-1 text-2xl font-semibold">{data?.learningProgress.coursesInProgress ?? 0}</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.inProgress')}</p>
+                <p className="mt-1 text-2xl font-semibold">
+                  {data?.learningProgress.coursesInProgress ?? 0}
+                </p>
               </Card>
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.hoursLearned')}</p>
-                <p className="mt-1 text-2xl font-semibold">{data?.learningProgress.hoursLearned ?? 0}</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.hoursLearned')}</p>
+                <p className="mt-1 text-2xl font-semibold">
+                  {data?.learningProgress.hoursLearned ?? 0}
+                </p>
               </Card>
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.averageProgress')}</p>
-                <p className="mt-1 text-2xl font-semibold">{data?.learningProgress.averageProgress ?? 0}%</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.averageProgress')}</p>
+                <p className="mt-1 text-2xl font-semibold">
+                  {data?.learningProgress.averageProgress ?? 0}%
+                </p>
               </Card>
             </div>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('gradesTitle')}</CardTitle>
                 <CardDescription>{t('gradesDescription')}</CardDescription>
               </CardHeader>
-              <div className="divide-y divide-border px-6 pb-6 text-sm">
+              <div className="divide-border divide-y px-6 pb-6 text-sm">
                 {(data?.grades ?? []).map((row) => (
                   <div key={row.courseId} className="flex justify-between py-3">
                     <span className="font-medium">{row.courseTitle}</span>

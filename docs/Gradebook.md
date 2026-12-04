@@ -27,24 +27,24 @@ Exams (13)          ──► exam_results (released only)
 
 ## Data model
 
-| Collection | Purpose |
-| --- | --- |
-| `gradebook_entries` | Consumed grade row per source record (`sourceCollection` + `sourceRefId` unique) |
-| `course_grade_summaries` | Per student/course weighted percentage + letter grade |
-| `gradebook_weight_schemes` | Category weights (assignment/lab/quiz/exam/project) + attempt policy |
-| `gradebook_audit_logs` | Ingest, sync, finalize, project grade events |
+| Collection                 | Purpose                                                                          |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `gradebook_entries`        | Consumed grade row per source record (`sourceCollection` + `sourceRefId` unique) |
+| `course_grade_summaries`   | Per student/course weighted percentage + letter grade                            |
+| `gradebook_weight_schemes` | Category weights (assignment/lab/quiz/exam/project) + attempt policy             |
+| `gradebook_audit_logs`     | Ingest, sync, finalize, project grade events                                     |
 
 ## Weight scheme
 
 Default category weights (must sum to 100):
 
-| Category | Default % |
-| --- | --- |
-| Assignments | 25 |
-| Practice labs | 10 |
-| Quizzes | 15 |
-| Exams | 30 |
-| Projects | 20 |
+| Category      | Default % |
+| ------------- | --------- |
+| Assignments   | 25        |
+| Practice labs | 10        |
+| Quizzes       | 15        |
+| Exams         | 30        |
+| Projects      | 20        |
 
 Within each category, weight is split evenly across consumed entries for that student.
 

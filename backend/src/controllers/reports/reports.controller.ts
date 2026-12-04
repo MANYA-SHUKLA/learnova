@@ -16,10 +16,7 @@ function actorFrom(req: Request): ActorContext {
 
 export async function institutionReport(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await reportsService.institutionReport(
-      req.query as unknown as ReportsQuery,
-      actorFrom(req),
-    );
+    const data = await reportsService.institutionReport(req.query, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -28,10 +25,7 @@ export async function institutionReport(req: Request, res: Response, next: NextF
 
 export async function facultyReport(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await reportsService.facultyReport(
-      req.query as unknown as ReportsQuery,
-      actorFrom(req),
-    );
+    const data = await reportsService.facultyReport(req.query, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

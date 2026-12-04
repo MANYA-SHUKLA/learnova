@@ -1,8 +1,5 @@
 import type { ID } from '../common/index.js';
-import type {
-  AssessmentLifecycleStatus,
-  AssessmentVisibility,
-} from '../assessment/index.js';
+import type { AssessmentLifecycleStatus, AssessmentVisibility } from '../assessment/index.js';
 
 /** Programming languages supported by Practice Labs / Judge0 */
 export type PracticeLanguage =

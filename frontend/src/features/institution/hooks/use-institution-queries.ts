@@ -165,7 +165,11 @@ export function useUpdateInstitutionSettingsMutation() {
   });
 }
 
-interface SoftDeletable { id: string; status: string; deletedAt: string | null }
+interface SoftDeletable {
+  id: string;
+  status: string;
+  deletedAt: string | null;
+}
 
 function makeResourceHooks<T extends SoftDeletable, TCreate, TUpdate = Partial<TCreate>>(
   key: string,
@@ -301,10 +305,7 @@ const academicYears = makeResourceHooks<AcademicYear, AcademicYearInput>(
   'academic-years',
   institutionApi.academicYears,
 );
-const semesters = makeResourceHooks<Semester, SemesterInput>(
-  'semesters',
-  institutionApi.semesters,
-);
+const semesters = makeResourceHooks<Semester, SemesterInput>('semesters', institutionApi.semesters);
 const sections = makeResourceHooks<Section, SectionInput>('sections', institutionApi.sections);
 const batches = makeResourceHooks<Batch, BatchInput>('batches', institutionApi.batches);
 const academicCalendars = makeResourceHooks<AcademicCalendar, AcademicCalendarInput>(

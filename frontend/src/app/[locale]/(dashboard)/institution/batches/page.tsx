@@ -29,7 +29,8 @@ export default function BatchesPage() {
       id: 'program',
       header: tf('program'),
       cell: (r) => programOptions.find((program) => program.value === r.programId)?.label ?? '—',
-      exportValue: (r) => programOptions.find((program) => program.value === r.programId)?.label ?? '',
+      exportValue: (r) =>
+        programOptions.find((program) => program.value === r.programId)?.label ?? '',
     },
   ];
 
@@ -39,9 +40,7 @@ export default function BatchesPage() {
       label: tf('program'),
       type: 'select',
       required: true,
-      options: programOptions.length
-        ? programOptions
-        : [{ value: '', label: tf('noPrograms') }],
+      options: programOptions.length ? programOptions : [{ value: '', label: tf('noPrograms') }],
     },
     { name: 'name', label: tf('name'), type: 'text', required: true },
     {

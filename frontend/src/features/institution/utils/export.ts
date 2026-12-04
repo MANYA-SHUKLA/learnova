@@ -33,10 +33,6 @@ export function downloadCsv(filename: string, csv: string): void {
   URL.revokeObjectURL(url);
 }
 
-export function exportToCsv(
-  filename: string,
-  headers: string[],
-  rows: CsvCell[][],
-): void {
+export function exportToCsv(filename: string, headers: string[], rows: CsvCell[][]): void {
   downloadCsv(filename, rowsToCsv(headers, rows));
 }

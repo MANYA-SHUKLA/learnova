@@ -32,11 +32,7 @@ function authSessionPayload(result: {
   };
 }
 
-export async function register(
-  _req: Request,
-  _res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function register(_req: Request, _res: Response, next: NextFunction): Promise<void> {
   next(
     new ForbiddenError(
       'Institution registration is not available. Contact Learnova to provision your campus.',
@@ -44,20 +40,12 @@ export async function register(
   );
 }
 
-export async function login(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function login(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const body = req.body as LoginInput;
     const result = await authService.login(body, getClientContext(req));
     setRefreshCookie(res, result.tokens.refreshToken);
-    sendSuccess(
-      res,
-      authSessionPayload(result),
-      { requestId: req.requestId },
-    );
+    sendSuccess(res, authSessionPayload(result), { requestId: req.requestId });
   } catch (err) {
     next(err);
   }
@@ -78,11 +66,7 @@ export async function loginSuperAdmin(
   }
 }
 
-export async function logout(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function logout(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     if (!req.user) throw new UnauthorizedError();
     await authService.logout(req.user.sub, req.user.sessionId, getClientContext(req));
@@ -93,11 +77,7 @@ export async function logout(
   }
 }
 
-export async function logoutAll(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function logoutAll(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     if (!req.user) throw new UnauthorizedError();
     await authService.logoutAll(req.user.sub, getClientContext(req));
@@ -108,20 +88,12 @@ export async function logoutAll(
   }
 }
 
-export async function refresh(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function refresh(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const token = readRefreshToken(req);
     const result = await authService.refresh(token, getClientContext(req));
     setRefreshCookie(res, result.tokens.refreshToken);
-    sendSuccess(
-      res,
-      authSessionPayload(result),
-      { requestId: req.requestId },
-    );
+    sendSuccess(res, authSessionPayload(result), { requestId: req.requestId });
   } catch (err) {
     clearRefreshCookie(res);
     next(err);
@@ -165,11 +137,7 @@ export async function changePassword(
   try {
     if (!req.user) throw new UnauthorizedError();
     const body = req.body as ChangePasswordInput;
-    const result = await authService.changePassword(
-      req.user.sub,
-      body,
-      getClientContext(req),
-    );
+    const result = await authService.changePassword(req.user.sub, body, getClientContext(req));
     setRefreshCookie(res, result.tokens.refreshToken);
     sendSuccess(
       res,
@@ -184,11 +152,7 @@ export async function changePassword(
   }
 }
 
-export async function verifyEmail(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function verifyEmail(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const body = req.body as VerifyEmailInput;
     const result = await authService.verifyEmail(body, getClientContext(req));
@@ -212,19 +176,11 @@ export async function resendVerification(
   }
 }
 
-export async function me(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function me(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     if (!req.user) throw new UnauthorizedError();
     const user = await authService.me(req.user.sub);
-    sendSuccess(
-      res,
-      { user, roleHint: signRoleHint(user.role) },
-      { requestId: req.requestId },
-    );
+    sendSuccess(res, { user, roleHint: signRoleHint(user.role) }, { requestId: req.requestId });
   } catch (err) {
     next(err);
   }
@@ -244,11 +200,7 @@ export async function currentSession(
   }
 }
 
-export async function listSessions(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function listSessions(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     if (!req.user) throw new UnauthorizedError();
     const sessions = await authService.listSessions(req.user.sub, req.user.sessionId);

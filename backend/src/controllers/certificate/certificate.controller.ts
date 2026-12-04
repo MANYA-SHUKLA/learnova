@@ -234,7 +234,11 @@ export async function verifyCertificateByCode(req: Request, res: Response, next:
   }
 }
 
-export async function getPublicCertificateByNumber(req: Request, res: Response, next: NextFunction) {
+export async function getPublicCertificateByNumber(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const data = await certificateService.getPublicCertificate(
       req.params.certificateNumber as string,

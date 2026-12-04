@@ -34,11 +34,7 @@ export function parseUserAgent(ua: string | null): {
 
   let deviceType: DeviceType = 'desktop';
   if (lower.includes('ipad') || lower.includes('tablet')) deviceType = 'tablet';
-  else if (
-    lower.includes('mobi') ||
-    lower.includes('iphone') ||
-    lower.includes('android')
-  ) {
+  else if (lower.includes('mobi') || lower.includes('iphone') || lower.includes('android')) {
     deviceType = 'mobile';
   }
 

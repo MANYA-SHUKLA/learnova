@@ -51,7 +51,9 @@ function runMiddleware(
   req: Request,
 ): Promise<{ err?: unknown; req: Request }> {
   return new Promise((resolve) => {
-    const next = (err?: unknown) => resolve({ err, req });
+    const next = (err?: unknown) => {
+      resolve({ err, req });
+    };
     handler(req, mockRes(), next);
   });
 }
@@ -72,7 +74,10 @@ describe('auth.middleware', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockFindById.mockResolvedValue({ isActive: true, tokenVersion: 1 });
-    mockFindSession.mockResolvedValue({ revokedAt: null, expiresAt: new Date(Date.now() + 60_000) });
+    mockFindSession.mockResolvedValue({
+      revokedAt: null,
+      expiresAt: new Date(Date.now() + 60_000),
+    });
     mockVerifyAccessToken.mockReturnValue(basePayload);
   });
 
@@ -97,7 +102,10 @@ describe('auth.middleware', () => {
   });
 
   it('rejects revoked session', async () => {
-    mockFindSession.mockResolvedValue({ revokedAt: new Date(), expiresAt: new Date(Date.now() + 60_000) });
+    mockFindSession.mockResolvedValue({
+      revokedAt: new Date(),
+      expiresAt: new Date(Date.now() + 60_000),
+    });
     const req = mockReq({ headers: { authorization: 'Bearer valid-token' } });
     const { err } = await runMiddleware(authenticate({ required: true }), req);
     expect(err).toBeInstanceOf(UnauthorizedError);

@@ -266,7 +266,7 @@ export async function seedProjects(
   await ProjectTeamModel.insertMany(teamDocs, { ordered: false });
 
   const members = teams.flatMap((team) =>
-    (team._memberIds as string[]).map((sid, idx) => ({
+    team._memberIds.map((sid, idx) => ({
       institutionId: oid,
       teamId: team._id,
       projectId: team.projectId,
@@ -280,50 +280,53 @@ export async function seedProjects(
   );
   await ProjectMemberModel.insertMany(members, { ordered: false });
 
-  const submissions = projects.slice(0, 30).flatMap((project, i) =>
-    Array.from({ length: Math.ceil(300 / 30) }, (_, j) => {
-      const idx = i * 10 + j;
-      if (idx >= 300) return null;
-      const studentId = new Types.ObjectId(refs.studentIds[idx % refs.studentIds.length]!);
-      const team = teams.find((t) => String(t.projectId) === String(project._id));
-      const submittedAt = randomDate(pastStart, now);
-      const late = project.dueDate ? submittedAt > project.dueDate : false;
-      const status = randomItem(SUBMISSION_STATUSES);
-      const evaluationReady = status !== 'draft' && randomBool(0.35);
+  const submissions = projects
+    .slice(0, 30)
+    .flatMap((project, i) =>
+      Array.from({ length: Math.ceil(300 / 30) }, (_, j) => {
+        const idx = i * 10 + j;
+        if (idx >= 300) return null;
+        const studentId = new Types.ObjectId(refs.studentIds[idx % refs.studentIds.length]!);
+        const team = teams.find((t) => String(t.projectId) === String(project._id));
+        const submittedAt = randomDate(pastStart, now);
+        const late = project.dueDate ? submittedAt > project.dueDate : false;
+        const status = randomItem(SUBMISSION_STATUSES);
+        const evaluationReady = status !== 'draft' && randomBool(0.35);
 
-      return {
-        _id: new Types.ObjectId(),
-        institutionId: oid,
-        projectId: project._id,
-        courseId: project.courseId,
-        submittedBy: userOid,
-        studentId,
-        teamId: team?._id ?? null,
-        milestoneId:
-          milestones.find((m) => String(m.projectId) === String(project._id))?._id ?? null,
-        attemptNumber: 1,
-        submittedAt: status === 'draft' ? null : submittedAt,
-        status,
-        deliveryType: randomItem(DELIVERY_TYPES),
-        submissionText: randomBool(0.5) ? 'Seeded project submission narrative.' : null,
-        githubRepository: team?.repoLink ?? null,
-        demoVideo: randomBool(0.2) ? 'https://example.com/demo.mp4' : null,
-        liveDemoURL: randomBool(0.3) ? 'https://example.com/live-demo' : null,
-        attachments: [],
-        links: randomBool(0.4) ? ['https://example.com/demo-artifact'] : [],
-        timeSpentMinutes: randomInt(30, 500),
-        lateSubmission: late,
-        evaluationStatus: status === 'draft' ? 'pending' : evaluationReady ? 'ready' : 'pending',
-        evaluationReadyAt: evaluationReady ? submittedAt : null,
-        evaluationReadyBy: evaluationReady ? userOid : null,
-        evaluationNotes: null,
-        gradeId: null,
-        createdBy: userOid,
-        updatedBy: userOid,
-        deletedAt: null,
-      };
-    }).filter(Boolean),
-  ).flat() as Record<string, unknown>[];
+        return {
+          _id: new Types.ObjectId(),
+          institutionId: oid,
+          projectId: project._id,
+          courseId: project.courseId,
+          submittedBy: userOid,
+          studentId,
+          teamId: team?._id ?? null,
+          milestoneId:
+            milestones.find((m) => String(m.projectId) === String(project._id))?._id ?? null,
+          attemptNumber: 1,
+          submittedAt: status === 'draft' ? null : submittedAt,
+          status,
+          deliveryType: randomItem(DELIVERY_TYPES),
+          submissionText: randomBool(0.5) ? 'Seeded project submission narrative.' : null,
+          githubRepository: team?.repoLink ?? null,
+          demoVideo: randomBool(0.2) ? 'https://example.com/demo.mp4' : null,
+          liveDemoURL: randomBool(0.3) ? 'https://example.com/live-demo' : null,
+          attachments: [],
+          links: randomBool(0.4) ? ['https://example.com/demo-artifact'] : [],
+          timeSpentMinutes: randomInt(30, 500),
+          lateSubmission: late,
+          evaluationStatus: status === 'draft' ? 'pending' : evaluationReady ? 'ready' : 'pending',
+          evaluationReadyAt: evaluationReady ? submittedAt : null,
+          evaluationReadyBy: evaluationReady ? userOid : null,
+          evaluationNotes: null,
+          gradeId: null,
+          createdBy: userOid,
+          updatedBy: userOid,
+          deletedAt: null,
+        };
+      }).filter(Boolean),
+    )
+    .flat() as Record<string, unknown>[];
 
   await ProjectSubmissionModel.insertMany(submissions.slice(0, 300), { ordered: false });
 
@@ -378,7 +381,12 @@ export async function seedProjects(
         courseId: project.courseId,
         studentId: new Types.ObjectId(studentId),
         teamId: teams.find((t) => String(t.projectId) === String(project._id))?._id ?? null,
-        status: randomItem(['not_started', 'in_progress', 'submitted', 'evaluation_ready'] as const),
+        status: randomItem([
+          'not_started',
+          'in_progress',
+          'submitted',
+          'evaluation_ready',
+        ] as const),
         milestonesCompleted: randomInt(0, 5),
         totalMilestones: milestones.filter((m) => String(m.projectId) === String(project._id))
           .length,

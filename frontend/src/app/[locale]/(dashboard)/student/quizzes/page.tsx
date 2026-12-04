@@ -50,11 +50,11 @@ export default function StudentQuizzesPage() {
       <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <Button asChild variant="outline">
             <Link href={APP_ROUTES.STUDENT_QUIZ_RESULTS}>{t('results')}</Link>
@@ -71,7 +71,7 @@ export default function StudentQuizzesPage() {
               value: dash?.averageScore != null ? dash.averageScore.toFixed(1) : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -90,11 +90,15 @@ export default function StudentQuizzesPage() {
             <Skeleton className="h-20 w-full rounded-2xl" />
           </div>
         ) : rows.length === 0 ? (
-          <EmptyState icon={ListChecks} title={t('emptyTitle')} description={t('emptyDescription')} />
+          <EmptyState
+            icon={ListChecks}
+            title={t('emptyTitle')}
+            description={t('emptyDescription')}
+          />
         ) : (
           <div className="space-y-3">
             {rows.map((quiz) => (
-              <Card key={quiz.id} className="rounded-2xl border-border/80">
+              <Card key={quiz.id} className="border-border/80 rounded-2xl">
                 <CardHeader className="flex flex-row items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -122,7 +126,9 @@ export default function StudentQuizzesPage() {
               variant="outline"
               size="sm"
               disabled={!meta.hasPrevPage}
-              onClick={() => { setPage((p) => Math.max(1, p - 1)); }}
+              onClick={() => {
+                setPage((p) => Math.max(1, p - 1));
+              }}
             >
               {t('previous')}
             </Button>
@@ -130,7 +136,9 @@ export default function StudentQuizzesPage() {
               variant="outline"
               size="sm"
               disabled={!meta.hasNextPage}
-              onClick={() => { setPage((p) => p + 1); }}
+              onClick={() => {
+                setPage((p) => p + 1);
+              }}
             >
               {t('next')}
             </Button>

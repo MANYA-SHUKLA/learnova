@@ -1,14 +1,7 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import {
-  Badge,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Skeleton,
-} from '@learnova/ui';
+import { Badge, Card, CardDescription, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
 import { Library } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { PermissionGate } from '@/components/shared/protected-route';
@@ -26,15 +19,15 @@ export default function InstitutionQuestionBankPage() {
     <PermissionGate permission={PERMISSIONS.QUIZ_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-base">{t('banksTitle')}</CardTitle>
               <CardDescription>{t('banksDescription')}</CardDescription>
@@ -50,15 +43,19 @@ export default function InstitutionQuestionBankPage() {
               </div>
             ) : banks.length === 0 ? (
               <div className="p-6">
-                <EmptyState icon={Library} title={t('emptyBanks')} description={t('emptyBanksDescription')} />
+                <EmptyState
+                  icon={Library}
+                  title={t('emptyBanks')}
+                  description={t('emptyBanksDescription')}
+                />
               </div>
             ) : (
-              <div className="divide-y divide-border/60">
+              <div className="divide-border/60 divide-y">
                 {banks.map((bank) => (
                   <div key={bank.id} className="flex items-center justify-between p-4">
                     <div>
                       <p className="font-medium">{bank.title}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         {bank.questionCount} {t('questions')}
                       </p>
                     </div>
@@ -69,7 +66,7 @@ export default function InstitutionQuestionBankPage() {
             )}
           </Card>
 
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-base">{t('recentQuestions')}</CardTitle>
               <CardDescription>{t('recentQuestionsDescription')}</CardDescription>
@@ -81,14 +78,18 @@ export default function InstitutionQuestionBankPage() {
               </div>
             ) : questions.length === 0 ? (
               <div className="p-6">
-                <EmptyState icon={Library} title={t('emptyQuestions')} description={t('emptyQuestionsDescription')} />
+                <EmptyState
+                  icon={Library}
+                  title={t('emptyQuestions')}
+                  description={t('emptyQuestionsDescription')}
+                />
               </div>
             ) : (
-              <div className="divide-y divide-border/60">
+              <div className="divide-border/60 divide-y">
                 {questions.map((q) => (
                   <div key={q.id} className="p-4">
                     <p className="line-clamp-2 font-medium">{q.question}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="text-muted-foreground mt-1 text-sm">
                       {q.questionType} · {q.marks} {t('marks')}
                     </p>
                   </div>

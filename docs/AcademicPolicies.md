@@ -10,18 +10,18 @@ Policies govern **how finalized assessment results become official grades**. The
 
 ## Configurable areas
 
-| Area | Options |
-|------|---------|
-| Credit system | Credit-based vs. non-credit courses |
-| Grade scale | Institution-defined letter bands (A+ through F, I, W, AB, U, etc.) |
-| Passing marks | Minimum percentage and/or letter |
-| GPA / CGPA | Credit-weighted, arithmetic mean, or cumulative credits |
-| Semester calculation | Earned vs. attempted credits, failed credit tracking |
-| Improvement / repeat | Best, latest, replace-if-higher, keep original |
-| Supplementary | Make-up attempt selection (best / latest / average) |
-| Grace marks | Applied at moderation publish (manual adjustment entries) |
-| Grading scheme | Absolute (fixed scale) or relative (percentile-based) |
-| Academic standing | Warning, probation, honors, distinction thresholds |
+| Area                 | Options                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| Credit system        | Credit-based vs. non-credit courses                                |
+| Grade scale          | Institution-defined letter bands (A+ through F, I, W, AB, U, etc.) |
+| Passing marks        | Minimum percentage and/or letter                                   |
+| GPA / CGPA           | Credit-weighted, arithmetic mean, or cumulative credits            |
+| Semester calculation | Earned vs. attempted credits, failed credit tracking               |
+| Improvement / repeat | Best, latest, replace-if-higher, keep original                     |
+| Supplementary        | Make-up attempt selection (best / latest / average)                |
+| Grace marks          | Applied at moderation publish (manual adjustment entries)          |
+| Grading scheme       | Absolute (fixed scale) or relative (percentile-based)              |
+| Academic standing    | Warning, probation, honors, distinction thresholds                 |
 
 ## Workflow
 

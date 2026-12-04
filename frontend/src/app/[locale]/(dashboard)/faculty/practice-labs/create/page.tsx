@@ -69,14 +69,14 @@ export default function FacultyCreatePracticeLabPage() {
     <PermissionGate permission={PERMISSIONS.LAB_WRITE} enforce>
       <div className="mx-auto max-w-3xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">Practice Labs</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold">Create practice lab</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-primary text-sm font-medium">Practice Labs</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold">Create practice lab</h1>
+          <p className="text-muted-foreground mt-2 text-sm">
             Pick a course you teach, or narrow the list with branch, academic year, and term.
           </p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle>Choose course</CardTitle>
             <CardDescription>
@@ -130,19 +130,19 @@ export default function FacultyCreatePracticeLabPage() {
                 <Skeleton className="h-16 w-full rounded-xl" />
               </div>
             ) : coursesQuery.isError ? (
-              <p className="text-sm text-destructive">
+              <p className="text-destructive text-sm">
                 {coursesQuery.error instanceof Error
                   ? coursesQuery.error.message
                   : 'Unable to load courses.'}
               </p>
             ) : filteredCourses.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{courseEmptyMessage}</p>
+              <p className="text-muted-foreground text-sm">{courseEmptyMessage}</p>
             ) : (
               <div className="space-y-2">
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                   Courses ({filteredCourses.length})
                 </p>
-                <ul className="max-h-[min(24rem,50vh)] space-y-2 overflow-y-auto rounded-xl border border-border/60 bg-muted/10 p-2">
+                <ul className="border-border/60 bg-muted/10 max-h-[min(24rem,50vh)] space-y-2 overflow-y-auto rounded-xl border p-2">
                   {filteredCourses.map((course) => {
                     const selected = course.id === courseId;
                     return (
@@ -155,8 +155,8 @@ export default function FacultyCreatePracticeLabPage() {
                           className={cn(
                             'flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left text-sm transition-colors',
                             selected
-                              ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
-                              : 'border-transparent bg-background hover:border-primary/30 hover:bg-muted/50',
+                              ? 'border-primary bg-primary/5 ring-primary/30 ring-1'
+                              : 'bg-background hover:border-primary/30 hover:bg-muted/50 border-transparent',
                           )}
                         >
                           <BookOpen
@@ -171,7 +171,7 @@ export default function FacultyCreatePracticeLabPage() {
                             </span>
                           </span>
                           {selected ? (
-                            <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                            <Check className="text-primary size-4 shrink-0" aria-hidden />
                           ) : null}
                         </button>
                       </li>
@@ -183,7 +183,7 @@ export default function FacultyCreatePracticeLabPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle>Lab details</CardTitle>
             <CardDescription>Draft labs stay private until published.</CardDescription>
@@ -202,14 +202,14 @@ export default function FacultyCreatePracticeLabPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">Description</label>
               <textarea
-                className="min-h-28 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-28 w-full rounded-md border px-3 py-2 text-sm"
                 value={description}
                 onChange={(e) => {
                   setDescription(e.target.value);
                 }}
               />
             </div>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p className="text-destructive text-sm">{error}</p> : null}
             <div className="flex flex-wrap gap-2">
               <Button
                 disabled={createMutation.isPending || !courseId || !title}
@@ -222,9 +222,7 @@ export default function FacultyCreatePracticeLabPage() {
                       description: description || null,
                       languages: ['python', 'javascript', 'cpp', 'java'],
                     });
-                    router.push(
-                      APP_ROUTES.FACULTY_PRACTICE_LAB_PROBLEMS.replace(':id', lab.id),
-                    );
+                    router.push(APP_ROUTES.FACULTY_PRACTICE_LAB_PROBLEMS.replace(':id', lab.id));
                   } catch (err) {
                     setError(err instanceof Error ? err.message : 'Failed to create lab');
                   }

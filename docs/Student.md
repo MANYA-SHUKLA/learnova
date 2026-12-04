@@ -18,15 +18,15 @@ Enterprise ERP module for institution student records (Step 6).
 
 ## UI routes
 
-| Route | Purpose |
-| --- | --- |
-| `/institution/students` | Dashboard widgets + directory |
-| `/institution/students/create` | Create |
-| `/institution/students/:id` | Profile / details |
-| `/institution/students/:id/edit` | Edit |
-| `/institution/students/import` | CSV import |
-| `/institution/students/export` | Export center |
-| `/student/profile` | Own profile (student role) |
+| Route                            | Purpose                       |
+| -------------------------------- | ----------------------------- |
+| `/institution/students`          | Dashboard widgets + directory |
+| `/institution/students/create`   | Create                        |
+| `/institution/students/:id`      | Profile / details             |
+| `/institution/students/:id/edit` | Edit                          |
+| `/institution/students/import`   | CSV import                    |
+| `/institution/students/export`   | Export center                 |
+| `/student/profile`               | Own profile (student role)    |
 
 ## Dashboard widgets
 

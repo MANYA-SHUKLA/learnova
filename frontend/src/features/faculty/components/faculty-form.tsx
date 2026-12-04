@@ -38,7 +38,9 @@ import { ApiClientError } from '@/lib/api/client';
 import { useRouter } from '@/lib/i18n/routing';
 
 const DESIGNATIONS = Object.keys(DESIGNATION_LABELS) as (keyof typeof DESIGNATION_LABELS)[];
-const EMPLOYMENT_TYPES = Object.keys(EMPLOYMENT_TYPE_LABELS) as (keyof typeof EMPLOYMENT_TYPE_LABELS)[];
+const EMPLOYMENT_TYPES = Object.keys(
+  EMPLOYMENT_TYPE_LABELS,
+) as (keyof typeof EMPLOYMENT_TYPE_LABELS)[];
 const STATUSES = Object.keys(FACULTY_STATUS_LABELS) as (keyof typeof FACULTY_STATUS_LABELS)[];
 
 interface FacultyFormProps {
@@ -167,7 +169,9 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
             email: credentials.email,
             temporaryPassword: credentials.temporaryPassword,
           }}
-          onDone={() => { router.push(APP_ROUTES.INSTITUTION_FACULTY); }}
+          onDone={() => {
+            router.push(APP_ROUTES.INSTITUTION_FACULTY);
+          }}
         />
       </PermissionGate>
     );
@@ -190,14 +194,16 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
         readOnly={opts?.readOnly}
         placeholder={opts?.placeholder}
         autoComplete={opts?.autoComplete}
-        onChange={(e) => { set(key, e.target.value); }}
+        onChange={(e) => {
+          set(key, e.target.value);
+        }}
       />
     </div>
   );
 
   return (
     <PermissionGate permission={PERMISSIONS.FACULTY_MANAGE} enforce>
-      <Card className="mx-auto w-full max-w-3xl rounded-2xl border-border/80 shadow-soft-md">
+      <Card className="border-border/80 shadow-soft-md mx-auto w-full max-w-3xl rounded-2xl">
         <CardHeader>
           <CardTitle>{mode === 'create' ? 'Create faculty' : 'Edit faculty'}</CardTitle>
           <CardDescription>
@@ -206,7 +212,7 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
         </CardHeader>
         <CardContent className="space-y-6">
           {error ? (
-            <p className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
+            <p className="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2 text-sm">
               {error}
             </p>
           ) : null}
@@ -218,7 +224,7 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
                 {field('facultyCode', 'Faculty code', { autoComplete: 'off', readOnly: true })}
               </>
             ) : (
-              <p className="col-span-full text-sm text-muted-foreground">
+              <p className="text-muted-foreground col-span-full text-sm">
                 Employee ID and faculty code will be assigned automatically when you save.
               </p>
             )}
@@ -235,22 +241,42 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
               id="departmentId"
               value={form.departmentId}
               disabled={pending}
-              onChange={(value) => { set('departmentId', value); }}
+              onChange={(value) => {
+                set('departmentId', value);
+              }}
             />
             <SchoolSelect
               id="schoolId"
               value={form.schoolId}
               disabled={pending}
-              onChange={(value) => { set('schoolId', value); }}
+              onChange={(value) => {
+                set('schoolId', value);
+              }}
             />
             <CampusSelect
               id="campusId"
               value={form.campusId}
               disabled={pending}
-              onChange={(value) => { set('campusId', value); }}
+              onChange={(value) => {
+                set('campusId', value);
+              }}
             />
-            <AcademicYearSelect id="academicYearId" value={form.academicYearId} disabled={pending} onChange={(value) => { set('academicYearId', value); }} />
-            <SemesterSelect id="semesterId" value={form.semesterId} disabled={pending} onChange={(value) => { set('semesterId', value); }} />
+            <AcademicYearSelect
+              id="academicYearId"
+              value={form.academicYearId}
+              disabled={pending}
+              onChange={(value) => {
+                set('academicYearId', value);
+              }}
+            />
+            <SemesterSelect
+              id="semesterId"
+              value={form.semesterId}
+              disabled={pending}
+              onChange={(value) => {
+                set('semesterId', value);
+              }}
+            />
             {field('specialization', 'Specialization')}
             {field('highestQualification', 'Highest qualification')}
             {field('officeRoom', 'Office room')}
@@ -267,7 +293,9 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
               label="Gender"
               value={form.gender || ''}
               disabled={pending}
-              onChange={(v) => { set('gender', v); }}
+              onChange={(v) => {
+                set('gender', v);
+              }}
               options={[
                 { value: '', label: 'Not set' },
                 { value: 'male', label: 'Male' },
@@ -281,7 +309,9 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
               label="Designation"
               value={form.designation}
               disabled={pending}
-              onChange={(v) => { set('designation', v); }}
+              onChange={(v) => {
+                set('designation', v);
+              }}
               options={DESIGNATIONS.map((d) => ({ value: d, label: DESIGNATION_LABELS[d] }))}
             />
             <SelectField
@@ -289,7 +319,9 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
               label="Employment type"
               value={form.employmentType}
               disabled={pending}
-              onChange={(v) => { set('employmentType', v); }}
+              onChange={(v) => {
+                set('employmentType', v);
+              }}
               options={EMPLOYMENT_TYPES.map((d) => ({
                 value: d,
                 label: EMPLOYMENT_TYPE_LABELS[d],
@@ -300,7 +332,9 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
               label="Status"
               value={form.status}
               disabled={pending}
-              onChange={(v) => { set('status', v); }}
+              onChange={(v) => {
+                set('status', v);
+              }}
               options={STATUSES.filter((s) => s !== 'archived').map((d) => ({
                 value: d,
                 label: FACULTY_STATUS_LABELS[d],
@@ -328,10 +362,12 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
             </label>
             <textarea
               id="bio"
-              className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+              className="border-input bg-background min-h-28 w-full rounded-lg border px-3 py-2 text-sm"
               value={form.bio}
               disabled={pending}
-              onChange={(e) => { set('bio', e.target.value); }}
+              onChange={(e) => {
+                set('bio', e.target.value);
+              }}
             />
           </div>
           {field('address', 'Address')}
@@ -353,7 +389,9 @@ export function FacultyForm({ mode, initial }: FacultyFormProps) {
             type="button"
             variant="outline"
             disabled={pending}
-            onClick={() => { router.push(APP_ROUTES.INSTITUTION_FACULTY); }}
+            onClick={() => {
+              router.push(APP_ROUTES.INSTITUTION_FACULTY);
+            }}
           >
             Cancel
           </Button>
@@ -385,10 +423,12 @@ function SelectField({
       </label>
       <select
         id={id}
-        className="flex h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+        className="border-input bg-background flex h-11 w-full rounded-lg border px-3 text-sm"
         value={value}
         disabled={disabled}
-        onChange={(e) => { onChange(e.target.value); }}
+        onChange={(e) => {
+          onChange(e.target.value);
+        }}
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

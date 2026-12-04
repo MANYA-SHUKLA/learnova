@@ -74,7 +74,7 @@ export function DashboardSection({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <h2 className="text-section-title text-foreground">{title}</h2>
-          {description ? <p className="mt-1 text-caption">{description}</p> : null}
+          {description ? <p className="text-caption mt-1">{description}</p> : null}
         </div>
         {action}
       </div>
@@ -118,7 +118,7 @@ export function DashboardPanelCard({
   contentClassName?: string;
 }) {
   return (
-    <Card className={cn('h-full min-w-0 rounded-xl border-border/80 shadow-soft-md', className)}>
+    <Card className={cn('border-border/80 shadow-soft-md h-full min-w-0 rounded-xl', className)}>
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-2">
         <div className="min-w-0">
           <CardTitle className="text-card-title">{title}</CardTitle>
@@ -140,8 +140,8 @@ export function DashboardHeroCard({
   className?: string;
 }) {
   return (
-    <Card className={cn('overflow-hidden rounded-xl border-border/80 shadow-soft-lg', className)}>
-      <div className="relative bg-hero">
+    <Card className={cn('border-border/80 shadow-soft-lg overflow-hidden rounded-xl', className)}>
+      <div className="bg-hero relative">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-40"
@@ -171,23 +171,23 @@ export function DashboardProgressMetric({
   icon?: LucideIcon;
 }) {
   return (
-    <div className="rounded-xl border border-border/60 bg-background/60 p-4 backdrop-blur-sm card-metric">
+    <div className="border-border/60 bg-background/60 card-metric rounded-xl border p-4 backdrop-blur-sm">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          {Icon ? <Icon className="size-4 text-primary" aria-hidden /> : null}
+          {Icon ? <Icon className="text-primary size-4" aria-hidden /> : null}
           <p className="text-label text-foreground">{label}</p>
         </div>
         <p className="font-display text-lg font-semibold tabular-nums tracking-tight">{value}</p>
       </div>
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+      <div className="bg-muted mt-3 h-2 overflow-hidden rounded-full">
         <motion.div
-          className="h-full rounded-full bg-brand-gradient"
+          className="bg-brand-gradient h-full rounded-full"
           initial={{ width: 0 }}
           animate={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>
-      {hint ? <p className="mt-2 text-caption">{hint}</p> : null}
+      {hint ? <p className="text-caption mt-2">{hint}</p> : null}
     </div>
   );
 }
@@ -209,15 +209,15 @@ export function DashboardCapacityMetric({
   const displayValue = hasValue ? Number(value).toLocaleString() : '—';
 
   return (
-    <div className="rounded-xl border border-border/60 bg-background/75 p-4 backdrop-blur-sm card-metric">
+    <div className="border-border/60 bg-background/75 card-metric rounded-xl border p-4 backdrop-blur-sm">
       <p className="text-meta">{label}</p>
-      <p className="mt-2 font-display text-2xl font-semibold tabular-nums tracking-tight">
+      <p className="font-display mt-2 text-2xl font-semibold tabular-nums tracking-tight">
         {displayValue}
       </p>
-      {hint ? <p className="mt-0.5 text-caption">{hint}</p> : null}
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
+      {hint ? <p className="text-caption mt-0.5">{hint}</p> : null}
+      <div className="bg-muted mt-3 h-1.5 overflow-hidden rounded-full">
         <motion.div
-          className="h-full rounded-full bg-brand-gradient"
+          className="bg-brand-gradient h-full rounded-full"
           initial={{ width: 0 }}
           animate={{
             width: `${hasValue ? Math.min(100, Math.max(0, percent)) : 0}%`,
@@ -246,19 +246,22 @@ export function DashboardQuickActionGrid({
         const Icon = action.icon;
         return (
           <Link key={action.href} href={action.href} className="group block h-full">
-            <Card interactive className="h-full rounded-xl border-border/80">
+            <Card interactive className="border-border/80 h-full rounded-xl">
               <CardContent className="flex items-start gap-4 p-5">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-primary/15 group-hover:shadow-glow">
-                  <Icon className="size-5 transition-transform duration-300 group-hover:scale-105" aria-hidden />
+                <div className="bg-primary/10 text-primary group-hover:bg-primary/15 group-hover:shadow-glow flex size-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:-rotate-3 group-hover:scale-110">
+                  <Icon
+                    className="size-5 transition-transform duration-300 group-hover:scale-105"
+                    aria-hidden
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-label text-foreground transition-colors duration-300 group-hover:text-primary">
+                  <p className="text-label text-foreground group-hover:text-primary transition-colors duration-300">
                     {action.title}
                   </p>
-                  <p className="mt-0.5 text-caption">{action.description}</p>
+                  <p className="text-caption mt-0.5">{action.description}</p>
                 </div>
                 <ArrowRight
-                  className="mt-1 size-4 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary group-hover:opacity-100"
+                  className="text-muted-foreground group-hover:text-primary mt-1 size-4 shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100"
                   aria-hidden
                 />
               </CardContent>
@@ -281,9 +284,9 @@ export function DashboardInsightRow({
   href?: string;
 }) {
   const body = (
-    <div className="card-metric rounded-xl border border-border/70 bg-muted/30 px-3 py-2.5">
+    <div className="card-metric border-border/70 bg-muted/30 rounded-xl border px-3 py-2.5">
       <p className="text-label text-foreground">{title}</p>
-      {subtitle ? <p className="mt-0.5 text-caption">{subtitle}</p> : null}
+      {subtitle ? <p className="text-caption mt-0.5">{subtitle}</p> : null}
     </div>
   );
 
@@ -301,22 +304,16 @@ export function DashboardInsightRow({
 /** Empty placeholder inside panels */
 export function DashboardPanelEmpty({ message }: { message: string }) {
   return (
-    <p className="rounded-xl border border-dashed border-border px-3 py-6 text-center text-caption">
+    <p className="border-border text-caption rounded-xl border border-dashed px-3 py-6 text-center">
       {message}
     </p>
   );
 }
 
 /** Ghost link action for panel headers */
-export function DashboardPanelLink({
-  href,
-  label,
-}: {
-  href: string;
-  label: string;
-}) {
+export function DashboardPanelLink({ href, label }: { href: string; label: string }) {
   return (
-    <Button asChild variant="ghost" size="sm" className="rounded-xl shrink-0">
+    <Button asChild variant="ghost" size="sm" className="shrink-0 rounded-xl">
       <Link href={href}>{label}</Link>
     </Button>
   );

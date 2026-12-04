@@ -58,9 +58,7 @@ export const builderApi = {
     apiClient.delete<CourseModule>(`${API_ROUTES.COURSES}/${courseId}/modules/${moduleId}`),
 
   duplicateModule: (courseId: string, moduleId: string) =>
-    apiClient.post<CourseModule>(
-      `${API_ROUTES.COURSES}/${courseId}/modules/${moduleId}/duplicate`,
-    ),
+    apiClient.post<CourseModule>(`${API_ROUTES.COURSES}/${courseId}/modules/${moduleId}/duplicate`),
 
   createLesson: (courseId: string, body: LessonCreatePayload) =>
     apiClient.post<CourseLesson>(`${API_ROUTES.COURSES}/${courseId}/lessons`, body),
@@ -72,17 +70,23 @@ export const builderApi = {
     apiClient.delete<CourseLesson>(`${API_ROUTES.COURSES}/${courseId}/lessons/${lessonId}`),
 
   duplicateLesson: (courseId: string, lessonId: string) =>
-    apiClient.post<CourseLesson>(
-      `${API_ROUTES.COURSES}/${courseId}/lessons/${lessonId}/duplicate`,
-    ),
+    apiClient.post<CourseLesson>(`${API_ROUTES.COURSES}/${courseId}/lessons/${lessonId}/duplicate`),
 
-  moveLesson: (courseId: string, lessonId: string, body: { moduleId: string; orderIndex?: number }) =>
+  moveLesson: (
+    courseId: string,
+    lessonId: string,
+    body: { moduleId: string; orderIndex?: number },
+  ) =>
     apiClient.post<CourseLesson>(
       `${API_ROUTES.COURSES}/${courseId}/lessons/${lessonId}/move`,
       body,
     ),
 
-  createResource: (courseId: string, lessonId: string, body: Omit<ResourceCreatePayload, 'lessonId'>) =>
+  createResource: (
+    courseId: string,
+    lessonId: string,
+    body: Omit<ResourceCreatePayload, 'lessonId'>,
+  ) =>
     apiClient.post<CourseResource>(
       `${API_ROUTES.COURSES}/${courseId}/lessons/${lessonId}/resources`,
       body,

@@ -16,16 +16,21 @@ export default function LocaleError({
 
   return (
     <div className="flex min-h-[60vh] flex-1 items-center justify-center px-4">
-      <Card className="w-full max-w-lg rounded-2xl shadow-soft-md">
+      <Card className="shadow-soft-md w-full max-w-lg rounded-2xl">
         <CardHeader className="text-center">
           <CardTitle>Something went wrong</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-4 text-center">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             The page failed to load. Try refreshing or return to your dashboard.
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button type="button" onClick={() => { reset(); }}>
+            <Button
+              type="button"
+              onClick={() => {
+                reset();
+              }}
+            >
               Try again
             </Button>
             <Button

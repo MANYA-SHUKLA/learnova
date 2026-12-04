@@ -4,12 +4,12 @@ Learner bookmarks for Step **8.5**. Pin a published **module**, **lesson**, or *
 
 ## Model
 
-| Field | Notes |
-| --- | --- |
-| `targetType` | `module` · `lesson` · `resource` |
-| `courseId` | Required |
+| Field                                  | Notes                              |
+| -------------------------------------- | ---------------------------------- |
+| `targetType`                           | `module` · `lesson` · `resource`   |
+| `courseId`                             | Required                           |
 | `moduleId` / `lessonId` / `resourceId` | Required for matching `targetType` |
-| `note` | Optional annotation (max 2000) |
+| `note`                                 | Optional annotation (max 2000)     |
 
 Scoped by `institutionId` + `studentId`. Create requires active/approved enrollment.
 
@@ -17,10 +17,10 @@ Scoped by `institutionId` + `studentId`. Create requires active/approved enrollm
 
 Base: `/api/v1`
 
-| Method | Path | Permission |
-| --- | --- | --- |
-| GET | `/progress/bookmarks` | `progress:read` |
-| POST | `/progress/bookmarks` | `progress:write` |
+| Method | Path                      | Permission       |
+| ------ | ------------------------- | ---------------- |
+| GET    | `/progress/bookmarks`     | `progress:read`  |
+| POST   | `/progress/bookmarks`     | `progress:write` |
 | DELETE | `/progress/bookmarks/:id` | `progress:write` |
 
 ### Create body

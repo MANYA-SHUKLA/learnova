@@ -118,18 +118,18 @@ Permission: `gradebook:manage`
 
 ## Dashboards
 
-| Route | Permission | Audience |
-| --- | --- | --- |
-| `GET /gradebook/dashboard/institution?courseId=` | `gradebook:manage` | Institution admin |
-| `GET /gradebook/dashboard/faculty?courseId=` | `gradebook:read` | Faculty (assigned course) |
-| `GET /gradebook/dashboard/student` | `gradebook:read` | Student (self) |
+| Route                                            | Permission         | Audience                  |
+| ------------------------------------------------ | ------------------ | ------------------------- |
+| `GET /gradebook/dashboard/institution?courseId=` | `gradebook:manage` | Institution admin         |
+| `GET /gradebook/dashboard/faculty?courseId=`     | `gradebook:read`   | Faculty (assigned course) |
+| `GET /gradebook/dashboard/student`               | `gradebook:read`   | Student (self)            |
 
 ## Source collections
 
-| `activityKind` | `sourceCollection` | Source module |
-| --- | --- | --- |
-| `assignment` | `assignment_grades` | Assignments |
-| `lab` | `lab_progress` | Practice Labs |
-| `quiz` | `quiz_results` | Quizzes |
-| `exam` | `exam_results` | Examinations |
-| `project` | `project_grades` | Projects / Gradebook |
+| `activityKind` | `sourceCollection`  | Source module        |
+| -------------- | ------------------- | -------------------- |
+| `assignment`   | `assignment_grades` | Assignments          |
+| `lab`          | `lab_progress`      | Practice Labs        |
+| `quiz`         | `quiz_results`      | Quizzes              |
+| `exam`         | `exam_results`      | Examinations         |
+| `project`      | `project_grades`    | Projects / Gradebook |

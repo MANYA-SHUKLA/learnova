@@ -1,4 +1,4 @@
-import { Schema, model, Types, type InferSchemaType } from 'mongoose';
+import { Schema, model, type Types, type InferSchemaType } from 'mongoose';
 
 const courseLessonVersionSchema = new Schema(
   {
@@ -29,9 +29,7 @@ const courseLessonVersionSchema = new Schema(
 
 courseLessonVersionSchema.index({ lessonId: 1, version: -1 }, { unique: true });
 
-export type CourseLessonVersionDocument = InferSchemaType<
-  typeof courseLessonVersionSchema
-> & {
+export type CourseLessonVersionDocument = InferSchemaType<typeof courseLessonVersionSchema> & {
   _id: Types.ObjectId;
 };
 

@@ -61,9 +61,7 @@ export const assignmentListQuerySchema = z.object({
     .enum(['true', 'false'])
     .optional()
     .transform((v) => (v === undefined ? undefined : v === 'true')),
-  due: z
-    .enum(['upcoming', 'overdue', 'none'])
-    .optional(),
+  due: z.enum(['upcoming', 'overdue', 'none']).optional(),
   late: z
     .enum(['true', 'false'])
     .optional()

@@ -44,15 +44,13 @@ export const certificateApi = {
     const { items } = await apiClient.get<{ items: Record<string, unknown>[] }>(
       `${base}/templates${toQuery({ documentType })}`,
     );
-    return items.map(
-      (row): CertificateTemplateRow => ({
-        id: String(row['id'] ?? row['_id']),
-        name: String(row['name'] ?? 'Template'),
-        documentType: row['documentType'] as string | undefined,
-        titleTemplate: row['titleTemplate'] as string | undefined,
-        active: row['active'] as boolean | undefined,
-      }),
-    );
+    return items.map((row): CertificateTemplateRow => ({
+      id: String(row['id'] ?? row['_id']),
+      name: String(row['name'] ?? 'Template'),
+      documentType: row['documentType'] as string | undefined,
+      titleTemplate: row['titleTemplate'] as string | undefined,
+      active: row['active'] as boolean | undefined,
+    }));
   },
 
   createTemplate: (body: UpsertCertificateTemplateInput) =>
@@ -106,9 +104,7 @@ export const certificateApi = {
     ),
 
   listAuditLogs: (params?: { certificateId?: string; limit?: number }) =>
-    apiClient.get<{ items: CertificateAuditRow[] }>(
-      `${base}/audit${toQuery(params ?? {})}`,
-    ),
+    apiClient.get<{ items: CertificateAuditRow[] }>(`${base}/audit${toQuery(params ?? {})}`),
 
   listTranscripts: (params?: Record<string, string | undefined>) =>
     apiClient.get<{ items: Record<string, unknown>[] }>(
@@ -121,8 +117,7 @@ export const certificateApi = {
   getAcademicRecord: (params?: Record<string, string | undefined>) =>
     apiClient.get<Record<string, unknown>>(`${base}/academic-record${toQuery(params ?? {})}`),
 
-  exportRegistry: () =>
-    `${process.env['NEXT_PUBLIC_API_URL'] ?? ''}/api/v1${base}/registry/export`,
+  exportRegistry: () => `${process.env['NEXT_PUBLIC_API_URL'] ?? ''}/api/v1${base}/registry/export`,
 
   institutionDashboard: () =>
     apiClient.get<{

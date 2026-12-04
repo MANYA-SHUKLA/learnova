@@ -913,6 +913,8 @@
         "transcriptRequests": "Transcript requests",
         "reports": "Reports",
         "certificates": "Certificates",
+        "liora": "Liora",
+        "care": "Care alerts",
         "transcript": "Transcript",
         "semesterGrades": "Semester results",
         "proctoring": "Proctoring",
@@ -1057,6 +1059,27 @@
     "institution": {
       "navAriaLabel": "Institution sections",
       "accessDenied": "You need institution:read permission to access institution management.",
+      "care": {
+        "eyebrow": "Student care",
+        "title": "Care alerts",
+        "description": "Serious messages from Liora, with the student, year, semester, and what they wrote.",
+        "emptyTitle": "No care alerts",
+        "emptyDescription": "When a student shares something serious, it will appear here.",
+        "acknowledge": "Mark reviewed",
+        "acknowledged": "Reviewed",
+        "statusNew": "Needs attention",
+        "year": "Year {year}",
+        "yearMissing": "Year not set",
+        "roll": "Roll {roll}",
+        "rollMissing": "Roll not set",
+        "suggested": "Suggested teacher: {name}",
+        "noTeacher": "No teacher was available to suggest",
+        "filterAll": "All",
+        "filterNew": "New",
+        "filterReviewed": "Reviewed",
+        "loadFailed": "Could not load care alerts.",
+        "emailed": "Emailed {count}"
+      },
       "overview": {
         "eyebrow": "Organization",
         "title": "Institution",
@@ -2624,6 +2647,26 @@
       }
     },
     "student": {
+      "liora": {
+        "eyebrow": "A quiet place",
+        "title": "Liora",
+        "description": "When you feel low, confused, or weighed down, you can talk here.",
+        "disclaimer": "Liora is a calm listener, not a doctor or a counselor.",
+        "helpline": "If you need someone right now: Tele-MANAS 14416 · iCall 9152987821 · AASRA 9820466726 · Emergency 112",
+        "placeholder": "Say what is on your mind",
+        "send": "Send",
+        "sending": "Liora is here…",
+        "welcome": "I'm Liora. 🤍 If things feel heavy, confused, or hard, you can tell me here.",
+        "cardTitle": "Talk with Liora",
+        "cardBody": "A quiet place when you feel low, confused, or weighed down.",
+        "cardAction": "Open Liora",
+        "clearChat": "Delete chat",
+        "clearChatConfirm": "Delete this chat? It will be gone when you come back.",
+        "clearChatYes": "Delete",
+        "clearChatCancel": "Keep",
+        "loadFailed": "Liora could not open just now.",
+        "retry": "Try again"
+      },
       "enrollments": {
         "eyebrow": "Learning",
         "title": "My Enrollments",

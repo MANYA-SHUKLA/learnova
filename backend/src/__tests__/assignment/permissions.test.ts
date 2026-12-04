@@ -31,12 +31,7 @@ describe('assignment permissions', () => {
   });
 
   it('reserves institution-wide analytics and import for manage holders', () => {
-    const manageOnly = [
-      'stats',
-      'audit',
-      'dashboard_institution',
-      'import',
-    ];
+    const manageOnly = ['stats', 'audit', 'dashboard_institution', 'import'];
     const rolesWithManage = (
       Object.keys(ROLE_PERMISSIONS) as (keyof typeof ROLE_PERMISSIONS)[]
     ).filter((role) => ROLE_PERMISSIONS[role].includes('assignment:manage'));

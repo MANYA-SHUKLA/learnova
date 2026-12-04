@@ -4,19 +4,19 @@ Institution course directory at `/institution/courses`.
 
 ## Statistics widgets
 
-| Widget | Source |
-| --- | --- |
-| Total Courses | `CourseStats.total` |
-| Published | `CourseStats.published` |
-| Draft | `CourseStats.draft` |
-| Review | `CourseStats.review` |
-| Archived | `CourseStats.archived` |
-| Scheduled | `CourseStats.scheduled` |
-| Faculty Assigned | `CourseStats.facultyAssigned` |
-| Programs | `CourseStats.programs` |
-| Departments | `CourseStats.departments` |
+| Widget           | Source                             |
+| ---------------- | ---------------------------------- |
+| Total Courses    | `CourseStats.total`                |
+| Published        | `CourseStats.published`            |
+| Draft            | `CourseStats.draft`                |
+| Review           | `CourseStats.review`               |
+| Archived         | `CourseStats.archived`             |
+| Scheduled        | `CourseStats.scheduled`            |
+| Faculty Assigned | `CourseStats.facultyAssigned`      |
+| Programs         | `CourseStats.programs`             |
+| Departments      | `CourseStats.departments`          |
 | Average Duration | `CourseStats.averageDurationHours` |
-| Total Credits | `CourseStats.totalCredits` |
+| Total Credits    | `CourseStats.totalCredits`         |
 
 ## Distributions
 

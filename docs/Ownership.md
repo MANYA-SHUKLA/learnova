@@ -4,12 +4,12 @@ Ownership complements permissions — a user may hold `student:read` but still o
 
 ## Middleware guards
 
-| Guard | Purpose |
-| --- | --- |
-| `requireOwnership(paramKey)` | Resource user id matches JWT `sub`, or admin |
-| `studentOwnershipGuard('id')` | Student role → own ERP `students` record only |
-| `facultyStudentGuard('id')` | Faculty → students enrolled in supervised courses |
-| `facultyCourseGuard('courseId')` | Faculty → assigned/coordinator courses |
+| Guard                            | Purpose                                           |
+| -------------------------------- | ------------------------------------------------- |
+| `requireOwnership(paramKey)`     | Resource user id matches JWT `sub`, or admin      |
+| `studentOwnershipGuard('id')`    | Student role → own ERP `students` record only     |
+| `facultyStudentGuard('id')`      | Faculty → students enrolled in supervised courses |
+| `facultyCourseGuard('courseId')` | Faculty → assigned/coordinator courses            |
 
 Location: `backend/src/middlewares/scope.middleware.ts`.
 

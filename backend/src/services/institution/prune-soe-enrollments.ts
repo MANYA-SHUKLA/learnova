@@ -1,9 +1,5 @@
-import { Types } from 'mongoose';
-import {
-  CourseModel,
-  EnrollmentModel,
-  EnrollmentWaitlistModel,
-} from '../../models/index.js';
+import { type Types } from 'mongoose';
+import { CourseModel, EnrollmentModel, EnrollmentWaitlistModel } from '../../models/index.js';
 import {
   isDemoCourse,
   loadSoeCourseRetentionContext,

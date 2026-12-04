@@ -65,11 +65,11 @@ export default function InstitutionPracticeLabsPage() {
       <div className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-primary">Practice Labs</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">Practice Labs</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               Enterprise coding labs
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-2 text-sm">
               Labs, problems, executions, and accepted rates across the institution.
             </p>
           </div>
@@ -107,11 +107,13 @@ export default function InstitutionPracticeLabsPage() {
           <CardContent className="space-y-4">
             <div className="flex flex-wrap gap-2">
               <div className="relative min-w-[220px] flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                 <Input
                   className="pl-9"
                   value={q}
-                  onChange={(e) => { setQ(e.target.value); }}
+                  onChange={(e) => {
+                    setQ(e.target.value);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       setSearch(q);
@@ -158,9 +160,12 @@ export default function InstitutionPracticeLabsPage() {
                 description="Create a lab and add problems for students to practice."
               />
             ) : (
-              <ul className="divide-y divide-border/60">
+              <ul className="divide-border/60 divide-y">
                 {rows.map((lab) => (
-                  <li key={lab.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <li
+                    key={lab.id}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3"
+                  >
                     <div>
                       <Link
                         href={`/institution/practice-labs/${lab.id}`}
@@ -168,7 +173,7 @@ export default function InstitutionPracticeLabsPage() {
                       >
                         {lab.title}
                       </Link>
-                      <div className="mt-1 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                      <div className="text-muted-foreground mt-1 flex flex-wrap gap-2 text-xs">
                         <Badge variant="secondary">{formatLabStatus(lab.status)}</Badge>
                         <Badge variant="outline">{formatDifficulty(lab.difficulty)}</Badge>
                         <span>{lab.problemCount} problems</span>
@@ -179,7 +184,9 @@ export default function InstitutionPracticeLabsPage() {
                       {lab.status === 'draft' ? (
                         <Button
                           size="sm"
-                          onClick={() => { publishMutation.mutate(lab.id); }}
+                          onClick={() => {
+                            publishMutation.mutate(lab.id);
+                          }}
                           disabled={publishMutation.isPending}
                         >
                           Publish
@@ -189,7 +196,9 @@ export default function InstitutionPracticeLabsPage() {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => { archiveMutation.mutate(lab.id); }}
+                          onClick={() => {
+                            archiveMutation.mutate(lab.id);
+                          }}
                           disabled={archiveMutation.isPending}
                         >
                           Archive
@@ -210,18 +219,22 @@ export default function InstitutionPracticeLabsPage() {
                   variant="outline"
                   size="sm"
                   disabled={!meta.hasPrevPage}
-                  onClick={() => { setPage((p) => Math.max(1, p - 1)); }}
+                  onClick={() => {
+                    setPage((p) => Math.max(1, p - 1));
+                  }}
                 >
                   Previous
                 </Button>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-muted-foreground text-sm">
                   Page {meta.page} of {meta.totalPages}
                 </span>
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={!meta.hasNextPage}
-                  onClick={() => { setPage((p) => p + 1); }}
+                  onClick={() => {
+                    setPage((p) => p + 1);
+                  }}
                 >
                   Next
                 </Button>

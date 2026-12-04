@@ -4,12 +4,12 @@ Learnova enforces authorization at the **API layer** first. UI route guards and 
 
 ## Layers
 
-| Layer | Mechanism |
-| --- | --- |
-| API | JWT + session validation, permission matrix, service scoping |
+| Layer              | Mechanism                                                        |
+| ------------------ | ---------------------------------------------------------------- |
+| API                | JWT + session validation, permission matrix, service scoping     |
 | Express middleware | `authenticate`, `requirePermission`, `tenantGuard`, scope guards |
-| Next.js middleware | Session cookie + HMAC-signed `learnova_role` hint |
-| Client layouts | Role prefix guards (`/faculty`, `/student`, `/institution`) |
+| Next.js middleware | Session cookie + HMAC-signed `learnova_role` hint                |
+| Client layouts     | Role prefix guards (`/faculty`, `/student`, `/institution`)      |
 
 ## Headers
 

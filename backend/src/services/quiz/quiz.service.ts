@@ -324,27 +324,27 @@ export class QuizService {
     });
   }
 
-  private mapQuestionOptions(
-    options: CreateQuestionInput['options'],
-  ): Array<Record<string, unknown>> {
-    return (options ?? []).map((opt: NonNullable<CreateQuestionInput['options']>[number], index: number) => ({
-      id: opt.id ?? newOptionId(),
-      optionText: opt.optionText,
-      isCorrect: opt.isCorrect ?? false,
-      displayOrder: opt.displayOrder ?? index,
-      feedback: opt.feedback ?? null,
-    }));
+  private mapQuestionOptions(options: CreateQuestionInput['options']): Record<string, unknown>[] {
+    return (options ?? []).map(
+      (opt: NonNullable<CreateQuestionInput['options']>[number], index: number) => ({
+        id: opt.id ?? newOptionId(),
+        optionText: opt.optionText,
+        isCorrect: opt.isCorrect ?? false,
+        displayOrder: opt.displayOrder ?? index,
+        feedback: opt.feedback ?? null,
+      }),
+    );
   }
 
-  private mapMatchPairs(
-    pairs: CreateQuestionInput['matchPairs'],
-  ): Array<Record<string, unknown>> {
-    return (pairs ?? []).map((pair: NonNullable<CreateQuestionInput['matchPairs']>[number], index: number) => ({
-      id: pair.id ?? newOptionId(),
-      left: pair.left,
-      right: pair.right,
-      displayOrder: pair.displayOrder ?? index,
-    }));
+  private mapMatchPairs(pairs: CreateQuestionInput['matchPairs']): Record<string, unknown>[] {
+    return (pairs ?? []).map(
+      (pair: NonNullable<CreateQuestionInput['matchPairs']>[number], index: number) => ({
+        id: pair.id ?? newOptionId(),
+        left: pair.left,
+        right: pair.right,
+        displayOrder: pair.displayOrder ?? index,
+      }),
+    );
   }
 
   private async createSectionsForQuiz(
@@ -422,11 +422,7 @@ export class QuizService {
       updatedBy: oid(actor.userId),
     });
 
-    const sectionIds = await this.createSectionsForQuiz(
-      institutionId,
-      doc._id,
-      input.sections,
-    );
+    const sectionIds = await this.createSectionsForQuiz(institutionId, doc._id, input.sections);
     if (sectionIds.length > 0) {
       await quizRepository.updateQuizById(institutionId, String(doc._id), { sectionIds });
     }
@@ -469,7 +465,7 @@ export class QuizService {
         limit: query.limit ?? 20,
         sortBy: query.sortBy ?? 'createdAt',
         sortOrder: query.sortOrder ?? 'desc',
-      } as QuizListQuery,
+      },
       actor,
     );
   }
@@ -597,7 +593,7 @@ export class QuizService {
     if (!existing) throw new NotFoundError('Quiz not found');
     await this.assertQuizWriteAccess(existing, actor, institutionId);
 
-    const from = existing.status as QuizStatus;
+    const from = existing.status;
     if (!canTransitionStatus(from, to)) {
       throw new ConflictError(`Cannot change quiz status from ${from} to ${to}`);
     }
@@ -1116,10 +1112,7 @@ export class QuizService {
     return items.map(toDto);
   }
 
-  async createCategory(
-    input: { name: string; description?: string | null },
-    actor: ActorContext,
-  ) {
+  async createCategory(input: { name: string; description?: string | null }, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     if (actor.role === 'student') {
       throw new ForbiddenError('Students cannot create categories');
@@ -1241,7 +1234,10 @@ export class QuizService {
     const student = await this.resolveStudent(actor, institutionId);
     await this.assertEnrollment(institutionId, student._id, quiz.courseId);
 
-    const existingCount = await quizRepository.countStudentAttempts(input.quizId, String(student._id));
+    const existingCount = await quizRepository.countStudentAttempts(
+      input.quizId,
+      String(student._id),
+    );
     if (!quizEngine.canStartAttempt(existingCount, quiz.attemptLimit)) {
       throw new ConflictError('Maximum attempt limit reached');
     }
@@ -1390,19 +1386,14 @@ export class QuizService {
       quiz.negativeMarking,
     );
 
-    const answer = await quizRepository.upsertAnswer(
-      institutionId,
-      attemptId,
-      input.questionId,
-      {
-        selectedOptionIds: input.selectedOptionIds ?? [],
-        textAnswer: input.textAnswer ?? null,
-        matchAnswers: input.matchAnswers ?? {},
-        isCorrect: evaluated.isCorrect,
-        marksAwarded: evaluated.marksAwarded,
-        timeSpentSeconds: input.timeSpentSeconds ?? 0,
-      },
-    );
+    const answer = await quizRepository.upsertAnswer(institutionId, attemptId, input.questionId, {
+      selectedOptionIds: input.selectedOptionIds ?? [],
+      textAnswer: input.textAnswer ?? null,
+      matchAnswers: input.matchAnswers ?? {},
+      isCorrect: evaluated.isCorrect,
+      marksAwarded: evaluated.marksAwarded,
+      timeSpentSeconds: input.timeSpentSeconds ?? 0,
+    });
 
     eventBus.emit(EVENTS.QUESTION_ANSWERED, {
       attemptId,
@@ -1472,18 +1463,14 @@ export class QuizService {
     const submittedAt = new Date();
     const timeTakenSeconds = quizEngine.computeTimeTakenSeconds(attempt.startedAt, submittedAt);
 
-    const updatedAttempt = await quizRepository.updateAttemptById(
-      institutionId,
-      input.attemptId,
-      {
-        status: 'completed',
-        submittedAt,
-        score: result.score,
-        percentage: result.percentage,
-        timeTakenSeconds,
-        autoSubmitted: false,
-      },
-    );
+    const updatedAttempt = await quizRepository.updateAttemptById(institutionId, input.attemptId, {
+      status: 'completed',
+      submittedAt,
+      score: result.score,
+      percentage: result.percentage,
+      timeTakenSeconds,
+      autoSubmitted: false,
+    });
 
     const quizResult = await quizRepository.createResult({
       institutionId: oid(institutionId),
@@ -1721,7 +1708,9 @@ export class QuizService {
       completedQuizzes,
       pendingQuizzes: Math.max(0, pendingQuizzes - completedQuizzes),
       averageScore: averageScore ?? 0,
-      recentAttempts: recentAttempts.map(toDto) as unknown as QuizStudentDashboard['recentAttempts'],
+      recentAttempts: recentAttempts.map(
+        toDto,
+      ) as unknown as QuizStudentDashboard['recentAttempts'],
     };
   }
 

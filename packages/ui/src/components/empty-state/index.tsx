@@ -22,17 +22,17 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border border-dashed border-border/80 bg-muted/20 px-6 py-16 text-center',
+        'border-border/80 bg-muted/20 flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-16 text-center',
         className,
       )}
     >
       {Icon ? (
-        <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-soft-sm">
+        <div className="bg-primary/10 text-primary shadow-soft-sm mb-5 flex size-16 items-center justify-center rounded-2xl">
           <Icon className="size-8" aria-hidden />
         </div>
       ) : null}
       <h3 className="text-section-title text-foreground">{title}</h3>
-      <p className="mt-2 max-w-md text-body text-muted-foreground">{description}</p>
+      <p className="text-body text-muted-foreground mt-2 max-w-md">{description}</p>
       {action || secondaryAction ? (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {action}

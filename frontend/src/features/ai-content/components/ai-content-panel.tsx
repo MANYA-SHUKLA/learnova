@@ -84,19 +84,33 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
 
   return (
     <>
-      <Button type="button" size="sm" className="rounded-xl" onClick={() => { setOpen(true); }}>
+      <Button
+        type="button"
+        size="sm"
+        className="rounded-xl"
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
         <Sparkles className="size-4" />
         {t('open')}
       </Button>
       {open ? (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4">
-          <div className="mt-8 w-full max-w-3xl rounded-2xl border border-border bg-background p-5 shadow-xl">
+          <div className="border-border bg-background mt-8 w-full max-w-3xl rounded-2xl border p-5 shadow-xl">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-lg font-semibold">{t('title')}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
+                <p className="text-muted-foreground mt-1 text-sm">{t('description')}</p>
               </div>
-              <Button type="button" variant="ghost" size="sm" onClick={() => { setOpen(false); }}>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setOpen(false);
+                }}
+              >
                 <X className="size-4" />
               </Button>
             </div>
@@ -108,15 +122,17 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                   type="button"
                   size="sm"
                   variant={tab === item ? 'default' : 'outline'}
-                  onClick={() => { setTab(item); }}
+                  onClick={() => {
+                    setTab(item);
+                  }}
                 >
                   {t(`tabs.${item}`)}
                 </Button>
               ))}
             </div>
 
-            {error ? <p className="mb-3 text-sm text-destructive">{error}</p> : null}
-            {notice ? <p className="mb-3 text-sm text-primary">{notice}</p> : null}
+            {error ? <p className="text-destructive mb-3 text-sm">{error}</p> : null}
+            {notice ? <p className="text-primary mb-3 text-sm">{notice}</p> : null}
 
             <TeacherBrief
               topics={topics}
@@ -138,7 +154,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                       min={1}
                       max={8}
                       value={moduleCount}
-                      onChange={(event) => { setModuleCount(Number(event.target.value)); }}
+                      onChange={(event) => {
+                        setModuleCount(Number(event.target.value));
+                      }}
                     />
                   </label>
                   <label className="text-sm">
@@ -149,7 +167,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                       min={1}
                       max={4}
                       value={lessonsPerModule}
-                      onChange={(event) => { setLessonsPerModule(Number(event.target.value)); }}
+                      onChange={(event) => {
+                        setLessonsPerModule(Number(event.target.value));
+                      }}
                     />
                   </label>
                   <Button
@@ -172,16 +192,18 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                   </Button>
                 </div>
                 {outline?.modules.map((module, moduleIndex) => (
-                  <div key={moduleIndex} className="rounded-xl border border-border p-3">
+                  <div key={moduleIndex} className="border-border rounded-xl border p-3">
                     <Input
                       value={module.title}
                       onChange={(event) => {
-                        setOutline(updateOutline(outline, moduleIndex, null, { title: event.target.value }));
+                        setOutline(
+                          updateOutline(outline, moduleIndex, null, { title: event.target.value }),
+                        );
                       }}
                     />
                     <div className="mt-3 space-y-3">
                       {module.lessons.map((lesson, lessonIndex) => (
-                        <div key={lessonIndex} className="rounded-lg bg-muted/40 p-3">
+                        <div key={lessonIndex} className="bg-muted/40 rounded-lg p-3">
                           <Input
                             value={lesson.title}
                             onChange={(event) => {
@@ -193,7 +215,7 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                             }}
                           />
                           <textarea
-                            className="mt-2 min-h-16 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            className="border-input bg-background mt-2 min-h-16 w-full rounded-lg border px-3 py-2 text-sm"
                             value={lesson.summary}
                             onChange={(event) => {
                               setOutline(
@@ -204,7 +226,7 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                             }}
                           />
                           <textarea
-                            className="mt-2 min-h-20 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                            className="border-input bg-background mt-2 min-h-20 w-full rounded-lg border px-3 py-2 text-sm"
                             value={lesson.bullets.join('\n')}
                             onChange={(event) => {
                               setOutline(
@@ -288,7 +310,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                       type="number"
                       min={1}
                       value={totalMarks}
-                      onChange={(event) => { setTotalMarks(Number(event.target.value)); }}
+                      onChange={(event) => {
+                        setTotalMarks(Number(event.target.value));
+                      }}
                     />
                   </label>
                   <label className="text-sm">
@@ -298,7 +322,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                       type="number"
                       min={1}
                       value={durationMinutes}
-                      onChange={(event) => { setDurationMinutes(Number(event.target.value)); }}
+                      onChange={(event) => {
+                        setDurationMinutes(Number(event.target.value));
+                      }}
                     />
                   </label>
                   <Button
@@ -325,14 +351,16 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                   <>
                     <Input
                       value={blueprint.name}
-                      onChange={(event) => { setBlueprint({ ...blueprint, name: event.target.value }); }}
+                      onChange={(event) => {
+                        setBlueprint({ ...blueprint, name: event.target.value });
+                      }}
                     />
                     <textarea
-                      className="min-h-16 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-16 w-full rounded-lg border px-3 py-2 text-sm"
                       value={blueprint.description}
-                      onChange={(event) =>
-                        { setBlueprint({ ...blueprint, description: event.target.value }); }
-                      }
+                      onChange={(event) => {
+                        setBlueprint({ ...blueprint, description: event.target.value });
+                      }}
                     />
                     {blueprint.slots.map((slot, index) => (
                       <div key={index} className="grid grid-cols-4 gap-2">
@@ -340,7 +368,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                           value={slot.difficulty ?? ''}
                           onChange={(event) => {
                             const slots = blueprint.slots.map((item, itemIndex) =>
-                              itemIndex === index ? { ...item, difficulty: event.target.value } : item,
+                              itemIndex === index
+                                ? { ...item, difficulty: event.target.value }
+                                : item,
                             );
                             setBlueprint({ ...blueprint, slots });
                           }}
@@ -349,7 +379,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                           value={slot.category ?? ''}
                           onChange={(event) => {
                             const slots = blueprint.slots.map((item, itemIndex) =>
-                              itemIndex === index ? { ...item, category: event.target.value } : item,
+                              itemIndex === index
+                                ? { ...item, category: event.target.value }
+                                : item,
                             );
                             setBlueprint({ ...blueprint, slots });
                           }}
@@ -359,7 +391,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                           value={slot.marks}
                           onChange={(event) => {
                             const slots = blueprint.slots.map((item, itemIndex) =>
-                              itemIndex === index ? { ...item, marks: Number(event.target.value) } : item,
+                              itemIndex === index
+                                ? { ...item, marks: Number(event.target.value) }
+                                : item,
                             );
                             setBlueprint({ ...blueprint, slots });
                           }}
@@ -369,7 +403,9 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                           value={slot.count}
                           onChange={(event) => {
                             const slots = blueprint.slots.map((item, itemIndex) =>
-                              itemIndex === index ? { ...item, count: Number(event.target.value) } : item,
+                              itemIndex === index
+                                ? { ...item, count: Number(event.target.value) }
+                                : item,
                             );
                             setBlueprint({ ...blueprint, slots });
                           }}
@@ -379,9 +415,11 @@ export function AiContentPanel({ courseId, onSaved }: AiContentPanelProps) {
                     <label className="block text-sm">
                       {t('applyExam')}
                       <select
-                        className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                        className="border-input bg-background mt-1 w-full rounded-lg border px-3 py-2 text-sm"
                         value={examId}
-                        onChange={(event) => { setExamId(event.target.value); }}
+                        onChange={(event) => {
+                          setExamId(event.target.value);
+                        }}
                       >
                         <option value="">{t('applyExamNone')}</option>
                         {(exams.data?.items ?? []).map((exam) => (
@@ -438,27 +476,31 @@ function TeacherBrief({
   const t = useTranslations('dashboard.institution.aiContent');
 
   return (
-    <div className="mb-4 space-y-3 rounded-xl border border-border p-3">
+    <div className="border-border mb-4 space-y-3 rounded-xl border p-3">
       <div>
         <p className="text-sm font-medium">{t('teacherBrief')}</p>
-        <p className="text-xs text-muted-foreground">{t('teacherBriefHelp')}</p>
+        <p className="text-muted-foreground text-xs">{t('teacherBriefHelp')}</p>
       </div>
       <label className="block text-sm">
         {t('topics')}
         <textarea
-          className="mt-1 min-h-16 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+          className="border-input bg-background mt-1 min-h-16 w-full rounded-lg border px-3 py-2 text-sm"
           value={topics}
           placeholder={t('topicsPlaceholder')}
-          onChange={(event) => { onTopics(event.target.value); }}
+          onChange={(event) => {
+            onTopics(event.target.value);
+          }}
         />
       </label>
       <label className="block text-sm">
         {t('instructions')}
         <textarea
-          className="mt-1 min-h-20 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+          className="border-input bg-background mt-1 min-h-20 w-full rounded-lg border px-3 py-2 text-sm"
           value={instructions}
           placeholder={t('instructionsPlaceholder')}
-          onChange={(event) => { onInstructions(event.target.value); }}
+          onChange={(event) => {
+            onInstructions(event.target.value);
+          }}
         />
       </label>
       <label className="text-sm">
@@ -469,7 +511,9 @@ function TeacherBrief({
           min={0}
           step="0.25"
           value={negativeMarks}
-          onChange={(event) => { onNegativeMarks(Number(event.target.value)); }}
+          onChange={(event) => {
+            onNegativeMarks(Number(event.target.value));
+          }}
         />
       </label>
     </div>
@@ -522,7 +566,9 @@ function QuizTab({
             min={5}
             max={20}
             value={questionCount}
-            onChange={(event) => { onQuestionCount(Number(event.target.value)); }}
+            onChange={(event) => {
+              onQuestionCount(Number(event.target.value));
+            }}
           />
         </label>
         <label className="text-sm">
@@ -534,17 +580,19 @@ function QuizTab({
             step="0.5"
             value={questionMarks}
             placeholder={t('marksEachPlaceholder')}
-            onChange={(event) => { onQuestionMarks(event.target.value); }}
+            onChange={(event) => {
+              onQuestionMarks(event.target.value);
+            }}
           />
         </label>
         <label className="text-sm">
           {t('difficulty')}
           <select
-            className="mt-1 block rounded-lg border border-input bg-background px-3 py-2 text-sm"
+            className="border-input bg-background mt-1 block rounded-lg border px-3 py-2 text-sm"
             value={difficulty}
-            onChange={(event) =>
-              { onDifficulty(event.target.value as 'easy' | 'medium' | 'hard' | 'mixed'); }
-            }
+            onChange={(event) => {
+              onDifficulty(event.target.value as 'easy' | 'medium' | 'hard' | 'mixed');
+            }}
           >
             <option value="mixed">{t('mixed')}</option>
             <option value="easy">{t('easy')}</option>
@@ -560,14 +608,18 @@ function QuizTab({
         <>
           <Input
             value={quiz.title}
-            onChange={(event) => { onQuiz({ ...quiz, title: event.target.value }); }}
+            onChange={(event) => {
+              onQuiz({ ...quiz, title: event.target.value });
+            }}
           />
           {quiz.questions.map((question, index) => (
-            <div key={index} className="rounded-xl border border-border p-3">
+            <div key={index} className="border-border rounded-xl border p-3">
               <textarea
-                className="min-h-16 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-16 w-full rounded-lg border px-3 py-2 text-sm"
                 value={question.question}
-                onChange={(event) => { updateQuestion(index, { question: event.target.value }); }}
+                onChange={(event) => {
+                  updateQuestion(index, { question: event.target.value });
+                }}
               />
               <div className="mt-2 flex flex-wrap gap-3">
                 <label className="text-sm">
@@ -577,7 +629,9 @@ function QuizTab({
                     type="number"
                     min={0}
                     value={question.marks}
-                    onChange={(event) => { updateQuestion(index, { marks: Number(event.target.value) }); }}
+                    onChange={(event) => {
+                      updateQuestion(index, { marks: Number(event.target.value) });
+                    }}
                   />
                 </label>
                 <label className="text-sm">
@@ -588,7 +642,9 @@ function QuizTab({
                     min={0}
                     step="0.25"
                     value={question.negativeMarks}
-                    onChange={(event) => { updateQuestion(index, { negativeMarks: Number(event.target.value) }); }}
+                    onChange={(event) => {
+                      updateQuestion(index, { negativeMarks: Number(event.target.value) });
+                    }}
                   />
                 </label>
               </div>

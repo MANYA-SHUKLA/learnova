@@ -1,9 +1,6 @@
 import { z } from 'zod';
 import { REGEX } from '@learnova/constants';
-import {
-  assessmentLifecycleStatusSchema,
-  assessmentVisibilitySchema,
-} from './assessment.js';
+import { assessmentLifecycleStatusSchema, assessmentVisibilitySchema } from './assessment.js';
 
 const objectIdField = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
 const optionalString = (max: number) => z.string().trim().max(max).optional().nullable();
@@ -173,7 +170,10 @@ export const updateTestCaseSchema = createTestCaseSchema.partial().omit({ proble
 
 export const bulkCreateTestCasesSchema = z.object({
   problemId: objectIdField,
-  testCases: z.array(createTestCaseSchema.omit({ problemId: true })).min(1).max(200),
+  testCases: z
+    .array(createTestCaseSchema.omit({ problemId: true }))
+    .min(1)
+    .max(200),
 });
 
 export const runCodeSchema = z.object({

@@ -43,7 +43,7 @@ function headerNavLabel(
 ) {
   if (labelKey === 'privacy') return tCommon('privacy');
   const key = labelKey as HeaderNavKey;
-  return t.has(key) ? t(key) : HEADER_NAV_FALLBACK[key] ?? labelKey;
+  return t.has(key) ? t(key) : (HEADER_NAV_FALLBACK[key] ?? labelKey);
 }
 
 export function SiteHeader({
@@ -96,7 +96,7 @@ export function SiteHeader({
       className={
         platformMarketing
           ? 'sticky top-0 z-50 w-full border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#182130]/95'
-          : 'sticky top-0 z-50 w-full border-b border-border/60 bg-[var(--glass-bg)] backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--glass-bg)]'
+          : 'border-border/60 sticky top-0 z-50 w-full border-b bg-[var(--glass-bg)] backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--glass-bg)]'
       }
     >
       <div
@@ -108,7 +108,7 @@ export function SiteHeader({
       >
         <Link
           href={campusPortal && campusSlug ? campusSignInHref : '/'}
-          className="flex min-w-0 items-center gap-2.5 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+          className="font-display text-foreground flex min-w-0 items-center gap-2.5 text-xl font-bold tracking-tight sm:text-2xl"
         >
           {campusPortal && campusSlug ? null : <LogoMark />}
           {campusPortal && campusName ? campusName : tCommon('appName')}
@@ -129,7 +129,7 @@ export function SiteHeader({
               className={
                 platformMarketing
                   ? 'rounded-lg px-2 py-2 text-sm font-medium text-[#475569] transition-colors hover:text-[#14243A] dark:text-[#94a3b8] dark:hover:text-[#f1f5f9]'
-                  : 'rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg px-3.5 py-2 text-sm font-medium transition-colors'
               }
             >
               {headerNavLabel(t, tCommon, link.labelKey)}
@@ -148,7 +148,7 @@ export function SiteHeader({
               size="sm"
               className={
                 platformMarketing
-                  ? 'hidden h-11 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-[hsl(var(--primary-hover))] sm:inline-flex'
+                  ? 'bg-primary text-primary-foreground hidden h-11 rounded-xl px-5 text-sm font-medium hover:bg-[hsl(var(--primary-hover))] sm:inline-flex'
                   : 'hidden sm:inline-flex'
               }
             >
@@ -175,14 +175,14 @@ export function SiteHeader({
       </div>
 
       {open ? (
-        <div className="border-t border-border/60 bg-background/95 backdrop-blur-xl lg:hidden">
+        <div className="border-border/60 bg-background/95 border-t backdrop-blur-xl lg:hidden">
           <div className={siteContainer('py-4')}>
             <nav className="flex flex-col gap-1" aria-label="Mobile">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                  className="text-foreground hover:bg-muted rounded-lg px-3 py-2.5 text-sm font-medium"
                   onClick={() => {
                     setOpen(false);
                   }}

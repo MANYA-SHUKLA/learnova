@@ -1,10 +1,7 @@
 import { Types } from 'mongoose';
 import type { CourseListQuery } from '@learnova/validation';
 import { CourseModel, type CourseDocument } from '../../models/course.model.js';
-import {
-  CourseAuditLogModel,
-  type CourseAuditEvent,
-} from '../../models/course-audit-log.model.js';
+import { CourseAuditLogModel, type CourseAuditEvent } from '../../models/course-audit-log.model.js';
 
 export interface CourseListResult {
   items: CourseDocument[];
@@ -65,13 +62,7 @@ export class CourseRepository {
 
   async list(institutionId: string, query: CourseListQuery): Promise<CourseListResult> {
     const filter = this.buildFilter(institutionId, query);
-    return this.listByFilter(
-      filter,
-      query.page,
-      query.limit,
-      query.sortBy,
-      query.sortOrder,
-    );
+    return this.listByFilter(filter, query.page, query.limit, query.sortBy, query.sortOrder);
   }
 
   async listByFilter(
@@ -179,11 +170,7 @@ export class CourseRepository {
     return res.deletedCount > 0;
   }
 
-  async bulkUpdateStatus(
-    institutionId: string,
-    ids: string[],
-    status: string,
-  ): Promise<number> {
+  async bulkUpdateStatus(institutionId: string, ids: string[], status: string): Promise<number> {
     const res = await CourseModel.updateMany(
       {
         _id: { $in: ids },

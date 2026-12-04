@@ -1,24 +1,12 @@
 'use client';
 
 import { APP_ROUTES, PERMISSIONS } from '@learnova/constants';
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Skeleton,
-} from '@learnova/ui';
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
 import { ArrowLeft } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { ErrorState, useOrgLabels } from '@/features/institution';
-import {
-  formatStudentGender,
-  formatStudentStatus,
-  useStudent,
-} from '@/features/student';
+import { formatStudentGender, formatStudentStatus, useStudent } from '@/features/student';
 import { Link } from '@/lib/i18n/routing';
 
 export default function FacultyStudentDetailPage() {
@@ -55,7 +43,7 @@ export default function FacultyStudentDetailPage() {
       <CardContent className="grid gap-3 sm:grid-cols-2">
         {rows.map(([label, value]) => (
           <div key={label}>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
               {label}
             </p>
             <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -80,7 +68,7 @@ export default function FacultyStudentDetailPage() {
               <h1 className="font-display text-2xl font-semibold tracking-tight">
                 {student.fullName}
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="text-muted-foreground mt-1 text-sm">
                 {student.studentId} · {student.admissionNumber}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">

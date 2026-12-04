@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { issueCertificateSchema, publishCertificateSchema, issueTranscriptSchema } from '@learnova/validation';
+import {
+  issueCertificateSchema,
+  publishCertificateSchema,
+  issueTranscriptSchema,
+} from '@learnova/validation';
 
 describe('certificate enterprise validation', () => {
   it('accepts publish flag on issue payload', () => {

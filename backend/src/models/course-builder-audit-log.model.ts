@@ -1,4 +1,4 @@
-import { Schema, model, Types, type InferSchemaType } from 'mongoose';
+import { Schema, model, type Types, type InferSchemaType } from 'mongoose';
 
 export const COURSE_BUILDER_AUDIT_EVENTS = [
   'module.created',
@@ -51,9 +51,7 @@ const courseBuilderAuditLogSchema = new Schema(
 
 courseBuilderAuditLogSchema.index({ courseId: 1, createdAt: -1 });
 
-export type CourseBuilderAuditLogDocument = InferSchemaType<
-  typeof courseBuilderAuditLogSchema
-> & {
+export type CourseBuilderAuditLogDocument = InferSchemaType<typeof courseBuilderAuditLogSchema> & {
   _id: Types.ObjectId;
 };
 

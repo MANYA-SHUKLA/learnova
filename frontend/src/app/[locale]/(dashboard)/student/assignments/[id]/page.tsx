@@ -88,10 +88,12 @@ export default function StudentAssignmentDetailPage({
                 </h1>
                 <Badge variant="outline">{formatAssignmentType(assignment.assignmentType)}</Badge>
                 {latestSubmission ? (
-                  <Badge variant="secondary">{formatSubmissionStatus(latestSubmission.status)}</Badge>
+                  <Badge variant="secondary">
+                    {formatSubmissionStatus(latestSubmission.status)}
+                  </Badge>
                 ) : null}
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="text-muted-foreground mt-2 text-sm">
                 {t('due')}: {formatDueDate(assignment.dueDate)} · {assignment.totalMarks}{' '}
                 {t('marks')}
                 {assignment.myMarksObtained != null
@@ -99,7 +101,7 @@ export default function StudentAssignmentDetailPage({
                   : ''}
               </p>
               {assignment.myGradeFeedback ? (
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-1 text-sm">
                   {t('facultyFeedback')}: {assignment.myGradeFeedback}
                 </p>
               ) : null}
@@ -109,19 +111,19 @@ export default function StudentAssignmentDetailPage({
 
         {assignment ? (
           <>
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('instructions')}</CardTitle>
                 <CardDescription>{assignment.description ?? t('noDescription')}</CardDescription>
               </CardHeader>
-              <CardContent className="prose prose-sm max-w-none dark:prose-invert">
-                <p className="whitespace-pre-wrap text-sm text-foreground">
+              <CardContent className="prose prose-sm dark:prose-invert max-w-none">
+                <p className="text-foreground whitespace-pre-wrap text-sm">
                   {assignment.instructions ?? t('noInstructions')}
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('submitTitle')}</CardTitle>
                 <CardDescription>
@@ -130,16 +132,18 @@ export default function StudentAssignmentDetailPage({
               </CardHeader>
               <CardContent className="space-y-3">
                 <textarea
-                  className="min-h-[160px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+                  className="border-input bg-background min-h-[160px] w-full rounded-md border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-70"
                   rows={8}
                   value={text}
                   readOnly={isLocked}
                   disabled={isLocked}
-                  onChange={(e) => { setText(e.target.value); }}
+                  onChange={(e) => {
+                    setText(e.target.value);
+                  }}
                   placeholder={t('textPlaceholder')}
                 />
                 {isLocked ? (
-                  <p className="text-sm text-muted-foreground">{t('submitLockedHint')}</p>
+                  <p className="text-muted-foreground text-sm">{t('submitLockedHint')}</p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
                     <Button
@@ -170,12 +174,12 @@ export default function StudentAssignmentDetailPage({
                   </div>
                 )}
                 {submit.isSuccess && !isLocked ? (
-                  <p className="text-sm text-primary">{t('submitSuccess')}</p>
+                  <p className="text-primary text-sm">{t('submitSuccess')}</p>
                 ) : null}
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('commentsTitle')}</CardTitle>
               </CardHeader>
@@ -189,8 +193,8 @@ export default function StudentAssignmentDetailPage({
                 ) : (
                   <ul className="space-y-3">
                     {comments.map((c) => (
-                      <li key={c.id} className="rounded-xl border border-border/80 p-3 text-sm">
-                        <p className="text-xs text-muted-foreground">
+                      <li key={c.id} className="border-border/80 rounded-xl border p-3 text-sm">
+                        <p className="text-muted-foreground text-xs">
                           {c.authorRole} · {new Date(c.createdAt).toLocaleString()}
                         </p>
                         <p className="mt-1 whitespace-pre-wrap">{c.body}</p>
@@ -199,10 +203,12 @@ export default function StudentAssignmentDetailPage({
                   </ul>
                 )}
                 <textarea
-                  className="min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background min-h-[80px] w-full rounded-md border px-3 py-2 text-sm"
                   rows={3}
                   value={comment}
-                  onChange={(e) => { setComment(e.target.value); }}
+                  onChange={(e) => {
+                    setComment(e.target.value);
+                  }}
                   placeholder={t('commentPlaceholder')}
                 />
                 <Button
@@ -211,7 +217,9 @@ export default function StudentAssignmentDetailPage({
                   onClick={() =>
                     void addComment
                       .mutateAsync({ assignmentId: id, body: { body: comment } })
-                      .then(() => { setComment(''); })
+                      .then(() => {
+                        setComment('');
+                      })
                   }
                 >
                   {t('addComment')}

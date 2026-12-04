@@ -30,7 +30,10 @@ const gradebookAcademicPolicySchema = new Schema(
     creditBasedGrading: { type: Boolean, default: true },
     passingCriteria: { type: String, enum: PASSING_CRITERIA_MODES, default: 'both' },
     passingPercentage: { type: Number, default: 60, min: 0, max: 100 },
-    passingGradeLetters: { type: [String], default: ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'] },
+    passingGradeLetters: {
+      type: [String],
+      default: ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'],
+    },
     gradingScheme: { type: String, enum: GRADING_SCHEME_MODES, default: 'absolute' },
     gpaFormula: { type: String, enum: GPA_FORMULAS, default: 'credit_weighted' },
     cgpaFormula: { type: String, enum: GPA_FORMULAS, default: 'credit_weighted' },

@@ -42,7 +42,7 @@ export class CodingLanguageService {
     const langs = await LanguageModel.find({ enabled: true }).sort({ order: 1 }).exec();
     return langs.map((l) => ({
       id: String(l._id),
-      key: l.key as PracticeLanguage,
+      key: l.key,
       name: l.name,
       judge0Id: l.judge0Id,
       monacoLanguage: l.monacoLanguage,

@@ -25,10 +25,7 @@ vi.mock('../../utils/logger/index.js', () => ({
   logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));
 
-import {
-  generateGeminiJson,
-  parseJsonFromModelText,
-} from '../../services/ai/gemini.client.js';
+import { generateGeminiJson, parseJsonFromModelText } from '../../services/ai/gemini.client.js';
 import { AIError } from '../../utils/errors/index.js';
 
 describe('gemini client', () => {
@@ -85,7 +82,7 @@ describe('gemini client', () => {
     expect(url).not.toContain('test-key');
     expect(init.headers).toMatchObject({ 'x-goog-api-key': 'test-key' });
     const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)) as {
-      contents: Array<{ parts: Array<{ text: string }> }>;
+      contents: { parts: { text: string }[] }[];
     };
     expect(body.contents[0]?.parts[0]?.text).toBe('make json');
   });

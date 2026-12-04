@@ -10,14 +10,9 @@ import { cn } from '@/lib/utils';
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <AuthPageFeedbackProvider>
-      <div className="relative flex min-h-0 w-full flex-1 flex-col bg-background">
-        <div className="pointer-events-none absolute inset-0 bg-hero" aria-hidden />
-        <header
-          className={cn(
-            'relative z-50 flex items-center justify-between py-5',
-            siteGutter,
-          )}
-        >
+      <div className="bg-background relative flex min-h-0 w-full flex-1 flex-col">
+        <div className="bg-hero pointer-events-none absolute inset-0" aria-hidden />
+        <header className={cn('relative z-50 flex items-center justify-between py-5', siteGutter)}>
           <CompanyLogo href="/" size="md" />
           <div className="flex items-center gap-1">
             <LanguageToggle />

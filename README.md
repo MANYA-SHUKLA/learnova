@@ -6,12 +6,12 @@ Enterprise learning platform for colleges and universities — LMS, academic str
 
 ## Status — v1.0
 
-| Step | Scope | State |
-| --- | --- | --- |
-| 1–14 | ERP core + LMS + gradebook | ✅ Complete |
-| 15 | Certificates | ✅ Complete |
-| 16 | Reports & analytics | ✅ Complete |
-| 17 | Notifications (in-app + email) | ✅ Complete |
+| Step | Scope                          | State       |
+| ---- | ------------------------------ | ----------- |
+| 1–14 | ERP core + LMS + gradebook     | ✅ Complete |
+| 15   | Certificates                   | ✅ Complete |
+| 16   | Reports & analytics            | ✅ Complete |
+| 17   | Notifications (in-app + email) | ✅ Complete |
 
 **You deploy yourself.** Before go-live, run through [docs/v1.0-ReleaseChecklist.md](./docs/v1.0-ReleaseChecklist.md) and `pnpm verify:platform`.
 
@@ -21,12 +21,12 @@ Enterprise learning platform for colleges and universities — LMS, academic str
 
 ## Stack
 
-| Layer | Technology |
-| --- | --- |
+| Layer    | Technology                                                                           |
+| -------- | ------------------------------------------------------------------------------------ |
 | Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS 4, TanStack Query, Zustand, next-intl |
-| Backend | Node.js, Express 5, MongoDB, Redis, Socket.io, BullMQ, JWT |
-| Worker | BullMQ (email, notifications, grading, cleanup) |
-| Tooling | pnpm workspaces, Turborepo, Docker |
+| Backend  | Node.js, Express 5, MongoDB, Redis, Socket.io, BullMQ, JWT                           |
+| Worker   | BullMQ (email, notifications, grading, cleanup)                                      |
+| Tooling  | pnpm workspaces, Turborepo, Docker                                                   |
 
 ---
 
@@ -39,11 +39,11 @@ pnpm docker:dev          # Mongo + Redis
 pnpm dev                 # frontend + backend + worker (or split terminals)
 ```
 
-| Service | URL |
-| --- | --- |
-| Frontend | http://localhost:3000 |
-| API | http://localhost:4000/api/v1 |
-| Health | http://localhost:4000/api/v1/health |
+| Service  | URL                                 |
+| -------- | ----------------------------------- |
+| Frontend | http://localhost:3000               |
+| API      | http://localhost:4000/api/v1        |
+| Health   | http://localhost:4000/api/v1/health |
 
 Env files (gitignored): `frontend/.env.local`, `backend/.env`, `worker/.env` — see [docs/Environment.md](./docs/Environment.md).
 
@@ -56,11 +56,11 @@ pnpm verify:platform
 
 ### Platform admin (campus allocation + `/platform` marketing)
 
-| URL | Purpose |
-| --- | --- |
-| `/` | Learnova product marketing + **Request a demo** (no sign-in) |
-| `/console/sign-in` | Private platform console (not linked publicly) |
-| `/console` | Demo requests, allocate campuses, edit CMS |
+| URL                     | Purpose                                                       |
+| ----------------------- | ------------------------------------------------------------- |
+| `/`                     | Learnova product marketing + **Request a demo** (no sign-in)  |
+| `/console/sign-in`      | Private platform console (not linked publicly)                |
+| `/console`              | Demo requests, allocate campuses, edit CMS                    |
 | `/{slug}` (e.g. `/soe`) | Per-campus trust portal — students/faculty sign in from there |
 
 ```bash
@@ -74,14 +74,14 @@ Set `NEXT_PUBLIC_DEFAULT_INSTITUTION_SLUG` in `frontend/.env.local` to send `/` 
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `pnpm dev` | Start all apps |
-| `pnpm build` | Full monorepo build |
+| Command                | Description                   |
+| ---------------------- | ----------------------------- |
+| `pnpm dev`             | Start all apps                |
+| `pnpm build`           | Full monorepo build           |
 | `pnpm verify:platform` | Smoke test API + pages + RBAC |
-| `pnpm env:check` | Validate local env files |
-| `pnpm seed:complete` | Demo institution at scale |
-| `pnpm docker:dev` | Local Mongo + Redis |
+| `pnpm env:check`       | Validate local env files      |
+| `pnpm seed:complete`   | Demo institution at scale     |
+| `pnpm docker:dev`      | Local Mongo + Redis           |
 
 ---
 

@@ -80,12 +80,7 @@ studentRoutes.patch(
   ctrl.updateOwnStudentProfile,
 );
 
-studentRoutes.post(
-  '/students',
-  ...manageAuth,
-  validate(createStudentSchema),
-  ctrl.createStudent,
-);
+studentRoutes.post('/students', ...manageAuth, validate(createStudentSchema), ctrl.createStudent);
 
 studentRoutes.post(
   '/students/import/preview',

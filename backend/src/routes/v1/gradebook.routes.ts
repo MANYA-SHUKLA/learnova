@@ -123,16 +123,51 @@ gradebookRoutes.get('/gradebook/dashboard/faculty', ...readAuth, ctrl.facultyDas
 
 gradebookRoutes.get('/gradebook/dashboard/student', ...readAuth, ctrl.studentDashboard);
 
-gradebookRoutes.post('/gradebook/publish', ...writeAuth, validate(publishCourseGradesSchema), ctrl.publishGrades);
-gradebookRoutes.post('/gradebook/lock', ...writeAuth, validate(lockCourseGradesSchema), ctrl.lockGrades);
-gradebookRoutes.post('/gradebook/unlock', ...manageAuth, validate(unlockCourseGradesSchema), ctrl.unlockGrades);
-gradebookRoutes.post('/gradebook/bulk', ...writeAuth, validate(gradebookBulkActionSchema), ctrl.bulkAction);
+gradebookRoutes.post(
+  '/gradebook/publish',
+  ...writeAuth,
+  validate(publishCourseGradesSchema),
+  ctrl.publishGrades,
+);
+gradebookRoutes.post(
+  '/gradebook/lock',
+  ...writeAuth,
+  validate(lockCourseGradesSchema),
+  ctrl.lockGrades,
+);
+gradebookRoutes.post(
+  '/gradebook/unlock',
+  ...manageAuth,
+  validate(unlockCourseGradesSchema),
+  ctrl.unlockGrades,
+);
+gradebookRoutes.post(
+  '/gradebook/bulk',
+  ...writeAuth,
+  validate(gradebookBulkActionSchema),
+  ctrl.bulkAction,
+);
 
-gradebookRoutes.post('/gradebook/appeals', ...readAuth, validate(createGradeAppealSchema), ctrl.createAppeal);
-gradebookRoutes.post('/gradebook/appeals/resolve', ...writeAuth, validate(resolveGradeAppealSchema), ctrl.resolveAppeal);
+gradebookRoutes.post(
+  '/gradebook/appeals',
+  ...readAuth,
+  validate(createGradeAppealSchema),
+  ctrl.createAppeal,
+);
+gradebookRoutes.post(
+  '/gradebook/appeals/resolve',
+  ...writeAuth,
+  validate(resolveGradeAppealSchema),
+  ctrl.resolveAppeal,
+);
 gradebookRoutes.get('/gradebook/appeals', ...readAuth, ctrl.listAppeals);
 
-gradebookRoutes.post('/gradebook/comments', ...writeAuth, validate(createGradeCommentSchema), ctrl.addComment);
+gradebookRoutes.post(
+  '/gradebook/comments',
+  ...writeAuth,
+  validate(createGradeCommentSchema),
+  ctrl.addComment,
+);
 gradebookRoutes.get('/gradebook/comments', ...readAuth, ctrl.listComments);
 
 gradebookRoutes.get(

@@ -22,7 +22,9 @@ export function timeoutMiddleware(
       }
     }, ms);
 
-    const clear = () => { clearTimeout(timer); };
+    const clear = () => {
+      clearTimeout(timer);
+    };
     res.on('finish', clear);
     res.on('close', clear);
     next();

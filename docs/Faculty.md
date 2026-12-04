@@ -18,14 +18,14 @@ Enterprise ERP module for institution faculty records (Step 5).
 
 ## UI routes
 
-| Route | Purpose |
-| --- | --- |
-| `/institution/faculty` | Dashboard widgets + directory |
-| `/institution/faculty/create` | Create |
-| `/institution/faculty/:id` | Profile / details |
-| `/institution/faculty/:id/edit` | Edit |
-| `/institution/faculty/import` | CSV import |
-| `/institution/faculty/export` | Export center |
+| Route                           | Purpose                       |
+| ------------------------------- | ----------------------------- |
+| `/institution/faculty`          | Dashboard widgets + directory |
+| `/institution/faculty/create`   | Create                        |
+| `/institution/faculty/:id`      | Profile / details             |
+| `/institution/faculty/:id/edit` | Edit                          |
+| `/institution/faculty/import`   | CSV import                    |
+| `/institution/faculty/export`   | Export center                 |
 
 ## Dashboard widgets
 

@@ -14,21 +14,21 @@ Title, slug, statement, I/O formats, constraints, samples, explanation, difficul
 
 ## API
 
-| Method | Path | Auth |
-| --- | --- | --- |
-| GET | `/practice-labs/problems` | `lab:read` |
-| POST | `/practice-labs/problems` | `lab:write` |
-| GET | `/practice-labs/problems/:id` | `lab:read` |
-| PATCH | `/practice-labs/problems/:id` | `lab:write` |
-| DELETE | `/practice-labs/problems/:id` | `lab:write` |
-| POST | `/practice-labs/problems/import` | `lab:write` |
+| Method | Path                             | Auth        |
+| ------ | -------------------------------- | ----------- |
+| GET    | `/practice-labs/problems`        | `lab:read`  |
+| POST   | `/practice-labs/problems`        | `lab:write` |
+| GET    | `/practice-labs/problems/:id`    | `lab:read`  |
+| PATCH  | `/practice-labs/problems/:id`    | `lab:write` |
+| DELETE | `/practice-labs/problems/:id`    | `lab:write` |
+| POST   | `/practice-labs/problems/import` | `lab:write` |
 
 ## Test cases
 
-| Method | Path |
-| --- | --- |
-| GET | `/practice-labs/problems/:problemId/test-cases` |
-| POST | `/practice-labs/test-cases` |
-| PATCH/DELETE | `/practice-labs/test-cases/:id` |
+| Method       | Path                                            |
+| ------------ | ----------------------------------------------- |
+| GET          | `/practice-labs/problems/:problemId/test-cases` |
+| POST         | `/practice-labs/test-cases`                     |
+| PATCH/DELETE | `/practice-labs/test-cases/:id`                 |
 
 Visibility: `public` | `hidden`. Weight contributes to submission score.

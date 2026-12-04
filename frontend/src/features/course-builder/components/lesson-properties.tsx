@@ -138,7 +138,9 @@ export function LessonProperties({ courseId, lesson }: LessonPropertiesProps) {
               className="mt-1.5"
               type="number"
               value={localEstimated}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => { setLocalEstimated(e.target.value); }}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                setLocalEstimated(e.target.value);
+              }}
               onBlur={() => {
                 const num = parseInt(localEstimated, 10);
                 void update({ estimatedMinutes: Number.isNaN(num) ? null : num });
@@ -155,17 +157,27 @@ export function LessonProperties({ courseId, lesson }: LessonPropertiesProps) {
           {(
             [
               ['prop-comments', 'Allow comments', localComments, setLocalComments, 'allowComments'],
-              ['prop-downloads', 'Allow downloads', localDownloads, setLocalDownloads, 'allowDownloads'],
+              [
+                'prop-downloads',
+                'Allow downloads',
+                localDownloads,
+                setLocalDownloads,
+                'allowDownloads',
+              ],
               ['prop-preview', 'Preview access', localPreview, setLocalPreview, 'isPreview'],
               ['prop-locked', 'Locked', localLocked, setLocalLocked, 'isLocked'],
             ] as const
           ).map(([id, label, value, setValue, field]) => (
-            <label key={id} className="flex items-center justify-between gap-3 text-sm" htmlFor={id}>
+            <label
+              key={id}
+              className="flex items-center justify-between gap-3 text-sm"
+              htmlFor={id}
+            >
               <span>{label}</span>
               <input
                 id={id}
                 type="checkbox"
-                className="size-4 rounded border-input"
+                className="border-input size-4 rounded"
                 checked={value}
                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   const checked = e.target.checked;

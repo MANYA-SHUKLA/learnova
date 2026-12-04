@@ -4,44 +4,44 @@ Base path: `/api/v1/students`
 
 ## Read (`student:read`)
 
-| Method | Path |
-| --- | --- |
-| GET | `/students` |
-| GET | `/students/search` |
-| GET | `/students/stats` |
-| GET | `/students/export` |
-| GET | `/students/audit` |
-| GET | `/students/:id` |
+| Method | Path               |
+| ------ | ------------------ |
+| GET    | `/students`        |
+| GET    | `/students/search` |
+| GET    | `/students/stats`  |
+| GET    | `/students/export` |
+| GET    | `/students/audit`  |
+| GET    | `/students/:id`    |
 
 ## Write own profile (`student:write`)
 
-| Method | Path |
-| --- | --- |
-| GET | `/students/me` |
-| PATCH | `/students/me` |
-| POST | `/students/:id/photo` |
+| Method | Path                  |
+| ------ | --------------------- |
+| GET    | `/students/me`        |
+| PATCH  | `/students/me`        |
+| POST   | `/students/:id/photo` |
 | DELETE | `/students/:id/photo` |
 
 ## Manage (`student:manage`)
 
-| Method | Path |
-| --- | --- |
-| POST | `/students` |
-| PUT/PATCH | `/students/:id` |
-| DELETE | `/students/:id` (archive / soft delete) |
-| POST | `/students/:id/restore` |
-| POST | `/students/:id/activate` |
-| POST | `/students/:id/deactivate` |
-| POST | `/students/import/preview` |
-| POST | `/students/import` |
-| POST | `/students/bulk/archive` |
-| POST | `/students/bulk/activate` |
-| POST | `/students/bulk/suspend` |
-| POST | `/students/bulk/status` |
-| POST | `/students/bulk/assign-department` |
-| POST | `/students/bulk/assign-section` |
-| POST | `/students/bulk/assign-semester` |
-| POST | `/students/bulk/assign-batch` |
+| Method    | Path                                    |
+| --------- | --------------------------------------- |
+| POST      | `/students`                             |
+| PUT/PATCH | `/students/:id`                         |
+| DELETE    | `/students/:id` (archive / soft delete) |
+| POST      | `/students/:id/restore`                 |
+| POST      | `/students/:id/activate`                |
+| POST      | `/students/:id/deactivate`              |
+| POST      | `/students/import/preview`              |
+| POST      | `/students/import`                      |
+| POST      | `/students/bulk/archive`                |
+| POST      | `/students/bulk/activate`               |
+| POST      | `/students/bulk/suspend`                |
+| POST      | `/students/bulk/status`                 |
+| POST      | `/students/bulk/assign-department`      |
+| POST      | `/students/bulk/assign-section`         |
+| POST      | `/students/bulk/assign-semester`        |
+| POST      | `/students/bulk/assign-batch`           |
 
 ## Query filters
 

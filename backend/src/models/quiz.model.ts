@@ -70,7 +70,10 @@ const quizSchema = new Schema(
 );
 
 quizSchema.index({ institutionId: 1, courseId: 1, status: 1, deletedAt: 1 });
-quizSchema.index({ institutionId: 1, slug: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } });
+quizSchema.index(
+  { institutionId: 1, slug: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } },
+);
 quizSchema.index({ institutionId: 1, title: 'text', description: 'text' });
 
 export type QuizDocument = InferSchemaType<typeof quizSchema> & { _id: Types.ObjectId };

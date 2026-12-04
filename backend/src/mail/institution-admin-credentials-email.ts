@@ -77,7 +77,10 @@ export async function sendInstitutionAdminCredentialsEmail(
       }),
       text: mailText(bodyText),
     });
-    logger.info({ to: input.to, slug: input.institutionSlug }, 'Institution admin credentials email sent');
+    logger.info(
+      { to: input.to, slug: input.institutionSlug },
+      'Institution admin credentials email sent',
+    );
     return true;
   } catch (err) {
     logger.warn({ err, to: input.to }, 'Institution admin credentials email failed');

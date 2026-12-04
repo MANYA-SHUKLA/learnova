@@ -97,7 +97,7 @@ export function evaluateAttempt(input: {
 }
 
 export function resolveSubmissionStatus(late: boolean): ProjectSubmissionStatus {
-  return resolveAttemptStatus(late) as ProjectSubmissionStatus;
+  return resolveAttemptStatus(late);
 }
 
 export function resolveGradeOutcome(input: {
@@ -113,7 +113,7 @@ export function resolveGradeOutcome(input: {
 }): GradeOutcome {
   return resolveGradeOutcomeCore({
     ...input,
-    gradingMethod: input.gradingMethod as AssessmentGradingMethod,
+    gradingMethod: input.gradingMethod,
   });
 }
 

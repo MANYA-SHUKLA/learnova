@@ -22,7 +22,10 @@ export function parseActiveRole(value: string | null | undefined): ActiveRole | 
 
 export function requiredRoleForPath(pathWithoutLocale: string): ActiveRole | null {
   const normalized = pathWithoutLocale === '' ? '/' : pathWithoutLocale;
-  if (normalized === APP_ROUTES.INSTITUTION || normalized.startsWith(`${APP_ROUTES.INSTITUTION}/`)) {
+  if (
+    normalized === APP_ROUTES.INSTITUTION ||
+    normalized.startsWith(`${APP_ROUTES.INSTITUTION}/`)
+  ) {
     return 'institution_admin';
   }
   if (normalized.startsWith('/faculty')) {

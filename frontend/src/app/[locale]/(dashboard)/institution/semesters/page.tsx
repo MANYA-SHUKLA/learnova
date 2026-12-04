@@ -25,8 +25,7 @@ export default function SemestersPage() {
   const ts = useTranslations('dashboard.institution.status');
   const tt = useTranslations('dashboard.institution.terms');
   const { data: yearsData } = useAcademicYears({ limit: 100 });
-  const yearOptions =
-    yearsData?.items.map((y) => ({ value: y.id, label: y.name })) ?? [];
+  const yearOptions = yearsData?.items.map((y) => ({ value: y.id, label: y.name })) ?? [];
 
   const termLabel = (term: Semester['term']) => {
     if (term === 'odd') return tt('odd');
@@ -60,9 +59,7 @@ export default function SemestersPage() {
       label: tf('academicYear'),
       type: 'select',
       required: true,
-      options: yearOptions.length
-        ? yearOptions
-        : [{ value: '', label: tf('noAcademicYears') }],
+      options: yearOptions.length ? yearOptions : [{ value: '', label: tf('noAcademicYears') }],
     },
     {
       name: 'name',

@@ -25,21 +25,21 @@ Quiz Management (Step 12)          Exam Management (Step 13 — future)
   models · routes · UI · seeds       + scheduling · proctoring · secure browser · exam rules
 ```
 
-| Layer | Owner | Responsibility |
-| --- | --- | --- |
-| **Assessment Core** | `@learnova/shared` | Question rendering, randomization, attempt rules, auto-scoring, result calculation, analytics helpers |
-| **Quiz Management** | `services/quiz/` | Quiz CRUD, question bank storage, enrollment gates, dashboards, audit, seeds |
-| **Exam Management** (13) | future | Reuses Assessment Core; adds schedules, availability, proctoring, invigilation only |
+| Layer                    | Owner              | Responsibility                                                                                        |
+| ------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------- |
+| **Assessment Core**      | `@learnova/shared` | Question rendering, randomization, attempt rules, auto-scoring, result calculation, analytics helpers |
+| **Quiz Management**      | `services/quiz/`   | Quiz CRUD, question bank storage, enrollment gates, dashboards, audit, seeds                          |
+| **Exam Management** (13) | future             | Reuses Assessment Core; adds schedules, availability, proctoring, invigilation only                   |
 
 It integrates with:
 
-| Module | Integration |
-| --- | --- |
-| **Courses** | Every quiz belongs to a course; optional module/lesson link |
-| **Enrollments** | Students attempt only when enrolled (`active` · `approved` · `completed`) |
-| **Faculty** | Author quizzes, manage question banks, view analytics |
-| **Assessment Core** | Lifecycle, visibility, attempt policy, grade outcome helpers |
-| **Gradebook** (Step **14**) | Will consume quiz scores (not wired in Step 12) |
+| Module                      | Integration                                                               |
+| --------------------------- | ------------------------------------------------------------------------- |
+| **Courses**                 | Every quiz belongs to a course; optional module/lesson link               |
+| **Enrollments**             | Students attempt only when enrolled (`active` · `approved` · `completed`) |
+| **Faculty**                 | Author quizzes, manage question banks, view analytics                     |
+| **Assessment Core**         | Lifecycle, visibility, attempt policy, grade outcome helpers              |
+| **Gradebook** (Step **14**) | Will consume quiz scores (not wired in Step 12)                           |
 
 **Step 12 does not implement gradebook sync or certificates.** Quizzes produce scored results; Gradebook aggregates later.
 
@@ -69,45 +69,45 @@ Quiz Engine → Quiz Management → scored results → Gradebook (future)
 
 ## Quiz types
 
-| Type | Description |
-| --- | --- |
+| Type       | Description                      |
+| ---------- | -------------------------------- |
 | `practice` | Low-stakes practice / self-check |
-| `lesson` | Tied to a lesson checkpoint |
-| `module` | Module-level assessment |
-| `course` | Course-wide summative quiz |
-| `revision` | Revision / exam-prep drill |
+| `lesson`   | Tied to a lesson checkpoint      |
+| `module`   | Module-level assessment          |
+| `course`   | Course-wide summative quiz       |
+| `revision` | Revision / exam-prep drill       |
 
 ## Status (activity lifecycle)
 
-| Status | Meaning |
-| --- | --- |
-| `draft` | Editable, not visible to students |
-| `published` | Visible to enrolled students |
-| `closed` | No new attempts |
-| `archived` | Soft-retired |
+| Status      | Meaning                           |
+| ----------- | --------------------------------- |
+| `draft`     | Editable, not visible to students |
+| `published` | Visible to enrolled students      |
+| `closed`    | No new attempts                   |
+| `archived`  | Soft-retired                      |
 
 ## Models
 
-| Model | Purpose |
-| --- | --- |
-| `Quiz` | Title, slug, course/module/lesson, settings, section/question refs |
-| `QuizSection` | Section title, marks, randomization, question pool |
-| `QuestionBank` | Reusable pool with categories, tags, question count |
-| `Question` | Stem, type, options, match pairs, fill-blank answers, marks |
-| `QuestionCategory` | Institution taxonomy for banks |
-| `QuestionTag` | Free-form tags for banks |
-| `QuizAttempt` | Student attempt, timer, status, score |
-| `QuizAnswer` | Per-question response, correctness, marks awarded |
-| `QuizResult` | Aggregated outcome: correct/incorrect/skipped, passed, rank |
-| `QuizAuditLog` | Domain audit events |
+| Model              | Purpose                                                            |
+| ------------------ | ------------------------------------------------------------------ |
+| `Quiz`             | Title, slug, course/module/lesson, settings, section/question refs |
+| `QuizSection`      | Section title, marks, randomization, question pool                 |
+| `QuestionBank`     | Reusable pool with categories, tags, question count                |
+| `Question`         | Stem, type, options, match pairs, fill-blank answers, marks        |
+| `QuestionCategory` | Institution taxonomy for banks                                     |
+| `QuestionTag`      | Free-form tags for banks                                           |
+| `QuizAttempt`      | Student attempt, timer, status, score                              |
+| `QuizAnswer`       | Per-question response, correctness, marks awarded                  |
+| `QuizResult`       | Aggregated outcome: correct/incorrect/skipped, passed, rank        |
+| `QuizAuditLog`     | Domain audit events                                                |
 
 ## UI routes
 
-| Role | Path |
-| --- | --- |
-| Institution | `/institution/quizzes`, `/institution/question-bank` |
-| Faculty | `/faculty/quizzes`, `/faculty/question-bank` |
-| Student | `/student/quizzes`, `/student/quizzes/:id`, `/student/results` |
+| Role        | Path                                                           |
+| ----------- | -------------------------------------------------------------- |
+| Institution | `/institution/quizzes`, `/institution/question-bank`           |
+| Faculty     | `/faculty/quizzes`, `/faculty/question-bank`                   |
+| Student     | `/student/quizzes`, `/student/quizzes/:id`, `/student/results` |
 
 ## Related docs
 

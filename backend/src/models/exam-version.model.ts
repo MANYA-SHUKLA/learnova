@@ -20,6 +20,8 @@ const examVersionSchema = new Schema(
 
 examVersionSchema.index({ institutionId: 1, examId: 1, versionNumber: 1 }, { unique: true });
 
-export type ExamVersionDocument = InferSchemaType<typeof examVersionSchema> & { _id: Types.ObjectId };
+export type ExamVersionDocument = InferSchemaType<typeof examVersionSchema> & {
+  _id: Types.ObjectId;
+};
 
 export const ExamVersionModel = model('ExamVersion', examVersionSchema);

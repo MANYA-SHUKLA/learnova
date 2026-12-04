@@ -15,12 +15,15 @@ import {
   classYearForSemesterNumber,
   semesterWindowLabel,
 } from '../../utils/timetable/academic-calendar.js';
-import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
+import {
+  ConflictError,
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+} from '../../utils/errors/index.js';
 import { logger } from '../../utils/logger/index.js';
 import { generateGeminiJson, isGeminiConfigured } from '../ai/gemini.client.js';
-import {
-  type ActorContext,
-} from './timetable.service.js';
+import { type ActorContext } from './timetable.service.js';
 import {
   DEFAULT_WORKING_DAYS,
   type CourseRecord,
@@ -73,18 +76,24 @@ function buildPrompt(input: {
   termLabel: string;
   notes?: string;
   workingDays: string[];
-  periods: Array<{ startTime: string; endTime: string }>;
+  periods: { startTime: string; endTime: string }[];
   courses: CourseRecord[];
   faculty: FacultyRecord[];
   sections: SectionRecord[];
   departments: Map<string, string>;
-  assigned: Array<{ courseId: string; facultyId: string }>;
-  occupied: Array<{ dayOfWeek: string; startTime: string; endTime: string; facultyId: string; room: string }>;
+  assigned: { courseId: string; facultyId: string }[];
+  occupied: {
+    dayOfWeek: string;
+    startTime: string;
+    endTime: string;
+    facultyId: string;
+    room: string;
+  }[];
 }): string {
   const compactFaculty = input.faculty.map((row) => ({
     id: row.id,
     name: row.name,
-    department: row.departmentId ? input.departments.get(row.departmentId) ?? null : null,
+    department: row.departmentId ? (input.departments.get(row.departmentId) ?? null) : null,
     specialization: row.specialization,
   }));
   const compactCourses = input.courses.map((row) => ({
@@ -92,7 +101,7 @@ function buildPrompt(input: {
     courseCode: row.courseCode ?? null,
     title: row.title,
     credits: row.credits,
-    department: row.departmentId ? input.departments.get(row.departmentId) ?? null : null,
+    department: row.departmentId ? (input.departments.get(row.departmentId) ?? null) : null,
     programIds: row.programIds,
     assignedFacultyId: input.assigned.find((item) => item.courseId === row.id)?.facultyId ?? null,
   }));
@@ -132,7 +141,10 @@ function buildPrompt(input: {
 }
 
 export class TimetableGeneratorService {
-  async generate(input: GenerateTimetableInput, actor: ActorContext): Promise<GenerateTimetableResult> {
+  async generate(
+    input: GenerateTimetableInput,
+    actor: ActorContext,
+  ): Promise<GenerateTimetableResult> {
     const institutionId = requireTenant(actor);
     if (actor.role !== 'institution_admin') {
       throw new ForbiddenError('Only institution admin can generate timetables');
@@ -148,7 +160,11 @@ export class TimetableGeneratorService {
     if (!semester) throw new NotFoundError('Semester not found');
 
     const semesterNumber = Number(semester.number);
-    if (!JNU_BTECH_PROGRESSION_SEMESTERS.includes(semesterNumber as (typeof JNU_BTECH_PROGRESSION_SEMESTERS)[number])) {
+    if (
+      !JNU_BTECH_PROGRESSION_SEMESTERS.includes(
+        semesterNumber as (typeof JNU_BTECH_PROGRESSION_SEMESTERS)[number],
+      )
+    ) {
       throw new ValidationError(
         'JNU SOE generator supports B.Tech progression semesters I, III, V, VII and IX only',
       );
@@ -177,7 +193,9 @@ export class TimetableGeneratorService {
         status: { $in: ['published', 'review', 'scheduled'] },
         semesterIds: oid(input.semesterId),
       })
-        .select('courseCode title credits facultyIds coordinatorId programIds departmentId category')
+        .select(
+          'courseCode title credits facultyIds coordinatorId programIds departmentId category',
+        )
         .lean()
         .exec(),
       FacultyModel.find({
@@ -231,14 +249,14 @@ export class TimetableGeneratorService {
 
     const mapCourseDoc = (doc: (typeof courseDocsRaw)[number]): CourseRecord => ({
       id: String(doc._id),
-      courseCode: doc.courseCode as string,
-      title: doc.title as string,
+      courseCode: doc.courseCode,
+      title: doc.title,
       credits: Number(doc.credits ?? 0),
       facultyIds: ((doc.facultyIds as Types.ObjectId[] | undefined) ?? []).map(String),
       coordinatorId: doc.coordinatorId ? String(doc.coordinatorId) : null,
       programIds: ((doc.programIds as Types.ObjectId[] | undefined) ?? []).map(String),
       departmentId: doc.departmentId ? String(doc.departmentId) : null,
-      category: (doc.category as string | null) ?? null,
+      category: doc.category ?? null,
     });
 
     const courses: CourseRecord[] = courseDocs.map(mapCourseDoc);
@@ -260,13 +278,11 @@ export class TimetableGeneratorService {
 
     const sections: SectionRecord[] = sectionDocs.map((doc) => ({
       id: String(doc._id),
-      name: doc.name as string,
+      name: doc.name,
       programId: String(doc.programId),
     }));
 
-    const departments = new Map(
-      departmentDocs.map((doc) => [String(doc._id), doc.name as string]),
-    );
+    const departments = new Map(departmentDocs.map((doc) => [String(doc._id), doc.name]));
 
     const workingDays = uniqueDays([...DEFAULT_WORKING_DAYS]);
     const periods = [...JNU_SOE_MONSOON_PERIODS];
@@ -295,11 +311,11 @@ export class TimetableGeneratorService {
             .lean()
             .exec();
     const occupied = occupiedDocs.map((row) => ({
-      dayOfWeek: row.dayOfWeek as TimetableDayOfWeek,
-      startTime: row.startTime as string,
-      endTime: row.endTime as string,
+      dayOfWeek: row.dayOfWeek,
+      startTime: row.startTime,
+      endTime: row.endTime,
       facultyId: String(row.facultyId),
-      room: row.room as string,
+      room: row.room,
     }));
 
     const extracted = extractTeachingMap(courses, faculty);
@@ -361,7 +377,10 @@ export class TimetableGeneratorService {
       }
       settled = {
         slots: officialPreview.slots,
-        assignments: teachingAssignmentsFromSettledSlots(officialPreview.slots, coursesForOfficialGrid),
+        assignments: teachingAssignmentsFromSettledSlots(
+          officialPreview.slots,
+          coursesForOfficialGrid,
+        ),
         warnings: [...officialPreview.warnings],
       };
     } else {
@@ -413,7 +432,10 @@ export class TimetableGeneratorService {
       );
     }
 
-    let timetable = await timetableRepository.findByInstitutionSemester(institutionId, input.semesterId);
+    let timetable = await timetableRepository.findByInstitutionSemester(
+      institutionId,
+      input.semesterId,
+    );
     const existingSlotCount = timetable
       ? await timetableRepository.countSlots(String(timetable._id))
       : 0;
@@ -432,7 +454,10 @@ export class TimetableGeneratorService {
         name: `${semester.name} Timetable`,
       });
     } else if (timetable.status === 'published' && !useOfficialGrid) {
-      const reverted = await timetableRepository.revertToDraft(String(timetable._id), institutionId);
+      const reverted = await timetableRepository.revertToDraft(
+        String(timetable._id),
+        institutionId,
+      );
       if (reverted) timetable = reverted;
     }
 
@@ -475,7 +500,9 @@ export class TimetableGeneratorService {
       status: 'active',
       deletedAt: null,
     })
-      .select('dayOfWeek startTime endTime facultyId facultyName sectionId sectionName room courseTitle')
+      .select(
+        'dayOfWeek startTime endTime facultyId facultyName sectionId sectionName room courseTitle',
+      )
       .lean()
       .exec();
 

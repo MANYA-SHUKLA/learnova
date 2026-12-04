@@ -1,4 +1,4 @@
-import { Schema, model, Types, type InferSchemaType } from 'mongoose';
+import { Schema, model, type Types, type InferSchemaType } from 'mongoose';
 
 const courseModuleSchema = new Schema(
   {

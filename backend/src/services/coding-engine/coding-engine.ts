@@ -33,10 +33,7 @@ export class CodingEngine {
    * Single interactive run (no expected-output comparison).
    * Persists execution history via the injected storage adapter.
    */
-  async run(
-    input: CodingRunInput,
-    opts?: { notifyRoom?: string },
-  ): Promise<CodingRunResult> {
+  async run(input: CodingRunInput, opts?: { notifyRoom?: string }): Promise<CodingRunResult> {
     const timeLimitMS = input.timeLimitMS ?? DEFAULT_TIME_MS;
     const memoryLimitMB = input.memoryLimitMB ?? DEFAULT_MEMORY_MB;
     const stdin = input.stdin ?? '';

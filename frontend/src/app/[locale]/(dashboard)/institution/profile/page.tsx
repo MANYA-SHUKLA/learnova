@@ -159,7 +159,9 @@ export default function InstitutionProfilePage() {
         value={form[key]}
         disabled={opts?.disabled}
         placeholder={opts?.placeholder}
-        onChange={(e) => { setForm((prev) => ({ ...prev, [key]: e.target.value })); }}
+        onChange={(e) => {
+          setForm((prev) => ({ ...prev, [key]: e.target.value }));
+        }}
       />
     </div>
   );
@@ -181,9 +183,7 @@ export default function InstitutionProfilePage() {
       <Card className="mb-6">
         <CardHeader>
           <CardTitle className="text-base">{t('details')}</CardTitle>
-          <CardDescription>
-            {t('codeSlug', { code: data.code, slug: data.slug })}
-          </CardDescription>
+          <CardDescription>{t('codeSlug', { code: data.code, slug: data.slug })}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           {field('name', tf('name'))}
@@ -207,7 +207,9 @@ export default function InstitutionProfilePage() {
             <Input
               id="address"
               value={form.address}
-              onChange={(e) => { setForm((prev) => ({ ...prev, address: e.target.value })); }}
+              onChange={(e) => {
+                setForm((prev) => ({ ...prev, address: e.target.value }));
+              }}
             />
           </div>
           <PermissionGate permission={PERMISSIONS.INSTITUTION_MANAGE} enforce>
@@ -264,7 +266,7 @@ export default function InstitutionProfilePage() {
         </CardContent>
       </Card>
 
-      {formError ? <p className="mt-4 text-sm text-danger">{formError}</p> : null}
+      {formError ? <p className="text-danger mt-4 text-sm">{formError}</p> : null}
     </div>
   );
 }

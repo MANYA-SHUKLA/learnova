@@ -80,9 +80,7 @@ export function mapJudge0StatusToExecutionStatus(statusId: number): ExecutionSta
   return 'internal_error';
 }
 
-export function verdictToExecutionStatus(
-  verdict: SubmissionVerdict,
-): ExecutionStatus {
+export function verdictToExecutionStatus(verdict: SubmissionVerdict): ExecutionStatus {
   if (verdict === 'accepted') return 'accepted';
   if (verdict === 'compilation_error') return 'compilation_error';
   if (verdict === 'runtime_error') return 'runtime_error';

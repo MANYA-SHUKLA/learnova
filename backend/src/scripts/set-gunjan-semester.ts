@@ -12,10 +12,7 @@ import { SectionModel } from '../models/section.model.js';
 import { SemesterModel } from '../models/semester.model.js';
 import { StudentModel } from '../models/student.model.js';
 import { STUDENT_LOGIN_EMAIL } from '../seeds/monsoon-2026/constants.js';
-import {
-  computeExpectedGraduationDate,
-  DEFAULT_PROGRAM_DURATION_YEARS,
-} from '@learnova/utils';
+import { computeExpectedGraduationDate, DEFAULT_PROGRAM_DURATION_YEARS } from '@learnova/utils';
 import { syncTimetableSectionEnrollments } from '../services/institution/sync-timetable-section-enrollments.js';
 import { logger } from '../utils/logger/index.js';
 

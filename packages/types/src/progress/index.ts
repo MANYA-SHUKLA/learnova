@@ -184,16 +184,35 @@ export interface FacultyCourseProgressAnalytics {
   studentsCompleted: number;
   studentsInProgress: number;
   topLearners: Array<{ studentId: string; progressPercentage: number }>;
-  leastActive: Array<{ studentId: string; progressPercentage: number; lastAccessedAt: string | null }>;
+  leastActive: Array<{
+    studentId: string;
+    progressPercentage: number;
+    lastAccessedAt: string | null;
+  }>;
 }
 
 export interface InstitutionProgressAnalytics {
   totalLearningHours: number;
   courseCompletionRate: number;
   studentEngagement: number;
-  byDepartment: Array<{ departmentId: string | null; label: string; averageProgress: number; count: number }>;
-  byProgram: Array<{ programId: string | null; label: string; averageProgress: number; count: number }>;
-  mostActiveCourses: Array<{ courseId: string; title: string; hours: number; averageProgress: number }>;
+  byDepartment: Array<{
+    departmentId: string | null;
+    label: string;
+    averageProgress: number;
+    count: number;
+  }>;
+  byProgram: Array<{
+    programId: string | null;
+    label: string;
+    averageProgress: number;
+    count: number;
+  }>;
+  mostActiveCourses: Array<{
+    courseId: string;
+    title: string;
+    hours: number;
+    averageProgress: number;
+  }>;
   progressTrend: Array<{ date: string; averageProgress: number; hours: number }>;
   weeklyActivity: Array<{ week: string; events: number; hours: number }>;
 }

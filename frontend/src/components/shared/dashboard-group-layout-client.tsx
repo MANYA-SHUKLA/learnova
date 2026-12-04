@@ -19,8 +19,7 @@ export function DashboardGroupLayoutClient({ children }: { children: ReactNode }
   const router = useRouter();
 
   const onChangePasswordPage =
-    pathname === APP_ROUTES.CHANGE_PASSWORD ||
-    pathname.endsWith('/account/change-password');
+    pathname === APP_ROUTES.CHANGE_PASSWORD || pathname.endsWith('/account/change-password');
 
   const isSuperAdminArea =
     pathname === APP_ROUTES.CONSOLE ||
@@ -64,26 +63,27 @@ export function DashboardGroupLayoutClient({ children }: { children: ReactNode }
     user && !showSessionShell && !showAccessDenied && isSuperAdminArea,
   );
   const showAppChrome = Boolean(
-    user && !showSessionShell && !showAccessDenied && !showChangePasswordChrome && !isSuperAdminArea,
+    user &&
+    !showSessionShell &&
+    !showAccessDenied &&
+    !showChangePasswordChrome &&
+    !isSuperAdminArea,
   );
 
-  const mountChildrenInChrome =
-    showAppChrome || showChangePasswordChrome || showSuperAdminChrome;
+  const mountChildrenInChrome = showAppChrome || showChangePasswordChrome || showSuperAdminChrome;
 
-  const sessionShellMessage = pendingPasswordRedirect
-    ? 'Redirecting…'
-    : 'Loading your session…';
+  const sessionShellMessage = pendingPasswordRedirect ? 'Redirecting…' : 'Loading your session…';
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       {showSessionShell ? <DashboardRouteShell message={sessionShellMessage} /> : null}
 
       {showAccessDenied ? (
-        <div className="flex min-h-[50vh] flex-1 flex-col items-center justify-center gap-3 bg-background px-4">
-          <Card className="max-w-md rounded-2xl shadow-soft-md">
+        <div className="bg-background flex min-h-[50vh] flex-1 flex-col items-center justify-center gap-3 px-4">
+          <Card className="shadow-soft-md max-w-md rounded-2xl">
             <CardContent className="space-y-2 pt-6 text-center">
-              <p className="text-base font-medium text-foreground">Access denied</p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-foreground text-base font-medium">Access denied</p>
+              <p className="text-muted-foreground text-sm">
                 Your account does not have access to this area. Redirecting to your dashboard…
               </p>
               <Spinner size="md" className="mx-auto mt-2" />
@@ -100,14 +100,14 @@ export function DashboardGroupLayoutClient({ children }: { children: ReactNode }
           </>
         ) : showChangePasswordChrome ? (
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <div className="flex min-h-screen flex-col bg-background">
+            <div className="bg-background flex min-h-screen flex-col">
               <div className="flex-1">{children}</div>
               <MadeWithLoveFooter />
             </div>
           </div>
         ) : (
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <div className="flex min-h-screen flex-col bg-background">
+            <div className="bg-background flex min-h-screen flex-col">
               <div className="flex-1">{children}</div>
             </div>
           </div>

@@ -57,19 +57,19 @@ describe('accept outline', () => {
     findOne.mockReturnValue({
       exec: () =>
         Promise.resolve({
-        _id: COURSE_ID,
-        title: 'Algorithms',
-        courseCode: 'CS101',
-        description: 'Sorting and graphs',
-        shortDescription: '',
-        learningObjectives: ['Sort data'],
-        outcomes: [],
-        prerequisites: [],
-        requirements: [],
-        skills: [],
-        difficulty: 'beginner',
-        credits: 3,
-      }),
+          _id: COURSE_ID,
+          title: 'Algorithms',
+          courseCode: 'CS101',
+          description: 'Sorting and graphs',
+          shortDescription: '',
+          learningObjectives: ['Sort data'],
+          outcomes: [],
+          prerequisites: [],
+          requirements: [],
+          skills: [],
+          difficulty: 'beginner',
+          credits: 3,
+        }),
     });
     createModule.mockResolvedValue({ id: 'module-1' });
     createLesson.mockResolvedValue({ id: 'lesson-1' });

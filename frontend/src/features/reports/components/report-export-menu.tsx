@@ -21,13 +21,31 @@ export function ReportExportMenu({
 
   return (
     <div className="flex flex-wrap gap-2">
-      <Button size="sm" variant="outline" onClick={() => { download('csv'); }}>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => {
+          download('csv');
+        }}
+      >
         {t('csv')}
       </Button>
-      <Button size="sm" variant="outline" onClick={() => { download('excel'); }}>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => {
+          download('excel');
+        }}
+      >
         {t('excel')}
       </Button>
-      <Button size="sm" variant="outline" onClick={() => { download('pdf'); }}>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => {
+          download('pdf');
+        }}
+      >
         {t('pdf')}
       </Button>
     </div>

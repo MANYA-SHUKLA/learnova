@@ -1,5 +1,9 @@
 import { Types } from 'mongoose';
-import { TimetableModel, TimetableSlotModel, type TimetableSlotDocument } from '../../models/index.js';
+import {
+  TimetableModel,
+  TimetableSlotModel,
+  type TimetableSlotDocument,
+} from '../../models/index.js';
 import { timetableSlotToDto, timetableToDto } from './timetable.mapper.js';
 
 export const timetableRepository = {
@@ -19,7 +23,10 @@ export const timetableRepository = {
     }).exec();
   },
 
-  async list(institutionId: string, filters: { semesterId?: string; status?: string; skip: number; limit: number }) {
+  async list(
+    institutionId: string,
+    filters: { semesterId?: string; status?: string; skip: number; limit: number },
+  ) {
     const query: Record<string, unknown> = {
       institutionId: new Types.ObjectId(institutionId),
       deletedAt: null,
@@ -28,7 +35,11 @@ export const timetableRepository = {
     if (filters.status) query.status = filters.status;
 
     const [docs, total] = await Promise.all([
-      TimetableModel.find(query).sort({ updatedAt: -1 }).skip(filters.skip).limit(filters.limit).exec(),
+      TimetableModel.find(query)
+        .sort({ updatedAt: -1 })
+        .skip(filters.skip)
+        .limit(filters.limit)
+        .exec(),
       TimetableModel.countDocuments(query).exec(),
     ]);
     return { docs, total };
@@ -51,7 +62,11 @@ export const timetableRepository = {
 
   async publish(id: string, institutionId: string) {
     return TimetableModel.findOneAndUpdate(
-      { _id: new Types.ObjectId(id), institutionId: new Types.ObjectId(institutionId), deletedAt: null },
+      {
+        _id: new Types.ObjectId(id),
+        institutionId: new Types.ObjectId(institutionId),
+        deletedAt: null,
+      },
       { status: 'published', publishedAt: new Date() },
       { new: true },
     ).exec();
@@ -160,7 +175,11 @@ export const timetableRepository = {
 
   async revertToDraft(id: string, institutionId: string) {
     return TimetableModel.findOneAndUpdate(
-      { _id: new Types.ObjectId(id), institutionId: new Types.ObjectId(institutionId), deletedAt: null },
+      {
+        _id: new Types.ObjectId(id),
+        institutionId: new Types.ObjectId(institutionId),
+        deletedAt: null,
+      },
       { status: 'draft', publishedAt: null },
       { new: true },
     ).exec();
@@ -189,7 +208,11 @@ export const timetableRepository = {
 
   async updateSlot(id: string, institutionId: string, data: Record<string, unknown>) {
     return TimetableSlotModel.findOneAndUpdate(
-      { _id: new Types.ObjectId(id), institutionId: new Types.ObjectId(institutionId), deletedAt: null },
+      {
+        _id: new Types.ObjectId(id),
+        institutionId: new Types.ObjectId(institutionId),
+        deletedAt: null,
+      },
       { $set: data },
       { new: true },
     ).exec();
@@ -197,7 +220,11 @@ export const timetableRepository = {
 
   async deleteSlot(id: string, institutionId: string) {
     return TimetableSlotModel.findOneAndUpdate(
-      { _id: new Types.ObjectId(id), institutionId: new Types.ObjectId(institutionId), deletedAt: null },
+      {
+        _id: new Types.ObjectId(id),
+        institutionId: new Types.ObjectId(institutionId),
+        deletedAt: null,
+      },
       { $set: { deletedAt: new Date() } },
       { new: true },
     ).exec();

@@ -13,7 +13,10 @@ import type {
 } from '@learnova/validation';
 import { UnauthorizedError } from '../../utils/errors/index.js';
 import { sendCreated, sendPaginated, sendSuccess } from '../../utils/response/index.js';
-import { examinationService, type ActorContext } from '../../services/examination/examination.service.js';
+import {
+  examinationService,
+  type ActorContext,
+} from '../../services/examination/examination.service.js';
 
 function actorFrom(req: Request): ActorContext {
   if (!req.user) throw new UnauthorizedError();
@@ -332,7 +335,10 @@ export async function institutionDashboard(req: Request, res: Response, next: Ne
 
 export async function getLiveMonitoring(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await examinationService.getLiveMonitoring(req.params.id as string, actorFrom(req));
+    const data = await examinationService.getLiveMonitoring(
+      req.params.id as string,
+      actorFrom(req),
+    );
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -485,7 +491,10 @@ export async function upsertAccessibility(req: Request, res: Response, next: Nex
 
 export async function listAccessibility(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await examinationService.listAccessibility(req.params.id as string, actorFrom(req));
+    const data = await examinationService.listAccessibility(
+      req.params.id as string,
+      actorFrom(req),
+    );
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

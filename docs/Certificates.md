@@ -8,14 +8,14 @@ Published Gradebook → Eligibility → Certificate / Transcript → Verificatio
 
 ## Document types
 
-| Type | Gradebook source |
-|------|------------------|
-| Course completion | Published `CourseGradeSummary` (`result: pass`) |
+| Type                                   | Gradebook source                                       |
+| -------------------------------------- | ------------------------------------------------------ |
+| Course completion                      | Published `CourseGradeSummary` (`result: pass`)        |
 | Lab / project / quiz / exam completion | Published summary + matching `GradebookEntry` activity |
-| Semester / program / graduation | Published summaries + enrollment completeness |
-| Merit / honors / distiction | `AcademicStanding` |
-| Participation / custom | Published grade reference |
-| Transcript | Published summaries + GPA / CGPA / standing |
+| Semester / program / graduation        | Published summaries + enrollment completeness          |
+| Merit / honors / distiction            | `AcademicStanding`                                     |
+| Participation / custom                 | Published grade reference                              |
+| Transcript                             | Published summaries + GPA / CGPA / standing            |
 
 ## Certificate lifecycle
 
@@ -50,13 +50,13 @@ Published Gradebook → Eligibility → Certificate / Transcript → Verificatio
 
 What ships:
 
-| Capability | Who |
-| --- | --- |
-| **Issue** (manual, bulk, auto on grade publish) | Institution admin, faculty |
-| **Revoke** (with reason, audit logged) | Institution admin only |
-| **Verify** (public portal + QR code on PDF) | Anyone with verification code |
-| **Download** (print-ready HTML → Save as PDF) | Admin, faculty, student (own docs) |
-| Templates, registry export, audit log | Institution admin |
+| Capability                                      | Who                                |
+| ----------------------------------------------- | ---------------------------------- |
+| **Issue** (manual, bulk, auto on grade publish) | Institution admin, faculty         |
+| **Revoke** (with reason, audit logged)          | Institution admin only             |
+| **Verify** (public portal + QR code on PDF)     | Anyone with verification code      |
+| **Download** (print-ready HTML → Save as PDF)   | Admin, faculty, student (own docs) |
+| Templates, registry export, audit log           | Institution admin                  |
 
 What is **intentionally not built**:
 

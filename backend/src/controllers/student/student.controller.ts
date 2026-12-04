@@ -17,10 +17,7 @@ import type {
 } from '@learnova/validation';
 import { UnauthorizedError } from '../../utils/errors/index.js';
 import { sendCreated, sendSuccess } from '../../utils/response/index.js';
-import {
-  studentService,
-  type ActorContext,
-} from '../../services/student/student.service.js';
+import { studentService, type ActorContext } from '../../services/student/student.service.js';
 
 function actorFrom(req: Request): ActorContext {
   if (!req.user) throw new UnauthorizedError();
@@ -172,10 +169,7 @@ export async function bulkArchiveStudents(req: Request, res: Response, next: Nex
 
 export async function bulkActivateStudents(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await studentService.bulkActivate(
-      req.body as StudentBulkIdsInput,
-      actorFrom(req),
-    );
+    const data = await studentService.bulkActivate(req.body as StudentBulkIdsInput, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

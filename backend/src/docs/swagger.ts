@@ -8,11 +8,7 @@ import type { Express, Request, Response, NextFunction } from 'express';
 import swaggerUi from 'swagger-ui-express';
 import { openApiDocument } from './openapi.js';
 
-const swaggerCsp = (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): void => {
+const swaggerCsp = (_req: Request, res: Response, next: NextFunction): void => {
   res.setHeader(
     'Content-Security-Policy',
     [

@@ -9,10 +9,7 @@ import type {
 } from '@learnova/validation';
 import { UnauthorizedError } from '../../utils/errors/index.js';
 import { sendCreated, sendSuccess } from '../../utils/response/index.js';
-import {
-  timetableService,
-  type ActorContext,
-} from '../../services/timetable/timetable.service.js';
+import { timetableService, type ActorContext } from '../../services/timetable/timetable.service.js';
 import { timetableGeneratorService } from '../../services/timetable/timetable-generator.service.js';
 
 function actorFrom(req: Request): ActorContext {
@@ -27,7 +24,10 @@ function actorFrom(req: Request): ActorContext {
 
 export async function listTimetables(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await timetableService.list(req.query as unknown as TimetableListQuery, actorFrom(req));
+    const data = await timetableService.list(
+      req.query as unknown as TimetableListQuery,
+      actorFrom(req),
+    );
     sendSuccess(res, data, { requestId: req.requestId, meta: data.meta });
   } catch (err) {
     next(err);

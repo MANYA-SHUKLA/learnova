@@ -79,15 +79,7 @@ const studentSchema = new Schema(
     isActive: { type: Boolean, default: true, index: true },
     status: {
       type: String,
-      enum: [
-        'active',
-        'inactive',
-        'suspended',
-        'graduated',
-        'dropped',
-        'transferred',
-        'archived',
-      ],
+      enum: ['active', 'inactive', 'suspended', 'graduated', 'dropped', 'transferred', 'archived'],
       default: 'active',
       index: true,
     },

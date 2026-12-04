@@ -26,10 +26,7 @@ import {
   NotFoundError,
   ValidationError,
 } from '../../utils/errors/index.js';
-import {
-  assertFacultySelfAccess,
-  findFacultyRecord,
-} from '../access/faculty-scope.js';
+import { assertFacultySelfAccess, findFacultyRecord } from '../access/faculty-scope.js';
 import { facultyRepository } from '../../repositories/faculty/index.js';
 import { resolveFacultyCreateIds } from '../id/entity-id.helpers.js';
 import {
@@ -85,9 +82,7 @@ function toDto(doc: {
     } else if (value instanceof Date) {
       normalized[key] = value.toISOString();
     } else if (Array.isArray(value)) {
-      normalized[key] = value.map((item) =>
-        item instanceof Types.ObjectId ? String(item) : item,
-      );
+      normalized[key] = value.map((item) => (item instanceof Types.ObjectId ? String(item) : item));
     } else {
       normalized[key] = value;
     }
@@ -97,9 +92,7 @@ function toDto(doc: {
     id: String(_id),
     ...normalized,
     deletedAt:
-      rest.deletedAt instanceof Date
-        ? rest.deletedAt.toISOString()
-        : (rest.deletedAt ?? null),
+      rest.deletedAt instanceof Date ? rest.deletedAt.toISOString() : (rest.deletedAt ?? null),
   };
 }
 
@@ -151,7 +144,7 @@ function escapeCsv(value: unknown): string {
   return str;
 }
 
-function rowsToCsv(rows: Array<Record<string, unknown>>): string {
+function rowsToCsv(rows: Record<string, unknown>[]): string {
   const lines = [CSV_HEADERS.join(',')];
   for (const row of rows) {
     lines.push(CSV_HEADERS.map((h) => escapeCsv(row[h])).join(','));
@@ -221,10 +214,14 @@ export class FacultyService {
     });
 
     await this.audit('faculty.created', actor, institutionId, String(doc._id));
-    await eventBus.publish(EVENTS.FACULTY_CREATED, {
-      facultyId: String(doc._id),
-      institutionId,
-    }, { actorId: actor.userId });
+    await eventBus.publish(
+      EVENTS.FACULTY_CREATED,
+      {
+        facultyId: String(doc._id),
+        institutionId,
+      },
+      { actorId: actor.userId },
+    );
 
     let credentials: {
       email: string;
@@ -319,7 +316,10 @@ export class FacultyService {
       }
     }
 
-    const patch: Record<string, unknown> = { ...input, updatedBy: new Types.ObjectId(actor.userId) };
+    const patch: Record<string, unknown> = {
+      ...input,
+      updatedBy: new Types.ObjectId(actor.userId),
+    };
     if (input.facultyCode) patch.facultyCode = input.facultyCode.toUpperCase();
     if (input.email) patch.email = input.email.toLowerCase();
     if (input.programIds) {
@@ -338,17 +338,14 @@ export class FacultyService {
       patch.departmentId = input.departmentId ? new Types.ObjectId(input.departmentId) : null;
     }
     if (input.academicYearId !== undefined) {
-      patch.academicYearId = input.academicYearId
-        ? new Types.ObjectId(input.academicYearId)
-        : null;
+      patch.academicYearId = input.academicYearId ? new Types.ObjectId(input.academicYearId) : null;
     }
     if (input.semesterId !== undefined) {
       patch.semesterId = input.semesterId ? new Types.ObjectId(input.semesterId) : null;
     }
 
     const firstName = input.firstName ?? existing.firstName;
-    const middleName =
-      input.middleName !== undefined ? input.middleName : existing.middleName;
+    const middleName = input.middleName !== undefined ? input.middleName : existing.middleName;
     const lastName = input.lastName ?? existing.lastName;
     if (input.firstName || input.middleName !== undefined || input.lastName) {
       patch.fullName = buildFullName(firstName, middleName, lastName);
@@ -370,9 +367,13 @@ export class FacultyService {
       statusChanged ? { status: input.status } : { fields: Object.keys(input) },
     );
 
-    await eventBus.publish(EVENTS.FACULTY_UPDATED, { facultyId: id, institutionId }, {
-      actorId: actor.userId,
-    });
+    await eventBus.publish(
+      EVENTS.FACULTY_UPDATED,
+      { facultyId: id, institutionId },
+      {
+        actorId: actor.userId,
+      },
+    );
     if (statusChanged && input.status) {
       await eventBus.publish(
         EVENTS.FACULTY_STATUS_CHANGED,
@@ -418,9 +419,13 @@ export class FacultyService {
     const doc = await facultyRepository.softDelete(institutionId, id);
     if (!doc) throw new NotFoundError('Faculty not found');
     await this.audit('faculty.archived', actor, institutionId, id);
-    await eventBus.publish(EVENTS.FACULTY_DELETED, { facultyId: id, institutionId }, {
-      actorId: actor.userId,
-    });
+    await eventBus.publish(
+      EVENTS.FACULTY_DELETED,
+      { facultyId: id, institutionId },
+      {
+        actorId: actor.userId,
+      },
+    );
     return toDto(doc);
   }
 
@@ -525,9 +530,7 @@ export class FacultyService {
       email: item.email,
       metadata: item.metadata,
       createdAt:
-        item.createdAt instanceof Date
-          ? item.createdAt.toISOString()
-          : String(item.createdAt),
+        item.createdAt instanceof Date ? item.createdAt.toISOString() : String(item.createdAt),
     }));
   }
 
@@ -544,11 +547,7 @@ export class FacultyService {
 
   async bulkActivate(input: FacultyBulkIdsInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const modified = await facultyRepository.bulkUpdateStatus(
-      institutionId,
-      input.ids,
-      'active',
-    );
+    const modified = await facultyRepository.bulkUpdateStatus(institutionId, input.ids, 'active');
     await this.audit('faculty.status.changed', actor, institutionId, null, {
       bulk: true,
       status: 'active',
@@ -644,12 +643,12 @@ export class FacultyService {
     return { modified };
   }
 
-  previewImport(rows: Array<Record<string, string>>) {
-    const errors: Array<{ row: number; field?: string; message: string }> = [];
+  previewImport(rows: Record<string, string>[]) {
+    const errors: { row: number; field?: string; message: string }[] = [];
     let validRows = 0;
     let duplicates = 0;
     const seen = new Set<string>();
-    const sample: Array<Record<string, string>> = [];
+    const sample: Record<string, string>[] = [];
 
     rows.forEach((row, index) => {
       const parsed = createFacultySchema.safeParse({
@@ -669,7 +668,10 @@ export class FacultyService {
         experienceYears: row.experienceYears ? Number(row.experienceYears) : 0,
         specialization: row.specialization || null,
         researchAreas: row.researchAreas
-          ? row.researchAreas.split('|').map((s) => s.trim()).filter(Boolean)
+          ? row.researchAreas
+              .split('|')
+              .map((s) => s.trim())
+              .filter(Boolean)
           : [],
         status: row.status || 'active',
       });
@@ -754,7 +756,10 @@ export class FacultyService {
           experienceYears: row.experienceYears ? Number(row.experienceYears) : 0,
           specialization: row.specialization || null,
           researchAreas: row.researchAreas
-            ? row.researchAreas.split('|').map((s) => s.trim()).filter(Boolean)
+            ? row.researchAreas
+                .split('|')
+                .map((s) => s.trim())
+                .filter(Boolean)
             : [],
           status: row.status || 'active',
         });
@@ -785,7 +790,10 @@ export class FacultyService {
               await userRepository.deleteById(String(loginUser._id));
             }
           } catch (cleanupErr) {
-            logger.warn({ cleanupErr, facultyId: id }, 'Orphan login cleanup after import rollback failed');
+            logger.warn(
+              { cleanupErr, facultyId: id },
+              'Orphan login cleanup after import rollback failed',
+            );
           }
         }
         await facultyRepository.hardDelete(institutionId, id);
@@ -810,7 +818,7 @@ export class FacultyService {
     return {
       imported: createdIds.length,
       failed: 0,
-      errors: [] as Array<{ row: number; message: string }>,
+      errors: [] as { row: number; message: string }[],
       facultyIds: createdIds,
       totalRows: preview.totalRows,
       validRows: preview.validRows,
@@ -836,7 +844,7 @@ export class FacultyService {
       limit: 5000,
     });
 
-    const rows: Array<Record<string, unknown>> = list.items.map((doc) => {
+    const rows: Record<string, unknown>[] = list.items.map((doc) => {
       const dto = toDto(doc);
       return {
         ...dto,
@@ -873,9 +881,7 @@ export class FacultyService {
 
     return {
       contentType:
-        query.format === 'excel'
-          ? 'application/vnd.ms-excel'
-          : 'text/csv; charset=utf-8',
+        query.format === 'excel' ? 'application/vnd.ms-excel' : 'text/csv; charset=utf-8',
       filename: query.format === 'excel' ? 'faculty-export.xls' : 'faculty-export.csv',
       body: Buffer.from(csv, 'utf8'),
     };
@@ -893,7 +899,11 @@ export class FacultyService {
     }
 
     const ext =
-      input.contentType === 'image/png' ? 'png' : input.contentType === 'image/webp' ? 'webp' : 'jpg';
+      input.contentType === 'image/png'
+        ? 'png'
+        : input.contentType === 'image/webp'
+          ? 'webp'
+          : 'jpg';
     const key = `faculty/${institutionId}/${id}/profile.${ext}`;
     const storage = getStorage();
     const stored = await storage.put({

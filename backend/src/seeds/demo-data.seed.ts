@@ -70,8 +70,16 @@ export interface DemoFinalizeResult {
 async function resolveDemoRecords(institutionId: string) {
   const instOid = oid(institutionId);
   const [faculty, student, actor] = await Promise.all([
-    FacultyModel.findOne({ institutionId: instOid, email: DEMO_FACULTY_EMAIL, deletedAt: null }).exec(),
-    StudentModel.findOne({ institutionId: instOid, email: DEMO_STUDENT_EMAIL, deletedAt: null }).exec(),
+    FacultyModel.findOne({
+      institutionId: instOid,
+      email: DEMO_FACULTY_EMAIL,
+      deletedAt: null,
+    }).exec(),
+    StudentModel.findOne({
+      institutionId: instOid,
+      email: DEMO_STUDENT_EMAIL,
+      deletedAt: null,
+    }).exec(),
     UserModel.findOne({ institutionId: instOid }).select('_id').lean(),
   ]);
 
@@ -365,21 +373,20 @@ export async function finalizeDemoStudentRecords(
       String(student._id),
     );
 
-    const schemeDoc =
-      (await GradebookWeightSchemeModel.findOne({
-        institutionId: instOid,
-        courseId: enrollment.courseId,
-      }).lean()) ?? {
-        assignmentWeight: GRADEBOOK_DEFAULTS.ASSIGNMENT_WEIGHT,
-        labWeight: GRADEBOOK_DEFAULTS.LAB_WEIGHT,
-        quizWeight: GRADEBOOK_DEFAULTS.QUIZ_WEIGHT,
-        midtermWeight: GRADEBOOK_DEFAULTS.MIDTERM_WEIGHT,
-        finalExamWeight: GRADEBOOK_DEFAULTS.FINAL_EXAM_WEIGHT,
-        examWeight: GRADEBOOK_DEFAULTS.MIDTERM_WEIGHT + GRADEBOOK_DEFAULTS.FINAL_EXAM_WEIGHT,
-        projectWeight: GRADEBOOK_DEFAULTS.PROJECT_WEIGHT,
-        attendanceWeight: GRADEBOOK_DEFAULTS.ATTENDANCE_WEIGHT,
-        extraCreditWeight: GRADEBOOK_DEFAULTS.EXTRA_CREDIT_WEIGHT,
-      };
+    const schemeDoc = (await GradebookWeightSchemeModel.findOne({
+      institutionId: instOid,
+      courseId: enrollment.courseId,
+    }).lean()) ?? {
+      assignmentWeight: GRADEBOOK_DEFAULTS.ASSIGNMENT_WEIGHT,
+      labWeight: GRADEBOOK_DEFAULTS.LAB_WEIGHT,
+      quizWeight: GRADEBOOK_DEFAULTS.QUIZ_WEIGHT,
+      midtermWeight: GRADEBOOK_DEFAULTS.MIDTERM_WEIGHT,
+      finalExamWeight: GRADEBOOK_DEFAULTS.FINAL_EXAM_WEIGHT,
+      examWeight: GRADEBOOK_DEFAULTS.MIDTERM_WEIGHT + GRADEBOOK_DEFAULTS.FINAL_EXAM_WEIGHT,
+      projectWeight: GRADEBOOK_DEFAULTS.PROJECT_WEIGHT,
+      attendanceWeight: GRADEBOOK_DEFAULTS.ATTENDANCE_WEIGHT,
+      extraCreditWeight: GRADEBOOK_DEFAULTS.EXTRA_CREDIT_WEIGHT,
+    };
 
     const weightMap = distributeWeightage(
       entries.map((entry) => ({
@@ -404,8 +411,7 @@ export async function finalizeDemoStudentRecords(
         totalMarks: entry.totalMarks ?? null,
       }));
 
-    const weightedPercentage =
-      rows.length > 0 ? aggregateWeightedPercentage(rows) : 82;
+    const weightedPercentage = rows.length > 0 ? aggregateWeightedPercentage(rows) : 82;
     const marks = rows.length > 0 ? sumMarks(rows) : { earned: 82, possible: 100 };
     const now = new Date();
 
@@ -469,13 +475,13 @@ export async function finalizeDemoStudentRecords(
         const now = new Date();
         const certificateNumber = await allocateCertificateNumber(institutionId);
         const party = {
-          institutionName: institution.name as string,
+          institutionName: institution.name,
           institutionLogo: (institution.logo as string | null) ?? null,
           studentName: student.fullName,
           studentRollNumber: (student.rollNumber as string | null) ?? null,
           programName: null,
-          courseTitle: course.title as string,
-          courseCode: course.courseCode as string,
+          courseTitle: course.title,
+          courseCode: course.courseCode,
         };
 
         await AcademicCertificateModel.create({

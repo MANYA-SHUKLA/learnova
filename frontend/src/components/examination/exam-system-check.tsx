@@ -98,7 +98,8 @@ export function ExamSystemCheck({
       }
       updateResults({
         camera: !requireWebcam || media.getVideoTracks().some((t) => t.readyState === 'live'),
-        microphone: !requireMicrophone || media.getAudioTracks().some((t) => t.readyState === 'live'),
+        microphone:
+          !requireMicrophone || media.getAudioTracks().some((t) => t.readyState === 'live'),
       });
     } catch {
       setError(t('mediaError'));
@@ -124,7 +125,7 @@ export function ExamSystemCheck({
   ].filter((c) => !c.skip);
 
   return (
-    <Card className="rounded-2xl border-border/80">
+    <Card className="border-border/80 rounded-2xl">
       <CardHeader>
         <CardTitle className="text-base">{t('title')}</CardTitle>
         <CardDescription>{t('description')}</CardDescription>
@@ -134,7 +135,7 @@ export function ExamSystemCheck({
           {checks.map((check) => (
             <li
               key={check.key}
-              className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2 text-sm"
+              className="border-border/60 flex items-center justify-between rounded-lg border px-3 py-2 text-sm"
             >
               <span>{check.label}</span>
               <span className={check.ok ? 'text-emerald-600' : 'text-muted-foreground'}>
@@ -148,7 +149,7 @@ export function ExamSystemCheck({
           <div className="space-y-2">
             <video
               ref={videoRef}
-              className="aspect-video w-full max-w-sm rounded-lg bg-muted object-cover"
+              className="bg-muted aspect-video w-full max-w-sm rounded-lg object-cover"
               muted
               playsInline
             />
@@ -178,7 +179,7 @@ export function ExamSystemCheck({
           </Button>
         )}
 
-        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        {error ? <p className="text-destructive text-sm">{error}</p> : null}
       </div>
     </Card>
   );

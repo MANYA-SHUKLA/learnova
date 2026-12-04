@@ -202,11 +202,7 @@ export class StudentRepository {
     return res.deletedCount > 0;
   }
 
-  async bulkUpdateStatus(
-    institutionId: string,
-    ids: string[],
-    status: string,
-  ): Promise<number> {
+  async bulkUpdateStatus(institutionId: string, ids: string[], status: string): Promise<number> {
     const isActive = status === 'active';
     const res = await StudentModel.updateMany(
       {
@@ -294,9 +290,7 @@ export class StudentRepository {
   ): Promise<number> {
     const $set: Record<string, unknown> = { semesterId: toObjectId(input.semesterId) };
     if (input.academicYearId !== undefined) {
-      $set.academicYearId = input.academicYearId
-        ? toObjectId(input.academicYearId)
-        : null;
+      $set.academicYearId = input.academicYearId ? toObjectId(input.academicYearId) : null;
     }
     if (input.currentSemester !== undefined) {
       $set.currentSemester = input.currentSemester;
@@ -315,11 +309,7 @@ export class StudentRepository {
     return res.modifiedCount;
   }
 
-  async bulkAssignBatch(
-    institutionId: string,
-    ids: string[],
-    batchId: string,
-  ): Promise<number> {
+  async bulkAssignBatch(institutionId: string, ids: string[], batchId: string): Promise<number> {
     const res = await StudentModel.updateMany(
       {
         _id: { $in: ids },

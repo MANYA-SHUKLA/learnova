@@ -83,7 +83,10 @@ function calendarDateKey(value: string | Date): string {
   }).format(date);
 }
 
-function semesterIsInSession(semester: { startDate: string | null; endDate: string | null }): boolean {
+function semesterIsInSession(semester: {
+  startDate: string | null;
+  endDate: string | null;
+}): boolean {
   if (!semester.startDate || !semester.endDate) return false;
   const today = calendarDateKey(new Date());
   return calendarDateKey(semester.startDate) <= today && today <= calendarDateKey(semester.endDate);
@@ -112,8 +115,7 @@ export interface TimetablePageProps {
 }
 
 function TimetableStatusBadge({ status }: { status: Timetable['status'] }) {
-  const variant =
-    status === 'published' ? 'success' : status === 'draft' ? 'warning' : 'secondary';
+  const variant = status === 'published' ? 'success' : status === 'draft' ? 'warning' : 'secondary';
   return (
     <Badge variant={variant} className="capitalize">
       {status}
@@ -171,25 +173,17 @@ export function TimetablePage({ mode }: TimetablePageProps) {
 
   const facultyTeachingTimetables = useMemo(
     () =>
-      isFacultyReader
-        ? publishedTimetableItems.filter((row) => (row.mySlotCount ?? 0) > 0)
-        : [],
+      isFacultyReader ? publishedTimetableItems.filter((row) => (row.mySlotCount ?? 0) > 0) : [],
     [isFacultyReader, publishedTimetableItems],
   );
 
-  const facultyAllTeaching =
-    isFacultyReader && semesterId === FACULTY_ALL_TEACHING_SEMESTERS;
+  const facultyAllTeaching = isFacultyReader && semesterId === FACULTY_ALL_TEACHING_SEMESTERS;
 
   useEffect(() => {
     if (!isFacultyReader || semesterId) return;
     if (!publishedTimetablesQuery.isSuccess || publishedTimetableItems.length === 0) return;
     setSemesterId(facultyDefaultSemesterKey(publishedTimetableItems));
-  }, [
-    isFacultyReader,
-    semesterId,
-    publishedTimetablesQuery.isSuccess,
-    publishedTimetableItems,
-  ]);
+  }, [isFacultyReader, semesterId, publishedTimetablesQuery.isSuccess, publishedTimetableItems]);
 
   const readerSemesterId = studentProfileQuery.data?.semesterId ?? '';
   const readerSectionId = studentProfileQuery.data?.sectionId ?? '';
@@ -258,10 +252,7 @@ export function TimetablePage({ mode }: TimetablePageProps) {
       ...(!isAdmin ? { status: 'published' as const } : {}),
     },
     Boolean(selectedSemesterId) &&
-      (isAdmin ||
-        isStudentReader ||
-        !publishedTimetablesQuery.isLoading ||
-        Boolean(semesterId)),
+      (isAdmin || isStudentReader || !publishedTimetablesQuery.isLoading || Boolean(semesterId)),
   );
   const timetable = timetablesQuery.data?.items[0] ?? null;
 
@@ -319,7 +310,9 @@ export function TimetablePage({ mode }: TimetablePageProps) {
     Boolean(timetable?.id) &&
       !facultyAllTeaching &&
       (!isFacultyReader || Boolean(readerFacultyId) || facultyProfileQuery.isError) &&
-      (!isStudentReader || Boolean(studentProfileQuery.data?.sectionId) || studentProfileQuery.isError),
+      (!isStudentReader ||
+        Boolean(studentProfileQuery.data?.sectionId) ||
+        studentProfileQuery.isError),
   );
 
   const { data: sectionsData } = useSections({ limit: 100, status: 'active' }, isAdmin);
@@ -445,8 +438,7 @@ export function TimetablePage({ mode }: TimetablePageProps) {
       sectionsData?.items
         .filter((section) => !selectedSemesterId || section.semesterId === selectedSemesterId)
         .map((s) => ({ value: s.id, label: s.name })) ?? [];
-    const courseOptions =
-      coursesData?.items.map((c) => ({ value: c.id, label: c.title })) ?? [];
+    const courseOptions = coursesData?.items.map((c) => ({ value: c.id, label: c.title })) ?? [];
     const facultyOptions =
       facultyData?.items.map((f) => ({
         value: f.id,
@@ -589,9 +581,7 @@ export function TimetablePage({ mode }: TimetablePageProps) {
 
   const exportSourceRows = gridSlots;
   const exportHeaders = columns.map((c) => c.header);
-  const exportRows = exportSourceRows.map((row) =>
-    columns.map((c) => c.exportValue?.(row) ?? ''),
-  );
+  const exportRows = exportSourceRows.map((row) => columns.map((c) => c.exportValue?.(row) ?? ''));
 
   const readSemesterOptions = useMemo(() => {
     const items = publishedTimetableItems;
@@ -622,7 +612,9 @@ export function TimetablePage({ mode }: TimetablePageProps) {
 
   const selectedSemesterName = useMemo(() => {
     if (facultyAllTeaching) return t('facultyAllTeachingSemesters');
-    const fromOptions = semesterOptions.find((s) => s.id === semesterId || s.id === selectedSemesterId)?.name;
+    const fromOptions = semesterOptions.find(
+      (s) => s.id === semesterId || s.id === selectedSemesterId,
+    )?.name;
     if (fromOptions) return fromOptions;
     if (timetable?.name) {
       return timetable.name.replace(/\s+timetable$/i, '').trim() || timetable.name;
@@ -654,66 +646,68 @@ export function TimetablePage({ mode }: TimetablePageProps) {
   return (
     <div className="space-y-6">
       <div className="timetable-no-print">
-      <PageHeader
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        description={t('description')}
-        actions={
-          isAdmin ? (
-            <PermissionGate permission={PERMISSIONS.TIMETABLE_MANAGE}>
-              <div className="flex flex-wrap gap-2">
-                <Button asChild variant="outline" size="sm">
-                  <Link href={APP_ROUTES.INSTITUTION_COURSES_IMPORT}>
-                    <Upload className="size-4" />
-                    {t('importCourses')}
-                  </Link>
-                </Button>
-                {!timetable ? (
-                  <Button
-                    type="button"
-                    disabled={!selectedSemesterId || createTimetableMutation.isPending}
-                    onClick={() => void handleCreateTimetable()}
-                  >
-                    {t('createTimetable')}
+        <PageHeader
+          eyebrow={t('eyebrow')}
+          title={t('title')}
+          description={t('description')}
+          actions={
+            isAdmin ? (
+              <PermissionGate permission={PERMISSIONS.TIMETABLE_MANAGE}>
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={APP_ROUTES.INSTITUTION_COURSES_IMPORT}>
+                      <Upload className="size-4" />
+                      {t('importCourses')}
+                    </Link>
                   </Button>
-                ) : timetable.status !== 'published' ? (
+                  {!timetable ? (
+                    <Button
+                      type="button"
+                      disabled={!selectedSemesterId || createTimetableMutation.isPending}
+                      onClick={() => void handleCreateTimetable()}
+                    >
+                      {t('createTimetable')}
+                    </Button>
+                  ) : timetable.status !== 'published' ? (
+                    <Button
+                      type="button"
+                      variant="default"
+                      disabled={publishMutation.isPending}
+                      onClick={() => void handlePublish()}
+                    >
+                      {t('publish')}
+                    </Button>
+                  ) : null}
                   <Button
                     type="button"
-                    variant="default"
-                    disabled={publishMutation.isPending}
-                    onClick={() => void handlePublish()}
-                  >
-                    {t('publish')}
-                  </Button>
-                ) : null}
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={!selectedSemesterId || generateMutation.isPending}
-                  onClick={() => {
-                    void handleGenerate({ notes: '', replaceExisting: true });
-                  }}
-                >
-                  {generateMutation.isPending ? t('loadOfficialGridLoading') : t('loadOfficialGrid')}
-                </Button>
-                {timetable ? (
-                  <Button
-                    type="button"
-                    disabled={createSlotMutation.isPending}
+                    variant="outline"
+                    disabled={!selectedSemesterId || generateMutation.isPending}
                     onClick={() => {
-                      setEditing(null);
-                      setFormError(null);
-                      setDialogOpen(true);
+                      void handleGenerate({ notes: '', replaceExisting: true });
                     }}
                   >
-                    {t('addSlot')}
+                    {generateMutation.isPending
+                      ? t('loadOfficialGridLoading')
+                      : t('loadOfficialGrid')}
                   </Button>
-                ) : null}
-              </div>
-            </PermissionGate>
-          ) : undefined
-        }
-      />
+                  {timetable ? (
+                    <Button
+                      type="button"
+                      disabled={createSlotMutation.isPending}
+                      onClick={() => {
+                        setEditing(null);
+                        setFormError(null);
+                        setDialogOpen(true);
+                      }}
+                    >
+                      {t('addSlot')}
+                    </Button>
+                  ) : null}
+                </div>
+              </PermissionGate>
+            ) : undefined
+          }
+        />
       </div>
 
       {gridSlots.length > 0 ? (
@@ -728,7 +722,7 @@ export function TimetablePage({ mode }: TimetablePageProps) {
         </div>
       ) : null}
 
-      <Card className="timetable-no-print rounded-2xl shadow-soft-md">
+      <Card className="timetable-no-print shadow-soft-md rounded-2xl">
         <CardHeader className="flex flex-row flex-nowrap items-center justify-between gap-4">
           <div className="min-w-0">
             <CardTitle>{t('gridTitle')}</CardTitle>
@@ -756,34 +750,34 @@ export function TimetablePage({ mode }: TimetablePageProps) {
         <CardContent className="space-y-4">
           <div className="flex flex-nowrap items-center gap-3 overflow-x-auto">
             {isAdmin ? (
-            <select
-              aria-label={t('selectAcademicYear')}
-              className="flex h-10 w-40 shrink-0 rounded-lg border border-input bg-background px-3 py-2 text-sm"
-              value={selectedYearId}
-              onChange={(e) => {
-                setAcademicYearId(e.target.value);
-                setSemesterId('');
-                setPage(1);
-                setGenerateResult(null);
-              }}
-            >
-              {(yearsData?.items ?? []).length === 0 ? (
-                <option value="">{t('selectAcademicYear')}</option>
-              ) : (
-                (yearsData?.items ?? []).map((year) => (
-                  <option key={year.id} value={year.id}>
-                    {year.name}
-                  </option>
-                ))
-              )}
-            </select>
+              <select
+                aria-label={t('selectAcademicYear')}
+                className="border-input bg-background flex h-10 w-40 shrink-0 rounded-lg border px-3 py-2 text-sm"
+                value={selectedYearId}
+                onChange={(e) => {
+                  setAcademicYearId(e.target.value);
+                  setSemesterId('');
+                  setPage(1);
+                  setGenerateResult(null);
+                }}
+              >
+                {(yearsData?.items ?? []).length === 0 ? (
+                  <option value="">{t('selectAcademicYear')}</option>
+                ) : (
+                  (yearsData?.items ?? []).map((year) => (
+                    <option key={year.id} value={year.id}>
+                      {year.name}
+                    </option>
+                  ))
+                )}
+              </select>
             ) : null}
             {isStudentReader ? (
               <>
-                <div className="flex h-10 min-w-[9rem] shrink-0 items-center rounded-lg border border-input bg-muted/30 px-3 text-sm">
+                <div className="border-input bg-muted/30 flex h-10 min-w-[9rem] shrink-0 items-center rounded-lg border px-3 text-sm">
                   <span className="truncate">{selectedYearName || t('yourAcademicYear')}</span>
                 </div>
-                <div className="flex h-10 min-w-[12rem] shrink-0 items-center rounded-lg border border-input bg-muted/30 px-3 text-sm">
+                <div className="border-input bg-muted/30 flex h-10 min-w-[12rem] shrink-0 items-center rounded-lg border px-3 text-sm">
                   <span className="truncate font-medium">
                     {selectedSemesterName || t('selectSemester')}
                   </span>
@@ -792,10 +786,8 @@ export function TimetablePage({ mode }: TimetablePageProps) {
             ) : (
               <select
                 aria-label={t('selectSemester')}
-                className="flex h-10 w-56 shrink-0 rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                value={
-                  isFacultyReader && semesterId ? semesterId : selectedSemesterId
-                }
+                className="border-input bg-background flex h-10 w-56 shrink-0 rounded-lg border px-3 py-2 text-sm"
+                value={isFacultyReader && semesterId ? semesterId : selectedSemesterId}
                 disabled={!isAdmin && publishedTimetablesQuery.isLoading}
                 onChange={(e) => {
                   setSemesterId(e.target.value);
@@ -817,7 +809,7 @@ export function TimetablePage({ mode }: TimetablePageProps) {
             {isAdmin ? (
               <select
                 aria-label={t('columns.day')}
-                className="flex h-10 w-36 shrink-0 rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background flex h-10 w-36 shrink-0 rounded-lg border px-3 py-2 text-sm"
                 value={dayFilter}
                 onChange={(e) => {
                   setDayFilter(e.target.value as TimetableDayOfWeek | '');
@@ -833,13 +825,15 @@ export function TimetablePage({ mode }: TimetablePageProps) {
               </select>
             ) : null}
             {isStudentReader ? (
-              <div className="flex h-10 min-w-[10rem] shrink-0 items-center rounded-lg border border-input bg-muted/30 px-3 text-sm">
-                <span className="truncate">{orgLabels.section(readerSectionId) || t('yourSection')}</span>
+              <div className="border-input bg-muted/30 flex h-10 min-w-[10rem] shrink-0 items-center rounded-lg border px-3 text-sm">
+                <span className="truncate">
+                  {orgLabels.section(readerSectionId) || t('yourSection')}
+                </span>
               </div>
             ) : (
               <select
                 aria-label={t('allSections')}
-                className="flex h-10 w-40 shrink-0 rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background flex h-10 w-40 shrink-0 rounded-lg border px-3 py-2 text-sm"
                 value={sectionFilter}
                 onChange={(e) => {
                   setSectionFilter(e.target.value);
@@ -862,11 +856,11 @@ export function TimetablePage({ mode }: TimetablePageProps) {
             />
           </div>
 
-          {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
+          {formError ? <p className="text-destructive text-sm">{formError}</p> : null}
 
           {assignmentRows.length > 0 ? (
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-foreground">{t('assignmentsTitle')}</h3>
+              <h3 className="text-foreground text-sm font-semibold">{t('assignmentsTitle')}</h3>
               <div className="flex flex-wrap gap-2">
                 {assignmentRows.map((row) => (
                   <Badge key={`${row.courseId}-${row.facultyId}`} variant="secondary">
@@ -879,9 +873,9 @@ export function TimetablePage({ mode }: TimetablePageProps) {
 
           {generateWarnings.length > 0 ? (
             <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-foreground">{t('warningsTitle')}</h3>
+              <h3 className="text-foreground text-sm font-semibold">{t('warningsTitle')}</h3>
               {generateWarnings.map((warning) => (
-                <p key={warning} className="text-sm text-muted-foreground">
+                <p key={warning} className="text-muted-foreground text-sm">
                   {warning}
                 </p>
               ))}
@@ -891,10 +885,7 @@ export function TimetablePage({ mode }: TimetablePageProps) {
           {isStudentReader &&
           !studentProfileQuery.isLoading &&
           (!readerSectionId || !readerSemesterId) ? (
-            <EmptyState
-              title={t('emptyTitle')}
-              description={t('studentProfileIncomplete')}
-            />
+            <EmptyState title={t('emptyTitle')} description={t('studentProfileIncomplete')} />
           ) : timetablesQuery.isLoading ? (
             <Skeleton className="h-48 w-full rounded-xl" />
           ) : timetablesQuery.isError ? (
@@ -933,10 +924,12 @@ export function TimetablePage({ mode }: TimetablePageProps) {
                 />
               )}
               {isAdmin ? (
-                <div className="space-y-4 border-t border-border pt-6">
+                <div className="border-border space-y-4 border-t pt-6">
                   <div>
-                    <h3 className="text-base font-semibold text-foreground">{t('manageSlotsTitle')}</h3>
-                    <p className="text-sm text-muted-foreground">{t('tableDescription')}</p>
+                    <h3 className="text-foreground text-base font-semibold">
+                      {t('manageSlotsTitle')}
+                    </h3>
+                    <p className="text-muted-foreground text-sm">{t('tableDescription')}</p>
                   </div>
                   {slotsQuery.isLoading ? (
                     <Skeleton className="h-48 w-full rounded-xl" />
@@ -1027,7 +1020,6 @@ export function TimetablePage({ mode }: TimetablePageProps) {
           onSubmit={handleSubmitSlot}
         />
       ) : null}
-
     </div>
   );
 }

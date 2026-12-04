@@ -11,20 +11,13 @@ import {
   provisionCampusSchema,
   resendAdminCredentialsSchema,
 } from '@learnova/validation';
-import {
-  authenticate,
-  requirePermission,
-  requireRole,
-} from '../../middlewares/auth.middleware.js';
+import { authenticate, requirePermission, requireRole } from '../../middlewares/auth.middleware.js';
 import { validate } from '../../middlewares/validate.middleware.js';
 import * as platformController from '../../controllers/platform/platform.controller.js';
 
 const superAdminRoutes = Router();
 
-const superAuth = [
-  authenticate({ required: true }),
-  requireRole('super_admin'),
-] as const;
+const superAuth = [authenticate({ required: true }), requireRole('super_admin')] as const;
 
 superAdminRoutes.get(
   '/demo-requests',

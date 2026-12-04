@@ -1,10 +1,5 @@
 export type AcademicStandingType =
-  | 'good_standing'
-  | 'academic_warning'
-  | 'probation'
-  | 'failed_semester'
-  | 'honors'
-  | 'distinction';
+  'good_standing' | 'academic_warning' | 'probation' | 'failed_semester' | 'honors' | 'distinction';
 
 export interface StandingPolicyThresholds {
   probationGpa: number;

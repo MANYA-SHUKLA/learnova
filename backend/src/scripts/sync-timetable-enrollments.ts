@@ -17,7 +17,10 @@ async function main() {
 
   let institutionId = institutionIdArg;
   if (!institutionId) {
-    const inst = await InstitutionModel.findOne({ deletedAt: null }).select('_id slug').lean().exec();
+    const inst = await InstitutionModel.findOne({ deletedAt: null })
+      .select('_id slug')
+      .lean()
+      .exec();
     if (!inst) throw new Error('No institution found');
     institutionId = String(inst._id);
     logger.info({ slug: inst.slug, institutionId }, 'Using institution');

@@ -1,5 +1,9 @@
 import { Types } from 'mongoose';
-import type { CreateCourseInput, CreateFacultyInput, CreateStudentInput } from '@learnova/validation';
+import type {
+  CreateCourseInput,
+  CreateFacultyInput,
+  CreateStudentInput,
+} from '@learnova/validation';
 import { EntityIdSequenceModel } from '../../models/entity-id-sequence.model.js';
 import { InstitutionModel } from '../../models/institution.model.js';
 

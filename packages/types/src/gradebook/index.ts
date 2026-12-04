@@ -4,12 +4,7 @@ import type { ID } from '../common/index.js';
 export type GradebookEntryStatus = 'pending' | 'final' | 'exported' | 'superseded';
 
 export type CourseGradeStatus =
-  | 'draft'
-  | 'faculty_review'
-  | 'published'
-  | 'revision'
-  | 'archived'
-  | 'finalized';
+  'draft' | 'faculty_review' | 'published' | 'revision' | 'archived' | 'finalized';
 
 export type GradeResult = 'pass' | 'fail' | 'incomplete';
 
@@ -20,12 +15,7 @@ export type GradeCommentVisibility = 'internal' | 'faculty' | 'student';
 export type GradebookAttemptPolicy = 'best' | 'latest' | 'average';
 
 export type GradebookReportType =
-  | 'student'
-  | 'course'
-  | 'department'
-  | 'semester'
-  | 'program'
-  | 'institution';
+  'student' | 'course' | 'department' | 'semester' | 'program' | 'institution';
 
 export type GradeModerationStage =
   | 'draft'
@@ -263,12 +253,7 @@ export type GpaFormula = 'credit_weighted' | 'arithmetic_mean' | 'cumulative_cre
 export type GradeReplacementPolicy = 'best' | 'latest' | 'replace_if_higher' | 'keep_original';
 export type AssessmentPurpose = 'regular' | 'supplementary' | 'improvement';
 export type AcademicStandingType =
-  | 'good_standing'
-  | 'academic_warning'
-  | 'probation'
-  | 'failed_semester'
-  | 'honors'
-  | 'distinction';
+  'good_standing' | 'academic_warning' | 'probation' | 'failed_semester' | 'honors' | 'distinction';
 
 export interface GradebookAcademicPolicy {
   id: ID;

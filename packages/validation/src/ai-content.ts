@@ -70,7 +70,10 @@ export const aiQuestionSchema = z
     const correct = value.options.filter((option) => option.isCorrect).length;
     if (value.questionType === 'true_false') {
       if (value.options.length !== 2 || correct !== 1) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'True/false needs two options and one answer' });
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'True/false needs two options and one answer',
+        });
       }
       return;
     }
@@ -78,10 +81,16 @@ export const aiQuestionSchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Choice questions need four options' });
     }
     if (value.questionType === 'single_choice' && correct !== 1) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Single choice needs one correct option' });
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Single choice needs one correct option',
+      });
     }
     if (value.questionType === 'multiple_choice' && correct < 1) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Multiple choice needs a correct option' });
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Multiple choice needs a correct option',
+      });
     }
   });
 
@@ -167,7 +176,8 @@ function coerceQuestion(raw: unknown): unknown {
         const item = asRecord(option);
         if (!item) return option;
         return {
-          optionText: field(item, 'optionText') ?? field(item, 'text') ?? field(item, 'label') ?? '',
+          optionText:
+            field(item, 'optionText') ?? field(item, 'text') ?? field(item, 'label') ?? '',
           isCorrect: Boolean(field(item, 'isCorrect') ?? field(item, 'correct')),
         };
       })
@@ -252,9 +262,7 @@ export function rescaleBlueprintSlots(
     for (const slot of scaled.slice(0, -1)) {
       slot.marks = Math.round(slot.marks * factor * 100) / 100;
     }
-    const others = scaled
-      .slice(0, -1)
-      .reduce((sum, slot) => sum + slot.marks * slot.count, 0);
+    const others = scaled.slice(0, -1).reduce((sum, slot) => sum + slot.marks * slot.count, 0);
     const last = scaled.at(-1);
     if (!last) return null;
     last.marks = Math.round(((totalMarks - others) / last.count) * 100) / 100;

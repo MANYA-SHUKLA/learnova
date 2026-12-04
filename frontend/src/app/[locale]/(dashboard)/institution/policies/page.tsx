@@ -1,14 +1,19 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import { Button, Card, CardDescription, CardHeader, CardTitle, Input, Skeleton } from '@learnova/ui';
+import {
+  Button,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  Skeleton,
+} from '@learnova/ui';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { PermissionGate } from '@/components/shared/protected-route';
-import {
-  useAcademicPolicyQuery,
-  useUpsertAcademicPolicyMutation,
-} from '@/features/gradebook';
+import { useAcademicPolicyQuery, useUpsertAcademicPolicyMutation } from '@/features/gradebook';
 
 export default function InstitutionGradebookPoliciesPage() {
   const t = useTranslations('dashboard.institution.gradebookPolicies');
@@ -59,12 +64,12 @@ export default function InstitutionGradebookPoliciesPage() {
     <PermissionGate permission={PERMISSIONS.GRADEBOOK_MANAGE} enforce>
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('formTitle')}</CardTitle>
             <CardDescription>{t('formDescription')}</CardDescription>

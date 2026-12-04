@@ -23,7 +23,10 @@ async function ensureLogin(
   const passwordHash = await hashPassword(DEMO_PASSWORD);
   const existing = await userRepository.findByEmail(email);
   if (existing) {
-    await userRepository.updateById(String(existing._id), { passwordHash, mustChangePassword: false });
+    await userRepository.updateById(String(existing._id), {
+      passwordHash,
+      mustChangePassword: false,
+    });
     return;
   }
   await provisionLoginUser({

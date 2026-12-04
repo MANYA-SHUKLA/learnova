@@ -44,13 +44,13 @@ export function isDemoCourse(courseCode: string | undefined, title: string | und
   return DEMO_COURSE_CODE.test(courseCode ?? '') || DEMO_COURSE_TITLE.test(title ?? '');
 }
 
-export type SoeCourseRetentionContext = {
+export interface SoeCourseRetentionContext {
   institutionOid: Types.ObjectId;
   officialCodes: ReadonlySet<string>;
   btechProgramIds: Set<string>;
   slotCourseIds: Set<string>;
   keepIds: Set<string>;
-};
+}
 
 export async function loadSoeCourseRetentionContext(
   institutionId: string,
@@ -101,8 +101,7 @@ export async function loadSoeCourseRetentionContext(
     const inTimetable = slotCourseIds.has(id);
     const isOfficial = officialCodes.has(code);
     const programIds = (course.programIds ?? []).map((p) => String(p));
-    const onBtech =
-      programIds.length === 0 || programIds.some((pid) => btechProgramIds.has(pid));
+    const onBtech = programIds.length === 0 || programIds.some((pid) => btechProgramIds.has(pid));
 
     if (inTimetable || (isOfficial && onBtech)) {
       keepIds.add(id);

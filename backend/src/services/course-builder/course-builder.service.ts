@@ -54,9 +54,7 @@ function toDto(doc: {
     } else if (value instanceof Date) {
       normalized[key] = value.toISOString();
     } else if (Array.isArray(value)) {
-      normalized[key] = value.map((item) =>
-        item instanceof Types.ObjectId ? String(item) : item,
-      );
+      normalized[key] = value.map((item) => (item instanceof Types.ObjectId ? String(item) : item));
     } else {
       normalized[key] = value;
     }
@@ -66,9 +64,7 @@ function toDto(doc: {
     id: String(_id),
     ...normalized,
     deletedAt:
-      rest.deletedAt instanceof Date
-        ? rest.deletedAt.toISOString()
-        : (rest.deletedAt ?? null),
+      rest.deletedAt instanceof Date ? rest.deletedAt.toISOString() : (rest.deletedAt ?? null),
   };
 }
 
@@ -487,7 +483,7 @@ class CourseBuilderService {
       lessonId: lesson._id,
       institutionId: new Types.ObjectId(institutionId),
       version: 1,
-      snapshot: lesson as unknown as Record<string, unknown>,
+      snapshot: lesson,
       createdBy: new Types.ObjectId(actor.userId),
     });
 
@@ -579,7 +575,7 @@ class CourseBuilderService {
         lessonId: new Types.ObjectId(lessonId),
         institutionId: new Types.ObjectId(institutionId),
         version: nextVersion,
-        snapshot: updated as unknown as Record<string, unknown>,
+        snapshot: updated,
         createdBy: new Types.ObjectId(actor.userId),
       });
     }
@@ -705,7 +701,7 @@ class CourseBuilderService {
       lessonId: copy._id,
       institutionId: new Types.ObjectId(institutionId),
       version: 1,
-      snapshot: copy as unknown as Record<string, unknown>,
+      snapshot: copy,
       createdBy: new Types.ObjectId(actor.userId),
     });
 
@@ -995,7 +991,7 @@ class CourseBuilderService {
       lessonId: new Types.ObjectId(lessonId),
       institutionId: new Types.ObjectId(institutionId),
       version: nextVersion,
-      snapshot: updated as unknown as Record<string, unknown>,
+      snapshot: updated,
       createdBy: new Types.ObjectId(actor.userId),
     });
 

@@ -4,12 +4,12 @@ Port: `IStorage` in `backend/src/storage`.
 
 ## Drivers
 
-| Driver | Status |
-| --- | --- |
-| `local` | Implemented (filesystem) |
-| `s3` | Abstraction ready (SDK later) |
-| `minio` | S3-compatible abstraction |
-| `r2` | S3-compatible abstraction |
+| Driver  | Status                        |
+| ------- | ----------------------------- |
+| `local` | Implemented (filesystem)      |
+| `s3`    | Abstraction ready (SDK later) |
+| `minio` | S3-compatible abstraction     |
+| `r2`    | S3-compatible abstraction     |
 
 ## Config
 

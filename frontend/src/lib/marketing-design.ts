@@ -32,15 +32,12 @@ export const marketingSectionTitle = cn(
   'sm:text-[2.125rem] dark:text-[#f1f5f9]',
 );
 
-export const marketingBody = cn(
-  'text-base leading-[1.65] text-[#475569]',
-  'dark:text-[#94a3b8]',
-);
+export const marketingBody = cn('text-base leading-[1.65] text-[#475569]', 'dark:text-[#94a3b8]');
 
 /** Lift, primary glow, accent rail, and shine sweep — see `card-interactive` in globals.css */
 export const marketingCard = cn(
   'card-interactive group h-full rounded-[12px] border p-6',
-  'border-[#E2E8F0] bg-white text-card-foreground shadow-soft-md',
+  'text-card-foreground shadow-soft-md border-[#E2E8F0] bg-white',
   'dark:border-white/10 dark:bg-[#243047]',
   'hover:border-[#E2E8F0] dark:hover:border-white/[0.12]',
 );
@@ -67,12 +64,10 @@ export const marketingPill = cn(
 );
 
 export const marketingIconTile = cn(
-  'flex size-10 items-center justify-center rounded-lg bg-[#EEF2FF] text-primary',
+  'text-primary flex size-10 items-center justify-center rounded-lg bg-[#EEF2FF]',
   'transition-all duration-300 ease-out',
-  'group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-md',
-  'dark:bg-primary/18 dark:text-indigo-300 dark:group-hover:bg-primary dark:group-hover:text-primary-foreground',
+  'group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:shadow-md',
+  'dark:bg-primary/18 dark:group-hover:bg-primary dark:group-hover:text-primary-foreground dark:text-indigo-300',
 );
 
-export const marketingFinalCta = cn(
-  'bg-[#14243A] dark:bg-[#1a3352] dark:ring-1 dark:ring-white/8',
-);
+export const marketingFinalCta = cn('dark:ring-white/8 bg-[#14243A] dark:bg-[#1a3352] dark:ring-1');

@@ -26,7 +26,12 @@ import { TranscriptRequestModel } from '../models/transcript-request.model.js';
 import { listCourseIngestDrafts } from '../services/gradebook/gradebook-ingestion.js';
 import { gradebookRepository } from '../repositories/gradebook/gradebook.repository.js';
 import { distributeWeightage, oid } from '../services/gradebook/gradebook.helpers.js';
-import { aggregateWeightedPercentage, computeCgpa, computeSemesterGpa, sumMarks } from '@learnova/shared';
+import {
+  aggregateWeightedPercentage,
+  computeCgpa,
+  computeSemesterGpa,
+  sumMarks,
+} from '@learnova/shared';
 
 export interface GradebookSeedRefs {
   courseIds: string[];
@@ -40,13 +45,7 @@ export interface GradebookSeedOptions {
   itemTarget?: number;
 }
 
-const SYNTHETIC_ACTIVITY_KINDS = [
-  'assignment',
-  'lab',
-  'quiz',
-  'exam',
-  'project',
-] as const;
+const SYNTHETIC_ACTIVITY_KINDS = ['assignment', 'lab', 'quiz', 'exam', 'project'] as const;
 
 const SYNTHETIC_SOURCE_COLLECTIONS = [
   'assignment_grades',
@@ -77,7 +76,7 @@ async function backfillSyntheticEntries(
 
   const needed = entryTarget - existing;
   const now = new Date();
-  const ops: Array<{ insertOne: { document: Record<string, unknown> } }> = [];
+  const ops: { insertOne: { document: Record<string, unknown> } }[] = [];
 
   for (let i = 0; i < needed; i++) {
     const idx = existing + i;
@@ -337,7 +336,7 @@ export async function seedGradebook(
       bySemester.set(key, list);
     }
 
-    const semesterRows: Array<{ semesterGpa: number | null; totalCredits: number }> = [];
+    const semesterRows: { semesterGpa: number | null; totalCredits: number }[] = [];
     for (const [semesterId, rows] of bySemester.entries()) {
       if (semesterCount >= semesterTarget) break;
       const courseIds = rows.map((r) => r.courseId);
@@ -431,7 +430,12 @@ export async function seedGradebook(
     await GradeModerationRecordModel.create({
       institutionId: instOid,
       courseId: publishedCourses[i],
-      stage: i % 3 === 0 ? 'faculty_submitted' : i % 3 === 1 ? 'department_approved' : 'institution_published',
+      stage:
+        i % 3 === 0
+          ? 'faculty_submitted'
+          : i % 3 === 1
+            ? 'department_approved'
+            : 'institution_published',
       actorId: oid(refs.userId),
       actorRole: 'faculty',
       notes: `Seed moderation record ${String(i + 1)}`,
@@ -441,7 +445,8 @@ export async function seedGradebook(
   // Transcript requests (~1000)
   for (let i = 0; i < Math.min(1000, studentPool.length * 2); i += 1) {
     const studentId = studentPool[i % studentPool.length]!;
-    const status = i % 4 === 0 ? 'pending' : i % 4 === 1 ? 'approved' : i % 4 === 2 ? 'completed' : 'rejected';
+    const status =
+      i % 4 === 0 ? 'pending' : i % 4 === 1 ? 'approved' : i % 4 === 2 ? 'completed' : 'rejected';
     await TranscriptRequestModel.create({
       institutionId: instOid,
       studentId: oid(studentId),

@@ -41,7 +41,4 @@ export type AssignmentAttachmentDocument = InferSchemaType<typeof assignmentAtta
   _id: Types.ObjectId;
 };
 
-export const AssignmentAttachmentModel = model(
-  'AssignmentAttachment',
-  assignmentAttachmentSchema,
-);
+export const AssignmentAttachmentModel = model('AssignmentAttachment', assignmentAttachmentSchema);

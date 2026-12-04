@@ -7,7 +7,11 @@ import { useTranslations } from 'next-intl';
 import { GradebookSpreadsheet } from '@/components/gradebook/gradebook-spreadsheet';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { EmptyState, ErrorState } from '@/features/institution';
-import { formatPercentage, useGradebookList, useStudentGradebookDashboard } from '@/features/gradebook';
+import {
+  formatPercentage,
+  useGradebookList,
+  useStudentGradebookDashboard,
+} from '@/features/gradebook';
 
 export default function StudentGradebookPage() {
   const t = useTranslations('dashboard.student.gradebook');
@@ -45,7 +49,7 @@ export default function StudentGradebookPage() {
         <div>
           <div className="mb-4">
             <h2 className="text-section-title">{t('listTitle')}</h2>
-            <p className="mt-1 text-caption">{t('listDescription')}</p>
+            <p className="text-caption mt-1">{t('listDescription')}</p>
           </div>
 
           {listQuery.isError ? (
@@ -53,7 +57,11 @@ export default function StudentGradebookPage() {
           ) : listQuery.isLoading ? (
             <GradebookSpreadsheet rows={[]} loading />
           ) : rows.length === 0 ? (
-            <EmptyState icon={GraduationCap} title={t('emptyTitle')} description={t('emptyDescription')} />
+            <EmptyState
+              icon={GraduationCap}
+              title={t('emptyTitle')}
+              description={t('emptyDescription')}
+            />
           ) : (
             <GradebookSpreadsheet rows={rows} />
           )}

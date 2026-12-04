@@ -1,5 +1,10 @@
 import { Types } from 'mongoose';
-import type { ProgressListQuery, BookmarkListQuery, NoteListQuery, ActivityListQuery } from '@learnova/validation';
+import type {
+  ProgressListQuery,
+  BookmarkListQuery,
+  NoteListQuery,
+  ActivityListQuery,
+} from '@learnova/validation';
 import {
   CourseProgressModel,
   type CourseProgressDocument,
@@ -80,7 +85,7 @@ export class ProgressRepository {
       },
       { $set: data },
       { upsert: true, new: true, setDefaultsOnInsert: true },
-    ).exec() as Promise<CourseProgressDocument>;
+    ).exec();
   }
 
   async createCourseProgress(data: Record<string, unknown>): Promise<CourseProgressDocument> {
@@ -187,7 +192,7 @@ export class ProgressRepository {
       },
       { $set: data },
       { upsert: true, new: true, setDefaultsOnInsert: true },
-    ).exec() as Promise<ModuleProgressDocument>;
+    ).exec();
   }
 
   async listModuleProgress(
@@ -225,7 +230,7 @@ export class ProgressRepository {
       },
       { $set: data },
       { upsert: true, new: true, setDefaultsOnInsert: true },
-    ).exec() as Promise<LessonProgressDocument>;
+    ).exec();
   }
 
   async listLessonProgress(
@@ -278,7 +283,7 @@ export class ProgressRepository {
       },
       { $set: data },
       { upsert: true, new: true, setDefaultsOnInsert: true },
-    ).exec() as Promise<ResourceProgressDocument>;
+    ).exec();
   }
 
   async findResourceProgress(
@@ -297,10 +302,7 @@ export class ProgressRepository {
     return LearningBookmarkModel.create(data);
   }
 
-  async findBookmark(
-    institutionId: string,
-    id: string,
-  ): Promise<LearningBookmarkDocument | null> {
+  async findBookmark(institutionId: string, id: string): Promise<LearningBookmarkDocument | null> {
     return LearningBookmarkModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -345,7 +347,11 @@ export class ProgressRepository {
     return { items, total, page, limit };
   }
 
-  async countBookmarks(institutionId: string, studentId: string, courseId?: string): Promise<number> {
+  async countBookmarks(
+    institutionId: string,
+    studentId: string,
+    courseId?: string,
+  ): Promise<number> {
     const filter: Record<string, unknown> = {
       institutionId: toObjectId(institutionId),
       studentId: toObjectId(studentId),
@@ -499,10 +505,7 @@ export class ProgressRepository {
     return LearningSessionModel.create(data);
   }
 
-  async findSession(
-    institutionId: string,
-    id: string,
-  ): Promise<LearningSessionDocument | null> {
+  async findSession(institutionId: string, id: string): Promise<LearningSessionDocument | null> {
     return LearningSessionModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -732,18 +735,18 @@ export class ProgressRepository {
       totalLearningHours: Math.round(((agg?.totalMinutes ?? 0) / 60) * 10) / 10,
       courseCompletionRate: total === 0 ? 0 : Math.round((completed / total) * 100),
       studentEngagement: total === 0 ? 0 : Math.round(((agg?.engaged ?? 0) / total) * 100),
-      byDepartment: [] as Array<{
+      byDepartment: [] as {
         departmentId: string | null;
         label: string;
         averageProgress: number;
         count: number;
-      }>,
-      byProgram: [] as Array<{
+      }[],
+      byProgram: [] as {
         programId: string | null;
         label: string;
         averageProgress: number;
         count: number;
-      }>,
+      }[],
       mostActiveCourses: byCourse.map((c) => {
         const code = typeof c.course?.courseCode === 'string' ? c.course.courseCode : '';
         const name = typeof c.course?.title === 'string' ? c.course.title : '';
@@ -755,8 +758,8 @@ export class ProgressRepository {
           averageProgress: Math.round(c.averageProgress ?? 0),
         };
       }),
-      progressTrend: [] as Array<{ date: string; averageProgress: number; hours: number }>,
-      weeklyActivity: [] as Array<{ week: string; events: number; hours: number }>,
+      progressTrend: [] as { date: string; averageProgress: number; hours: number }[],
+      weeklyActivity: [] as { week: string; events: number; hours: number }[],
     };
   }
 }

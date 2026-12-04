@@ -12,12 +12,12 @@ Each transition writes a `GradeModerationRecord` and audit log entry.
 
 ## API
 
-| Method | Path | Permission |
-|--------|------|------------|
-| POST | `/api/v1/gradebook/moderation/submit` | `gradebook:write` |
-| POST | `/api/v1/gradebook/moderation/approve` | `gradebook:manage` |
-| POST | `/api/v1/gradebook/moderation/publish` | `gradebook:manage` |
-| GET | `/api/v1/gradebook/moderation/:courseId/timeline` | `gradebook:read` |
+| Method | Path                                              | Permission         |
+| ------ | ------------------------------------------------- | ------------------ |
+| POST   | `/api/v1/gradebook/moderation/submit`             | `gradebook:write`  |
+| POST   | `/api/v1/gradebook/moderation/approve`            | `gradebook:manage` |
+| POST   | `/api/v1/gradebook/moderation/publish`            | `gradebook:manage` |
+| GET    | `/api/v1/gradebook/moderation/:courseId/timeline` | `gradebook:read`   |
 
 Body for actions: `{ courseId, notes? }`
 

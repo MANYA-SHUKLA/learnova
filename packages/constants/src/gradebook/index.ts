@@ -61,12 +61,7 @@ export const GRADEBOOK_DEFAULTS = {
   PASSING_PERCENTAGE: 60,
 } as const;
 
-export const GRADE_APPEAL_STATUSES = [
-  'pending',
-  'under_review',
-  'accepted',
-  'rejected',
-] as const;
+export const GRADE_APPEAL_STATUSES = ['pending', 'under_review', 'accepted', 'rejected'] as const;
 
 export const GRADE_COMMENT_VISIBILITIES = ['internal', 'faculty', 'student'] as const;
 

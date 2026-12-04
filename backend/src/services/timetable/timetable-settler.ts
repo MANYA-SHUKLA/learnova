@@ -77,7 +77,7 @@ export interface SettleInput {
   sections: SectionRecord[];
   workingDays: TimetableDayOfWeek[];
   periods: TimetablePeriod[];
-  geminiAssignments?: Array<{ courseId: string; facultyId: string }>;
+  geminiAssignments?: { courseId: string; facultyId: string }[];
   proposedSlots?: ProposedSlot[];
   /** Teachers already assigned to the other term (odd vs even). Used only when someone else can teach. */
   avoidFacultyIds?: string[];
@@ -131,7 +131,7 @@ export function uniqueDays(days: TimetableDayOfWeek[]): TimetableDayOfWeek[] {
 }
 
 export function normalizeTime(value: string): string | null {
-  const match = value.trim().match(/^(\d{1,2}):(\d{2})$/);
+  const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
   if (!match?.[1] || !match[2]) return null;
   const next = `${match[1].padStart(2, '0')}:${match[2]}`;
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(next) ? next : null;
@@ -141,7 +141,11 @@ function facultyName(faculty: FacultyRecord): string {
   return faculty.name.trim() || faculty.id;
 }
 
-function preferredFacultyId(linked: string[], avoid: Set<string>, preferred?: string | null): string | null {
+function preferredFacultyId(
+  linked: string[],
+  avoid: Set<string>,
+  preferred?: string | null,
+): string | null {
   const open = linked.filter((id) => !avoid.has(id));
   const pool = open.length > 0 ? open : linked;
   if (preferred && pool.includes(preferred)) return preferred;
@@ -192,7 +196,7 @@ export function fillUnassignedFaculty(
   courses: CourseRecord[],
   faculty: FacultyRecord[],
   current: Map<string, string>,
-  extras?: Array<{ courseId: string; facultyId: string }>,
+  extras?: { courseId: string; facultyId: string }[],
   options?: { avoidFacultyIds?: Set<string> },
 ): Map<string, string> {
   const next = new Map(current);
@@ -350,7 +354,18 @@ function chooseMeetingRoom(
     }
   }
   for (const room of pool) {
-    if (!meetingBlocked(existing, occupied, dayOfWeek, startTime, endTime, facultyId, room, sectionIds)) {
+    if (
+      !meetingBlocked(
+        existing,
+        occupied,
+        dayOfWeek,
+        startTime,
+        endTime,
+        facultyId,
+        room,
+        sectionIds,
+      )
+    ) {
       return room;
     }
   }
@@ -390,14 +405,14 @@ function isAllowedVenue(room: string, preferLab: boolean): boolean {
 }
 
 export function parseGeminiTimetableProposal(raw: unknown): {
-  assignments: Array<{ courseId: string; facultyId: string }>;
+  assignments: { courseId: string; facultyId: string }[];
   slots: ProposedSlot[];
 } {
   if (!raw || typeof raw !== 'object') {
     return { assignments: [], slots: [] };
   }
   const data = raw as Record<string, unknown>;
-  const assignments: Array<{ courseId: string; facultyId: string }> = [];
+  const assignments: { courseId: string; facultyId: string }[] = [];
   const rawAssignments = Array.isArray(data.assignments) ? data.assignments : [];
   for (const item of rawAssignments) {
     if (!item || typeof item !== 'object') continue;
@@ -416,7 +431,11 @@ export function parseGeminiTimetableProposal(raw: unknown): {
     const startTime = typeof row.startTime === 'string' ? normalizeTime(row.startTime) : null;
     const endTime = typeof row.endTime === 'string' ? normalizeTime(row.endTime) : null;
     if (!DAY_SET.has(day) || !startTime || !endTime || startTime >= endTime) continue;
-    if (typeof row.courseId !== 'string' || typeof row.sectionId !== 'string' || typeof row.facultyId !== 'string') {
+    if (
+      typeof row.courseId !== 'string' ||
+      typeof row.sectionId !== 'string' ||
+      typeof row.facultyId !== 'string'
+    ) {
       continue;
     }
     slots.push({
@@ -435,7 +454,9 @@ export function parseGeminiTimetableProposal(raw: unknown): {
 
 export function settleTimetable(input: SettleInput): SettleResult {
   const warnings: string[] = [];
-  const workingDays = uniqueDays(input.workingDays.length ? input.workingDays : DEFAULT_WORKING_DAYS);
+  const workingDays = uniqueDays(
+    input.workingDays.length ? input.workingDays : DEFAULT_WORKING_DAYS,
+  );
   const periods = input.periods.length ? input.periods : DEFAULT_PERIODS;
   const facultyById = new Map(input.faculty.map((row) => [row.id, row]));
   const courseById = new Map(input.courses.map((row) => [row.id, row]));
@@ -498,7 +519,9 @@ export function settleTimetable(input: SettleInput): SettleResult {
     const teacher = facultyById.get(meeting.facultyId);
     if (!teacher || meeting.sessionsLeft <= 0) return false;
     const sectionIds = meeting.members.map((member) => member.sectionId);
-    if (meetingBlocked(slots, occupied, dayOfWeek, startTime, endTime, teacher.id, room, sectionIds)) {
+    if (
+      meetingBlocked(slots, occupied, dayOfWeek, startTime, endTime, teacher.id, room, sectionIds)
+    ) {
       return false;
     }
     const placed: SettledSlot[] = [];
@@ -526,7 +549,9 @@ export function settleTimetable(input: SettleInput): SettleResult {
         .map((member) => sectionById.get(member.sectionId)?.name)
         .filter(Boolean)
         .join(' + ');
-      warnings.push(`Repaired overlap for ${meeting.title} / ${sectionLabel} on ${dayOfWeek} ${startTime}`);
+      warnings.push(
+        `Repaired overlap for ${meeting.title} / ${sectionLabel} on ${dayOfWeek} ${startTime}`,
+      );
     }
     return true;
   };
@@ -548,7 +573,8 @@ export function settleTimetable(input: SettleInput): SettleResult {
     );
     if (!room) continue;
     const proposedRoom = proposed.room;
-    const repaired = typeof proposedRoom === 'string' && room.toLowerCase() !== proposedRoom.toLowerCase();
+    const repaired =
+      typeof proposedRoom === 'string' && room.toLowerCase() !== proposedRoom.toLowerCase();
     placeMeeting(meeting, proposed.dayOfWeek, proposed.startTime, proposed.endTime, room, repaired);
   }
 
@@ -558,7 +584,8 @@ export function settleTimetable(input: SettleInput): SettleResult {
   const fillOpenPeriods = (minFreeRooms: number) => {
     for (const day of workingDays) {
       for (const period of periods) {
-        if (freeRoomCount(slots, occupied, day, period.startTime, period.endTime) < minFreeRooms) continue;
+        if (freeRoomCount(slots, occupied, day, period.startTime, period.endTime) < minFreeRooms)
+          continue;
         for (const meeting of pending) {
           if (meeting.sessionsLeft <= 0) continue;
           const sectionIds = meeting.members.map((member) => member.sectionId);
@@ -642,7 +669,10 @@ function buildClassMeetings(
       sessionsLeft: sessionCount,
       facultyId,
       preferLab: labs.get(key) ?? false,
-      members: ordered.map((member) => ({ courseId: member.courseId, sectionId: member.sectionId })),
+      members: ordered.map((member) => ({
+        courseId: member.courseId,
+        sectionId: member.sectionId,
+      })),
     });
   }
   return meetings;

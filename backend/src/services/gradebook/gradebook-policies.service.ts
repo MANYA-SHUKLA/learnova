@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { type Types } from 'mongoose';
 import { EVENTS } from '@learnova/events';
 import {
   compareGradeSnapshots,
@@ -16,11 +16,7 @@ import { CourseGradeSummaryModel } from '../../models/course-grade-summary.model
 import { EnrollmentModel } from '../../models/enrollment.model.js';
 import { StudentModel } from '../../models/student.model.js';
 import { eventBus } from '../../events/index.js';
-import {
-  ForbiddenError,
-  NotFoundError,
-  ValidationError,
-} from '../../utils/errors/index.js';
+import { ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
 import { gradebookRepository } from '../../repositories/gradebook/gradebook.repository.js';
 import { oid, toDto } from './gradebook.helpers.js';
 import type { ActorContext } from './gradebook.service.js';
@@ -56,7 +52,7 @@ function snapshotFromSummary(
     totalMarksEarned: number;
     totalMarksPossible: number;
   },
-  entries: Array<{
+  entries: {
     activityKind: string;
     activityTitle: string;
     percentage: number | null;
@@ -64,7 +60,7 @@ function snapshotFromSummary(
     totalMarks: number | null;
     weightage: number;
     metadata?: Record<string, unknown>;
-  }>,
+  }[],
   version: number,
   frozenAt: Date,
 ) {
@@ -124,13 +120,10 @@ export class GradebookPoliciesService {
     if (!canManage(actor)) throw new ForbiddenError('Gradebook manage access required');
     const institutionId = requireTenant(actor);
 
-    const policy = await gradebookRepository.upsertAcademicPolicy(
-      institutionId,
-      {
-        ...input,
-        updatedBy: actor.userId,
-      },
-    );
+    const policy = await gradebookRepository.upsertAcademicPolicy(institutionId, {
+      ...input,
+      updatedBy: actor.userId,
+    });
 
     await gradebookRepository.appendAudit({
       institutionId,
@@ -382,7 +375,11 @@ export class GradebookPoliciesService {
   async listModerationTimeline(courseId: string, actor: ActorContext, studentId?: string) {
     const institutionId = requireTenant(actor);
     await assertCourseAccess(actor, institutionId, courseId);
-    const items = await gradebookRepository.listModerationRecords(institutionId, courseId, studentId);
+    const items = await gradebookRepository.listModerationRecords(
+      institutionId,
+      courseId,
+      studentId,
+    );
     return items.map(toDto);
   }
 
@@ -397,7 +394,10 @@ export class GradebookPoliciesService {
     return items.map(toDto);
   }
 
-  async compareSnapshots(query: CompareSnapshotsQuery, actor: ActorContext): Promise<GradeVersionComparison> {
+  async compareSnapshots(
+    query: CompareSnapshotsQuery,
+    actor: ActorContext,
+  ): Promise<GradeVersionComparison> {
     const institutionId = requireTenant(actor);
     await assertCourseAccess(actor, institutionId, query.courseId);
 
@@ -448,20 +448,13 @@ export class GradebookPoliciesService {
     }
     const institutionId = requireTenant(actor);
     const policyDoc = await gradebookRepository.getAcademicPolicy(institutionId);
-    const thresholds =
-      (policyDoc?.standingThresholds as {
-        probationGpa: number;
-        warningGpa: number;
-        honorsGpa: number;
-        distinctionGpa: number;
-        failedCourseLimit: number;
-      } | undefined) ?? {
-        probationGpa: 1.5,
-        warningGpa: 2.0,
-        honorsGpa: 3.5,
-        distinctionGpa: 3.8,
-        failedCourseLimit: 2,
-      };
+    const thresholds = policyDoc?.standingThresholds ?? {
+      probationGpa: 1.5,
+      warningGpa: 2.0,
+      honorsGpa: 3.5,
+      distinctionGpa: 3.8,
+      failedCourseLimit: 2,
+    };
 
     const filter: Record<string, unknown> = { institutionId: oid(institutionId), published: true };
     if (input.studentId) filter.studentId = oid(input.studentId);

@@ -2,11 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { securityConfig } from '../config/slices.js';
 
 /** Extra security headers beyond Helmet defaults */
-export function securityHeadersMiddleware(
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): void {
+export function securityHeadersMiddleware(_req: Request, res: Response, next: NextFunction): void {
   if (!securityConfig.headersEnabled) {
     next();
     return;

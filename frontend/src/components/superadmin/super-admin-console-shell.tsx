@@ -26,7 +26,11 @@ function userInitial(user: { firstName?: string; email?: string } | null): strin
   return ch.toUpperCase();
 }
 
-export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAdminConsoleShellProps) {
+export function SuperAdminConsoleShell({
+  sidebar,
+  children,
+  className,
+}: SuperAdminConsoleShellProps) {
   const t = useTranslations('superadmin.console');
   const tCommon = useTranslations('common');
   const { user, signOut } = useAuth();
@@ -60,8 +64,11 @@ export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAd
   return (
     <div className={cn('flex min-h-full flex-1 flex-col', className)}>
       <header className="sticky top-0 z-40 print:hidden">
-        <div className="h-0.5 bg-gradient-to-r from-primary via-primary/60 to-transparent" aria-hidden />
-        <div className="border-b border-border/80 bg-background/90 shadow-sm backdrop-blur-md">
+        <div
+          className="from-primary via-primary/60 h-0.5 bg-gradient-to-r to-transparent"
+          aria-hidden
+        />
+        <div className="border-border/80 bg-background/90 border-b shadow-sm backdrop-blur-md">
           <div
             className={cn(
               siteGutter,
@@ -84,20 +91,22 @@ export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAd
                 href={APP_ROUTES.CONSOLE}
                 className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft-sm transition-transform group-hover:scale-[1.02] sm:size-10">
+                <span className="bg-primary text-primary-foreground shadow-soft-sm flex size-9 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-[1.02] sm:size-10">
                   <GraduationCap className="size-[1.125rem] sm:size-5" aria-hidden />
                 </span>
                 <span className="min-w-0 leading-tight">
-                  <span className="block truncate font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                  <span className="font-display text-foreground block truncate text-base font-semibold tracking-tight sm:text-lg">
                     {tCommon('appName')}
                   </span>
-                  <span className="hidden text-xs text-muted-foreground sm:block">{t('eyebrow')}</span>
+                  <span className="text-muted-foreground hidden text-xs sm:block">
+                    {t('eyebrow')}
+                  </span>
                 </span>
               </Link>
 
               <Badge
                 variant="secondary"
-                className="hidden shrink-0 gap-1 border border-primary/15 bg-primary/5 text-primary sm:inline-flex"
+                className="border-primary/15 bg-primary/5 text-primary hidden shrink-0 gap-1 border sm:inline-flex"
               >
                 <Shield className="size-3" aria-hidden />
                 {t('badge')}
@@ -112,7 +121,7 @@ export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAd
                 </Link>
               </Button>
 
-              <span className="mx-0.5 hidden h-6 w-px bg-border sm:block" aria-hidden />
+              <span className="bg-border mx-0.5 hidden h-6 w-px sm:block" aria-hidden />
 
               <div className="hidden items-center gap-0.5 sm:flex">
                 <LanguageToggle />
@@ -129,32 +138,32 @@ export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAd
                   aria-expanded={profileOpen}
                   onClick={() => setProfileOpen((v) => !v)}
                 >
-                  <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary ring-2 ring-background">
+                  <span className="bg-primary/10 text-primary ring-background flex size-9 items-center justify-center rounded-full text-sm font-semibold ring-2">
                     {userInitial(user)}
                   </span>
                 </Button>
                 {profileOpen ? (
-                  <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-[min(100vw-1.5rem,15rem)] overflow-hidden rounded-xl border border-border bg-popover shadow-soft-md">
-                    <div className="border-b border-border bg-muted/30 px-3 py-3">
-                      <p className="truncate text-sm font-medium text-foreground">
+                  <div className="border-border bg-popover shadow-soft-md absolute right-0 top-[calc(100%+8px)] z-50 w-[min(100vw-1.5rem,15rem)] overflow-hidden rounded-xl border">
+                    <div className="border-border bg-muted/30 border-b px-3 py-3">
+                      <p className="text-foreground truncate text-sm font-medium">
                         {[user?.firstName, user?.lastName].filter(Boolean).join(' ') || t('badge')}
                       </p>
-                      <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+                      <p className="text-muted-foreground truncate text-xs">{user?.email}</p>
                     </div>
                     <div className="p-1.5">
                       <Link
                         href="/platform"
-                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted sm:hidden"
+                        className="hover:bg-muted flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors sm:hidden"
                         onClick={() => setProfileOpen(false)}
                       >
-                        <ExternalLink className="size-4 text-muted-foreground" />
+                        <ExternalLink className="text-muted-foreground size-4" />
                         {t('navPlatform')}
                       </Link>
                       <button
                         type="button"
                         onClick={() => void handleLogout()}
                         disabled={logout.isPending}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/10 disabled:opacity-60"
+                        className="text-danger hover:bg-danger/10 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors disabled:opacity-60"
                       >
                         <LogOut className="size-4" />
                         {logout.isPending ? tCommon('signingOut') : tCommon('logout')}
@@ -168,7 +177,7 @@ export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAd
 
           <div
             className={cn(
-              'flex items-center justify-between gap-2 border-t border-border/60 px-[clamp(0.75rem,1.75vw,2rem)] py-2 sm:hidden',
+              'border-border/60 flex items-center justify-between gap-2 border-t px-[clamp(0.75rem,1.75vw,2rem)] py-2 sm:hidden',
             )}
           >
             <Badge variant="secondary" className="gap-1 text-[10px]">
@@ -186,16 +195,11 @@ export function SuperAdminConsoleShell({ sidebar, children, className }: SuperAd
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        {mobileNavOpen ? (
-          <div className="border-b border-border lg:hidden">{sidebar}</div>
-        ) : null}
+        {mobileNavOpen ? <div className="border-border border-b lg:hidden">{sidebar}</div> : null}
         <div className="hidden min-h-0 lg:flex">{sidebar}</div>
 
         <main
-          className={cn(
-            'min-h-0 min-w-0 flex-1 overflow-y-auto py-6 sm:py-8 lg:py-10',
-            siteGutter,
-          )}
+          className={cn('min-h-0 min-w-0 flex-1 overflow-y-auto py-6 sm:py-8 lg:py-10', siteGutter)}
         >
           <div className="mx-auto w-full min-w-0 max-w-[1600px]">{children}</div>
         </main>

@@ -46,7 +46,9 @@ function pickWithinPurpose(
   }));
   const picked = pickAttemptByPolicy(scored, policy);
   if (!picked) return rows[0] ?? null;
-  return rows.find((row) => String(row.sourceRefId) === String(picked.sourceRefId)) ?? rows[0] ?? null;
+  return (
+    rows.find((row) => String(row.sourceRefId) === String(picked.sourceRefId)) ?? rows[0] ?? null
+  );
 }
 
 export function collapseExamEntriesForPolicy(
@@ -87,13 +89,12 @@ export function collapseExamEntriesForPolicy(
         sourceRefId: String(row.sourceRefId),
         assessmentPurpose: purposeOf(row),
       })),
-      policy.gradeReplacementPolicy as GradeReplacementPolicy,
+      policy.gradeReplacementPolicy,
     );
 
     if (selected) {
       const entry =
-        candidates.find((row) => String(row.sourceRefId) === selected.sourceRefId) ??
-        candidates[0];
+        candidates.find((row) => String(row.sourceRefId) === selected.sourceRefId) ?? candidates[0];
       if (entry) collapsed.push(entry);
     } else if (candidates[0]) {
       collapsed.push(candidates[0]);
@@ -104,7 +105,7 @@ export function collapseExamEntriesForPolicy(
 }
 
 export function applyRelativeLetterGrades(
-  rows: Array<{ studentId: string; weightedPercentage: number | null; letterGrade: string | null }>,
+  rows: { studentId: string; weightedPercentage: number | null; letterGrade: string | null }[],
 ): Map<string, string | null> {
   const ranked = rows
     .filter((row) => row.weightedPercentage != null)
@@ -132,7 +133,9 @@ export function policyConfigFromDoc(
 ): AcademicPolicyConfig {
   if (!doc) return DEFAULT_ACADEMIC_POLICY;
   return {
-    creditBasedGrading: Boolean(doc.creditBasedGrading ?? DEFAULT_ACADEMIC_POLICY.creditBasedGrading),
+    creditBasedGrading: Boolean(
+      doc.creditBasedGrading ?? DEFAULT_ACADEMIC_POLICY.creditBasedGrading,
+    ),
     passingCriteria:
       (doc.passingCriteria as AcademicPolicyConfig['passingCriteria']) ??
       DEFAULT_ACADEMIC_POLICY.passingCriteria,
@@ -161,5 +164,7 @@ export function policyConfigFromDoc(
 }
 
 export async function loadInstitutionPolicy(institutionId: string) {
-  return GradebookAcademicPolicyModel.findOne({ institutionId: oid(institutionId) }).lean().exec();
+  return GradebookAcademicPolicyModel.findOne({ institutionId: oid(institutionId) })
+    .lean()
+    .exec();
 }

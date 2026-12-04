@@ -57,8 +57,12 @@ function useDebouncedSearch(delay = 300) {
   const [search, setSearch] = useState('');
   const [debounced, setDebounced] = useState('');
   useEffect(() => {
-    const id = setTimeout(() => { setDebounced(search.trim()); }, delay);
-    return () => { clearTimeout(id); };
+    const id = setTimeout(() => {
+      setDebounced(search.trim());
+    }, delay);
+    return () => {
+      clearTimeout(id);
+    };
   }, [search, delay]);
   return { search, setSearch, debouncedQuery: debounced || undefined };
 }
@@ -70,9 +74,7 @@ function useListOptions<T extends { id: string }>(
 ) {
   return useMemo(() => {
     const excluded = new Set(excludeIds ?? []);
-    return (items ?? [])
-      .filter((item) => !excluded.has(item.id))
-      .map(toOption);
+    return (items ?? []).filter((item) => !excluded.has(item.id)).map(toOption);
   }, [excludeIds, items, toOption]);
 }
 
@@ -106,9 +108,7 @@ export function CourseSelect({
     let items = query.data?.items ?? [];
     if (filterSemesterIds?.length) {
       const allowed = new Set(filterSemesterIds);
-      items = items.filter((course) =>
-        course.semesterIds?.some((id) => allowed.has(id)),
-      );
+      items = items.filter((course) => course.semesterIds?.some((id) => allowed.has(id)));
     }
     return items;
   }, [filterSemesterIds, query.data?.items]);
@@ -446,9 +446,7 @@ export function BatchSelect({
   const mergedParams = useMemo(
     () => ({
       ...listParams,
-      ...(programId?.trim()
-        ? { programId: programId.trim(), status: 'active' as const }
-        : {}),
+      ...(programId?.trim() ? { programId: programId.trim(), status: 'active' as const } : {}),
     }),
     [listParams, programId],
   );
@@ -526,9 +524,7 @@ export function SectionSelect({
       disabled={disabled || missingScope}
       allowEmpty
       emptyLabel="No section"
-      placeholder={
-        missingScope ? 'Choose program and semester first' : 'Select a section'
-      }
+      placeholder={missingScope ? 'Choose program and semester first' : 'Select a section'}
       searchPlaceholder="Search sections…"
     />
   );

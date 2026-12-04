@@ -1,8 +1,5 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
-import {
-  PROJECT_MEMBER_INVITATION_STATUSES,
-  PROJECT_TEAM_MEMBER_ROLES,
-} from '@learnova/constants';
+import { PROJECT_MEMBER_INVITATION_STATUSES, PROJECT_TEAM_MEMBER_ROLES } from '@learnova/constants';
 
 export { PROJECT_TEAM_MEMBER_ROLES, PROJECT_MEMBER_INVITATION_STATUSES };
 

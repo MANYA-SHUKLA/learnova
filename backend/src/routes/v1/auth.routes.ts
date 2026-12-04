@@ -10,10 +10,7 @@ import {
   verifyEmailSchema,
 } from '@learnova/validation';
 import { validate } from '../../middlewares/validate.middleware.js';
-import {
-  authenticate,
-  optionalAuthenticate,
-} from '../../middlewares/auth.middleware.js';
+import { authenticate, optionalAuthenticate } from '../../middlewares/auth.middleware.js';
 import { createAuthRateLimiter } from '../../middlewares/rate-limit.middleware.js';
 import * as authController from '../../controllers/auth/auth.controller.js';
 
@@ -27,12 +24,7 @@ authRoutes.post(
   authController.register,
 );
 
-authRoutes.post(
-  '/login',
-  authLimiter,
-  validate(loginSchema),
-  authController.login,
-);
+authRoutes.post('/login', authLimiter, validate(loginSchema), authController.login);
 
 authRoutes.post(
   '/super-admin/login',
@@ -42,11 +34,7 @@ authRoutes.post(
 );
 
 authRoutes.post('/logout', authenticate({ required: true }), authController.logout);
-authRoutes.post(
-  '/logout-all',
-  authenticate({ required: true }),
-  authController.logoutAll,
-);
+authRoutes.post('/logout-all', authenticate({ required: true }), authController.logoutAll);
 
 authRoutes.post('/refresh', authLimiter, optionalAuthenticate(), authController.refresh);
 
@@ -86,16 +74,8 @@ authRoutes.post(
 );
 
 authRoutes.get('/me', authenticate({ required: true }), authController.me);
-authRoutes.get(
-  '/session',
-  authenticate({ required: true }),
-  authController.currentSession,
-);
-authRoutes.get(
-  '/sessions',
-  authenticate({ required: true }),
-  authController.listSessions,
-);
+authRoutes.get('/session', authenticate({ required: true }), authController.currentSession);
+authRoutes.get('/sessions', authenticate({ required: true }), authController.listSessions);
 authRoutes.delete(
   '/sessions/:id',
   authenticate({ required: true }),

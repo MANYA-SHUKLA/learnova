@@ -52,7 +52,7 @@ export function CodeEditor({
   };
 
   return (
-    <div className="overflow-hidden rounded-md border border-border/60 bg-[#1e1e1e]">
+    <div className="border-border/60 overflow-hidden rounded-md border bg-[#1e1e1e]">
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-1.5 text-xs text-white/70">
         <span>{PRACTICE_LANGUAGE_META[language].name}</span>
         <span>{PRACTICE_LANGUAGE_META[language].version}</span>
@@ -62,7 +62,9 @@ export function CodeEditor({
         language={MONACO_MAP[language]}
         theme={theme}
         value={value}
-        onChange={(next) => { onChange(next ?? ''); }}
+        onChange={(next) => {
+          onChange(next ?? '');
+        }}
         onMount={onMount}
         options={{
           fontSize,

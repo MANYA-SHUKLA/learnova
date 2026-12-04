@@ -4,44 +4,44 @@ Base path: `/api/v1/courses`
 
 ## Read (`course:read`)
 
-| Method | Path |
-| --- | --- |
-| GET | `/courses` |
-| GET | `/courses/search` |
-| GET | `/courses/stats` |
-| GET | `/courses/export` |
-| GET | `/courses/audit` |
-| GET | `/courses/:id` |
+| Method | Path              |
+| ------ | ----------------- |
+| GET    | `/courses`        |
+| GET    | `/courses/search` |
+| GET    | `/courses/stats`  |
+| GET    | `/courses/export` |
+| GET    | `/courses/audit`  |
+| GET    | `/courses/:id`    |
 
 ## Write (`course:write`)
 
-| Method | Path |
-| --- | --- |
-| POST | `/courses/:id/thumbnail` |
+| Method | Path                     |
+| ------ | ------------------------ |
+| POST   | `/courses/:id/thumbnail` |
 | DELETE | `/courses/:id/thumbnail` |
 
 ## Manage (`course:manage`)
 
-| Method | Path |
-| --- | --- |
-| POST | `/courses` |
-| PUT/PATCH | `/courses/:id` |
-| DELETE | `/courses/:id` (soft delete) |
-| POST | `/courses/:id/restore` |
-| POST | `/courses/:id/publish` |
-| POST | `/courses/:id/unpublish` |
-| POST | `/courses/:id/archive` |
-| POST | `/courses/:id/duplicate` |
-| POST | `/courses/import/preview` |
-| POST | `/courses/import` |
-| POST | `/courses/bulk/publish` |
-| POST | `/courses/bulk/unpublish` |
-| POST | `/courses/bulk/archive` |
-| POST | `/courses/bulk/delete` |
-| POST | `/courses/bulk/status` |
-| POST | `/courses/bulk/assign-faculty` |
-| POST | `/courses/bulk/assign-program` |
-| POST | `/courses/bulk/assign-semester` |
+| Method    | Path                            |
+| --------- | ------------------------------- |
+| POST      | `/courses`                      |
+| PUT/PATCH | `/courses/:id`                  |
+| DELETE    | `/courses/:id` (soft delete)    |
+| POST      | `/courses/:id/restore`          |
+| POST      | `/courses/:id/publish`          |
+| POST      | `/courses/:id/unpublish`        |
+| POST      | `/courses/:id/archive`          |
+| POST      | `/courses/:id/duplicate`        |
+| POST      | `/courses/import/preview`       |
+| POST      | `/courses/import`               |
+| POST      | `/courses/bulk/publish`         |
+| POST      | `/courses/bulk/unpublish`       |
+| POST      | `/courses/bulk/archive`         |
+| POST      | `/courses/bulk/delete`          |
+| POST      | `/courses/bulk/status`          |
+| POST      | `/courses/bulk/assign-faculty`  |
+| POST      | `/courses/bulk/assign-program`  |
+| POST      | `/courses/bulk/assign-semester` |
 
 ## Query filters
 

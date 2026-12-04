@@ -47,10 +47,7 @@ export async function listAssignments(req: Request, res: Response, next: NextFun
 
 export async function searchAssignments(req: Request, res: Response, next: NextFunction) {
   try {
-    const result = await assignmentService.search(
-      req.query,
-      actorFrom(req),
-    );
+    const result = await assignmentService.search(req.query, actorFrom(req));
     sendPaginated(res, result.items, result.meta, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -77,10 +74,7 @@ export async function getAssignment(req: Request, res: Response, next: NextFunct
 
 export async function createAssignment(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await assignmentService.create(
-      req.body as CreateAssignmentInput,
-      actorFrom(req),
-    );
+    const data = await assignmentService.create(req.body as CreateAssignmentInput, actorFrom(req));
     sendCreated(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -136,11 +130,7 @@ export async function closeAssignment(req: Request, res: Response, next: NextFun
   }
 }
 
-export async function uploadAssignmentAttachment(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export async function uploadAssignmentAttachment(req: Request, res: Response, next: NextFunction) {
   try {
     const data = await assignmentService.uploadAssignmentAttachment(
       req.params.id as string,
@@ -257,10 +247,7 @@ export async function saveSubmissionDraft(req: Request, res: Response, next: Nex
 
 export async function submitAssignment(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await assignmentService.submit(
-      req.body as SubmitAssignmentInput,
-      actorFrom(req),
-    );
+    const data = await assignmentService.submit(req.body as SubmitAssignmentInput, actorFrom(req));
     sendCreated(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

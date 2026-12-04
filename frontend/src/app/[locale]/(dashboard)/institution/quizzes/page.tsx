@@ -34,7 +34,13 @@ export default function InstitutionQuizzesPage() {
   const [page, setPage] = useState(1);
 
   const params = useMemo(
-    () => ({ q: search || undefined, page, limit: 20, sortBy: 'createdAt' as const, sortOrder: 'desc' as const }),
+    () => ({
+      q: search || undefined,
+      page,
+      limit: 20,
+      sortBy: 'createdAt' as const,
+      sortOrder: 'desc' as const,
+    }),
     [search, page],
   );
 
@@ -50,11 +56,11 @@ export default function InstitutionQuizzesPage() {
       <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <Button asChild variant="outline">
             <Link href={APP_ROUTES.INSTITUTION_QUESTION_BANK}>{t('questionBank')}</Link>
@@ -75,7 +81,7 @@ export default function InstitutionQuizzesPage() {
               value: dash ? `${Math.round(dash.passRate * 100)}%` : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -86,7 +92,7 @@ export default function InstitutionQuizzesPage() {
           ))}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <CardTitle className="text-base">{t('listTitle')}</CardTitle>
@@ -96,7 +102,9 @@ export default function InstitutionQuizzesPage() {
               <Input
                 className="sm:w-56"
                 value={q}
-                onChange={(e) => { setQ(e.target.value); }}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                }}
                 placeholder={t('searchPlaceholder')}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -129,10 +137,14 @@ export default function InstitutionQuizzesPage() {
             </div>
           ) : rows.length === 0 ? (
             <div className="p-6">
-              <EmptyState icon={ListChecks} title={t('emptyTitle')} description={t('emptyDescription')} />
+              <EmptyState
+                icon={ListChecks}
+                title={t('emptyTitle')}
+                description={t('emptyDescription')}
+              />
             </div>
           ) : (
-            <div className="divide-y divide-border/60">
+            <div className="divide-border/60 divide-y">
               {rows.map((quiz) => (
                 <div
                   key={quiz.id}
@@ -144,9 +156,9 @@ export default function InstitutionQuizzesPage() {
                       <Badge variant="outline">{formatQuizStatus(quiz.status)}</Badge>
                       <Badge variant="secondary">{formatQuizType(quiz.quizType)}</Badge>
                     </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {formatQuizDifficulty(quiz.difficulty)} · {formatDuration(quiz.durationMinutes)} ·{' '}
-                      {quiz.totalMarks} {t('marks')}
+                    <p className="text-muted-foreground mt-1 text-sm">
+                      {formatQuizDifficulty(quiz.difficulty)} ·{' '}
+                      {formatDuration(quiz.durationMinutes)} · {quiz.totalMarks} {t('marks')}
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -154,7 +166,9 @@ export default function InstitutionQuizzesPage() {
                       <Button
                         size="sm"
                         disabled={publishMutation.isPending}
-                        onClick={() => { publishMutation.mutate(quiz.id); }}
+                        onClick={() => {
+                          publishMutation.mutate(quiz.id);
+                        }}
                       >
                         {t('publish')}
                       </Button>
@@ -169,23 +183,27 @@ export default function InstitutionQuizzesPage() {
           )}
 
           {meta && meta.totalPages > 1 ? (
-            <div className="flex items-center justify-between border-t border-border/60 p-4">
+            <div className="border-border/60 flex items-center justify-between border-t p-4">
               <Button
                 variant="outline"
                 size="sm"
                 disabled={!meta.hasPrevPage}
-                onClick={() => { setPage((p) => Math.max(1, p - 1)); }}
+                onClick={() => {
+                  setPage((p) => Math.max(1, p - 1));
+                }}
               >
                 {t('previous')}
               </Button>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-muted-foreground text-sm">
                 {meta.page} / {meta.totalPages}
               </span>
               <Button
                 variant="outline"
                 size="sm"
                 disabled={!meta.hasNextPage}
-                onClick={() => { setPage((p) => p + 1); }}
+                onClick={() => {
+                  setPage((p) => p + 1);
+                }}
               >
                 {t('next')}
               </Button>

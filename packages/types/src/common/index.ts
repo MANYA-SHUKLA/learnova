@@ -14,24 +14,14 @@ export type Role =
   | 'parent';
 
 /** Active roles in v1 */
-export type ActiveRole = Extract<
-  Role,
-  'student' | 'faculty' | 'institution_admin' | 'super_admin'
->;
+export type ActiveRole = Extract<Role, 'student' | 'faculty' | 'institution_admin' | 'super_admin'>;
 
 /** Future roles reserved in the type system */
 export type FutureRole = Exclude<Role, ActiveRole>;
 
 /** Core product modules */
 export type ModuleName =
-  | 'lms'
-  | 'erp'
-  | 'examination'
-  | 'coding'
-  | 'ide'
-  | 'ideation'
-  | 'analytics'
-  | 'audit';
+  'lms' | 'erp' | 'examination' | 'coding' | 'ide' | 'ideation' | 'analytics' | 'audit';
 
 /** Supported locales — architecture supports unlimited languages */
 export type Locale = 'en' | 'hi' | 'te';

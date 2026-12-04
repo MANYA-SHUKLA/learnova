@@ -103,8 +103,14 @@ export const superadminApi = {
     );
   },
 
-  resendCredentials(institutionId: string, body?: { rotatePassword?: boolean; newPassword?: string }) {
-    return apiClient.post(`/super-admin/institutions/${institutionId}/resend-admin-credentials`, body ?? {});
+  resendCredentials(
+    institutionId: string,
+    body?: { rotatePassword?: boolean; newPassword?: string },
+  ) {
+    return apiClient.post(
+      `/super-admin/institutions/${institutionId}/resend-admin-credentials`,
+      body ?? {},
+    );
   },
 
   getMarketing() {

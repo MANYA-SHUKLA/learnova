@@ -1,8 +1,5 @@
 import { Schema, model, type InferSchemaType, type Types } from 'mongoose';
-import {
-  GRADEBOOK_ENTRY_STATUSES,
-  GRADEBOOK_SOURCE_COLLECTIONS,
-} from '@learnova/constants';
+import { GRADEBOOK_ENTRY_STATUSES, GRADEBOOK_SOURCE_COLLECTIONS } from '@learnova/constants';
 
 const gradebookEntrySchema = new Schema(
   {

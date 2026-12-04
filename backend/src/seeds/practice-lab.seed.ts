@@ -14,7 +14,10 @@ import { LabProgressModel } from '../models/lab-progress.model.js';
 import { LanguageModel } from '../models/language.model.js';
 import { PracticeLabAuditLogModel } from '../models/practice-lab-audit-log.model.js';
 import { logger } from '../utils/logger/index.js';
-import { defaultBoilerplates, slugifyProblemTitle } from '../services/practice-lab/practice-lab.helpers.js';
+import {
+  defaultBoilerplates,
+  slugifyProblemTitle,
+} from '../services/practice-lab/practice-lab.helpers.js';
 
 const LAB_TITLES = [
   'Intro Programming Lab',
@@ -134,7 +137,10 @@ export async function seedPracticeLabs(
 
   const existing = await PracticeLabModel.countDocuments({ institutionId: oid, deletedAt: null });
   if (existing > 0 && !options.force) {
-    logger.info({ existing }, 'Practice labs already seeded — skipping (set SEED_FORCE=1 to replace)');
+    logger.info(
+      { existing },
+      'Practice labs already seeded — skipping (set SEED_FORCE=1 to replace)',
+    );
     return {
       languages: await LanguageModel.countDocuments(),
       labs: existing,
@@ -189,7 +195,12 @@ export async function seedPracticeLabs(
       title: `${LAB_TITLES[i % LAB_TITLES.length]}${i >= LAB_TITLES.length ? ` ${i + 1}` : ''}`,
       description: `Seeded practice lab #${i + 1} for coding practice.`,
       visibility: 'enrolled',
-      status: options.publishAll || (options.labTarget ?? 30) <= 10 ? 'published' : i % 5 === 0 ? 'draft' : 'published',
+      status:
+        options.publishAll || (options.labTarget ?? 30) <= 10
+          ? 'published'
+          : i % 5 === 0
+            ? 'draft'
+            : 'published',
       difficulty: randomItem(PRACTICE_DIFFICULTIES),
       estimatedMinutes: randomInt(30, 180),
       languages,
@@ -212,7 +223,7 @@ export async function seedPracticeLabs(
     for (let p = 0; p < count; p++) {
       const tpl = PROBLEM_TEMPLATES[problemIndex % PROBLEM_TEMPLATES.length]!;
       const title = `${tpl.title} ${problemIndex + 1}`;
-      const languages = (lab.languages as typeof PRACTICE_LANGUAGES[number][]) ?? ['python'];
+      const languages = lab.languages ?? ['python'];
       problemDocs.push({
         institutionId: oid,
         practiceLabId: lab._id,
@@ -287,7 +298,7 @@ export async function seedPracticeLabs(
   for (let i = 0; i < submissionTarget; i++) {
     const problem = randomItem(createdProblems);
     const studentId = randomItem(refs.studentIds);
-    const language = randomItem(problem.allowedLanguages as typeof PRACTICE_LANGUAGES[number][]);
+    const language = randomItem(problem.allowedLanguages);
     const verdict = randomItem(verdicts);
     const score = verdict === 'accepted' ? 10 : randomInt(0, 8);
     submissions.push({

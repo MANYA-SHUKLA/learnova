@@ -22,10 +22,18 @@ import { facultyCanAccessCourse } from '../access/faculty-scope.js';
 import { CourseModel } from '../../models/course.model.js';
 import { CourseModuleModel } from '../../models/course-module.model.js';
 import { QuestionBankModel } from '../../models/question-bank.model.js';
-import { courseBuilderService, type ActorContext } from '../course-builder/course-builder.service.js';
+import {
+  courseBuilderService,
+  type ActorContext,
+} from '../course-builder/course-builder.service.js';
 import { examinationService } from '../examination/examination.service.js';
 import { quizService } from '../quiz/quiz.service.js';
-import { AIError, ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
+import {
+  AIError,
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+} from '../../utils/errors/index.js';
 import { generateGeminiJson } from './gemini.client.js';
 
 interface CourseContext {
@@ -90,9 +98,7 @@ async function loadCourse(courseId: string, actor: ActorContext): Promise<Course
   const description = course.description?.trim() ?? '';
   const objectives = stringList(course.learningObjectives);
   if (!description && !course.shortDescription?.trim() && objectives.length === 0) {
-    throw new ValidationError(
-      'Add a course description or learning objectives before generating.',
-    );
+    throw new ValidationError('Add a course description or learning objectives before generating.');
   }
 
   return {
@@ -123,11 +129,7 @@ async function moduleTitles(courseId: string): Promise<string[]> {
   return modules.map((module) => module.title).filter(Boolean);
 }
 
-function teacherBlock(input: {
-  topics: string;
-  instructions: string;
-  extras?: string[];
-}): string {
+function teacherBlock(input: { topics: string; instructions: string; extras?: string[] }): string {
   const lines = ['Teacher instructions. Follow these exactly when they are present.'];
   if (input.topics.trim()) lines.push(`Chapters and topics to cover: ${input.topics.trim()}`);
   if (input.instructions.trim()) lines.push(input.instructions.trim());

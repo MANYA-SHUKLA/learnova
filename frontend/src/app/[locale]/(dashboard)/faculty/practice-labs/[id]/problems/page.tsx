@@ -23,11 +23,7 @@ import {
 } from '@/features/practice-lab';
 import { Link } from '@/lib/i18n/routing';
 
-export default function FacultyLabProblemsPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function FacultyLabProblemsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const labQuery = usePracticeLab(id);
   const problemsQuery = useProblemList({ practiceLabId: id, limit: 100 });
@@ -49,8 +45,8 @@ export default function FacultyLabProblemsPage({
         </Button>
 
         <div>
-          <p className="text-sm font-medium text-primary">Problem bank</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold">
+          <p className="text-primary text-sm font-medium">Problem bank</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold">
             {lab?.title ?? 'Practice lab'} problems
           </h1>
         </div>
@@ -61,31 +57,43 @@ export default function FacultyLabProblemsPage({
             <CardDescription>Create a coding problem with sample I/O.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Input placeholder="Title" value={title} onChange={(e) => { setTitle(e.target.value); }} />
+            <Input
+              placeholder="Title"
+              value={title}
+              onChange={(e) => {
+                setTitle(e.target.value);
+              }}
+            />
             <textarea
-              className="min-h-28 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              className="border-input bg-background min-h-28 w-full rounded-md border px-3 py-2 text-sm"
               placeholder="Problem statement"
               value={statement}
-              onChange={(e) => { setStatement(e.target.value); }}
+              onChange={(e) => {
+                setStatement(e.target.value);
+              }}
             />
             <div className="grid gap-3 sm:grid-cols-2">
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 placeholder="Sample input"
                 value={sampleIn}
-                onChange={(e) => { setSampleIn(e.target.value); }}
+                onChange={(e) => {
+                  setSampleIn(e.target.value);
+                }}
               />
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 placeholder="Sample output"
                 value={sampleOut}
-                onChange={(e) => { setSampleOut(e.target.value); }}
+                onChange={(e) => {
+                  setSampleOut(e.target.value);
+                }}
               />
             </div>
             <Button
               disabled={!title || !statement || createProblem.isPending}
-              onClick={() =>
-                { createProblem.mutate(
+              onClick={() => {
+                createProblem.mutate(
                   {
                     practiceLabId: id,
                     title,
@@ -103,8 +111,8 @@ export default function FacultyLabProblemsPage({
                       setSampleOut('');
                     },
                   },
-                ); }
-              }
+                );
+              }}
             >
               Add problem
             </Button>
@@ -123,13 +131,13 @@ export default function FacultyLabProblemsPage({
             ) : problems.length === 0 ? (
               <EmptyState title="No problems" description="Add your first coding problem." />
             ) : (
-              <ul className="divide-y divide-border/60">
+              <ul className="divide-border/60 divide-y">
                 {problems.map((p) => (
                   <li key={p.id} className="py-3">
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <p className="font-medium">{p.title}</p>
-                        <p className="text-xs text-muted-foreground line-clamp-2">
+                        <p className="text-muted-foreground line-clamp-2 text-xs">
                           {p.problemStatement}
                         </p>
                       </div>

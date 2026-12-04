@@ -84,10 +84,7 @@ export async function seedQuizzes(
   const attemptTarget = options.attemptTarget ?? 10000;
   const questionBankTarget = options.questionBankTarget ?? 10;
 
-  logger.info(
-    { institutionId, quizTarget, questionTarget, attemptTarget },
-    'Starting quiz seed',
-  );
+  logger.info({ institutionId, quizTarget, questionTarget, attemptTarget }, 'Starting quiz seed');
 
   const existing = await QuizModel.countDocuments({ institutionId: oid });
   if (existing > 0 && !options.force) {

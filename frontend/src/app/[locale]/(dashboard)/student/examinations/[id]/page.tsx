@@ -1,14 +1,7 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import {
-  Button,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Skeleton,
-} from '@learnova/ui';
+import { Button, Card, CardDescription, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -163,17 +156,21 @@ export default function StudentExamDetailPage() {
           <Skeleton className="h-32 w-full rounded-2xl" />
         ) : exam ? (
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{exam.title}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+              {exam.title}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm">
               {formatExamType(exam.examType)} · {formatProctoringMode(exam.proctoring.mode)} ·{' '}
               {exam.rules.durationMinutes} {t('minutes')}
             </p>
             {exam.instructions ? (
-              <Card className="mt-4 rounded-2xl border-border/80">
+              <Card className="border-border/80 mt-4 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('instructions')}</CardTitle>
-                  <CardDescription className="whitespace-pre-wrap">{exam.instructions}</CardDescription>
+                  <CardDescription className="whitespace-pre-wrap">
+                    {exam.instructions}
+                  </CardDescription>
                 </CardHeader>
               </Card>
             ) : null}
@@ -189,7 +186,7 @@ export default function StudentExamDetailPage() {
         ) : null}
 
         {submitted ? (
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-base">{t('submittedTitle')}</CardTitle>
               <CardDescription>{t('submittedDescription')}</CardDescription>
@@ -217,9 +214,9 @@ export default function StudentExamDetailPage() {
             warnings={warnings}
             questions={questions}
             answers={answers}
-            onSelectOption={(questionId, optionId) =>
-              { setAnswers((prev) => ({ ...prev, [questionId]: [optionId] })); }
-            }
+            onSelectOption={(questionId, optionId) => {
+              setAnswers((prev) => ({ ...prev, [questionId]: [optionId] }));
+            }}
             onSubmit={() => void handleSubmit()}
             submitting={submitMutation.isPending}
           />

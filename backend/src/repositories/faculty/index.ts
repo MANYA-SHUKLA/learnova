@@ -188,11 +188,7 @@ export class FacultyRepository {
     return res.deletedCount > 0;
   }
 
-  async bulkUpdateStatus(
-    institutionId: string,
-    ids: string[],
-    status: string,
-  ): Promise<number> {
+  async bulkUpdateStatus(institutionId: string, ids: string[], status: string): Promise<number> {
     const isActive = status === 'active' || status === 'on_leave';
     const res = await FacultyModel.updateMany(
       {
@@ -289,9 +285,7 @@ export class FacultyRepository {
   ): Promise<number> {
     const $set: Record<string, unknown> = {};
     if (input.academicYearId !== undefined) {
-      $set.academicYearId = input.academicYearId
-        ? toObjectId(input.academicYearId)
-        : null;
+      $set.academicYearId = input.academicYearId ? toObjectId(input.academicYearId) : null;
     }
     if (input.semesterId !== undefined) {
       $set.semesterId = input.semesterId ? toObjectId(input.semesterId) : null;

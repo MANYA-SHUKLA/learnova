@@ -66,9 +66,7 @@ function toQuery(params: OrgListParams = {}): string {
 }
 
 async function listResource<T>(path: string, params?: OrgListParams): Promise<OrgListResult<T>> {
-  const { data, meta } = await apiClient.getWithMeta<{ items: T[] }>(
-    `${path}${toQuery(params)}`,
-  );
+  const { data, meta } = await apiClient.getWithMeta<{ items: T[] }>(`${path}${toQuery(params)}`);
   return {
     items: data.items,
     meta: meta ?? emptyMeta(params?.page, params?.limit),
@@ -80,8 +78,7 @@ function makeCrudApi<T, TCreate>(basePath: string) {
     list: (params?: OrgListParams) => listResource<T>(basePath, params),
     get: (id: string) => apiClient.get<T>(`${basePath}/${id}`),
     create: (body: TCreate) => apiClient.post<T>(basePath, body),
-    update: (id: string, body: Partial<TCreate>) =>
-      apiClient.patch<T>(`${basePath}/${id}`, body),
+    update: (id: string, body: Partial<TCreate>) => apiClient.patch<T>(`${basePath}/${id}`, body),
     archive: (id: string) => apiClient.delete<T>(`${basePath}/${id}`),
     restore: (id: string) => apiClient.post<T>(`${basePath}/${id}/restore`),
   };
@@ -90,13 +87,20 @@ function makeCrudApi<T, TCreate>(basePath: string) {
 export const institutionApi = {
   getMe: () => apiClient.get<Institution>(`${API_ROUTES.INSTITUTIONS}/me`),
 
-  list: (params?: OrgListParams) =>
-    listResource<Institution>(API_ROUTES.INSTITUTIONS, params),
+  list: (params?: OrgListParams) => listResource<Institution>(API_ROUTES.INSTITUTIONS, params),
 
   get: (id: string) => apiClient.get<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}`),
 
-  create: (body: InstitutionUpdateInput & { name: string; shortName: string; slug: string; code: string; email: string; country: string }) =>
-    apiClient.post<Institution>(API_ROUTES.INSTITUTIONS, body),
+  create: (
+    body: InstitutionUpdateInput & {
+      name: string;
+      shortName: string;
+      slug: string;
+      code: string;
+      email: string;
+      country: string;
+    },
+  ) => apiClient.post<Institution>(API_ROUTES.INSTITUTIONS, body),
 
   update: (id: string, body: InstitutionUpdateInput) =>
     apiClient.patch<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}`, body),
@@ -107,11 +111,9 @@ export const institutionApi = {
   updatePortalSettings: (id: string, body: Record<string, unknown>) =>
     apiClient.patch<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}/portal-settings`, body),
 
-  archive: (id: string) =>
-    apiClient.delete<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}`),
+  archive: (id: string) => apiClient.delete<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}`),
 
-  restore: (id: string) =>
-    apiClient.post<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}/restore`),
+  restore: (id: string) => apiClient.post<Institution>(`${API_ROUTES.INSTITUTIONS}/${id}/restore`),
 
   campuses: makeCrudApi<Campus, CampusInput>(API_ROUTES.CAMPUSES),
   schools: makeCrudApi<School, SchoolInput>(API_ROUTES.SCHOOLS),

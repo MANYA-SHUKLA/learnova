@@ -90,7 +90,9 @@ export function ExamTakingShell({
     };
 
     window.addEventListener('keydown', handler);
-    return () => { window.removeEventListener('keydown', handler); };
+    return () => {
+      window.removeEventListener('keydown', handler);
+    };
   }, [activeIndex, activeQuestion, goToQuestion, onSelectOption]);
 
   const liveMessage = activeQuestion
@@ -98,7 +100,7 @@ export function ExamTakingShell({
     : 'No questions available.';
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-background">
+    <div className="bg-background fixed inset-0 z-40 flex flex-col">
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {liveMessage}
       </div>
@@ -109,18 +111,18 @@ export function ExamTakingShell({
         </div>
       ) : null}
 
-      <header className="border-b border-border/80 bg-background/90 backdrop-blur-md">
+      <header className="border-border/80 bg-background/90 border-b backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="min-w-0">
-            <p className="truncate text-section-title">{title}</p>
-            {subtitle ? <p className="truncate text-caption">{subtitle}</p> : null}
+            <p className="text-section-title truncate">{title}</p>
+            {subtitle ? <p className="text-caption truncate">{subtitle}</p> : null}
           </div>
           <div className="flex items-center gap-3">
             <div
               role="timer"
               aria-label={`Time remaining ${formatCountdown(remainingSeconds)}`}
               className={cn(
-                'inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 tabular-nums text-label focus-within:ring-2 focus-within:ring-ring',
+                'text-label focus-within:ring-ring inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 tabular-nums focus-within:ring-2',
                 lowTime
                   ? 'border-danger/30 bg-danger/10 text-danger'
                   : 'border-border/80 bg-muted/40 text-foreground',
@@ -134,32 +136,31 @@ export function ExamTakingShell({
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-3 sm:px-6">
           <div
-            className="h-1.5 overflow-hidden rounded-full bg-muted"
+            className="bg-muted h-1.5 overflow-hidden rounded-full"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={questions.length ? Math.round((answeredCount / questions.length) * 100) : 0}
+            aria-valuenow={
+              questions.length ? Math.round((answeredCount / questions.length) * 100) : 0
+            }
             aria-label="Exam progress"
           >
             <div
-              className="h-full rounded-full bg-brand-gradient transition-all duration-500"
+              className="bg-brand-gradient h-full rounded-full transition-all duration-500"
               style={{
                 width: `${questions.length ? Math.round((answeredCount / questions.length) * 100) : 0}%`,
               }}
             />
           </div>
-          <p className="mt-1 text-caption text-muted-foreground" aria-live="polite">
+          <p className="text-caption text-muted-foreground mt-1" aria-live="polite">
             {answeredCount} of {questions.length} answered
           </p>
         </div>
       </header>
 
       {warnings.length > 0 ? (
-        <div
-          className="border-b border-warning/30 bg-warning/10 px-4 py-2 sm:px-6"
-          role="alert"
-        >
-          <p className="mx-auto flex max-w-6xl items-center gap-2 text-caption text-warning">
+        <div className="border-warning/30 bg-warning/10 border-b px-4 py-2 sm:px-6" role="alert">
+          <p className="text-caption text-warning mx-auto flex max-w-6xl items-center gap-2">
             <AlertTriangle className="size-4 shrink-0" aria-hidden />
             {warnings.join(' · ')}
           </p>
@@ -168,10 +169,10 @@ export function ExamTakingShell({
 
       <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 gap-0 overflow-hidden">
         <aside
-          className="hidden w-56 shrink-0 overflow-y-auto border-r border-border/80 bg-muted/20 p-4 lg:block"
+          className="border-border/80 bg-muted/20 hidden w-56 shrink-0 overflow-y-auto border-r p-4 lg:block"
           aria-label="Question palette"
         >
-          <p className="mb-3 text-label text-muted-foreground" id="exam-question-palette-label">
+          <p className="text-label text-muted-foreground mb-3" id="exam-question-palette-label">
             Questions
           </p>
           <div className="grid grid-cols-4 gap-2" role="list">
@@ -185,10 +186,12 @@ export function ExamTakingShell({
                   role="listitem"
                   aria-label={`Question ${index + 1}${answered ? ', answered' : ', unanswered'}`}
                   aria-current={active ? 'true' : undefined}
-                  onClick={() => { goToQuestion(index); }}
+                  onClick={() => {
+                    goToQuestion(index);
+                  }}
                   className={cn(
-                    'flex size-9 items-center justify-center rounded-lg border text-caption font-medium transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                    'text-caption flex size-9 items-center justify-center rounded-lg border font-medium transition-colors',
+                    'focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
                     active && 'border-primary bg-primary text-primary-foreground',
                     !active && answered && 'border-success/40 bg-success/10 text-success',
                     !active && !answered && 'border-border bg-background hover:bg-muted',
@@ -201,16 +204,19 @@ export function ExamTakingShell({
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6" aria-labelledby="exam-active-question-label">
+        <main
+          className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6"
+          aria-labelledby="exam-active-question-label"
+        >
           {children}
           {activeQuestion ? (
-            <Card className="max-w-3xl border-border/80 shadow-soft-md">
+            <Card className="border-border/80 shadow-soft-md max-w-3xl">
               <CardContent className="space-y-6 p-6">
                 <div>
                   <p className="text-meta text-primary" id="exam-active-question-label">
                     Question {activeIndex + 1}
                   </p>
-                  <h2 className="mt-2 text-section-title">{activeQuestion.question}</h2>
+                  <h2 className="text-section-title mt-2">{activeQuestion.question}</h2>
                 </div>
                 <div
                   className="space-y-2"
@@ -227,28 +233,34 @@ export function ExamTakingShell({
                         aria-checked={selected}
                         aria-label={`Option ${optionIndex + 1}: ${opt.optionText}`}
                         className={cn(
-                          'w-full rounded-xl border px-4 py-3 text-left text-body transition-all',
-                          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                          'text-body w-full rounded-xl border px-4 py-3 text-left transition-all',
+                          'focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
                           selected
                             ? 'border-primary bg-primary/5 shadow-soft-sm'
                             : 'border-border/80 hover:border-primary/40 hover:bg-muted/30',
                         )}
-                        onClick={() => { onSelectOption(activeQuestion.id, opt.id); }}
+                        onClick={() => {
+                          onSelectOption(activeQuestion.id, opt.id);
+                        }}
                       >
-                        <span className="mr-2 tabular-nums text-muted-foreground">{optionIndex + 1}.</span>
+                        <span className="text-muted-foreground mr-2 tabular-nums">
+                          {optionIndex + 1}.
+                        </span>
                         {opt.optionText}
                       </button>
                     );
                   })}
                 </div>
-                <div className="flex flex-wrap gap-2 border-t border-border/60 pt-4">
+                <div className="border-border/60 flex flex-wrap gap-2 border-t pt-4">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
+                    className="focus-visible:ring-ring rounded-xl focus-visible:ring-2"
                     disabled={activeIndex === 0}
-                    onClick={() => { goToQuestion(activeIndex - 1); }}
+                    onClick={() => {
+                      goToQuestion(activeIndex - 1);
+                    }}
                   >
                     Previous
                   </Button>
@@ -256,15 +268,17 @@ export function ExamTakingShell({
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
+                    className="focus-visible:ring-ring rounded-xl focus-visible:ring-2"
                     disabled={activeIndex >= questions.length - 1}
-                    onClick={() => { goToQuestion(activeIndex + 1); }}
+                    onClick={() => {
+                      goToQuestion(activeIndex + 1);
+                    }}
                   >
                     Next
                   </Button>
                   <Button
                     type="button"
-                    className="ml-auto rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
+                    className="focus-visible:ring-ring ml-auto rounded-xl focus-visible:ring-2"
                     disabled={submitting}
                     onClick={onSubmit}
                   >

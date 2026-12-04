@@ -34,13 +34,15 @@ export default async function CampusGuideBySlugPage({ params }: GuidePageProps) 
     <>
       <SiteHeader campusPortal campusSlug={portal.slug} campusName={portal.name} />
       <main className={siteContainer('py-16')}>
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">Campus admin guide</p>
-        <h1 className="mt-2 font-display text-3xl font-bold">{portal.name}</h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          After you receive admin credentials, sign in to configure branding, portal copy, and invite faculty
-          and students.
+        <p className="text-primary text-sm font-semibold uppercase tracking-wide">
+          Campus admin guide
         </p>
-        <ul className="mt-8 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+        <h1 className="font-display mt-2 text-3xl font-bold">{portal.name}</h1>
+        <p className="text-muted-foreground mt-4 max-w-2xl">
+          After you receive admin credentials, sign in to configure branding, portal copy, and
+          invite faculty and students.
+        </p>
+        <ul className="text-muted-foreground mt-8 list-disc space-y-2 pl-5 text-sm">
           {MODULES.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -55,7 +57,11 @@ export default async function CampusGuideBySlugPage({ params }: GuidePageProps) 
         campusPortal
         campusName={portal.name}
         campusSlug={portal.slug}
-        campusTagline={portal.portalSettings?.officialCredit ?? portal.portalSettings?.portalSubtitle ?? undefined}
+        campusTagline={
+          portal.portalSettings?.officialCredit ??
+          portal.portalSettings?.portalSubtitle ??
+          undefined
+        }
         supportEmail={portal.portalSettings?.supportEmail}
       />
     </>

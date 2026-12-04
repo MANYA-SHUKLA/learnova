@@ -76,16 +76,16 @@ function AuthPageFeedbackToastHost({
       role="alert"
       aria-live="assertive"
       className={cn(
-        'fixed z-[200] flex w-[min(calc(100vw-1.5rem),22rem)] items-start gap-2.5 rounded-xl border border-danger/40',
-        'bg-background px-3.5 py-3 shadow-soft-lg ring-1 ring-danger/15',
+        'border-danger/40 fixed z-[200] flex w-[min(calc(100vw-1.5rem),22rem)] items-start gap-2.5 rounded-xl border',
+        'bg-background shadow-soft-lg ring-danger/15 px-3.5 py-3 ring-1',
         'right-3 top-3 sm:right-6 sm:top-5',
       )}
     >
-      <AlertCircle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden />
-      <p className="min-w-0 flex-1 text-sm font-semibold leading-snug text-danger">{message}</p>
+      <AlertCircle className="text-danger mt-0.5 size-5 shrink-0" aria-hidden />
+      <p className="text-danger min-w-0 flex-1 text-sm font-semibold leading-snug">{message}</p>
       <button
         type="button"
-        className="shrink-0 text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+        className="text-muted-foreground hover:text-foreground shrink-0 text-xs font-medium underline-offset-2 hover:underline"
         onClick={onDismiss}
       >
         Dismiss
@@ -95,10 +95,7 @@ function AuthPageFeedbackToastHost({
   );
 }
 
-export function useAuthPageFeedback(): Pick<
-  AuthPageFeedbackContextValue,
-  'showError' | 'clear'
-> {
+export function useAuthPageFeedback(): Pick<AuthPageFeedbackContextValue, 'showError' | 'clear'> {
   const ctx = useContext(AuthPageFeedbackContext);
   if (!ctx) {
     throw new Error('useAuthPageFeedback must be used within AuthPageFeedbackProvider');

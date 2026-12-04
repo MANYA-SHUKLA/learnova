@@ -22,14 +22,16 @@ export default function FacultyReportsPage() {
       <div className="space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+              {t('title')}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           {courseId ? <ReportExportMenu scope="faculty" courseId={courseId} /> : null}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('courseScope')}</CardTitle>
             <CourseSelect className="mt-3 max-w-md" value={courseId} onChange={setCourseId} />
@@ -37,7 +39,7 @@ export default function FacultyReportsPage() {
         </Card>
 
         {!courseId ? (
-          <p className="text-sm text-muted-foreground">{t('selectCourse')}</p>
+          <p className="text-muted-foreground text-sm">{t('selectCourse')}</p>
         ) : reportQuery.isError ? (
           <ErrorState message={t('error')} onRetry={() => reportQuery.refetch()} />
         ) : reportQuery.isLoading ? (
@@ -45,35 +47,44 @@ export default function FacultyReportsPage() {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.courseProgress')}</p>
-                <p className="mt-1 text-2xl font-semibold">{data?.courseProgress.averageProgress ?? 0}%</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.courseProgress')}</p>
+                <p className="mt-1 text-2xl font-semibold">
+                  {data?.courseProgress.averageProgress ?? 0}%
+                </p>
               </Card>
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.assignmentCompletion')}</p>
-                <p className="mt-1 text-2xl font-semibold">{data?.assignmentCompletionRate ?? 0}%</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.assignmentCompletion')}</p>
+                <p className="mt-1 text-2xl font-semibold">
+                  {data?.assignmentCompletionRate ?? 0}%
+                </p>
               </Card>
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.examPass')}</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.examPass')}</p>
                 <p className="mt-1 text-2xl font-semibold">{data?.examPassRate ?? 0}%</p>
               </Card>
-              <Card className="rounded-2xl border-border/80 p-4">
-                <p className="text-sm text-muted-foreground">{t('stats.completed')}</p>
-                <p className="mt-1 text-2xl font-semibold">{data?.courseProgress.studentsCompleted ?? 0}</p>
+              <Card className="border-border/80 rounded-2xl p-4">
+                <p className="text-muted-foreground text-sm">{t('stats.completed')}</p>
+                <p className="mt-1 text-2xl font-semibold">
+                  {data?.courseProgress.studentsCompleted ?? 0}
+                </p>
               </Card>
             </div>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('performanceTitle')}</CardTitle>
                 <CardDescription>{t('performanceDescription')}</CardDescription>
               </CardHeader>
-              <div className="divide-y divide-border px-6 pb-6 text-sm">
+              <div className="divide-border divide-y px-6 pb-6 text-sm">
                 {(data?.studentPerformance ?? []).slice(0, 30).map((row) => (
                   <div key={row.studentId} className="flex justify-between py-3">
                     <span>
-                      {displayName(studentsQuery.data?.items, row.studentId, (student) => student.fullName) ??
-                        'Student'}
+                      {displayName(
+                        studentsQuery.data?.items,
+                        row.studentId,
+                        (student) => student.fullName,
+                      ) ?? 'Student'}
                     </span>
                     <span className="text-muted-foreground">
                       {row.percentage ?? '—'}% · {row.letterGrade ?? '—'} · {row.result ?? '—'}

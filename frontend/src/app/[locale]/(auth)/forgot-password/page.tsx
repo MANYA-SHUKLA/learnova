@@ -1,13 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  CardContent,
-  CardFooter,
-  Input,
-  Spinner,
-} from '@learnova/ui';
+import { Button, CardContent, CardFooter, Input, Spinner } from '@learnova/ui';
 import { ArrowLeft, KeyRound, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
@@ -47,8 +41,12 @@ export default function ForgotPasswordPage() {
   });
 
   const emailRegister = register('email');
-  const { ref: emailRef, onChange: onEmailChange, onBlur: onEmailBlur, name: emailName } =
-    emailRegister;
+  const {
+    ref: emailRef,
+    onChange: onEmailChange,
+    onBlur: onEmailBlur,
+    name: emailName,
+  } = emailRegister;
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     void handleSubmit(async (values) => {
@@ -57,23 +55,25 @@ export default function ForgotPasswordPage() {
         const result = await mutation.mutateAsync(values);
         setSuccessMessage(result.message);
       } catch (err) {
-        const message =
-          err instanceof ApiClientError ? err.message : t('errorMessage');
+        const message = err instanceof ApiClientError ? err.message : t('errorMessage');
         setError('root', { message });
       }
     })(event);
   };
 
   return (
-    <AuthCardShell brand="company" icon={KeyRound} title={t('title')} description={t('description')}>
+    <AuthCardShell
+      brand="company"
+      icon={KeyRound}
+      title={t('title')}
+      description={t('description')}
+    >
       <form onSubmit={onSubmit} noValidate>
         <CardContent className={authContentClassName}>
           {errors.root?.message ? (
             <AuthAlert variant="error">{errors.root.message}</AuthAlert>
           ) : null}
-          {successMessage ? (
-            <AuthAlert variant="success">{successMessage}</AuthAlert>
-          ) : null}
+          {successMessage ? <AuthAlert variant="success">{successMessage}</AuthAlert> : null}
 
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm font-medium">
@@ -101,16 +101,16 @@ export default function ForgotPasswordPage() {
                 name={emailName}
                 ref={emailRef}
                 onChange={onEmailChange}
-                onFocus={() => { setFocused(true); }}
+                onFocus={() => {
+                  setFocused(true);
+                }}
                 onBlur={(e) => {
                   setFocused(false);
                   void onEmailBlur(e);
                 }}
               />
             </div>
-            {errors.email ? (
-              <p className="text-xs text-danger">{errors.email.message}</p>
-            ) : null}
+            {errors.email ? <p className="text-danger text-xs">{errors.email.message}</p> : null}
           </div>
         </CardContent>
 
@@ -134,7 +134,7 @@ export default function ForgotPasswordPage() {
 
           <Link
             href="/login"
-            className="group/back inline-flex items-center justify-center gap-1.5 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+            className="group/back text-muted-foreground hover:text-foreground inline-flex items-center justify-center gap-1.5 text-sm transition-colors duration-200"
           >
             <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover/back:-translate-x-1" />
             {t('backToSignIn')}

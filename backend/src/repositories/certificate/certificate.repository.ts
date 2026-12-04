@@ -62,7 +62,11 @@ export const certificateRepository = {
     return CertificateTemplateModel.find(filter).sort({ updatedAt: -1 }).exec();
   },
 
-  async upsertTemplate(institutionId: string, templateId: string | null, payload: Record<string, unknown>) {
+  async upsertTemplate(
+    institutionId: string,
+    templateId: string | null,
+    payload: Record<string, unknown>,
+  ) {
     if (templateId) {
       return CertificateTemplateModel.findOneAndUpdate(
         { _id: oid(templateId), institutionId: oid(institutionId) },
@@ -183,9 +187,8 @@ export const certificateRepository = {
   },
 
   async logVerification(payload: Record<string, unknown>) {
-    const { CertificateVerificationLogModel } = await import(
-      '../../models/certificate-verification-log.model.js'
-    );
+    const { CertificateVerificationLogModel } =
+      await import('../../models/certificate-verification-log.model.js');
     return CertificateVerificationLogModel.create(payload);
   },
 
@@ -252,10 +255,7 @@ export const certificateRepository = {
     });
   },
 
-  async listAuditLogs(
-    institutionId: string,
-    options?: { certificateId?: string; limit?: number },
-  ) {
+  async listAuditLogs(institutionId: string, options?: { certificateId?: string; limit?: number }) {
     const filter: Record<string, unknown> = { institutionId: oid(institutionId) };
     if (options?.certificateId) filter.certificateId = oid(options.certificateId);
     return CertificateAuditLogModel.find(filter)
@@ -265,11 +265,7 @@ export const certificateRepository = {
       .exec();
   },
 
-  async listRegistryRows(
-    institutionId: string,
-    status?: string,
-    limit = 5000,
-  ) {
+  async listRegistryRows(institutionId: string, status?: string, limit = 5000) {
     const filter: Record<string, unknown> = { institutionId: oid(institutionId) };
     if (status) filter.status = status;
     return AcademicCertificateModel.find(filter)
@@ -289,18 +285,16 @@ export const certificateRepository = {
     }).exec();
   },
 
-  async createSignatures(rows: Array<Record<string, unknown>>) {
+  async createSignatures(rows: Record<string, unknown>[]) {
     if (rows.length === 0) return [];
-    const { CertificateSignatureModel } = await import(
-      '../../models/certificate-signature.model.js'
-    );
+    const { CertificateSignatureModel } =
+      await import('../../models/certificate-signature.model.js');
     return CertificateSignatureModel.insertMany(rows);
   },
 
   async listSignatures(certificateId: string) {
-    const { CertificateSignatureModel } = await import(
-      '../../models/certificate-signature.model.js'
-    );
+    const { CertificateSignatureModel } =
+      await import('../../models/certificate-signature.model.js');
     return CertificateSignatureModel.find({ certificateId: oid(certificateId) }).exec();
   },
 
@@ -311,7 +305,11 @@ export const certificateRepository = {
 
   async upsertAcademicRecord(filter: Record<string, unknown>, payload: Record<string, unknown>) {
     const { AcademicRecordModel } = await import('../../models/academic-record.model.js');
-    return AcademicRecordModel.findOneAndUpdate(filter, { $set: payload }, { upsert: true, new: true }).exec();
+    return AcademicRecordModel.findOneAndUpdate(
+      filter,
+      { $set: payload },
+      { upsert: true, new: true },
+    ).exec();
   },
 
   async getAcademicRecord(institutionId: string, studentId: string, programId?: string) {
@@ -325,9 +323,8 @@ export const certificateRepository = {
   },
 
   async createAcademicRecordVersion(payload: Record<string, unknown>) {
-    const { AcademicRecordVersionModel } = await import(
-      '../../models/academic-record-version.model.js'
-    );
+    const { AcademicRecordVersionModel } =
+      await import('../../models/academic-record-version.model.js');
     return AcademicRecordVersionModel.create(payload);
   },
 
@@ -335,13 +332,25 @@ export const certificateRepository = {
     const instOid = oid(institutionId);
     const [topPrograms, topCourses] = await Promise.all([
       AcademicCertificateModel.aggregate<{ _id: Types.ObjectId; count: number }>([
-        { $match: { institutionId: instOid, programId: { $ne: null }, status: { $in: ['issued', 'published'] } } },
+        {
+          $match: {
+            institutionId: instOid,
+            programId: { $ne: null },
+            status: { $in: ['issued', 'published'] },
+          },
+        },
         { $group: { _id: '$programId', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 5 },
       ]).exec(),
       AcademicCertificateModel.aggregate<{ _id: Types.ObjectId; count: number }>([
-        { $match: { institutionId: instOid, courseId: { $ne: null }, status: { $in: ['issued', 'published'] } } },
+        {
+          $match: {
+            institutionId: instOid,
+            courseId: { $ne: null },
+            status: { $in: ['issued', 'published'] },
+          },
+        },
         { $group: { _id: '$courseId', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 5 },
@@ -354,8 +363,7 @@ export const certificateRepository = {
   },
 
   async countIssued(institutionId: string) {
-    const [issued, published, revoked, transcripts, downloads, verifications] =
-      await Promise.all([
+    const [issued, published, revoked, transcripts, downloads, verifications] = await Promise.all([
       AcademicCertificateModel.countDocuments({
         institutionId: oid(institutionId),
         status: { $in: ['issued', 'published'] },
@@ -377,9 +385,8 @@ export const certificateRepository = {
         { $group: { _id: null, total: { $sum: '$downloadCount' } } },
       ]).exec(),
       (async () => {
-        const { CertificateVerificationLogModel } = await import(
-          '../../models/certificate-verification-log.model.js'
-        );
+        const { CertificateVerificationLogModel } =
+          await import('../../models/certificate-verification-log.model.js');
         return CertificateVerificationLogModel.countDocuments({
           institutionId: oid(institutionId),
         }).exec();

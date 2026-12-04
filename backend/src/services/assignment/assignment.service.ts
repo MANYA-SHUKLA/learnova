@@ -162,7 +162,11 @@ export class AssignmentService {
   }
 
   private async enrichSubmissionDtos(
-    items: Array<{ studentId: Types.ObjectId; toObject?: () => Record<string, unknown>; _id: Types.ObjectId }>,
+    items: {
+      studentId: Types.ObjectId;
+      toObject?: () => Record<string, unknown>;
+      _id: Types.ObjectId;
+    }[],
   ): Promise<Record<string, unknown>[]> {
     if (items.length === 0) return [];
     const studentIds = [...new Set(items.map((item) => String(item.studentId)))];
@@ -178,7 +182,7 @@ export class AssignmentService {
             (s.fullName as string | undefined)?.trim() ||
             [s.firstName, s.lastName].filter(Boolean).join(' ').trim() ||
             null,
-          rollNumber: (s.rollNumber as string | null | undefined) ?? null,
+          rollNumber: s.rollNumber ?? null,
         },
       ]),
     );
@@ -194,7 +198,7 @@ export class AssignmentService {
   }
 
   private async enrichAssignmentsForStudent(
-    assignments: Array<{ _id: Types.ObjectId }>,
+    assignments: { _id: Types.ObjectId }[],
     studentId: Types.ObjectId,
     institutionId: string,
   ): Promise<Record<string, unknown>[]> {
@@ -250,7 +254,7 @@ export class AssignmentService {
         mySubmissionStatus: submission?.status ?? null,
         myMarksObtained: grade?.marksObtained ?? null,
         myGradePercentage: grade?.percentage ?? null,
-        myGradeFeedback: (grade?.feedback as string | null | undefined) ?? null,
+        myGradeFeedback: grade?.feedback ?? null,
       };
     });
   }
@@ -260,10 +264,7 @@ export class AssignmentService {
     assignmentId: string,
     studentId: Types.ObjectId,
   ): Promise<void> {
-    const latest = await assignmentRepository.findLatestSubmission(
-      assignmentId,
-      String(studentId),
-    );
+    const latest = await assignmentRepository.findLatestSubmission(assignmentId, String(studentId));
     if (latest?.status === 'graded') {
       throw new ForbiddenError('This submission has been graded and can no longer be edited');
     }
@@ -709,7 +710,7 @@ export class AssignmentService {
     if (to === 'published') {
       const activeEnrollmentCount = await this.countActiveEnrollmentsForCourse(
         institutionId,
-        doc.courseId as Types.ObjectId,
+        doc.courseId,
       );
       return {
         ...dto,
@@ -879,10 +880,7 @@ export class AssignmentService {
 
   // ------------------------------------------------------------- rubrics
 
-  async listRubrics(
-    query: { page?: number; limit?: number; q?: string },
-    actor: ActorContext,
-  ) {
+  async listRubrics(query: { page?: number; limit?: number; q?: string }, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const result = await assignmentRepository.listRubrics(institutionId, query);
     return {
@@ -1176,11 +1174,7 @@ export class AssignmentService {
     return toDto(doc);
   }
 
-  async gradeSubmission(
-    submissionId: string,
-    input: GradeSubmissionInput,
-    actor: ActorContext,
-  ) {
+  async gradeSubmission(submissionId: string, input: GradeSubmissionInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     if (actor.role === 'student') {
       throw new ForbiddenError('Students cannot grade submissions');

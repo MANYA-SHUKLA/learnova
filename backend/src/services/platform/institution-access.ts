@@ -6,7 +6,10 @@ export type InstitutionCampusState = 'active' | 'missing' | 'suspended' | 'archi
 export async function getInstitutionCampusState(
   institutionId: Types.ObjectId | string,
 ): Promise<InstitutionCampusState> {
-  const doc = await InstitutionModel.findById(institutionId).select('status deletedAt').lean().exec();
+  const doc = await InstitutionModel.findById(institutionId)
+    .select('status deletedAt')
+    .lean()
+    .exec();
   if (!doc || doc.deletedAt) return 'missing';
   if (doc.status === 'active') return 'active';
   if (doc.status === 'inactive') return 'suspended';

@@ -4,10 +4,7 @@ import { ValidationError } from '../utils/errors/index.js';
 
 type RequestTarget = 'body' | 'query' | 'params';
 
-function replaceRequestBag(
-  target: Record<string, unknown>,
-  data: unknown,
-): void {
+function replaceRequestBag(target: Record<string, unknown>, data: unknown): void {
   for (const key of Object.keys(target)) {
     delete target[key];
   }
@@ -38,9 +35,9 @@ export function validate(schema: ZodSchema<unknown>, target: RequestTarget = 'bo
     if (target === 'body') {
       req.body = result.data;
     } else if (target === 'query') {
-      replaceRequestBag(req.query as Record<string, unknown>, result.data);
+      replaceRequestBag(req.query, result.data);
     } else {
-      replaceRequestBag(req.params as Record<string, unknown>, result.data);
+      replaceRequestBag(req.params, result.data);
     }
     next();
   };

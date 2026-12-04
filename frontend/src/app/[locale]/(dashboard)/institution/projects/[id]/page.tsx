@@ -44,13 +44,7 @@ import { useSuccessPopup } from '@/hooks/use-success-popup';
 import { Link } from '@/lib/i18n/routing';
 
 type DetailTab =
-  | 'overview'
-  | 'milestones'
-  | 'resources'
-  | 'teams'
-  | 'submissions'
-  | 'comments'
-  | 'reviews';
+  'overview' | 'milestones' | 'resources' | 'teams' | 'submissions' | 'comments' | 'reviews';
 
 const TABS: DetailTab[] = [
   'overview',
@@ -137,8 +131,8 @@ export default function InstitutionProjectDetailPage({
           <>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-                <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+                <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
                   {project.title}
                 </h1>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -149,12 +143,13 @@ export default function InstitutionProjectDetailPage({
                   ) : null}
                   {project.categoryId ? (
                     <Badge variant="outline">
-                      {categoriesQuery.data?.items.find((category) => category.id === project.categoryId)
-                        ?.name ?? 'Category'}
+                      {categoriesQuery.data?.items.find(
+                        (category) => category.id === project.categoryId,
+                      )?.name ?? 'Category'}
                     </Badge>
                   ) : null}
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-2 text-sm">
                   {t('due')}: {formatDueDate(project.dueDate)} · {project.totalMarks} {t('marks')}
                 </p>
               </div>
@@ -190,13 +185,15 @@ export default function InstitutionProjectDetailPage({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 border-b border-border pb-2">
+            <div className="border-border flex flex-wrap gap-2 border-b pb-2">
               {TABS.map((key) => (
                 <Button
                   key={key}
                   size="sm"
                   variant={tab === key ? 'default' : 'ghost'}
-                  onClick={() => { setTab(key); }}
+                  onClick={() => {
+                    setTab(key);
+                  }}
                 >
                   {t(`tabs.${key}`)}
                 </Button>
@@ -204,7 +201,7 @@ export default function InstitutionProjectDetailPage({
             </div>
 
             {tab === 'overview' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('editTitle')}</CardTitle>
                   <CardDescription>{t('editDescription')}</CardDescription>
@@ -213,61 +210,93 @@ export default function InstitutionProjectDetailPage({
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <label className="text-sm font-medium">{t('slug')}</label>
-                      <Input value={slug} onChange={(e) => { setSlug(e.target.value); }} />
+                      <Input
+                        value={slug}
+                        onChange={(e) => {
+                          setSlug(e.target.value);
+                        }}
+                      />
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm font-medium">{t('projectTitle')}</label>
-                      <Input value={title} onChange={(e) => { setTitle(e.target.value); }} />
+                      <Input
+                        value={title}
+                        onChange={(e) => {
+                          setTitle(e.target.value);
+                        }}
+                      />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t('objective')}</label>
                     <textarea
-                      className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                       value={objective}
-                      onChange={(e) => { setObjective(e.target.value); }}
+                      onChange={(e) => {
+                        setObjective(e.target.value);
+                      }}
                     />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t('problemStatement')}</label>
                     <textarea
-                      className="min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-24 w-full rounded-md border px-3 py-2 text-sm"
                       value={problemStatement}
-                      onChange={(e) => { setProblemStatement(e.target.value); }}
+                      onChange={(e) => {
+                        setProblemStatement(e.target.value);
+                      }}
                     />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t('learningOutcomes')}</label>
                     <textarea
-                      className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                       value={learningOutcomes}
-                      onChange={(e) => { setLearningOutcomes(e.target.value); }}
+                      onChange={(e) => {
+                        setLearningOutcomes(e.target.value);
+                      }}
                     />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <label className="text-sm font-medium">{t('totalMarks')}</label>
-                      <Input type="number" value={totalMarks} onChange={(e) => { setTotalMarks(e.target.value); }} />
+                      <Input
+                        type="number"
+                        value={totalMarks}
+                        onChange={(e) => {
+                          setTotalMarks(e.target.value);
+                        }}
+                      />
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm font-medium">{t('passingMarks')}</label>
-                      <Input type="number" value={passingMarks} onChange={(e) => { setPassingMarks(e.target.value); }} />
+                      <Input
+                        type="number"
+                        value={passingMarks}
+                        onChange={(e) => {
+                          setPassingMarks(e.target.value);
+                        }}
+                      />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t('descriptionLabel')}</label>
                     <textarea
-                      className="min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-24 w-full rounded-md border px-3 py-2 text-sm"
                       value={description}
-                      onChange={(e) => { setDescription(e.target.value); }}
+                      onChange={(e) => {
+                        setDescription(e.target.value);
+                      }}
                     />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t('instructionsLabel')}</label>
                     <textarea
-                      className="min-h-32 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-32 w-full rounded-md border px-3 py-2 text-sm"
                       value={instructions}
-                      onChange={(e) => { setInstructions(e.target.value); }}
+                      onChange={(e) => {
+                        setInstructions(e.target.value);
+                      }}
                     />
                   </div>
                   {project.tags?.length ? (
@@ -291,7 +320,10 @@ export default function InstitutionProjectDetailPage({
                             objective: objective || null,
                             problemStatement: problemStatement || null,
                             learningOutcomes: learningOutcomes
-                              ? learningOutcomes.split('\n').map((s) => s.trim()).filter(Boolean)
+                              ? learningOutcomes
+                                  .split('\n')
+                                  .map((s) => s.trim())
+                                  .filter(Boolean)
                               : [],
                             description: description || null,
                             instructions: instructions || null,
@@ -310,7 +342,7 @@ export default function InstitutionProjectDetailPage({
             ) : null}
 
             {tab === 'milestones' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('milestonesTitle')}</CardTitle>
                   <CardDescription>{t('milestonesDescription')}</CardDescription>
@@ -320,7 +352,9 @@ export default function InstitutionProjectDetailPage({
                     <div className="flex gap-2">
                       <Input
                         value={milestoneTitle}
-                        onChange={(e) => { setMilestoneTitle(e.target.value); }}
+                        onChange={(e) => {
+                          setMilestoneTitle(e.target.value);
+                        }}
                         placeholder={t('milestoneTitlePlaceholder')}
                       />
                       <Button
@@ -345,9 +379,12 @@ export default function InstitutionProjectDetailPage({
                       description={t('noMilestonesDescription')}
                     />
                   ) : (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {milestones.map((m) => (
-                        <li key={m.id} className="flex items-center justify-between px-4 py-3 text-sm">
+                        <li
+                          key={m.id}
+                          className="flex items-center justify-between px-4 py-3 text-sm"
+                        >
                           <span>{m.title}</span>
                           <Badge variant="outline">{formatMilestoneStatus(m.status)}</Badge>
                         </li>
@@ -364,18 +401,23 @@ export default function InstitutionProjectDetailPage({
             ) : null}
 
             {tab === 'resources' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('tabs.resources')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {project.resources?.length ? (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {project.resources.map((resource) => (
                         <li key={resource.id} className="px-4 py-3 text-sm">
                           <p className="font-medium">{resource.title}</p>
                           {resource.url ? (
-                            <a href={resource.url} className="text-xs text-primary hover:underline" target="_blank" rel="noreferrer">
+                            <a
+                              href={resource.url}
+                              className="text-primary text-xs hover:underline"
+                              target="_blank"
+                              rel="noreferrer"
+                            >
                               {resource.url}
                             </a>
                           ) : null}
@@ -383,7 +425,7 @@ export default function InstitutionProjectDetailPage({
                       ))}
                     </ul>
                   ) : project.attachments?.length ? (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {project.attachments.map((file) => (
                         <li key={file.id} className="px-4 py-3 text-sm">
                           <p className="font-medium">{file.fileName}</p>
@@ -391,27 +433,30 @@ export default function InstitutionProjectDetailPage({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-sm text-muted-foreground">{t('noResources')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noResources')}</p>
                   )}
                 </CardContent>
               </Card>
             ) : null}
 
             {tab === 'teams' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('tabs.teams')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {teams.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noTeams')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noTeams')}</p>
                   ) : (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {teams.map((team) => (
-                        <li key={team.id} className="flex items-center justify-between px-4 py-3 text-sm">
+                        <li
+                          key={team.id}
+                          className="flex items-center justify-between px-4 py-3 text-sm"
+                        >
                           <div>
                             <p className="font-medium">{team.teamName}</p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-muted-foreground text-xs">
                               {team.memberCount} {t('members')}
                             </p>
                           </div>
@@ -425,17 +470,20 @@ export default function InstitutionProjectDetailPage({
             ) : null}
 
             {tab === 'submissions' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('tabs.submissions')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {submissions.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noSubmissions')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noSubmissions')}</p>
                   ) : (
-                    <ul className="divide-y divide-border rounded-xl border">
+                    <ul className="divide-border divide-y rounded-xl border">
                       {submissions.map((sub) => (
-                        <li key={sub.id} className="flex items-center justify-between px-4 py-3 text-sm">
+                        <li
+                          key={sub.id}
+                          className="flex items-center justify-between px-4 py-3 text-sm"
+                        >
                           <span>#{sub.attemptNumber}</span>
                           <Badge variant="outline">{formatSubmissionStatus(sub.status)}</Badge>
                         </li>
@@ -447,7 +495,7 @@ export default function InstitutionProjectDetailPage({
             ) : null}
 
             {tab === 'comments' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('tabs.comments')}</CardTitle>
                 </CardHeader>
@@ -456,7 +504,9 @@ export default function InstitutionProjectDetailPage({
                     <div className="flex gap-2">
                       <Input
                         value={commentBody}
-                        onChange={(e) => { setCommentBody(e.target.value); }}
+                        onChange={(e) => {
+                          setCommentBody(e.target.value);
+                        }}
                         placeholder={t('commentPlaceholder')}
                       />
                       <Button
@@ -475,11 +525,11 @@ export default function InstitutionProjectDetailPage({
                     </div>
                   </PermissionGate>
                   {comments.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noComments')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noComments')}</p>
                   ) : (
                     <ul className="space-y-3">
                       {comments.map((c) => (
-                        <li key={c.id} className="rounded-xl border border-border/80 p-3 text-sm">
+                        <li key={c.id} className="border-border/80 rounded-xl border p-3 text-sm">
                           <p>{c.body}</p>
                           <div className="mt-2 flex items-center gap-2">
                             {c.resolved ? (
@@ -508,12 +558,12 @@ export default function InstitutionProjectDetailPage({
             ) : null}
 
             {tab === 'reviews' ? (
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('tabs.reviews')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">{t('reviewsHint')}</p>
+                  <p className="text-muted-foreground text-sm">{t('reviewsHint')}</p>
                 </CardContent>
               </Card>
             ) : null}

@@ -18,15 +18,15 @@ export default function FacultyQuestionBankPage() {
     <PermissionGate permission={PERMISSIONS.QUIZ_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardDescription>{t('banks')}</CardDescription>
               <CardTitle className="text-2xl">
@@ -34,7 +34,7 @@ export default function FacultyQuestionBankPage() {
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardDescription>{t('questions')}</CardDescription>
               <CardTitle className="text-2xl">
@@ -53,9 +53,9 @@ export default function FacultyQuestionBankPage() {
         ) : (
           <div className="space-y-3">
             {questions.map((q) => (
-              <Card key={q.id} className="rounded-2xl border-border/80 p-4">
+              <Card key={q.id} className="border-border/80 rounded-2xl p-4">
                 <p className="line-clamp-2 font-medium">{q.question}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-1 text-sm">
                   {q.questionType} · {q.difficulty} · {q.marks} {t('marks')}
                 </p>
               </Card>

@@ -33,12 +33,7 @@ export const orgListQuerySchema = z.object({
   academicYearId: objectIdField.optional(),
   semesterId: objectIdField.optional(),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
   sortBy: z.string().optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
   /** When true (default for list API), hide M.Tech / Ph.D branches. */
@@ -215,6 +210,4 @@ export type CreateBatchInput = z.infer<typeof createBatchSchema>;
 export type UpdateBatchInput = z.infer<typeof updateBatchSchema>;
 export type CreateAcademicCalendarInput = z.infer<typeof createAcademicCalendarSchema>;
 export type UpdateAcademicCalendarInput = z.infer<typeof updateAcademicCalendarSchema>;
-export type UpdateInstitutionSettingsInput = z.infer<
-  typeof updateInstitutionSettingsSchema
->;
+export type UpdateInstitutionSettingsInput = z.infer<typeof updateInstitutionSettingsSchema>;

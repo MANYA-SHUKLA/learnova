@@ -49,7 +49,7 @@ export function AuthCardShell({
       >
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -inset-x-10 -top-16 -z-10 h-40 rounded-full bg-primary/15 blur-3xl"
+          className="bg-primary/15 pointer-events-none absolute -inset-x-10 -top-16 -z-10 h-40 rounded-full blur-3xl"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.15, duration: 0.7 }}
@@ -59,7 +59,7 @@ export function AuthCardShell({
           <Card
             interactive
             className={cn(
-              'relative w-full rounded-2xl border-border/80 bg-card/95 shadow-soft-lg backdrop-blur-sm',
+              'border-border/80 bg-card/95 shadow-soft-lg relative w-full rounded-2xl backdrop-blur-sm',
               className,
             )}
           >
@@ -68,8 +68,8 @@ export function AuthCardShell({
                 className={cn(
                   'mx-auto flex items-center justify-center transition-transform duration-300 group-hover:scale-110',
                   brand === 'company'
-                    ? 'rounded-2xl bg-primary/5 p-3'
-                    : 'size-14 rounded-2xl bg-primary/10 text-primary',
+                    ? 'bg-primary/5 rounded-2xl p-3'
+                    : 'bg-primary/10 text-primary size-14 rounded-2xl',
                 )}
                 whileHover={{ rotate: brand === 'company' ? 0 : [-2, 2, 0], scale: 1.08 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 14 }}

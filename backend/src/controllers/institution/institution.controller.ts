@@ -157,14 +157,15 @@ export function makeResourceControllers(handlers: {
   return {
     list: async (req, res, next) => {
       try {
-        const result = await handlers.list(
-          req.query as unknown as OrgListQuery,
-          actorFrom(req),
+        const result = await handlers.list(req.query as unknown as OrgListQuery, actorFrom(req));
+        sendSuccess(
+          res,
+          { items: result.items },
+          {
+            meta: result.meta as never,
+            requestId: req.requestId,
+          },
         );
-        sendSuccess(res, { items: result.items }, {
-          meta: result.meta as never,
-          requestId: req.requestId,
-        });
       } catch (err) {
         next(err);
       }

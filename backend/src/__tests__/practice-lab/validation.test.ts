@@ -25,9 +25,7 @@ describe('practice lab validation', () => {
   });
 
   it('rejects invalid courseId', () => {
-    expect(
-      createPracticeLabSchema.safeParse({ courseId: 'bad', title: 'X' }).success,
-    ).toBe(false);
+    expect(createPracticeLabSchema.safeParse({ courseId: 'bad', title: 'X' }).success).toBe(false);
   });
 
   it('validates problem creation', () => {

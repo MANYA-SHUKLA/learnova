@@ -70,9 +70,7 @@ studentCodeSubmissionSchema.index({ studentId: 1, problemId: 1, createdAt: -1 })
 studentCodeSubmissionSchema.index({ practiceLabId: 1, verdict: 1, createdAt: -1 });
 studentCodeSubmissionSchema.index({ institutionId: 1, createdAt: -1 });
 
-export type StudentCodeSubmissionDocument = InferSchemaType<
-  typeof studentCodeSubmissionSchema
-> & {
+export type StudentCodeSubmissionDocument = InferSchemaType<typeof studentCodeSubmissionSchema> & {
   _id: Types.ObjectId;
 };
 

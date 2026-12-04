@@ -1,18 +1,18 @@
 # Student Permissions
 
-| Permission | Description |
-| --- | --- |
-| `student:read` | Directory, profiles, stats, exports |
-| `student:write` | Own profile (limited fields), photo |
+| Permission       | Description                                   |
+| ---------------- | --------------------------------------------- |
+| `student:read`   | Directory, profiles, stats, exports           |
+| `student:write`  | Own profile (limited fields), photo           |
 | `student:manage` | Full CRUD, bulk ops, import, activate/suspend |
 
 ## Role matrix
 
-| Role | Access |
-| --- | --- |
-| Institution Admin | Full access (`read` + `write` + `manage`) |
-| Faculty | View students in assigned department (`read`); export assigned students |
-| Student | Own profile only (`read` + `write` on `/students/me`) |
+| Role              | Access                                                                  |
+| ----------------- | ----------------------------------------------------------------------- |
+| Institution Admin | Full access (`read` + `write` + `manage`)                               |
+| Faculty           | View students in assigned department (`read`); export assigned students |
+| Student           | Own profile only (`read` + `write` on `/students/me`)                   |
 
 ## Scoping notes
 

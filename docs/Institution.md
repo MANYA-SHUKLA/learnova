@@ -12,17 +12,17 @@ The institution record is created after auth registration using the JWT `institu
 
 ## Fields
 
-| Field | Notes |
-| --- | --- |
-| name, shortName, slug, code | Identity; slug/code/email unique |
-| email, phone, website | Contact |
-| logo, favicon | Branding URLs (storage abstraction) |
-| timezone, currency | Defaults `UTC` / `USD` |
-| country, state, city, postalCode, address | Location |
-| status | `active` \| `inactive` \| `archived` |
-| subscriptionPlan, subscriptionStart, subscriptionEnd | Plan metadata |
-| maxStudents, maxFaculty, maxStorage | Soft caps |
-| deletedAt | Soft delete |
+| Field                                                | Notes                                |
+| ---------------------------------------------------- | ------------------------------------ |
+| name, shortName, slug, code                          | Identity; slug/code/email unique     |
+| email, phone, website                                | Contact                              |
+| logo, favicon                                        | Branding URLs (storage abstraction)  |
+| timezone, currency                                   | Defaults `UTC` / `USD`               |
+| country, state, city, postalCode, address            | Location                             |
+| status                                               | `active` \| `inactive` \| `archived` |
+| subscriptionPlan, subscriptionStart, subscriptionEnd | Plan metadata                        |
+| maxStudents, maxFaculty, maxStorage                  | Soft caps                            |
+| deletedAt                                            | Soft delete                          |
 
 ## Indexes
 
@@ -32,11 +32,11 @@ The institution record is created after auth registration using the JWT `institu
 
 ## Permissions
 
-| Role | Access |
-| --- | --- |
+| Role              | Access                                                                     |
+| ----------------- | -------------------------------------------------------------------------- |
 | Institution Admin | Create, edit, archive, restore (`institution:manage` + `institution:read`) |
-| Faculty | Read only (`institution:read`) |
-| Student | No access |
+| Faculty           | Read only (`institution:read`)                                             |
+| Student           | No access                                                                  |
 
 ## Audit
 

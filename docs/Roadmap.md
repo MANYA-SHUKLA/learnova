@@ -6,31 +6,31 @@ Phased delivery of the enterprise AI learning platform. Each step builds on a st
 
 ## Status
 
-| Step | Scope | State |
-| --- | --- | --- |
-| 1 | Foundation | ✅ Complete |
-| 2 | Infrastructure | ✅ Complete |
-| 3 | Authentication | ✅ Complete |
-| 4 | Institution & Academic Structure | ✅ Complete |
-| 5 | Faculty Management | ✅ Complete |
-| 6 | Student Management | ✅ Complete |
-| **6.5** | **System Integration & Demo** | ✅ Complete |
-| **7** | **Course Management (catalog)** | ✅ Complete |
-| **7.5** | **Course Builder & Content Management** | ✅ Complete |
-| **8** | **Enrollments** | ✅ Complete |
-| **8.25** | **Enrollment Integration Checkpoint** | ✅ Complete |
-| **8.5** | **Progress Tracking** | ✅ Complete |
-| **9** | **Assignment Management** | ✅ Complete |
-| **9.5** | **Assessment Core (shared)** | ✅ Complete |
-| **10** | **Practice Labs / Coding** | ✅ Complete |
-| **11** | **Enterprise Project Management** | ✅ Complete |
-| **12** | **Enterprise Quiz Management** | ✅ Complete |
-| **13** | **Enterprise Examination & Secure Proctoring** | ✅ Complete |
-| **14** | **Enterprise Gradebook & Academic Assessment** | ✅ Complete |
-| **15** | **Enterprise Certificates & Academic Records** | ✅ Complete |
-| **16** | Analytics & Notifications | ⏸ Deferred (post–production baseline) |
-| **17** | AI content generation | ⏸ Deferred (post–production baseline) |
-| — | Placements / career module | ⏸ Deferred (not a numbered step) |
+| Step     | Scope                                          | State                                 |
+| -------- | ---------------------------------------------- | ------------------------------------- |
+| 1        | Foundation                                     | ✅ Complete                           |
+| 2        | Infrastructure                                 | ✅ Complete                           |
+| 3        | Authentication                                 | ✅ Complete                           |
+| 4        | Institution & Academic Structure               | ✅ Complete                           |
+| 5        | Faculty Management                             | ✅ Complete                           |
+| 6        | Student Management                             | ✅ Complete                           |
+| **6.5**  | **System Integration & Demo**                  | ✅ Complete                           |
+| **7**    | **Course Management (catalog)**                | ✅ Complete                           |
+| **7.5**  | **Course Builder & Content Management**        | ✅ Complete                           |
+| **8**    | **Enrollments**                                | ✅ Complete                           |
+| **8.25** | **Enrollment Integration Checkpoint**          | ✅ Complete                           |
+| **8.5**  | **Progress Tracking**                          | ✅ Complete                           |
+| **9**    | **Assignment Management**                      | ✅ Complete                           |
+| **9.5**  | **Assessment Core (shared)**                   | ✅ Complete                           |
+| **10**   | **Practice Labs / Coding**                     | ✅ Complete                           |
+| **11**   | **Enterprise Project Management**              | ✅ Complete                           |
+| **12**   | **Enterprise Quiz Management**                 | ✅ Complete                           |
+| **13**   | **Enterprise Examination & Secure Proctoring** | ✅ Complete                           |
+| **14**   | **Enterprise Gradebook & Academic Assessment** | ✅ Complete                           |
+| **15**   | **Enterprise Certificates & Academic Records** | ✅ Complete                           |
+| **16**   | Analytics & Notifications                      | ⏸ Deferred (post–production baseline) |
+| **17**   | AI content generation                          | ⏸ Deferred (post–production baseline) |
+| —        | Placements / career module                     | ⏸ Deferred (not a numbered step)      |
 
 **Now:** Production baseline — pass `pnpm build`, deploy staging (Vercel + Render + Atlas + Redis), seed once, verify all 3 roles, demo assets.  
 **Do not start:** Step 16 (Analytics & Notifications), Step 17 (AI generation), or Placements until staging is live and signed off.
@@ -73,16 +73,16 @@ AI content generation (17) ⏸ deferred
 Placements / career ⏸ deferred
 ```
 
-| Item often called “rest of Step 7” | Actual home |
-| --- | --- |
-| Course builder UI | **7.5** Content Builder |
-| Modules / lessons CRUD UI | **7.5** Content Builder |
-| Progress tracking | **8.5** ✅ |
-| Enrollments | **8** |
-| Enrollment integration | **8.25** |
-| Richer search / filters | Catalog polish on **7** (optional) or content search in **7.5** |
-| Import / export | **7** catalog ✅ shipped; content import/export in **7.5** |
-| Analytics (platform-wide dashboards, alerts) | **16** ⏸ deferred |
+| Item often called “rest of Step 7”           | Actual home                                                     |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| Course builder UI                            | **7.5** Content Builder                                         |
+| Modules / lessons CRUD UI                    | **7.5** Content Builder                                         |
+| Progress tracking                            | **8.5** ✅                                                      |
+| Enrollments                                  | **8**                                                           |
+| Enrollment integration                       | **8.25**                                                        |
+| Richer search / filters                      | Catalog polish on **7** (optional) or content search in **7.5** |
+| Import / export                              | **7** catalog ✅ shipped; content import/export in **7.5**      |
+| Analytics (platform-wide dashboards, alerts) | **16** ⏸ deferred                                               |
 
 ---
 
@@ -182,12 +182,12 @@ Step 6.5 is done when the checklist above is signed off and a short demo runs wi
 
 ### Suggested demo script
 
-1. Log in as Institution Admin → confirm hierarchy (campus → … → batch)  
-2. Import / create faculty → export → confirm audit  
-3. Import / create students → search / filter → export → confirm audit  
-4. Log in as Faculty → scoped student list  
-5. Log in as Student → own profile only  
-6. Toggle dark mode · check responsive layouts · spot-check dashboard stats/charts/tables  
+1. Log in as Institution Admin → confirm hierarchy (campus → … → batch)
+2. Import / create faculty → export → confirm audit
+3. Import / create students → search / filter → export → confirm audit
+4. Log in as Faculty → scoped student list
+5. Log in as Student → own profile only
+6. Toggle dark mode · check responsive layouts · spot-check dashboard stats/charts/tables
 
 ---
 
@@ -215,19 +215,20 @@ Step 6.5 is done when the checklist above is signed off and a short demo runs wi
 
 These are **next steps**, not open Step 7 work:
 
-| Next | Scope |
-| --- | --- |
-| **7.5** | Course builder UI · modules/lessons CRUD · content import/export |
-| **8** | Enrollments (approve / auto / waitlist / deadline) |
-| **8.25** | Enrollment integration checkpoint |
-| **8.5** | Progress tracking ✅ |
-| **14** | Richer analytics (completion, enrollments, faculty load) |
+| Next     | Scope                                                            |
+| -------- | ---------------------------------------------------------------- |
+| **7.5**  | Course builder UI · modules/lessons CRUD · content import/export |
+| **8**    | Enrollments (approve / auto / waitlist / deadline)               |
+| **8.25** | Enrollment integration checkpoint                                |
+| **8.5**  | Progress tracking ✅                                             |
+| **14**   | Richer analytics (completion, enrollments, faculty load)         |
 
 ```
 Modules → Lessons → Topics → Resources → Assessment → Labs → Projects → Exams → Gradebook → Certificates
 ```
 
 Optional catalog polish (still container-only): richer multi-filter UI, saved views, enrollment-count sort once enrollments exist.
+
 ### Course hierarchy (future)
 
 ```
@@ -256,18 +257,18 @@ Certificates
 
 ### Course database (enterprise fields)
 
-| Area | Fields |
-| --- | --- |
-| Identity | `id`, `courseCode`, `title`, `slug`, `description`, `thumbnail`, `banner` |
-| Classification | `category`, `language`, `tags`, `difficulty` |
-| Academic links | `department`, `programIds`, `semesterIds`, `credits`, `estimatedHours` |
-| People | `facultyIds`, `coordinatorId` |
-| Pedagogy | `prerequisites`, `outcomes`, `requirements`, `learningObjectives`, `skills` |
-| Access | `visibility`, `status`, `enrollmentMode`, `maxStudents`, `enrollmentDeadline`, `waitlistEnabled` |
-| Features | `certificateEnabled`, `discussionEnabled` |
-| Lifecycle | `version`, `publishDate`, `archiveDate`, `createdBy`, `updatedBy`, timestamps |
+| Area           | Fields                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| Identity       | `id`, `courseCode`, `title`, `slug`, `description`, `thumbnail`, `banner`                        |
+| Classification | `category`, `language`, `tags`, `difficulty`                                                     |
+| Academic links | `department`, `programIds`, `semesterIds`, `credits`, `estimatedHours`                           |
+| People         | `facultyIds`, `coordinatorId`                                                                    |
+| Pedagogy       | `prerequisites`, `outcomes`, `requirements`, `learningObjectives`, `skills`                      |
+| Access         | `visibility`, `status`, `enrollmentMode`, `maxStudents`, `enrollmentDeadline`, `waitlistEnabled` |
+| Features       | `certificateEnabled`, `discussionEnabled`                                                        |
+| Lifecycle      | `version`, `publishDate`, `archiveDate`, `createdBy`, `updatedBy`, timestamps                    |
 
-### Course builder *(later)*
+### Course builder _(later)_
 
 ```
 Module → Lesson → Content
@@ -275,29 +276,29 @@ Module → Lesson → Content
 
 **Content types:** Video · PDF · Markdown · HTML · Image · Audio · External Link · Embed · Code Block · Download · Presentation
 
-### Student progress (per lesson) *(Step 8.5 ✅)*
+### Student progress (per lesson) _(Step 8.5 ✅)_
 
 Started · Completed · Watch % · Reading % · Time · Bookmarks · Notes · Last Position — see [Progress.md](./Progress.md)
 
 ### Role features
 
-| Role | Capabilities |
-| --- | --- |
-| **Faculty** | Create · Edit · Duplicate · Archive · Publish · Assign Faculty · View Analytics (catalog) |
-| **Student** | Read enrolled courses (enrollment module later) |
-| **Institution Admin** | Full catalog management · Import · Export · Analytics |
+| Role                  | Capabilities                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| **Faculty**           | Create · Edit · Duplicate · Archive · Publish · Assign Faculty · View Analytics (catalog) |
+| **Student**           | Read enrolled courses (enrollment module later)                                           |
+| **Institution Admin** | Full catalog management · Import · Export · Analytics                                     |
 
 ### Permissions
 
-| Role | Access |
-| --- | --- |
-| Institution | Everything |
-| Faculty | Own / assigned courses |
-| Student | Enrolled courses (read) |
+| Role        | Access                  |
+| ----------- | ----------------------- |
+| Institution | Everything              |
+| Faculty     | Own / assigned courses  |
+| Student     | Enrolled courses (read) |
 
 ### Search & filters
 
-**Search:** Title · Code · Faculty · Department · Program · Semester · Tags  
+**Search:** Title · Code · Faculty · Department · Program · Semester · Tags
 
 **Filters:** Published · Draft · Archived · Department · Credits · Difficulty · Faculty · Language
 
@@ -305,7 +306,7 @@ Started · Completed · Watch % · Reading % · Time · Bookmarks · Notes · La
 
 Total Courses · Published · Draft · Archived · Scheduled · Faculty · Programs · Departments · Average Duration · Credits · Recent Activity
 
-### AI *(later — not in Step 7)*
+### AI _(later — not in Step 7)_
 
 Generate Outline · Lessons · Quiz · Assignment · Lab · Project
 
@@ -337,22 +338,22 @@ CRUD · Permissions · Publishing · Archive · Duplicate · Search · Filters �
 
 Verify each course `enrollmentMode` + capacity settings:
 
-| Mode / rule | Expected behavior |
-| --- | --- |
-| **Open** | Self-enroll creates an active enrollment |
-| **Approval** | Self-enroll creates pending → faculty/admin approve or reject |
-| **Invite only** | Self-enroll blocked unless invite path |
-| **Closed** | Self-enroll rejected |
-| **Waitlist** | At `maxStudents` with `waitlistEnabled` → join waitlist; withdraw frees a seat → auto-promote |
-| **Deadline** | Past `enrollmentDeadline` → enroll rejected |
+| Mode / rule     | Expected behavior                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| **Open**        | Self-enroll creates an active enrollment                                                      |
+| **Approval**    | Self-enroll creates pending → faculty/admin approve or reject                                 |
+| **Invite only** | Self-enroll blocked unless invite path                                                        |
+| **Closed**      | Self-enroll rejected                                                                          |
+| **Waitlist**    | At `maxStudents` with `waitlistEnabled` → join waitlist; withdraw frees a seat → auto-promote |
+| **Deadline**    | Past `enrollmentDeadline` → enroll rejected                                                   |
 
 ### Role-based flows
 
-| Role | Verify |
-| --- | --- |
+| Role                  | Verify                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------ |
 | **Institution Admin** | Full directory · manual enroll · bulk · import/export · approve/reject · withdraw/complete |
-| **Faculty** | Only assigned/coordinated courses · pending queue · approve/reject |
-| **Student** | Own enrollments only · self-enroll · withdraw before deadline · waitlist join/leave |
+| **Faculty**           | Only assigned/coordinated courses · pending queue · approve/reject                         |
+| **Student**           | Own enrollments only · self-enroll · withdraw before deadline · waitlist join/leave        |
 
 ### Dashboards & counts
 
@@ -367,14 +368,14 @@ After enrollments, approvals, withdrawals, and completions:
 
 For every lifecycle action, confirm audit log + domain event:
 
-| Action | Expect |
-| --- | --- |
-| Create / self-enroll | `enrollment.created` (+ `course.enrolled` when active) |
-| Approve | `enrollment.approved` (+ `course.enrolled`) |
-| Reject | `enrollment.rejected` |
-| Withdraw | `enrollment.withdrawn` (+ waitlist promote if applicable) |
-| Complete | `enrollment.completed` |
-| Import / export | `enrollment.imported` / `enrollment.exported` |
+| Action               | Expect                                                    |
+| -------------------- | --------------------------------------------------------- |
+| Create / self-enroll | `enrollment.created` (+ `course.enrolled` when active)    |
+| Approve              | `enrollment.approved` (+ `course.enrolled`)               |
+| Reject               | `enrollment.rejected`                                     |
+| Withdraw             | `enrollment.withdrawn` (+ waitlist promote if applicable) |
+| Complete             | `enrollment.completed`                                    |
+| Import / export      | `enrollment.imported` / `enrollment.exported`             |
 
 ### Demo checklist (manual)
 
@@ -386,7 +387,7 @@ For every lifecycle action, confirm audit log + domain event:
 
 ### Exit criteria
 
-✓ Rules behave correctly · ✓ Roles scoped correctly · ✓ Dashboards consistent · ✓ Audit + events present  
+✓ Rules behave correctly · ✓ Roles scoped correctly · ✓ Dashboards consistent · ✓ Audit + events present
 
 **Passed** — proceeded to **Step 8.5 — Progress Tracking**.
 
@@ -419,7 +420,7 @@ Assessment · practice labs · projects · exams · gradebook · attendance · c
 
 ### Exit criteria (DoD — met)
 
-✓ Enrollment-gated writes · ✓ Published-content rollup · ✓ Permissions + scoping · ✓ Audit/events · ✓ Dashboards · ✓ Seed/tests/docs  
+✓ Enrollment-gated writes · ✓ Published-content rollup · ✓ Permissions + scoping · ✓ Audit/events · ✓ Dashboards · ✓ Seed/tests/docs
 
 **Hard rule:** Progress DoD is met. Next is **Assessment (Step 9)**. Do **not** start Practice Labs until Assessment DoD is met.
 
@@ -442,11 +443,11 @@ Assessment · practice labs · projects · exams · gradebook · attendance · c
 
 ### Explicitly out of scope (Do not start)
 
-| Deferred to | Scope |
-| --- | --- |
-| **10** | Practice Labs / coding |
-| **11** | Projects / ideation |
-| later | Quizzes · Examinations · Gradebook · Certificates · Attendance · AI |
+| Deferred to | Scope                                                               |
+| ----------- | ------------------------------------------------------------------- |
+| **10**      | Practice Labs / coding                                              |
+| **11**      | Projects / ideation                                                 |
+| later       | Quizzes · Examinations · Gradebook · Certificates · Attendance · AI |
 
 ### Documentation
 
@@ -454,7 +455,7 @@ Assessment · practice labs · projects · exams · gradebook · attendance · c
 
 ### Exit criteria (DoD — met)
 
-✓ Assignment Model · ✓ Submission Model · ✓ Rubrics · ✓ CRUD · ✓ Submission Flow · ✓ Manual Grading · ✓ Comments · ✓ Attachments · ✓ Search · ✓ Filters · ✓ Faculty / Student / Institution Dashboards · ✓ Validation · ✓ Audit · ✓ Events · ✓ Tests · ✓ Documentation  
+✓ Assignment Model · ✓ Submission Model · ✓ Rubrics · ✓ CRUD · ✓ Submission Flow · ✓ Manual Grading · ✓ Comments · ✓ Attachments · ✓ Search · ✓ Filters · ✓ Faculty / Student / Institution Dashboards · ✓ Validation · ✓ Audit · ✓ Events · ✓ Tests · ✓ Documentation
 
 **Hard rule:** Assignment DoD is met. Assessment Core (9.5) is met. Practice Labs (10) is met — do not start Projects (11) from Assignment work.
 
@@ -612,34 +613,34 @@ Proctored exams · Seating · Integrity monitoring · Gradebook sync · Certific
 
 ## Later Academic Assessment & platform steps
 
-| Step | Scope | State |
-| --- | --- | --- |
-| **7.5** | Course Content Builder (modules / lessons / resources) | ✅ Complete |
-| **8** | Enrollments | ✅ Complete |
-| **8.25** | Enrollment Integration Checkpoint | ✅ Complete |
-| **8.5** | Progress tracking | ✅ Complete |
-| **9** | **Assignment Management** | ✅ Complete |
-| **9.5** | **Assessment Core (shared)** | ✅ Complete |
-| **10** | Practice Labs / Coding | ✅ Complete |
-| **11** | **Enterprise Project Management** | ✅ Complete |
-| **12** | **Enterprise Quiz Management** | ✅ Complete |
-| **13** | **Enterprise Examination & Secure Proctoring** | ✅ Complete |
-| **14** | **Enterprise Gradebook & Academic Assessment** | ✅ Complete |
-| **15** | **Enterprise Certificates & Academic Records** | ✅ Complete |
-| **16** | Analytics & Notifications | ⏸ Deferred |
-| **17** | AI content generation | ⏸ Deferred |
-| — | Placements / career module | ⏸ Deferred |
+| Step     | Scope                                                  | State       |
+| -------- | ------------------------------------------------------ | ----------- |
+| **7.5**  | Course Content Builder (modules / lessons / resources) | ✅ Complete |
+| **8**    | Enrollments                                            | ✅ Complete |
+| **8.25** | Enrollment Integration Checkpoint                      | ✅ Complete |
+| **8.5**  | Progress tracking                                      | ✅ Complete |
+| **9**    | **Assignment Management**                              | ✅ Complete |
+| **9.5**  | **Assessment Core (shared)**                           | ✅ Complete |
+| **10**   | Practice Labs / Coding                                 | ✅ Complete |
+| **11**   | **Enterprise Project Management**                      | ✅ Complete |
+| **12**   | **Enterprise Quiz Management**                         | ✅ Complete |
+| **13**   | **Enterprise Examination & Secure Proctoring**         | ✅ Complete |
+| **14**   | **Enterprise Gradebook & Academic Assessment**         | ✅ Complete |
+| **15**   | **Enterprise Certificates & Academic Records**         | ✅ Complete |
+| **16**   | Analytics & Notifications                              | ⏸ Deferred  |
+| **17**   | AI content generation                                  | ⏸ Deferred  |
+| —        | Placements / career module                             | ⏸ Deferred  |
 
 ### Explicitly out of scope (current phase)
 
 Do **not** implement or expand these until production staging is live and the production-baseline checklist is signed off:
 
-| Item | Roadmap | Notes |
-| --- | --- | --- |
+| Item                                      | Roadmap     | Notes                                                                             |
+| ----------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
 | Platform analytics dashboards & reporting | Step **16** | Course-level widgets may exist; full Analytics & Notifications module is deferred |
-| Email/push notification product surface | Step **16** | Worker/queue infra exists; notification UX and analytics pipelines are deferred |
-| AI lesson/quiz/exam generation | Step **17** | Gemini hooks and flags may exist; generation workflows are deferred |
-| Placements, internships, recruiter portal | — | Not a numbered step; aligned with enterprise “later” bucket |
+| Email/push notification product surface   | Step **16** | Worker/queue infra exists; notification UX and analytics pipelines are deferred   |
+| AI lesson/quiz/exam generation            | Step **17** | Gemini hooks and flags may exist; generation workflows are deferred               |
+| Placements, internships, recruiter portal | —           | Not a numbered step; aligned with enterprise “later” bucket                       |
 
 **Boundary:** Steps **1–15** DoD met. **Current focus:** `pnpm build` → Vercel + Render staging → `verify:platform` → role E2E → demo video/screenshots. **Steps 16–17 and Placements remain Planned on the roadmap but are frozen for this release.**
 

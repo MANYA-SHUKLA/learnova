@@ -61,18 +61,18 @@ export default function InstitutionProjectMilestonesPage({
         </Button>
 
         <div>
-          <p className="text-sm font-medium text-primary">{t('milestonesEyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('milestonesEyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('milestonesTitle')}
           </h1>
           {project ? (
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-2 text-sm">
               {project.title} · {t('milestonesDescription')}
             </p>
           ) : null}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('addMilestone')}</CardTitle>
             <CardDescription>{t('addMilestoneDescription')}</CardDescription>
@@ -82,16 +82,20 @@ export default function InstitutionProjectMilestonesPage({
               <label className="text-sm font-medium">{t('milestoneTitle')}</label>
               <Input
                 value={title}
-                onChange={(e) => { setTitle(e.target.value); }}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                }}
                 placeholder={t('milestoneTitlePlaceholder')}
               />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('descriptionLabel')}</label>
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 value={description}
-                onChange={(e) => { setDescription(e.target.value); }}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                }}
               />
             </div>
             <div className="space-y-2">
@@ -99,7 +103,9 @@ export default function InstitutionProjectMilestonesPage({
               <Input
                 type="number"
                 value={weight}
-                onChange={(e) => { setWeight(e.target.value); }}
+                onChange={(e) => {
+                  setWeight(e.target.value);
+                }}
               />
             </div>
             <Button
@@ -109,7 +115,7 @@ export default function InstitutionProjectMilestonesPage({
                   projectId: id,
                   title: title.trim(),
                   description: description || null,
-                      weightage: Number(weight) || 0,
+                  weightage: Number(weight) || 0,
                 });
                 setTitle('');
                 setDescription('');
@@ -122,7 +128,7 @@ export default function InstitutionProjectMilestonesPage({
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('milestonesListTitle')}</CardTitle>
           </CardHeader>
@@ -138,7 +144,7 @@ export default function InstitutionProjectMilestonesPage({
                 description={t('noMilestonesDescription')}
               />
             ) : (
-              <ul className="divide-y divide-border rounded-xl border border-border/80">
+              <ul className="divide-border border-border/80 divide-y rounded-xl border">
                 {milestones.map((m) => (
                   <li
                     key={m.id}
@@ -148,11 +154,9 @@ export default function InstitutionProjectMilestonesPage({
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-medium">{m.title}</p>
                         <Badge variant="secondary">{formatMilestoneStatus(m.status)}</Badge>
-                        {m.weightage > 0 ? (
-                          <Badge variant="outline">{m.weightage}%</Badge>
-                        ) : null}
+                        {m.weightage > 0 ? <Badge variant="outline">{m.weightage}%</Badge> : null}
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {t('due')}: {formatDueDate(m.dueDate)}
                       </p>
                     </div>
@@ -160,9 +164,7 @@ export default function InstitutionProjectMilestonesPage({
                       size="sm"
                       variant="ghost"
                       disabled={deleteMutation.isPending}
-                      onClick={() =>
-                        void deleteMutation.mutateAsync({ id: m.id, projectId: id })
-                      }
+                      onClick={() => void deleteMutation.mutateAsync({ id: m.id, projectId: id })}
                     >
                       {t('delete')}
                     </Button>

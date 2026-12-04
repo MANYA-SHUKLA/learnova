@@ -95,9 +95,7 @@ export async function extractTextFromPdf(file: File): Promise<string> {
   for (let pageNum = 1; pageNum <= doc.numPages; pageNum += 1) {
     const page = await doc.getPage(pageNum);
     const content = await page.getTextContent();
-    const line = content.items
-      .map((item) => ('str' in item ? item.str : ''))
-      .join(' ');
+    const line = content.items.map((item) => ('str' in item ? item.str : '')).join(' ');
     chunks.push(line);
   }
   return chunks.join('\n');

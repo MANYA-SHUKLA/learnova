@@ -27,8 +27,8 @@ export default function StudentLayout({ children }: { children: ReactNode }) {
 
   if (!allowed) {
     return (
-      <Card className="rounded-2xl shadow-soft-md">
-        <CardContent className="pt-6 text-sm text-muted-foreground">Access denied.</CardContent>
+      <Card className="shadow-soft-md rounded-2xl">
+        <CardContent className="text-muted-foreground pt-6 text-sm">Access denied.</CardContent>
       </Card>
     );
   }

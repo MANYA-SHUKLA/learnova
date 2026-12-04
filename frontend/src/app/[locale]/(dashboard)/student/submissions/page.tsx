@@ -1,7 +1,15 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+} from '@learnova/ui';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { EmptyState, ErrorState } from '@/features/institution';
 import { formatVerdict, useSubmissionList } from '@/features/practice-lab';
@@ -15,9 +23,9 @@ export default function StudentSubmissionsPage() {
     <PermissionGate permission={PERMISSIONS.LAB_READ} enforce>
       <div className="space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">Practice Labs</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold">My submissions</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-primary text-sm font-medium">Practice Labs</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold">My submissions</h1>
+          <p className="text-muted-foreground mt-2 text-sm">
             History of your practice lab submissions and verdicts.
           </p>
         </div>
@@ -38,7 +46,7 @@ export default function StudentSubmissionsPage() {
                 description="Solve a problem and submit your solution."
               />
             ) : (
-              <ul className="divide-y divide-border/60">
+              <ul className="divide-border/60 divide-y">
                 {rows.map((s) => (
                   <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div>
@@ -48,7 +56,7 @@ export default function StudentSubmissionsPage() {
                       >
                         Problem {s.problemId.slice(-6)}
                       </Link>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {s.language} · attempt #{s.attemptNumber} ·{' '}
                         {new Date(s.createdAt).toLocaleString()}
                       </p>
@@ -57,7 +65,7 @@ export default function StudentSubmissionsPage() {
                       <Badge variant={s.verdict === 'accepted' ? 'default' : 'secondary'}>
                         {formatVerdict(s.verdict)}
                       </Badge>
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-muted-foreground text-sm">
                         {s.score}/{s.maxScore}
                       </span>
                     </div>

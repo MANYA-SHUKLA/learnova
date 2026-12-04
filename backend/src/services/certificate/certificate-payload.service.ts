@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { type Types } from 'mongoose';
 import type { CertificateDocumentType, TranscriptCourseRow } from '@learnova/types';
 import type { IssueCertificateInput } from '@learnova/validation';
 import {
@@ -41,7 +41,7 @@ export function buildCertificatePayload(
     academicStanding?: string | null;
   },
 ): CertificatePayloadBuildResult {
-  const type = normalizeDocumentType(input.documentType) as CertificateDocumentType;
+  const type = normalizeDocumentType(input.documentType);
   const activityKind = activityKindForDocumentType(input.documentType);
 
   if (type === 'course_completion' || activityKind) {
@@ -68,7 +68,8 @@ export function buildCertificatePayload(
       academicStanding: null,
       courses: transcriptRows,
     });
-    payload.type = input.documentType === 'semester_record' ? 'semester_record' : 'semester_completion';
+    payload.type =
+      input.documentType === 'semester_record' ? 'semester_record' : 'semester_completion';
     return {
       documentPayload: payload,
       courseGradeId: null,

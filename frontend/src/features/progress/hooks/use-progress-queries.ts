@@ -23,11 +23,9 @@ export const progressKeys = {
   list: (params?: ProgressListParams) => [...progressKeys.lists(), params] as const,
   course: (courseId: string) => [...progressKeys.all, 'course', courseId] as const,
   resume: (courseId: string) => [...progressKeys.all, 'resume', courseId] as const,
-  bookmarks: (params?: BookmarkListParams) =>
-    [...progressKeys.all, 'bookmarks', params] as const,
+  bookmarks: (params?: BookmarkListParams) => [...progressKeys.all, 'bookmarks', params] as const,
   notes: (params?: NoteListParams) => [...progressKeys.all, 'notes', params] as const,
-  activity: (params?: ActivityListParams) =>
-    [...progressKeys.all, 'activity', params] as const,
+  activity: (params?: ActivityListParams) => [...progressKeys.all, 'activity', params] as const,
   studentDashboard: () => [...progressKeys.all, 'dashboard', 'student'] as const,
   facultyDashboard: (courseId: string) =>
     [...progressKeys.all, 'dashboard', 'faculty', courseId] as const,
@@ -318,7 +316,9 @@ export function useStartSessionMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: { courseId: string; lessonId?: string }) => progressApi.startSession(body),
-    onSuccess: () => { invalidateProgress(queryClient); },
+    onSuccess: () => {
+      invalidateProgress(queryClient);
+    },
   });
 }
 
@@ -327,6 +327,8 @@ export function useEndSessionMutation() {
   return useMutation({
     mutationFn: (body: { sessionId: string; idleSeconds: number; activeSeconds?: number }) =>
       progressApi.endSession(body),
-    onSuccess: () => { invalidateProgress(queryClient); },
+    onSuccess: () => {
+      invalidateProgress(queryClient);
+    },
   });
 }

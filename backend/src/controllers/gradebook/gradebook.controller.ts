@@ -78,7 +78,10 @@ export async function getCourseSummaries(req: Request, res: Response, next: Next
 
 export async function getWeightScheme(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await gradebookService.getWeightScheme(req.params.courseId as string, actorFrom(req));
+    const data = await gradebookService.getWeightScheme(
+      req.params.courseId as string,
+      actorFrom(req),
+    );
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -325,10 +328,7 @@ export async function getCourseMatrix(req: Request, res: Response, next: NextFun
 
 export async function getSemesterGrades(req: Request, res: Response, next: NextFunction) {
   try {
-    const items = await gradebookEnterpriseService.getSemesterGrades(
-      req.query as unknown as SemesterGradeQuery,
-      actorFrom(req),
-    );
+    const items = await gradebookEnterpriseService.getSemesterGrades(req.query, actorFrom(req));
     sendSuccess(res, { items }, { requestId: req.requestId });
   } catch (err) {
     next(err);

@@ -12,8 +12,4 @@ export const ROLES = {
 
 export type RoleConstant = (typeof ROLES)[keyof typeof ROLES];
 
-export const ACTIVE_ROLE_VALUES = [
-  ROLES.STUDENT,
-  ROLES.FACULTY,
-  ROLES.INSTITUTION_ADMIN,
-] as const;
+export const ACTIVE_ROLE_VALUES = [ROLES.STUDENT, ROLES.FACULTY, ROLES.INSTITUTION_ADMIN] as const;

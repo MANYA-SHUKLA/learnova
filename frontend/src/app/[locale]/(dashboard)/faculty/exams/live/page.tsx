@@ -1,7 +1,15 @@
 'use client';
 
 import { PERMISSIONS } from '@learnova/constants';
-import { Badge, Button, Card, CardDescription, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+} from '@learnova/ui';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { PermissionGate } from '@/components/shared/protected-route';
@@ -26,7 +34,16 @@ export default function FacultyExamsLivePage() {
   useExamSocket({ examId: activeExamId, enabled: Boolean(activeExamId) });
 
   const stats = useMemo(
-    () => liveQuery.data?.stats ?? liveStats ?? { online: 0, started: 0, submitted: 0, disconnected: 0, warnings: 0, violations: 0 },
+    () =>
+      liveQuery.data?.stats ??
+      liveStats ?? {
+        online: 0,
+        started: 0,
+        submitted: 0,
+        disconnected: 0,
+        warnings: 0,
+        violations: 0,
+      },
     [liveQuery.data?.stats, liveStats],
   );
 
@@ -34,11 +51,11 @@ export default function FacultyExamsLivePage() {
     <PermissionGate permission={PERMISSIONS.EXAMINATION_PROCTOR} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -47,7 +64,9 @@ export default function FacultyExamsLivePage() {
               key={exam.id}
               size="sm"
               variant={activeExamId === exam.id ? 'default' : 'outline'}
-              onClick={() => { setSelectedExamId(exam.id); }}
+              onClick={() => {
+                setSelectedExamId(exam.id);
+              }}
             >
               {exam.title}
             </Button>
@@ -67,7 +86,7 @@ export default function FacultyExamsLivePage() {
                 { label: 'Warnings', value: stats.warnings },
                 { label: 'Violations', value: stats.violations },
               ].map((item) => (
-                <Card key={item.label} className="rounded-2xl border-border/80">
+                <Card key={item.label} className="border-border/80 rounded-2xl">
                   <CardHeader>
                     <CardDescription>{item.label}</CardDescription>
                     <CardTitle className="text-2xl">{item.value}</CardTitle>
@@ -76,17 +95,14 @@ export default function FacultyExamsLivePage() {
               ))}
             </div>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">{t('activeTitle')}</CardTitle>
                 <CardDescription>{t('activeDescription')}</CardDescription>
               </CardHeader>
-              <div className="divide-y divide-border/60 p-4 pt-0">
+              <div className="divide-border/60 divide-y p-4 pt-0">
                 {(liveQuery.data?.attempts ?? []).slice(0, 20).map((attempt) => (
-                  <div
-                    key={attempt.id}
-                    className="flex items-center justify-between py-3 text-sm"
-                  >
+                  <div key={attempt.id} className="flex items-center justify-between py-3 text-sm">
                     <span>{attempt.id.slice(-8)}</span>
                     <Badge variant="outline">{formatExamAttemptStatus(attempt.status)}</Badge>
                   </div>
@@ -94,13 +110,16 @@ export default function FacultyExamsLivePage() {
               </div>
             </Card>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">Recent violations</CardTitle>
               </CardHeader>
               <div className="space-y-2 p-4 pt-0 text-sm">
                 {(liveQuery.data?.recentViolations ?? []).slice(0, 10).map((v) => (
-                  <div key={v.id} className="flex justify-between rounded-lg border border-border/60 px-3 py-2">
+                  <div
+                    key={v.id}
+                    className="border-border/60 flex justify-between rounded-lg border px-3 py-2"
+                  >
                     <span>{v.violationType}</span>
                     <Badge variant="secondary">{v.severity}</Badge>
                   </div>

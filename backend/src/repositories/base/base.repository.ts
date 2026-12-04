@@ -23,9 +23,11 @@ export interface IRepository<T, CreateDto = Partial<T>, UpdateDto = Partial<T>> 
  * Abstract base — subclasses inject a model/collection adapter.
  * Kept model-agnostic so DI and testing stay clean.
  */
-export abstract class BaseRepository<T extends { id: string }, CreateDto = Partial<T>, UpdateDto = Partial<T>>
-  implements IRepository<T, CreateDto, UpdateDto>
-{
+export abstract class BaseRepository<
+  T extends { id: string },
+  CreateDto = Partial<T>,
+  UpdateDto = Partial<T>,
+> implements IRepository<T, CreateDto, UpdateDto> {
   abstract findById(id: string): Promise<T | null>;
   abstract findOne(filter: Partial<T>): Promise<T | null>;
   abstract findMany(filter: Partial<T>, options?: FindOptions): Promise<T[]>;

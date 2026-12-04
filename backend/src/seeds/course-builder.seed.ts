@@ -101,7 +101,7 @@ export async function seedCourseBuilder(
   const modulesPerCourse = options.modulesPerCourse ?? 3;
   const lessonsPerModule = options.lessonsPerModule ?? 6;
 
-  let courses = await CourseModel.find({ institutionId: institutionOid, deletedAt: null })
+  const courses = await CourseModel.find({ institutionId: institutionOid, deletedAt: null })
     .limit(targetCourseCount)
     .exec();
   if (courses.length < targetCourseCount) {
@@ -180,7 +180,7 @@ export async function seedCourseBuilder(
           courseId: course._id,
           moduleId: module._id,
           institutionId: institutionOid,
-          title: `${lessonTitle}`,
+          title: lessonTitle,
           slug: generateSlug(
             `${moduleTitle ?? 'module'}-${lessonTitle ?? 'lesson'}`,
             String(module._id).slice(-6),
@@ -223,10 +223,7 @@ export async function seedCourseBuilder(
               type: resourceType,
               title: resourceTitle,
               description: `Additional resource: ${resourceTitle}`,
-              url:
-                resourceType === 'external_link'
-                  ? 'https://example.com/resource'
-                  : null,
+              url: resourceType === 'external_link' ? 'https://example.com/resource' : null,
               orderIndex: r,
               visibility: 'enrolled',
             });

@@ -101,8 +101,7 @@ export function buildStudentAcademicSummary(
   const program = resolveProgramLabel(student, labels);
   const semester = resolveSemesterLabel(student, labels);
 
-  const section =
-    student.academicDisplay?.section ?? labels.section(student.sectionId);
+  const section = student.academicDisplay?.section ?? labels.section(student.sectionId);
   const sectionLabel = section && section !== '—' ? section : null;
 
   if (sectionLabel && !sectionRepeatsProgramAndSemester(sectionLabel, program, semester)) {
@@ -113,8 +112,7 @@ export function buildStudentAcademicSummary(
 
   if (semester && !isDuplicatePart(semester, parts)) parts.push(semester);
 
-  const academicYear =
-    student.academicDisplay?.academicYear ?? labels.year(student.academicYearId);
+  const academicYear = student.academicDisplay?.academicYear ?? labels.year(student.academicYearId);
   if (academicYear && academicYear !== '—' && !isDuplicatePart(academicYear, parts)) {
     parts.push(academicYear);
   }

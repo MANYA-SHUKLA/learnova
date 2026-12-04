@@ -5,10 +5,7 @@ import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import {
-  EmptyIllustration,
-  type IllustrationVariant,
-} from './illustrations';
+import { EmptyIllustration, type IllustrationVariant } from './illustrations';
 
 interface EmptyStateProps {
   title: string;
@@ -26,7 +23,7 @@ export function EmptyState({
   icon: Icon,
 }: EmptyStateProps) {
   return (
-    <Card className="overflow-hidden border-dashed border-border/80">
+    <Card className="border-border/80 overflow-hidden border-dashed">
       <CardContent className="flex flex-col items-center justify-center gap-5 py-14 text-center sm:py-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -34,7 +31,7 @@ export function EmptyState({
           transition={{ duration: 0.35 }}
         >
           {Icon ? (
-            <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-soft-sm">
+            <div className="bg-primary/10 text-primary shadow-soft-sm flex size-16 items-center justify-center rounded-2xl">
               <Icon className="size-8" aria-hidden />
             </div>
           ) : (
@@ -44,7 +41,7 @@ export function EmptyState({
         <div className="space-y-2">
           <p className="font-display text-lg font-semibold tracking-tight">{title}</p>
           {description ? (
-            <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground mx-auto max-w-md text-sm leading-relaxed">
               {description}
             </p>
           ) : null}
@@ -65,7 +62,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <Card className="border-danger/20 bg-danger/5">
       <CardContent className="flex flex-wrap items-center justify-between gap-4 py-6">
-        <p className="text-sm text-danger">{message}</p>
+        <p className="text-danger text-sm">{message}</p>
         {onRetry ? (
           <Button variant="outline" size="sm" onClick={onRetry}>
             {t('retry')}

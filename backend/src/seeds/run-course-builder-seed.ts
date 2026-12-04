@@ -13,7 +13,8 @@ import { getSeedCounts, resolveSeedInstitutionId } from './seed-utils.js';
 async function main(): Promise<void> {
   await connectMongo();
 
-  const institutionId = process.env.SEED_INSTITUTION_ID?.trim() ?? (await resolveSeedInstitutionId());
+  const institutionId =
+    process.env.SEED_INSTITUTION_ID?.trim() ?? (await resolveSeedInstitutionId());
   const counts = getSeedCounts();
 
   logger.info({ institutionId }, 'Using institution ID for course builder seed');

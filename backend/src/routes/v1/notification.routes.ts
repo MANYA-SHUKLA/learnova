@@ -21,11 +21,7 @@ notificationRoutes.get(
 
 notificationRoutes.get('/notifications/unread-count', ...auth, ctrl.unreadCount);
 
-notificationRoutes.post(
-  '/notifications/read-all',
-  ...auth,
-  ctrl.markAllRead,
-);
+notificationRoutes.post('/notifications/read-all', ...auth, ctrl.markAllRead);
 
 notificationRoutes.post(
   '/notifications/:notificationId/read',

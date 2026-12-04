@@ -19,17 +19,11 @@ export function AppShell({ children, className }: AppShellProps) {
   return (
     <>
       <CommandPalette />
-      <div className="flex min-h-0 w-full flex-1 max-w-[100vw] overflow-x-clip bg-background">
+      <div className="bg-background flex min-h-0 w-full max-w-[100vw] flex-1 overflow-x-clip">
         <AppSidebar />
         <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-clip">
           <AppTopbar />
-          <main
-            className={cn(
-              'min-w-0 flex-1 py-6 sm:py-8 lg:py-10',
-              siteGutter,
-              className,
-            )}
-          >
+          <main className={cn('min-w-0 flex-1 py-6 sm:py-8 lg:py-10', siteGutter, className)}>
             <div className="mx-auto w-full min-w-0 max-w-[1400px]">{children}</div>
           </main>
         </div>

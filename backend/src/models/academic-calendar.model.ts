@@ -5,14 +5,7 @@ const calendarEventSchema = new Schema(
     id: { type: String, required: true },
     type: {
       type: String,
-      enum: [
-        'semester_start',
-        'semester_end',
-        'exam_start',
-        'exam_end',
-        'holiday',
-        'event',
-      ],
+      enum: ['semester_start', 'semester_end', 'exam_start', 'exam_end', 'holiday', 'event'],
       required: true,
     },
     title: { type: String, required: true, trim: true },

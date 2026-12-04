@@ -51,12 +51,14 @@ export function ProgressFilters({
     <div className={cn('space-y-3', className)}>
       <div className="flex flex-col gap-3 lg:flex-row">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
           <Input
             className="pl-9"
             placeholder={searchPlaceholder}
             value={search}
-            onChange={(e) => { onSearchChange(e.target.value); }}
+            onChange={(e) => {
+              onSearchChange(e.target.value);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter') onSubmitSearch?.();
             }}
@@ -80,7 +82,9 @@ export function ProgressFilters({
               type="button"
               size="sm"
               variant={active ? 'default' : 'outline'}
-              onClick={() => { onStatusChange(option); }}
+              onClick={() => {
+                onStatusChange(option);
+              }}
             >
               {label}
             </Button>
@@ -91,7 +95,9 @@ export function ProgressFilters({
             type="button"
             size="sm"
             variant={recent ? 'default' : 'outline'}
-            onClick={() => { onRecentChange(!recent); }}
+            onClick={() => {
+              onRecentChange(!recent);
+            }}
           >
             <Clock3 className="size-3.5" />
             Recent
@@ -102,7 +108,9 @@ export function ProgressFilters({
             type="button"
             size="sm"
             variant={bookmarked ? 'default' : 'outline'}
-            onClick={() => { onBookmarkedChange(!bookmarked); }}
+            onClick={() => {
+              onBookmarkedChange(!bookmarked);
+            }}
           >
             <Bookmark className="size-3.5" />
             Bookmarked

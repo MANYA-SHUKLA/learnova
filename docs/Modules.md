@@ -16,14 +16,14 @@ Course content modules (Step 7.5).
 
 ## APIs (under `/api/v1/courses/:courseId`)
 
-| Method | Path |
-| --- | --- |
-| GET/POST | `/modules` |
-| GET/PATCH/DELETE | `/modules/:moduleId` |
-| POST | `/modules/:moduleId/restore` |
-| POST | `/modules/:moduleId/duplicate` |
-| POST | `/modules/:moduleId/archive` |
-| POST | `/builder/reorder` (includes module `orderIndex`) |
+| Method           | Path                                              |
+| ---------------- | ------------------------------------------------- |
+| GET/POST         | `/modules`                                        |
+| GET/PATCH/DELETE | `/modules/:moduleId`                              |
+| POST             | `/modules/:moduleId/restore`                      |
+| POST             | `/modules/:moduleId/duplicate`                    |
+| POST             | `/modules/:moduleId/archive`                      |
+| POST             | `/builder/reorder` (includes module `orderIndex`) |
 
 ## Audit / events
 

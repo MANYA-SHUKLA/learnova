@@ -1,9 +1,6 @@
 import type { Types } from 'mongoose';
 import { LoginAttemptModel } from '../../models/login-attempt.model.js';
-import {
-  AuditAuthLogModel,
-  type AuditAuthLogDocument,
-} from '../../models/audit-auth-log.model.js';
+import { AuditAuthLogModel, type AuditAuthLogDocument } from '../../models/audit-auth-log.model.js';
 
 export type AuthAuditEvent =
   | 'user.login'

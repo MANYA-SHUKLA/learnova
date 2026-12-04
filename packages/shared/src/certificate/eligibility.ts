@@ -1,5 +1,8 @@
 import type { CertificateDocumentType } from '@learnova/types';
-import { CERTIFICATE_ACTIVITY_KIND_MAP, CERTIFICATE_GRADUATION_STANDINGS } from '@learnova/constants';
+import {
+  CERTIFICATE_ACTIVITY_KIND_MAP,
+  CERTIFICATE_GRADUATION_STANDINGS,
+} from '@learnova/constants';
 
 /**
  * Certificate Eligibility Engine (pure rules)
@@ -165,7 +168,10 @@ export function isCustomCertificateEligible(summary: PublishedCourseGrade | null
   reasons: string[];
 } {
   if (!summary?.published) {
-    return { eligible: false, reasons: ['A published gradebook record is required for custom certificates'] };
+    return {
+      eligible: false,
+      reasons: ['A published gradebook record is required for custom certificates'],
+    };
   }
   return { eligible: true, reasons: [] };
 }

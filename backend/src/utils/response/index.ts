@@ -99,7 +99,9 @@ export function sendError(
     requestId?: string;
   },
 ): Response {
-  const body: ApiErrorResponse & { error: ApiErrorResponse['error'] & { metadata?: Record<string, unknown> } } = {
+  const body: ApiErrorResponse & {
+    error: ApiErrorResponse['error'] & { metadata?: Record<string, unknown> };
+  } = {
     success: false,
     error: {
       code: options.code,

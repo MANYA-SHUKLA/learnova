@@ -20,14 +20,14 @@ Canonical implementation: `backend/src/services/collaboration-engine/`
 
 ## Responsibilities (Step 11)
 
-| Area | Owned here | Not owned here |
-| --- | --- | --- |
-| Teams | create, invite, approve, transfer leadership | — |
-| Milestones | CRUD, completion, default templates | Progress rollup (future bridge) |
-| Submissions | draft, submit, attachments, GitHub/demo URLs | Marks / GPA |
-| Reviews | faculty supervision, peer review, approval, revision | Final grades |
-| Comments | threaded discussion, resolve | — |
-| Evaluation | mark **evaluation ready** for export | Gradebook scoring |
+| Area        | Owned here                                           | Not owned here                  |
+| ----------- | ---------------------------------------------------- | ------------------------------- |
+| Teams       | create, invite, approve, transfer leadership         | —                               |
+| Milestones  | CRUD, completion, default templates                  | Progress rollup (future bridge) |
+| Submissions | draft, submit, attachments, GitHub/demo URLs         | Marks / GPA                     |
+| Reviews     | faculty supervision, peer review, approval, revision | Final grades                    |
+| Comments    | threaded discussion, resolve                         | —                               |
+| Evaluation  | mark **evaluation ready** for export                 | Gradebook scoring               |
 
 ## Integrations
 
@@ -80,22 +80,22 @@ API: `POST /api/v1/projects/submissions/:id/mark-evaluation-ready`
 
 ## Evaluation lifecycle
 
-| Status | Meaning |
-| --- | --- |
-| `pending` | Submitted, awaiting faculty review |
-| `ready` | Faculty marked evaluation ready — exportable to Gradebook |
-| `exported` | Gradebook consumed the record (Step 13) |
+| Status     | Meaning                                                   |
+| ---------- | --------------------------------------------------------- |
+| `pending`  | Submitted, awaiting faculty review                        |
+| `ready`    | Faculty marked evaluation ready — exportable to Gradebook |
+| `exported` | Gradebook consumed the record (Step 13)                   |
 
 ## Domain events
 
-| Event | When |
-| --- | --- |
-| `project.created` | Project created |
-| `project.team.approved` | Faculty approves team |
-| `project.milestone.completed` | Milestone completed |
-| `project.submission.created` | Student/team submits |
-| `project.review.submitted` | Review finalized |
-| `project.evaluation.ready` | Ready for Gradebook export |
+| Event                         | When                       |
+| ----------------------------- | -------------------------- |
+| `project.created`             | Project created            |
+| `project.team.approved`       | Faculty approves team      |
+| `project.milestone.completed` | Milestone completed        |
+| `project.submission.created`  | Student/team submits       |
+| `project.review.submitted`    | Review finalized           |
+| `project.evaluation.ready`    | Ready for Gradebook export |
 
 ## Hard rules
 

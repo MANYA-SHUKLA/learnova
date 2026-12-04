@@ -72,8 +72,7 @@ export const practiceLabApi = {
 
   getProblem: (id: string) => apiClient.get<LabProblem>(`${base}/problems/${id}`),
 
-  createProblem: (body: CreateProblemBody) =>
-    apiClient.post<LabProblem>(`${base}/problems`, body),
+  createProblem: (body: CreateProblemBody) => apiClient.post<LabProblem>(`${base}/problems`, body),
 
   run: (body: RunCodeBody) => apiClient.post<RunCodeResult>(`${base}/run`, body),
 
@@ -100,14 +99,11 @@ export const practiceLabApi = {
     return { items: data.items, meta: meta ?? emptyMeta() };
   },
 
-  institutionDashboard: () =>
-    apiClient.get<PracticeLabStats>(`${base}/dashboard/institution`),
+  institutionDashboard: () => apiClient.get<PracticeLabStats>(`${base}/dashboard/institution`),
 
-  facultyDashboard: () =>
-    apiClient.get<FacultyPracticeLabDashboard>(`${base}/dashboard/faculty`),
+  facultyDashboard: () => apiClient.get<FacultyPracticeLabDashboard>(`${base}/dashboard/faculty`),
 
-  studentDashboard: () =>
-    apiClient.get<StudentPracticeLabDashboard>(`${base}/dashboard/student`),
+  studentDashboard: () => apiClient.get<StudentPracticeLabDashboard>(`${base}/dashboard/student`),
 
   languages: () =>
     apiClient.get<

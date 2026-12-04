@@ -10,7 +10,7 @@ export function PlatformDashboardPreview({ className }: { className?: string }) 
   return (
     <div
       className={cn(
-        'card-interactive overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white shadow-soft-lg',
+        'card-interactive shadow-soft-lg overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white',
         'dark:border-white/10 dark:bg-[#243047]',
         className,
       )}
@@ -41,23 +41,29 @@ export function PlatformDashboardPreview({ className }: { className?: string }) 
             <p className="text-[10px] font-medium uppercase tracking-wide text-[#64748B] dark:text-[#94a3b8]">
               {t(key)}
             </p>
-            <p className="mt-1 font-display text-xl font-semibold text-[#14243A] dark:text-[#f1f5f9]">{value}</p>
+            <p className="font-display mt-1 text-xl font-semibold text-[#14243A] dark:text-[#f1f5f9]">
+              {value}
+            </p>
           </div>
         ))}
       </div>
       <div className="border-t border-[#E2E8F0] p-4 dark:border-white/10">
-        <p className="text-xs font-medium text-[#14243A] dark:text-[#e2e8f0]">{t('activityTitle')}</p>
+        <p className="text-xs font-medium text-[#14243A] dark:text-[#e2e8f0]">
+          {t('activityTitle')}
+        </p>
         <div className="mt-3 flex h-28 items-end gap-2">
           {[40, 62, 48, 78, 55, 70, 64].map((h, i) => (
             <div
               key={i}
-              className="flex-1 rounded-t-sm bg-primary/80 dark:bg-primary/85"
+              className="bg-primary/80 dark:bg-primary/85 flex-1 rounded-t-sm"
               style={{ height: `${h}%` }}
               aria-hidden
             />
           ))}
         </div>
-        <p className="mt-3 text-[11px] leading-relaxed text-[#64748B] dark:text-[#94a3b8]">{t('disclaimer')}</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-[#64748B] dark:text-[#94a3b8]">
+          {t('disclaimer')}
+        </p>
       </div>
     </div>
   );

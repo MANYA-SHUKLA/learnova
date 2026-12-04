@@ -62,7 +62,11 @@ export const notificationRepository = {
         .limit(query.limit)
         .exec(),
       NotificationModel.countDocuments(filter).exec(),
-      NotificationModel.countDocuments({ userId: oid(userId), deletedAt: null, read: false }).exec(),
+      NotificationModel.countDocuments({
+        userId: oid(userId),
+        deletedAt: null,
+        read: false,
+      }).exec(),
     ]);
 
     return { items, total, unreadCount };

@@ -14,10 +14,8 @@ import { Spinner } from '@learnova/ui';
 function DefaultDeniedFallback() {
   return (
     <div className="flex min-h-[40vh] flex-col items-center justify-center gap-2 px-4 text-center">
-      <p className="text-base font-medium text-foreground">Access denied</p>
-      <p className="text-sm text-muted-foreground">
-        You do not have permission to view this page.
-      </p>
+      <p className="text-foreground text-base font-medium">Access denied</p>
+      <p className="text-muted-foreground text-sm">You do not have permission to view this page.</p>
     </div>
   );
 }

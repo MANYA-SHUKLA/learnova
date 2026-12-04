@@ -65,12 +65,7 @@ courseRoutes.get(
 
 courseRoutes.get('/courses/audit', ...readAuth, ctrl.listCourseAudit);
 
-courseRoutes.post(
-  '/courses',
-  ...manageAuth,
-  validate(createCourseSchema),
-  ctrl.createCourse,
-);
+courseRoutes.post('/courses', ...manageAuth, validate(createCourseSchema), ctrl.createCourse);
 
 courseRoutes.post(
   '/courses/import/preview',

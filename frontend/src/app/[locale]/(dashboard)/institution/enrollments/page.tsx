@@ -15,7 +15,16 @@ import {
   StatCard,
   StatGrid,
 } from '@learnova/ui';
-import { ArrowRight, BookOpen, Download, GraduationCap, Plus, Search, Upload, UserRound } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Download,
+  GraduationCap,
+  Plus,
+  Search,
+  Upload,
+  UserRound,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
@@ -74,9 +83,7 @@ export default function EnrollmentListPage() {
   const listQuery = useQuery({
     queryKey: [...enrollmentKeys.list(listFilters), 'directory'] as const,
     queryFn: () =>
-      fetchAllListPages((p, limit) =>
-        enrollmentApi.list({ ...listFilters, page: p, limit }),
-      ),
+      fetchAllListPages((p, limit) => enrollmentApi.list({ ...listFilters, page: p, limit })),
     staleTime: 30_000,
     refetchOnMount: 'always',
   });
@@ -216,7 +223,9 @@ export default function EnrollmentListPage() {
                         className="rounded-xl"
                         disabled={bulkApprove.isPending}
                         onClick={() =>
-                          void bulkApprove.mutateAsync({ ids: selected }).then(() => { setSelected([]); })
+                          void bulkApprove.mutateAsync({ ids: selected }).then(() => {
+                            setSelected([]);
+                          })
                         }
                       >
                         Approve
@@ -227,7 +236,9 @@ export default function EnrollmentListPage() {
                         className="rounded-xl"
                         disabled={bulkReject.isPending}
                         onClick={() =>
-                          void bulkReject.mutateAsync({ ids: selected }).then(() => { setSelected([]); })
+                          void bulkReject.mutateAsync({ ids: selected }).then(() => {
+                            setSelected([]);
+                          })
                         }
                       >
                         Reject
@@ -237,7 +248,11 @@ export default function EnrollmentListPage() {
                         variant="danger"
                         className="rounded-xl"
                         disabled={bulkArchive.isPending}
-                        onClick={() => void bulkArchive.mutateAsync(selected).then(() => { setSelected([]); })}
+                        onClick={() =>
+                          void bulkArchive.mutateAsync(selected).then(() => {
+                            setSelected([]);
+                          })
+                        }
                       >
                         Delete
                       </Button>
@@ -276,12 +291,14 @@ export default function EnrollmentListPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         placeholder={t('searchPlaceholder')}
                         value={q}
-                        onChange={(e) => { setQ(e.target.value); }}
+                        onChange={(e) => {
+                          setQ(e.target.value);
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             setSearch(q.trim());
@@ -325,7 +342,7 @@ export default function EnrollmentListPage() {
                     header: 'Student',
                     cell: (row) => (
                       <span className="flex items-center gap-2">
-                        <UserRound className="size-4 text-muted-foreground" aria-hidden />
+                        <UserRound className="text-muted-foreground size-4" aria-hidden />
                         {studentLabel(row.studentId)}
                       </span>
                     ),
@@ -335,7 +352,7 @@ export default function EnrollmentListPage() {
                     header: 'Course',
                     cell: (row) => (
                       <span className="flex items-center gap-2">
-                        <BookOpen className="size-4 text-muted-foreground" aria-hidden />
+                        <BookOpen className="text-muted-foreground size-4" aria-hidden />
                         {courseLabel(row.courseId)}
                       </span>
                     ),
@@ -395,13 +412,13 @@ export default function EnrollmentListPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="font-medium">{row.enrollmentNumber}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-muted-foreground text-xs">
                             {row.enrollmentDate.slice(0, 10)}
                           </p>
                         </div>
                         <Badge variant="secondary">{formatEnrollmentStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         Student: {studentLabel(row.studentId)} · Course: {courseLabel(row.courseId)}
                       </p>
                       <Button asChild size="sm" variant="outline" className="w-full rounded-xl">
@@ -418,12 +435,13 @@ export default function EnrollmentListPage() {
           </CardContent>
         </Card>
 
-        {statsQuery.data && (statsQuery.data.byCourse.length > 0 || statsQuery.data.byDepartment.length > 0) ? (
+        {statsQuery.data &&
+        (statsQuery.data.byCourse.length > 0 || statsQuery.data.byDepartment.length > 0) ? (
           <div className="grid gap-6 lg:grid-cols-2">
-            <Card className="rounded-xl border-border/80 shadow-soft-md">
+            <Card className="border-border/80 shadow-soft-md rounded-xl">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-card-title">
-                  <BookOpen className="size-4 text-primary" aria-hidden />
+                <CardTitle className="text-card-title flex items-center gap-2">
+                  <BookOpen className="text-primary size-4" aria-hidden />
                   Course distribution
                 </CardTitle>
               </CardHeader>
@@ -431,20 +449,20 @@ export default function EnrollmentListPage() {
                 {statsQuery.data.byCourse.slice(0, 10).map((d) => (
                   <div
                     key={d.courseId}
-                    className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm"
+                    className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
                   >
                     <span className="min-w-0 flex-1 truncate">
                       {d.courseCode} - {d.title}
                     </span>
-                    <span className="tabular-nums font-medium">{d.count}</span>
+                    <span className="font-medium tabular-nums">{d.count}</span>
                   </div>
                 ))}
               </CardContent>
             </Card>
-            <Card className="rounded-xl border-border/80 shadow-soft-md">
+            <Card className="border-border/80 shadow-soft-md rounded-xl">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-card-title">
-                  <GraduationCap className="size-4 text-primary" aria-hidden />
+                <CardTitle className="text-card-title flex items-center gap-2">
+                  <GraduationCap className="text-primary size-4" aria-hidden />
                   Department distribution
                 </CardTitle>
               </CardHeader>
@@ -452,10 +470,10 @@ export default function EnrollmentListPage() {
                 {statsQuery.data.byDepartment.map((d) => (
                   <div
                     key={d.departmentId ?? 'none'}
-                    className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2 text-sm"
+                    className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
                   >
                     <span>{d.label}</span>
-                    <span className="tabular-nums font-medium">{d.count}</span>
+                    <span className="font-medium tabular-nums">{d.count}</span>
                   </div>
                 ))}
               </CardContent>

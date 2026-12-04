@@ -118,7 +118,7 @@ function toSubmissionRecord(doc: {
     executionTimeMS: doc.executionTimeMS ?? null,
     memoryKB: doc.memoryKB ?? null,
     compileOutput: doc.compileOutput ?? null,
-    results: (doc.results ?? []) as CodingCaseResult[],
+    results: doc.results ?? [],
     practiceLabId: String(doc.practiceLabId),
     problemId: String(doc.problemId),
     createdAt: doc.createdAt,

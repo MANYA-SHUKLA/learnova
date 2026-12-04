@@ -4,11 +4,7 @@ import { getRedis } from './connection.js';
 import { logger } from '../../utils/logger/index.js';
 
 /** TTL helpers */
-export async function setWithTtl(
-  key: string,
-  value: string,
-  ttlSeconds: number,
-): Promise<void> {
+export async function setWithTtl(key: string, value: string, ttlSeconds: number): Promise<void> {
   await getRedis().set(key, value, 'EX', ttlSeconds);
 }
 

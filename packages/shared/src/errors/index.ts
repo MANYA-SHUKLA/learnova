@@ -3,11 +3,7 @@
  * Prefer these in new APIs; generic HTTP codes remain in ERROR_CODES / API_ERROR_CODES.
  */
 
-export {
-  ERROR_CODES,
-  ERROR_MESSAGES,
-  type ErrorCode,
-} from '@learnova/constants';
+export { ERROR_CODES, ERROR_MESSAGES, type ErrorCode } from '@learnova/constants';
 
 /** Domain-scoped subsets for typed handlers */
 export const AUTH_ERRORS = {

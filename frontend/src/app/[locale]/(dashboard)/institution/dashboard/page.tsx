@@ -1,14 +1,7 @@
 'use client';
 
 import { APP_ROUTES } from '@learnova/constants';
-import {
-  Badge,
-  Button,
-  PageHeader,
-  Skeleton,
-  StatCard,
-  StatGrid,
-} from '@learnova/ui';
+import { Badge, Button, PageHeader, Skeleton, StatCard, StatGrid } from '@learnova/ui';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -320,8 +313,8 @@ export default function InstitutionDashboardPage() {
                     size="lg"
                   />
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-section-title">{institution.name}</h2>
-                    <p className="mt-0.5 text-caption">
+                    <h2 className="text-section-title truncate">{institution.name}</h2>
+                    <p className="text-caption mt-0.5">
                       {institution.shortName} · {institution.code}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -330,7 +323,7 @@ export default function InstitutionDashboardPage() {
                         {t('planBadge', { plan: institution.subscriptionPlan })}
                       </Badge>
                       {locationLabel(institution) ? (
-                        <span className="inline-flex items-center gap-1.5 text-caption">
+                        <span className="text-caption inline-flex items-center gap-1.5">
                           <MapPin className="size-3.5" />
                           {locationLabel(institution)}
                         </span>
@@ -437,7 +430,11 @@ export default function InstitutionDashboardPage() {
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 8, right: 4, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" className="stroke-border" vertical={false} />
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      className="stroke-border"
+                      vertical={false}
+                    />
                     <XAxis
                       dataKey="name"
                       tickLine={false}
@@ -460,7 +457,10 @@ export default function InstitutionDashboardPage() {
                     />
                     <Bar dataKey="count" radius={[8, 8, 0, 0]}>
                       {chartData.map((_, i) => (
-                        <Cell key={chartData[i]!.name} fill={DASHBOARD_CHART_COLORS[i % DASHBOARD_CHART_COLORS.length]} />
+                        <Cell
+                          key={chartData[i]!.name}
+                          fill={DASHBOARD_CHART_COLORS[i % DASHBOARD_CHART_COLORS.length]}
+                        />
                       ))}
                     </Bar>
                   </BarChart>
@@ -482,7 +482,12 @@ export default function InstitutionDashboardPage() {
                         batches: batchesLabel,
                       })
                 }
-                action={<DashboardPanelLink href={APP_ROUTES.INSTITUTION_CALENDAR} label={tCommon('view')} />}
+                action={
+                  <DashboardPanelLink
+                    href={APP_ROUTES.INSTITUTION_CALENDAR}
+                    label={tCommon('view')}
+                  />
+                }
               >
                 <div className="space-y-3">
                   {calendarsQuery.isLoading ? (
@@ -495,7 +500,9 @@ export default function InstitutionDashboardPage() {
                       <DashboardInsightRow
                         key={event.id}
                         title={event.title}
-                        subtitle={`${event.calendarName} · ${new Date(event.startDate).toLocaleDateString(undefined, {
+                        subtitle={`${event.calendarName} · ${new Date(
+                          event.startDate,
+                        ).toLocaleDateString(undefined, {
                           month: 'short',
                           day: 'numeric',
                           year: 'numeric',
@@ -514,7 +521,7 @@ export default function InstitutionDashboardPage() {
               <DashboardPanelCard
                 title={
                   <span className="inline-flex items-center gap-2">
-                    <Building2 className="size-4 text-primary" aria-hidden />
+                    <Building2 className="text-primary size-4" aria-hidden />
                     {t('structurePulse')}
                   </span>
                 }
@@ -526,13 +533,13 @@ export default function InstitutionDashboardPage() {
                     return (
                       <div
                         key={stat.key}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-border/60 px-3 py-2"
+                        className="border-border/60 flex items-center justify-between gap-3 rounded-xl border px-3 py-2"
                       >
                         <div className="flex items-center gap-2.5">
                           {ready ? (
-                            <CheckCircle2 className="size-4 text-success" aria-hidden />
+                            <CheckCircle2 className="text-success size-4" aria-hidden />
                           ) : (
-                            <Circle className="size-4 text-muted-foreground/50" aria-hidden />
+                            <Circle className="text-muted-foreground/50 size-4" aria-hidden />
                           )}
                           <span className="text-label">{stat.label}</span>
                         </div>

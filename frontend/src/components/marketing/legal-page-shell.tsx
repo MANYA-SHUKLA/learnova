@@ -35,23 +35,23 @@ export async function LegalPageShell({
   return (
     <>
       <SiteHeader campusPortal={campusPortal} />
-      <main className="w-full font-body">
-        <section className="relative w-full overflow-hidden border-b border-border">
+      <main className="font-body w-full">
+        <section className="border-border relative w-full overflow-hidden border-b">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-5%,_hsl(var(--primary)/0.14),_transparent_55%)]"
           />
           <div className={siteContainer('relative pb-10 pt-12 sm:pb-12 sm:pt-14')}>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-primary">
+            <p className="font-display text-primary text-sm font-semibold uppercase tracking-[0.14em]">
               {t('eyebrow')}
             </p>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="font-display text-foreground mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
               {title}
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="text-muted-foreground mt-4 max-w-3xl text-base leading-relaxed sm:text-lg">
               {description}
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">{updatedLabel}</p>
+            <p className="text-muted-foreground mt-3 text-sm">{updatedLabel}</p>
 
             <nav aria-label={t('navAria')} className="mt-8 flex flex-wrap gap-2">
               {LEGAL_NAV.map((item) => {
@@ -77,7 +77,7 @@ export async function LegalPageShell({
 
         <section className="py-10 sm:py-12">
           <div className={siteContainer()}>
-            <div className="mx-auto w-full max-w-3xl space-y-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <div className="text-muted-foreground mx-auto w-full max-w-3xl space-y-8 text-sm leading-relaxed sm:text-base">
               {children}
             </div>
           </div>
@@ -88,16 +88,10 @@ export async function LegalPageShell({
   );
 }
 
-export function LegalSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+      <h2 className="font-display text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
         {title}
       </h2>
       <div className="space-y-3">{children}</div>

@@ -73,8 +73,7 @@ export class ReportsRepository {
     return {
       passRate: total === 0 ? 0 : Math.round(((passRow?.passed ?? 0) / total) * 1000) / 10,
       totalAttempts: attemptRow?.total ?? 0,
-      averageScore:
-        attemptRow?.avg != null ? Math.round(attemptRow.avg * 100) / 100 : 0,
+      averageScore: attemptRow?.avg != null ? Math.round(attemptRow.avg * 100) / 100 : 0,
     };
   }
 
@@ -123,7 +122,7 @@ export class ReportsRepository {
             .lean()
             .exec()
         : [];
-    const deptName = new Map(departments.map((d) => [String(d._id), d.name as string]));
+    const deptName = new Map(departments.map((d) => [String(d._id), d.name]));
 
     const merged = new Map<
       string,
@@ -195,9 +194,7 @@ export class ReportsRepository {
             .lean()
             .exec()
         : [];
-    const semName = new Map(
-      semesters.map((s) => [String(s._id), (s.name as string) ?? 'Semester']),
-    );
+    const semName = new Map(semesters.map((s) => [String(s._id), s.name ?? 'Semester']));
 
     return rows.map((row) => ({
       semesterId: String(row._id),
@@ -286,8 +283,7 @@ export class ReportsRepository {
     }).exec();
 
     const expected = enrollmentCount * assignmentIds.length;
-    const completionRate =
-      expected === 0 ? 0 : Math.round((submissions / expected) * 1000) / 10;
+    const completionRate = expected === 0 ? 0 : Math.round((submissions / expected) * 1000) / 10;
 
     return { completionRate, submissions, graded };
   }
@@ -365,9 +361,7 @@ export class ReportsRepository {
             .lean()
             .exec()
         : [];
-    const courseTitle = new Map(
-      courses.map((c) => [String(c._id), (c.title as string) ?? (c.courseCode as string)]),
-    );
+    const courseTitle = new Map(courses.map((c) => [String(c._id), c.title ?? c.courseCode]));
 
     return {
       learningProgress: {

@@ -6,7 +6,12 @@ import type {
 } from '@learnova/validation';
 import mongoose, { Types } from 'mongoose';
 import { hashPassword } from '../../security/index.js';
-import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
+import {
+  ConflictError,
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+} from '../../utils/errors/index.js';
 import {
   institutionRepository,
   institutionSettingsRepository,
@@ -177,8 +182,8 @@ export class SuperAdminService {
 
       return {
         institutionId: String(institution._id),
-        institutionSlug: institution.slug as string,
-        institutionCode: institution.code as string,
+        institutionSlug: institution.slug,
+        institutionCode: institution.code,
         adminUserId: String(adminUser._id),
         credentialsEmailSent: true,
       };
@@ -228,8 +233,8 @@ export class SuperAdminService {
     void sendInstitutionAdminCredentialsEmail({
       to: target.email,
       firstName: target.firstName,
-      institutionName: institution.name as string,
-      institutionSlug: institution.slug as string,
+      institutionName: institution.name,
+      institutionSlug: institution.slug,
       temporaryPassword: plainPassword,
     });
 
@@ -283,7 +288,7 @@ export class SuperAdminService {
     assertSuperAdmin(actor);
     const institution = await institutionRepository.findById(institutionId);
     if (!institution) throw new NotFoundError('Institution not found');
-    const expected = (institution.name as string).trim();
+    const expected = institution.name.trim();
     if (input.confirmName.trim() !== expected) {
       throw new ValidationError('Confirmation name must match the institution name exactly');
     }

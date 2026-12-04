@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { type Types } from 'mongoose';
 import { EVENTS } from '@learnova/events';
 import {
   computeCgpa,
@@ -26,18 +26,9 @@ import { StudentModel } from '../../models/student.model.js';
 import { CourseGradeSummaryModel } from '../../models/course-grade-summary.model.js';
 import { GradebookEntryModel } from '../../models/gradebook-entry.model.js';
 import { eventBus } from '../../events/index.js';
-import {
-  ForbiddenError,
-  NotFoundError,
-  ValidationError,
-} from '../../utils/errors/index.js';
+import { ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
 import { gradebookRepository } from '../../repositories/gradebook/gradebook.repository.js';
-import {
-  ACTIVE_ENROLLMENT_STATUSES,
-  oid,
-  rowsToCsv,
-  toDto,
-} from './gradebook.helpers.js';
+import { ACTIVE_ENROLLMENT_STATUSES, oid, rowsToCsv, toDto } from './gradebook.helpers.js';
 import type { ActorContext } from './gradebook.service.js';
 import { gradebookService } from './gradebook.service.js';
 import { loadInstitutionPolicy } from './gradebook-policies.helper.js';
@@ -126,7 +117,11 @@ export class GradebookEnterpriseService {
       actorId: actor.userId,
       details: { count: summaries.length },
     });
-    await emitGradeEvent(EVENTS.GRADE_PUBLISHED, { courseId: input.courseId, count: summaries.length }, actor.userId);
+    await emitGradeEvent(
+      EVENTS.GRADE_PUBLISHED,
+      { courseId: input.courseId, count: summaries.length },
+      actor.userId,
+    );
 
     return { published: summaries.length, summaries: summaries.map(toDto) };
   }
@@ -158,8 +153,16 @@ export class GradebookEnterpriseService {
       actorId: actor.userId,
       details: { count: summaries.length },
     });
-    await emitGradeEvent(EVENTS.GRADE_LOCKED, { courseId: input.courseId, count: summaries.length }, actor.userId);
-    await emitGradeEvent(EVENTS.GRADE_FROZEN, { courseId: input.courseId, count: summaries.length }, actor.userId);
+    await emitGradeEvent(
+      EVENTS.GRADE_LOCKED,
+      { courseId: input.courseId, count: summaries.length },
+      actor.userId,
+    );
+    await emitGradeEvent(
+      EVENTS.GRADE_FROZEN,
+      { courseId: input.courseId, count: summaries.length },
+      actor.userId,
+    );
 
     return { locked: summaries.length };
   }
@@ -392,7 +395,10 @@ export class GradebookEnterpriseService {
     }).exec();
 
     const summaryMap = new Map(summaries.map((s) => [String(s.studentId), s]));
-    const activityMap = new Map<string, { activityKind: string; activityId: string; title: string }>();
+    const activityMap = new Map<
+      string,
+      { activityKind: string; activityId: string; title: string }
+    >();
 
     for (const entry of entries) {
       const key = `${entry.activityKind}:${String(entry.activityId)}`;
@@ -424,7 +430,7 @@ export class GradebookEnterpriseService {
     if (!canWrite(actor)) throw new ForbiddenError('Gradebook write access required');
     const institutionId = requireTenant(actor);
     const policyDoc = await loadInstitutionPolicy(institutionId);
-    const policy = policyConfigFromDoc(policyDoc as Record<string, unknown> | null);
+    const policy = policyConfigFromDoc(policyDoc);
 
     const filter: Record<string, unknown> = { institutionId: oid(institutionId) };
     if (query.studentId) filter.studentId = oid(query.studentId);
@@ -454,18 +460,20 @@ export class GradebookEnterpriseService {
         .exec();
       const creditMap = new Map(courses.map((c) => [String(c._id), c.credits ?? 0]));
 
-      const semesterGpa = computeGpaWithFormula(
-        rows.map((row) => ({
-          gradePoints: row.gradePoints ?? null,
-          credits: creditMap.get(String(row.courseId)) ?? 0,
-        })),
-        policy.gpaFormula,
-      ) ?? computeSemesterGpa(
-        rows.map((row) => ({
-          gradePoints: row.gradePoints ?? null,
-          credits: creditMap.get(String(row.courseId)) ?? 0,
-        })),
-      );
+      const semesterGpa =
+        computeGpaWithFormula(
+          rows.map((row) => ({
+            gradePoints: row.gradePoints ?? null,
+            credits: creditMap.get(String(row.courseId)) ?? 0,
+          })),
+          policy.gpaFormula,
+        ) ??
+        computeSemesterGpa(
+          rows.map((row) => ({
+            gradePoints: row.gradePoints ?? null,
+            credits: creditMap.get(String(row.courseId)) ?? 0,
+          })),
+        );
       const totalCredits = rows.reduce(
         (sum, row) => sum + (creditMap.get(String(row.courseId)) ?? 0),
         0,
@@ -482,8 +490,8 @@ export class GradebookEnterpriseService {
 
       const saved = await gradebookRepository.upsertSemesterGrade({
         institutionId: oid(institutionId),
-        studentId: first.studentId as Types.ObjectId,
-        semesterId: first.semesterId as Types.ObjectId,
+        studentId: first.studentId,
+        semesterId: first.semesterId!,
         programId: (enrollment?.programId as Types.ObjectId | undefined) ?? null,
         semesterGpa,
         totalCredits,
@@ -510,7 +518,7 @@ export class GradebookEnterpriseService {
 
     const semesters = await gradebookRepository.listSemesterGrades(institutionId, studentId);
     const policyDoc = await loadInstitutionPolicy(institutionId);
-    const policy = policyConfigFromDoc(policyDoc as Record<string, unknown> | null);
+    const policy = policyConfigFromDoc(policyDoc);
     const cgpa =
       computeGpaWithFormula(
         semesters.map((s) => ({
@@ -568,7 +576,10 @@ export class GradebookEnterpriseService {
     return items.map(toDto);
   }
 
-  async generateReport(query: GradeReportQuery, actor: ActorContext): Promise<GradeReport | { csv: string }> {
+  async generateReport(
+    query: GradeReportQuery,
+    actor: ActorContext,
+  ): Promise<GradeReport | { csv: string }> {
     const institutionId = requireTenant(actor);
     const filter: Record<string, unknown> = { institutionId: oid(institutionId) };
     if (query.courseId) filter.courseId = oid(query.courseId);
@@ -595,7 +606,7 @@ export class GradebookEnterpriseService {
     const report: GradeReport = {
       type: query.type,
       generatedAt: new Date().toISOString(),
-      filters: query as Record<string, unknown>,
+      filters: query,
       rows,
       summary: {
         total: summaries.length,
@@ -730,7 +741,8 @@ export class GradebookEnterpriseService {
     return {
       ...base,
       pendingAppeals,
-      passRate: summaries.length > 0 ? Math.round((passCount / summaries.length) * 10000) / 10000 : 0,
+      passRate:
+        summaries.length > 0 ? Math.round((passCount / summaries.length) * 10000) / 10000 : 0,
       gradeDistribution: gradeDistribution(
         summaries.map((row) => ({ letterGrade: row.letterGrade ?? null })),
       ),

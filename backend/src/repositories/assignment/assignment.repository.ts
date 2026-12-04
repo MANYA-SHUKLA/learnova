@@ -131,10 +131,7 @@ export class AssignmentRepository {
     return { items, total, page, limit };
   }
 
-  async findAssignmentById(
-    institutionId: string,
-    id: string,
-  ): Promise<AssignmentDocument | null> {
+  async findAssignmentById(institutionId: string, id: string): Promise<AssignmentDocument | null> {
     return AssignmentModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -142,10 +139,7 @@ export class AssignmentRepository {
     }).exec();
   }
 
-  async findAssignmentsByIds(
-    institutionId: string,
-    ids: string[],
-  ): Promise<AssignmentDocument[]> {
+  async findAssignmentsByIds(institutionId: string, ids: string[]): Promise<AssignmentDocument[]> {
     return AssignmentModel.find({
       _id: { $in: ids.map(toObjectId) },
       institutionId: toObjectId(institutionId),
@@ -391,10 +385,7 @@ export class AssignmentRepository {
     return AssignmentGradeModel.create(data);
   }
 
-  async findGradeById(
-    institutionId: string,
-    id: string,
-  ): Promise<AssignmentGradeDocument | null> {
+  async findGradeById(institutionId: string, id: string): Promise<AssignmentGradeDocument | null> {
     return AssignmentGradeModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -402,9 +393,7 @@ export class AssignmentRepository {
     }).exec();
   }
 
-  async findGradeBySubmission(
-    submissionId: string,
-  ): Promise<AssignmentGradeDocument | null> {
+  async findGradeBySubmission(submissionId: string): Promise<AssignmentGradeDocument | null> {
     return AssignmentGradeModel.findOne({
       submissionId: toObjectId(submissionId),
       deletedAt: null,
@@ -464,9 +453,7 @@ export class AssignmentRepository {
 
   // ---------------------------------------------------------------- attachments
 
-  async createAttachment(
-    data: Record<string, unknown>,
-  ): Promise<AssignmentAttachmentDocument> {
+  async createAttachment(data: Record<string, unknown>): Promise<AssignmentAttachmentDocument> {
     return AssignmentAttachmentModel.create(data);
   }
 

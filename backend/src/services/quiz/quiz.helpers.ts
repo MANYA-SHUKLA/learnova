@@ -19,10 +19,7 @@ export const QUIZ_STATUS_TRANSITIONS: Record<QuizStatus, QuizStatus[]> = {
 };
 
 export function canTransitionStatus(from: QuizStatus, to: QuizStatus): boolean {
-  return canTransitionLifecycle(
-    from as AssessmentLifecycleStatus,
-    to as AssessmentLifecycleStatus,
-  );
+  return canTransitionLifecycle(from, to);
 }
 
 export { computePercentage, isPassing };

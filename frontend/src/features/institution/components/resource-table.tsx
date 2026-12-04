@@ -38,8 +38,7 @@ interface ResourceTableProps<T extends { id: string }> {
 }
 
 export function StatusBadge({ status }: { status: OrgEntityStatus }) {
-  const variant =
-    status === 'active' ? 'success' : status === 'inactive' ? 'warning' : 'secondary';
+  const variant = status === 'active' ? 'success' : status === 'inactive' ? 'warning' : 'secondary';
 
   return (
     <Badge variant={variant} className="capitalize">
@@ -121,23 +120,27 @@ export function PaginationControls({
   const t = useTranslations('dashboard.institution.crud');
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-      <p className="text-xs text-muted-foreground">
+      <p className="text-muted-foreground text-xs">
         {t('pageOf', { page, totalPages: Math.max(totalPages, 1), total })}
       </p>
       <div className="flex w-full gap-2 sm:w-auto">
         <button
           type="button"
-          className="inline-flex flex-1 items-center justify-center rounded-xl border border-border px-3 py-1.5 text-sm disabled:opacity-50 sm:flex-none"
+          className="border-border inline-flex flex-1 items-center justify-center rounded-xl border px-3 py-1.5 text-sm disabled:opacity-50 sm:flex-none"
           disabled={!hasPrevPage}
-          onClick={() => { onPageChange(page - 1); }}
+          onClick={() => {
+            onPageChange(page - 1);
+          }}
         >
           {t('previous')}
         </button>
         <button
           type="button"
-          className="inline-flex flex-1 items-center justify-center rounded-xl border border-border px-3 py-1.5 text-sm disabled:opacity-50 sm:flex-none"
+          className="border-border inline-flex flex-1 items-center justify-center rounded-xl border px-3 py-1.5 text-sm disabled:opacity-50 sm:flex-none"
           disabled={!hasNextPage}
-          onClick={() => { onPageChange(page + 1); }}
+          onClick={() => {
+            onPageChange(page + 1);
+          }}
         >
           {t('next')}
         </button>

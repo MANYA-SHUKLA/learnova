@@ -2,12 +2,12 @@
 
 Interactive OpenAPI docs are served by the backend:
 
-| URL | Purpose |
-| --- | --- |
-| [http://localhost:4000/docs](http://localhost:4000/docs) | Swagger UI |
-| [http://localhost:4000/api/docs](http://localhost:4000/api/docs) | Alias |
-| [http://localhost:4000/openapi.json](http://localhost:4000/openapi.json) | Raw OpenAPI 3.0 JSON |
-| [http://localhost:4000/api/openapi.json](http://localhost:4000/api/openapi.json) | Alias |
+| URL                                                                              | Purpose              |
+| -------------------------------------------------------------------------------- | -------------------- |
+| [http://localhost:4000/docs](http://localhost:4000/docs)                         | Swagger UI           |
+| [http://localhost:4000/api/docs](http://localhost:4000/api/docs)                 | Alias                |
+| [http://localhost:4000/openapi.json](http://localhost:4000/openapi.json)         | Raw OpenAPI 3.0 JSON |
+| [http://localhost:4000/api/openapi.json](http://localhost:4000/api/openapi.json) | Alias                |
 
 ## Auth in Swagger
 

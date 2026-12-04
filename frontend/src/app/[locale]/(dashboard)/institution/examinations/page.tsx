@@ -31,7 +31,13 @@ export default function InstitutionExaminationsPage() {
   const [page, setPage] = useState(1);
 
   const params = useMemo(
-    () => ({ q: search || undefined, page, limit: 20, sortBy: 'startsAt' as const, sortOrder: 'desc' as const }),
+    () => ({
+      q: search || undefined,
+      page,
+      limit: 20,
+      sortBy: 'startsAt' as const,
+      sortOrder: 'desc' as const,
+    }),
     [search, page],
   );
 
@@ -45,11 +51,11 @@ export default function InstitutionExaminationsPage() {
     <PermissionGate permission={PERMISSIONS.EXAMINATION_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -66,7 +72,7 @@ export default function InstitutionExaminationsPage() {
               value: dash ? `${Math.round(dash.passRate * 100)}%` : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -77,7 +83,7 @@ export default function InstitutionExaminationsPage() {
           ))}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <CardTitle className="text-base">{t('listTitle')}</CardTitle>
@@ -87,7 +93,9 @@ export default function InstitutionExaminationsPage() {
               <Input
                 className="sm:w-56"
                 value={q}
-                onChange={(e) => { setQ(e.target.value); }}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                }}
                 placeholder={t('searchPlaceholder')}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -121,7 +129,7 @@ export default function InstitutionExaminationsPage() {
               <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
             </div>
           ) : (
-            <div className="divide-y divide-border/60">
+            <div className="divide-border/60 divide-y">
               {rows.map((exam) => (
                 <div
                   key={exam.id}
@@ -133,7 +141,7 @@ export default function InstitutionExaminationsPage() {
                       <Badge variant="outline">{formatExamStatus(exam.status)}</Badge>
                       <Badge variant="secondary">{formatExamType(exam.examType)}</Badge>
                     </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="text-muted-foreground mt-1 text-sm">
                       {formatExamWindow(exam.schedule.startsAt, exam.schedule.endsAt)}
                     </p>
                   </div>
@@ -141,7 +149,9 @@ export default function InstitutionExaminationsPage() {
                     <Button
                       size="sm"
                       disabled={publishMutation.isPending}
-                      onClick={() => { publishMutation.mutate(exam.id); }}
+                      onClick={() => {
+                        publishMutation.mutate(exam.id);
+                      }}
                     >
                       {t('publish')}
                     </Button>

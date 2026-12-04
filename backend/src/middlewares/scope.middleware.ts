@@ -43,7 +43,10 @@ export function tenantGuard() {
 }
 
 /** Faculty must be assigned to the course in :courseId (or query/body courseId). */
-export function facultyCourseGuard(source: 'params' | 'query' | 'body' = 'params', key = 'courseId') {
+export function facultyCourseGuard(
+  source: 'params' | 'query' | 'body' = 'params',
+  key = 'courseId',
+) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     void (async () => {
       if (!req.user) {
@@ -57,8 +60,7 @@ export function facultyCourseGuard(source: 'params' | 'query' | 'body' = 'params
 
       const actor = actorFromRequest(req);
       const institutionId = requireActorTenant(actor);
-      const bag =
-        source === 'params' ? req.params : source === 'query' ? req.query : req.body;
+      const bag = source === 'params' ? req.params : source === 'query' ? req.query : req.body;
       const courseId = (bag as Record<string, unknown>)[key];
       if (!courseId || typeof courseId !== 'string') {
         next();

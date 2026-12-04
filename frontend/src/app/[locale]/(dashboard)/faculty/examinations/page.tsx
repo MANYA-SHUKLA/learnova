@@ -33,13 +33,13 @@ export default function FacultyExaminationsPage() {
   return (
     <PermissionGate permission={PERMISSIONS.EXAMINATION_READ} enforce>
       <div className="space-y-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild>
@@ -61,7 +61,7 @@ export default function FacultyExaminationsPage() {
               value: dash ? `${Math.round(dash.violationRate * 100)}%` : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -77,7 +77,7 @@ export default function FacultyExaminationsPage() {
         ) : (
           <div className="space-y-3">
             {rows.map((exam) => (
-              <Card key={exam.id} className="rounded-2xl border-border/80 p-4">
+              <Card key={exam.id} className="border-border/80 rounded-2xl p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -88,9 +88,11 @@ export default function FacultyExaminationsPage() {
                         {exam.title}
                       </Link>
                       <Badge variant="outline">{formatExamStatus(exam.status)}</Badge>
-                      <Badge variant="secondary">{formatProctoringMode(exam.proctoring.mode)}</Badge>
+                      <Badge variant="secondary">
+                        {formatProctoringMode(exam.proctoring.mode)}
+                      </Badge>
                     </div>
-                    <p className="mt-2 text-sm text-muted-foreground">
+                    <p className="text-muted-foreground mt-2 text-sm">
                       {formatExamType(exam.examType)} ·{' '}
                       {formatExamWindow(exam.schedule.startsAt, exam.schedule.endsAt)}
                     </p>

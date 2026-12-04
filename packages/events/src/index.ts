@@ -320,8 +320,18 @@ export interface EventPayloadMap {
   'exam.scheduled': { examId: string; institutionId?: string; scheduledAt?: string };
   'exam.published': { examId: string; institutionId?: string };
   'exam.checked_in': { examId: string; userId: string; seatingId?: string };
-  'exam.proctor.flagged': { examId: string; attemptId: string; proctorId?: string; reason?: string };
-  'exam.proctor.terminated': { examId: string; attemptId: string; proctorId?: string; reason?: string };
+  'exam.proctor.flagged': {
+    examId: string;
+    attemptId: string;
+    proctorId?: string;
+    reason?: string;
+  };
+  'exam.proctor.terminated': {
+    examId: string;
+    attemptId: string;
+    proctorId?: string;
+    reason?: string;
+  };
   'exam.submitted': { examId: string; attemptId: string; userId?: string; institutionId?: string };
   'exam.finished': { examId: string; attemptId: string; userId?: string; institutionId?: string };
   'violation.recorded': {
@@ -507,8 +517,18 @@ export interface EventPayloadMap {
   'quiz.completed': { quizId: string; studentId: string; attemptId: string; score: number };
   'question.created': { questionId: string; institutionId: string; questionBankId: string };
   'question.updated': { questionId: string; institutionId: string };
-  'attempt.created': { attemptId: string; quizId: string; studentId: string; institutionId: string };
-  'attempt.started': { attemptId: string; quizId: string; studentId: string; institutionId: string };
+  'attempt.created': {
+    attemptId: string;
+    quizId: string;
+    studentId: string;
+    institutionId: string;
+  };
+  'attempt.started': {
+    attemptId: string;
+    quizId: string;
+    studentId: string;
+    institutionId: string;
+  };
   'attempt.submitted': {
     attemptId: string;
     quizId: string;
@@ -599,7 +619,11 @@ export const EVENT_REGISTRY: readonly EventDefinition[] = [
   { name: EVENTS.EXAM_PUBLISHED, description: 'Exam published', version: 1 },
   { name: EVENTS.EXAM_CHECKED_IN, description: 'Student checked in for exam', version: 1 },
   { name: EVENTS.EXAM_PROCTOR_FLAGGED, description: 'Proctor flagged exam attempt', version: 1 },
-  { name: EVENTS.EXAM_PROCTOR_TERMINATED, description: 'Proctor terminated exam attempt', version: 1 },
+  {
+    name: EVENTS.EXAM_PROCTOR_TERMINATED,
+    description: 'Proctor terminated exam attempt',
+    version: 1,
+  },
   { name: EVENTS.EXAM_SUBMITTED, description: 'Exam attempt submitted', version: 1 },
   { name: EVENTS.EXAM_FINISHED, description: 'Exam attempt finished', version: 1 },
   { name: EVENTS.VIOLATION_RECORDED, description: 'Exam violation recorded', version: 1 },
@@ -607,7 +631,11 @@ export const EVENT_REGISTRY: readonly EventDefinition[] = [
   { name: EVENTS.CERTIFICATE_GENERATED, description: 'Certificate generated', version: 1 },
   { name: EVENTS.CERTIFICATE_READY, description: 'Certificate ready for issue', version: 1 },
   { name: EVENTS.CERTIFICATE_ISSUED, description: 'Certificate issued to student', version: 1 },
-  { name: EVENTS.CERTIFICATE_PUBLISHED, description: 'Certificate published to student portal', version: 1 },
+  {
+    name: EVENTS.CERTIFICATE_PUBLISHED,
+    description: 'Certificate published to student portal',
+    version: 1,
+  },
   { name: EVENTS.PROJECT_SUBMITTED, description: 'Project submitted', version: 1 },
   { name: EVENTS.PROJECT_CREATED, description: 'Project created', version: 1 },
   { name: EVENTS.PROJECT_UPDATED, description: 'Project updated', version: 1 },
@@ -617,13 +645,29 @@ export const EVENT_REGISTRY: readonly EventDefinition[] = [
   { name: EVENTS.PROJECT_GRADED, description: 'Project graded', version: 1 },
   { name: EVENTS.PROJECT_TEAM_CREATED, description: 'Project team created', version: 1 },
   { name: EVENTS.PROJECT_TEAM_JOINED, description: 'Student joined project team', version: 1 },
-  { name: EVENTS.PROJECT_TEAM_APPROVED, description: 'Project team approved by faculty', version: 1 },
-  { name: EVENTS.PROJECT_TEAM_REJECTED, description: 'Project team rejected by faculty', version: 1 },
-  { name: EVENTS.PROJECT_MILESTONE_COMPLETED, description: 'Project milestone completed', version: 1 },
+  {
+    name: EVENTS.PROJECT_TEAM_APPROVED,
+    description: 'Project team approved by faculty',
+    version: 1,
+  },
+  {
+    name: EVENTS.PROJECT_TEAM_REJECTED,
+    description: 'Project team rejected by faculty',
+    version: 1,
+  },
+  {
+    name: EVENTS.PROJECT_MILESTONE_COMPLETED,
+    description: 'Project milestone completed',
+    version: 1,
+  },
   { name: EVENTS.PROJECT_REVIEW_SUBMITTED, description: 'Project review submitted', version: 1 },
   { name: EVENTS.PROJECT_REVIEW_CREATED, description: 'Project review created', version: 1 },
   { name: EVENTS.PROJECT_COMMENT_CREATED, description: 'Project comment created', version: 1 },
-  { name: EVENTS.PROJECT_SUBMISSION_CREATED, description: 'Project submission created', version: 1 },
+  {
+    name: EVENTS.PROJECT_SUBMISSION_CREATED,
+    description: 'Project submission created',
+    version: 1,
+  },
   { name: EVENTS.CERTIFICATE_REVOKED, description: 'Certificate revoked', version: 1 },
   { name: EVENTS.USER_REGISTERED, description: 'User registered', version: 1 },
   { name: EVENTS.USER_LOGGED_IN, description: 'User logged in', version: 1 },
@@ -663,18 +707,54 @@ export const EVENT_REGISTRY: readonly EventDefinition[] = [
   { name: EVENTS.ATTEMPT_CREATED, description: 'Quiz attempt record created', version: 1 },
   { name: EVENTS.ATTEMPT_STARTED, description: 'Quiz attempt started', version: 1 },
   { name: EVENTS.ATTEMPT_SUBMITTED, description: 'Quiz attempt submitted', version: 1 },
-  { name: EVENTS.QUESTION_ANSWERED, description: 'Quiz question answered during attempt', version: 1 },
-  { name: EVENTS.GRADE_READY, description: 'Course grade computed and ready for review', version: 1 },
+  {
+    name: EVENTS.QUESTION_ANSWERED,
+    description: 'Quiz question answered during attempt',
+    version: 1,
+  },
+  {
+    name: EVENTS.GRADE_READY,
+    description: 'Course grade computed and ready for review',
+    version: 1,
+  },
   { name: EVENTS.GRADE_PUBLISHED, description: 'Course grades published to students', version: 1 },
   { name: EVENTS.GRADE_LOCKED, description: 'Course grades locked', version: 1 },
-  { name: EVENTS.GRADE_CALCULATED, description: 'Course grade recalculated from sources', version: 1 },
+  {
+    name: EVENTS.GRADE_CALCULATED,
+    description: 'Course grade recalculated from sources',
+    version: 1,
+  },
   { name: EVENTS.GRADE_APPEAL_CREATED, description: 'Student grade appeal submitted', version: 1 },
-  { name: EVENTS.GRADE_APPEAL_RESOLVED, description: 'Grade appeal resolved by faculty', version: 1 },
-  { name: EVENTS.GRADE_MODERATION_SUBMITTED, description: 'Faculty submitted grades for department review', version: 1 },
-  { name: EVENTS.GRADE_MODERATION_DEPARTMENT_APPROVED, description: 'Department approved moderated grades', version: 1 },
-  { name: EVENTS.GRADE_MODERATION_PUBLISHED, description: 'Institution published moderated grades', version: 1 },
-  { name: EVENTS.GRADE_SNAPSHOT_CREATED, description: 'Immutable gradebook snapshot version created', version: 1 },
-  { name: EVENTS.GRADE_STANDING_COMPUTED, description: 'Academic standing computed for students', version: 1 },
+  {
+    name: EVENTS.GRADE_APPEAL_RESOLVED,
+    description: 'Grade appeal resolved by faculty',
+    version: 1,
+  },
+  {
+    name: EVENTS.GRADE_MODERATION_SUBMITTED,
+    description: 'Faculty submitted grades for department review',
+    version: 1,
+  },
+  {
+    name: EVENTS.GRADE_MODERATION_DEPARTMENT_APPROVED,
+    description: 'Department approved moderated grades',
+    version: 1,
+  },
+  {
+    name: EVENTS.GRADE_MODERATION_PUBLISHED,
+    description: 'Institution published moderated grades',
+    version: 1,
+  },
+  {
+    name: EVENTS.GRADE_SNAPSHOT_CREATED,
+    description: 'Immutable gradebook snapshot version created',
+    version: 1,
+  },
+  {
+    name: EVENTS.GRADE_STANDING_COMPUTED,
+    description: 'Academic standing computed for students',
+    version: 1,
+  },
 ] as const;
 
 export function isRegisteredEvent(name: string): name is EventName {

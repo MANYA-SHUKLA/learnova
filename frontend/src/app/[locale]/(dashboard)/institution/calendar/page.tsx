@@ -95,17 +95,14 @@ export default function AcademicCalendarPage() {
   const restoreMutation = useRestoreAcademicCalendarMutation();
 
   const fields: FormField[] = useMemo(() => {
-    const yearOptions =
-      yearsData?.items.map((y) => ({ value: y.id, label: y.name })) ?? [];
+    const yearOptions = yearsData?.items.map((y) => ({ value: y.id, label: y.name })) ?? [];
     return [
       {
         name: 'academicYearId',
         label: tf('academicYear'),
         type: 'select',
         required: true,
-        options: yearOptions.length
-          ? yearOptions
-          : [{ value: '', label: tf('noAcademicYears') }],
+        options: yearOptions.length ? yearOptions : [{ value: '', label: tf('noAcademicYears') }],
       },
       { name: 'name', label: t('calendarName'), type: 'text', required: true },
       {
@@ -153,7 +150,7 @@ export default function AcademicCalendarPage() {
     const body = {
       academicYearId: String(values['academicYearId'] ?? ''),
       name: String(values['name'] ?? ''),
-      status: (String(values['status'] ?? 'active') as 'active' | 'inactive' | 'archived'),
+      status: String(values['status'] ?? 'active') as 'active' | 'inactive' | 'archived',
       events: events.map((e) => ({
         type: e.type,
         title: e.title.trim(),
@@ -187,11 +184,7 @@ export default function AcademicCalendarPage() {
     return (
       <div className="w-full min-w-0">
         <ErrorState
-          message={
-            listQuery.error instanceof Error
-              ? listQuery.error.message
-              : t('loadFailed')
-          }
+          message={listQuery.error instanceof Error ? listQuery.error.message : t('loadFailed')}
           onRetry={() => void listQuery.refetch()}
         />
       </div>
@@ -237,10 +230,7 @@ export default function AcademicCalendarPage() {
       </div>
 
       {items.length === 0 ? (
-        <EmptyState
-          title={t('emptyTitle')}
-          description={t('emptyDescription')}
-        />
+        <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
       ) : (
         <>
           <ResourceTable
@@ -249,7 +239,14 @@ export default function AcademicCalendarPage() {
             rowActions={(row) => (
               <PermissionGate permission={PERMISSIONS.INSTITUTION_MANAGE} enforce>
                 <>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => { openEdit(row); }}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      openEdit(row);
+                    }}
+                  >
                     {tCommon('edit')}
                   </Button>
                   {row.deletedAt ? (
@@ -308,7 +305,9 @@ export default function AcademicCalendarPage() {
         }
         isSubmitting={createMutation.isPending || updateMutation.isPending}
         error={formError}
-        onClose={() => { setDialogOpen(false); }}
+        onClose={() => {
+          setDialogOpen(false);
+        }}
         onSubmit={handleSubmit}
       >
         <Card className="border-dashed">
@@ -320,10 +319,10 @@ export default function AcademicCalendarPage() {
             {events.map((ev, index) => (
               <div
                 key={index}
-                className="grid gap-2 rounded-lg border border-border p-3 sm:grid-cols-2"
+                className="border-border grid gap-2 rounded-lg border p-3 sm:grid-cols-2"
               >
                 <select
-                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  className="border-input bg-background flex h-10 w-full rounded-lg border px-3 text-sm"
                   value={ev.type}
                   onChange={(e) => {
                     const next = [...events];
@@ -379,7 +378,9 @@ export default function AcademicCalendarPage() {
                   variant="ghost"
                   size="sm"
                   className="justify-self-start"
-                  onClick={() => { setEvents(events.filter((_, i) => i !== index)); }}
+                  onClick={() => {
+                    setEvents(events.filter((_, i) => i !== index));
+                  }}
                 >
                   Remove
                 </Button>
@@ -389,7 +390,9 @@ export default function AcademicCalendarPage() {
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => { setEvents([...events, emptyEvent()]); }}
+              onClick={() => {
+                setEvents([...events, emptyEvent()]);
+              }}
             >
               Add event
             </Button>

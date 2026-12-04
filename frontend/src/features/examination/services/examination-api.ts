@@ -110,8 +110,7 @@ export const examinationApi = {
   terminateAttempt: (attemptId: string) =>
     apiClient.post(`${base}/attempts/${attemptId}/proctor/terminate`, {}),
 
-  logProctorEvent: (body: ProctorEventBody) =>
-    apiClient.post(`${base}/proctor/events`, body),
+  logProctorEvent: (body: ProctorEventBody) => apiClient.post(`${base}/proctor/events`, body),
 
   getAnalytics: (id: string) => apiClient.get<ExamAnalytics>(`${base}/${id}/analytics`),
 
@@ -135,9 +134,9 @@ export const examinationApi = {
     apiClient.post(`${base}/attempts/heartbeat`, body),
 
   getIncidentTimeline: (examId: string, attemptId?: string) =>
-    apiClient.get<{ id: string; incidentType: string; message: string | null; createdAt: string }[]>(
-      `${base}/${examId}/incidents${attemptId ? `?attemptId=${attemptId}` : ''}`,
-    ),
+    apiClient.get<
+      { id: string; incidentType: string; message: string | null; createdAt: string }[]
+    >(`${base}/${examId}/incidents${attemptId ? `?attemptId=${attemptId}` : ''}`),
 
   getLiveMonitoring: (examId: string) =>
     apiClient.get<{
@@ -167,10 +166,8 @@ export const examinationApi = {
       `${base}/${examId}/attendance`,
     ),
 
-  reportViolation: (
-    attemptId: string,
-    body: { violationType: string; message?: string | null },
-  ) => apiClient.post(`${base}/attempts/${attemptId}/violations`, body),
+  reportViolation: (attemptId: string, body: { violationType: string; message?: string | null }) =>
+    apiClient.post(`${base}/attempts/${attemptId}/violations`, body),
 
   listRooms: (examId: string) =>
     apiClient.get<{ id: string; roomCode: string; name: string; capacity: number }[]>(

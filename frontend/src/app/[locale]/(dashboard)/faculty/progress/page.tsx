@@ -19,11 +19,7 @@ import { CourseSelect } from '@/components/shared/entity-selects';
 import { displayName, EmptyState, ErrorState } from '@/features/institution';
 import { useStudentList } from '@/features/student';
 import { useCourseList } from '@/features/course';
-import {
-  ProgressStatCards,
-  formatPercent,
-  useFacultyProgressDashboard,
-} from '@/features/progress';
+import { ProgressStatCards, formatPercent, useFacultyProgressDashboard } from '@/features/progress';
 
 export default function FacultyProgressPage() {
   const t = useTranslations('dashboard.faculty.progress');
@@ -75,14 +71,14 @@ export default function FacultyProgressPage() {
     <PermissionGate permission={PERMISSIONS.PROGRESS_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">{t('selectTitle')}</CardTitle>
             <CardDescription>{t('selectDescription')}</CardDescription>
@@ -114,9 +110,7 @@ export default function FacultyProgressPage() {
         ) : dashboardQuery.isError ? (
           <ErrorState
             message={
-              dashboardQuery.error instanceof Error
-                ? dashboardQuery.error.message
-                : t('loadError')
+              dashboardQuery.error instanceof Error ? dashboardQuery.error.message : t('loadError')
             }
             onRetry={() => void dashboardQuery.refetch()}
           />
@@ -125,7 +119,7 @@ export default function FacultyProgressPage() {
             <ProgressStatCards items={stats} loading={dashboardQuery.isLoading} />
 
             <div className="grid gap-6 lg:grid-cols-2">
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base">{t('topLearners')}</CardTitle>
                   <CardDescription>{t('topLearnersDescription')}</CardDescription>
@@ -136,14 +130,16 @@ export default function FacultyProgressPage() {
                       <Skeleton key={i} className="h-12 w-full rounded-xl" />
                     ))
                   ) : (data?.topLearners.length ?? 0) === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noLearners')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noLearners')}</p>
                   ) : (
                     data?.topLearners.map((learner) => (
                       <div
                         key={learner.studentId}
-                        className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2.5"
+                        className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2.5"
                       >
-                        <p className="truncate text-sm font-medium">{studentLabel(learner.studentId)}</p>
+                        <p className="truncate text-sm font-medium">
+                          {studentLabel(learner.studentId)}
+                        </p>
                         <Badge variant="secondary">
                           {formatPercent(learner.progressPercentage)}
                         </Badge>
@@ -153,7 +149,7 @@ export default function FacultyProgressPage() {
                 </CardContent>
               </Card>
 
-              <Card className="rounded-2xl border-border/80">
+              <Card className="border-border/80 rounded-2xl">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base">{t('leastActive')}</CardTitle>
                   <CardDescription>{t('leastActiveDescription')}</CardDescription>
@@ -164,24 +160,24 @@ export default function FacultyProgressPage() {
                       <Skeleton key={i} className="h-12 w-full rounded-xl" />
                     ))
                   ) : (data?.leastActive.length ?? 0) === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noLearners')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noLearners')}</p>
                   ) : (
                     data?.leastActive.map((learner) => (
                       <div
                         key={learner.studentId}
-                        className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2.5"
+                        className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2.5"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium">{studentLabel(learner.studentId)}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="truncate text-sm font-medium">
+                            {studentLabel(learner.studentId)}
+                          </p>
+                          <p className="text-muted-foreground text-xs">
                             {learner.lastAccessedAt
                               ? learner.lastAccessedAt.slice(0, 10)
                               : t('neverAccessed')}
                           </p>
                         </div>
-                        <Badge variant="outline">
-                          {formatPercent(learner.progressPercentage)}
-                        </Badge>
+                        <Badge variant="outline">{formatPercent(learner.progressPercentage)}</Badge>
                       </div>
                     ))
                   )}

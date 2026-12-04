@@ -1,18 +1,18 @@
 # Assignment Permissions
 
-| Permission | student | faculty | institution_admin |
-| --- | --- | --- | --- |
-| `assignment:read` | ✓ | ✓ | ✓ |
-| `assignment:write` | ✓ (own submit / comment) | ✓ | ✓ |
-| `assignment:manage` | | | ✓ |
+| Permission          | student                  | faculty | institution_admin |
+| ------------------- | ------------------------ | ------- | ----------------- |
+| `assignment:read`   | ✓                        | ✓       | ✓                 |
+| `assignment:write`  | ✓ (own submit / comment) | ✓       | ✓                 |
+| `assignment:manage` |                          |         | ✓                 |
 
 ## Service scoping
 
-| Actor | Assignments | Submissions | Grades / comments |
-| --- | --- | --- | --- |
-| Institution admin | Full tenant CRUD + import | Full | Full |
-| Faculty | Create/update own (or course-scoped); publish/archive/close | Grade for own courses | Write feedback |
-| Student | Read published for enrolled courses | Own drafts/submits only | Read own grades; reply in threads |
+| Actor             | Assignments                                                 | Submissions             | Grades / comments                 |
+| ----------------- | ----------------------------------------------------------- | ----------------------- | --------------------------------- |
+| Institution admin | Full tenant CRUD + import                                   | Full                    | Full                              |
+| Faculty           | Create/update own (or course-scoped); publish/archive/close | Grade for own courses   | Write feedback                    |
+| Student           | Read published for enrolled courses                         | Own drafts/submits only | Read own grades; reply in threads |
 
 ## Enrollment gate
 

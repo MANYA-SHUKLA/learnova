@@ -77,11 +77,7 @@ certificateRoutes.get(
   validate(certificateListQuerySchema, 'query'),
   ctrl.listCertificates,
 );
-certificateRoutes.get(
-  '/certificates/transcripts',
-  ...readAuth,
-  ctrl.listTranscripts,
-);
+certificateRoutes.get('/certificates/transcripts', ...readAuth, ctrl.listTranscripts);
 certificateRoutes.get(
   '/certificates/eligible-students',
   ...writeAuth,
@@ -95,15 +91,15 @@ certificateRoutes.get(
   ctrl.exportRegistry,
 );
 
-certificateRoutes.get('/certificates/dashboard/institution', ...manageAuth, ctrl.institutionDashboard);
+certificateRoutes.get(
+  '/certificates/dashboard/institution',
+  ...manageAuth,
+  ctrl.institutionDashboard,
+);
 certificateRoutes.get('/certificates/dashboard/student', ...readAuth, ctrl.studentDashboard);
 certificateRoutes.get('/certificates/audit', ...manageAuth, ctrl.listAuditLogs);
 
-certificateRoutes.get(
-  '/certificates/academic-record',
-  ...readAuth,
-  ctrl.getAcademicRecord,
-);
+certificateRoutes.get('/certificates/academic-record', ...readAuth, ctrl.getAcademicRecord);
 certificateRoutes.post(
   '/certificates/academic-record',
   ...writeAuth,

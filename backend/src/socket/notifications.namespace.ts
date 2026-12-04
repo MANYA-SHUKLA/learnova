@@ -10,7 +10,10 @@ export function registerNotificationNamespace(io: Server): void {
       const userId = payload?.userId;
       if (typeof userId === 'string' && userId.length >= 12 && userId.length <= 64) {
         void socket.join(`user:${userId}`);
-        logger.domain('socket', 'debug', 'Notification room joined', { userId, socketId: socket.id });
+        logger.domain('socket', 'debug', 'Notification room joined', {
+          userId,
+          socketId: socket.id,
+        });
       }
     });
 

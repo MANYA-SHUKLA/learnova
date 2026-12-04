@@ -1,7 +1,16 @@
 'use client';
 
 import { APP_ROUTES, PERMISSIONS } from '@learnova/constants';
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton } from '@learnova/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+} from '@learnova/ui';
 import { use } from 'react';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { ErrorState } from '@/features/institution';
@@ -41,9 +50,9 @@ export default function InstitutionPracticeLabDetailPage({
           <>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-primary">Practice Lab</p>
-                <h1 className="mt-1 font-display text-2xl font-semibold">{lab.title}</h1>
-                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                <p className="text-primary text-sm font-medium">Practice Lab</p>
+                <h1 className="font-display mt-1 text-2xl font-semibold">{lab.title}</h1>
+                <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
                   {lab.description || 'No description'}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -54,12 +63,19 @@ export default function InstitutionPracticeLabDetailPage({
               </div>
               <div className="flex gap-2">
                 {lab.status === 'draft' ? (
-                  <Button onClick={() => { publish.mutate(lab.id); }} disabled={publish.isPending}>
+                  <Button
+                    onClick={() => {
+                      publish.mutate(lab.id);
+                    }}
+                    disabled={publish.isPending}
+                  >
                     Publish
                   </Button>
                 ) : null}
                 <Button variant="outline" asChild>
-                  <Link href={`/institution/practice-labs/${lab.id}/problems`}>Manage problems</Link>
+                  <Link href={`/institution/practice-labs/${lab.id}/problems`}>
+                    Manage problems
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -71,14 +87,14 @@ export default function InstitutionPracticeLabDetailPage({
               </CardHeader>
               <CardContent>
                 {problems.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No problems yet.</p>
+                  <p className="text-muted-foreground text-sm">No problems yet.</p>
                 ) : (
-                  <ul className="divide-y divide-border/60">
+                  <ul className="divide-border/60 divide-y">
                     {problems.map((p) => (
                       <li key={p.id} className="flex items-center justify-between py-3">
                         <div>
                           <p className="font-medium">{p.title}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-muted-foreground text-xs">
                             {formatDifficulty(p.difficulty)} · {p.tags.join(', ') || 'untagged'}
                           </p>
                         </div>

@@ -20,11 +20,7 @@ import {
 } from '@/components/shared/entity-selects';
 import { useCurrentAcademicSession, useSemesters } from '@/features/institution';
 import { PermissionGate } from '@/components/shared/protected-route';
-import {
-  useCreateProjectMutation,
-  useProjectCategories,
-  useProjectTags,
-} from '@/features/project';
+import { useCreateProjectMutation, useProjectCategories, useProjectTags } from '@/features/project';
 import type { ProjectDifficulty, ProjectTypeSpec } from '@/features/project';
 import { useSuccessPopup } from '@/hooks/use-success-popup';
 import { Link, useRouter } from '@/lib/i18n/routing';
@@ -50,7 +46,9 @@ export default function CreateProjectPage() {
   const createMutation = useCreateProjectMutation();
   const categoriesQuery = useProjectCategories();
   const tagsQuery = useProjectTags();
-  const { open, message, showSuccess, closeSuccess } = useSuccessPopup(tCommon('savedSuccessfully'));
+  const { open, message, showSuccess, closeSuccess } = useSuccessPopup(
+    tCommon('savedSuccessfully'),
+  );
 
   const session = useCurrentAcademicSession();
   const [programId, setProgramId] = useState('');
@@ -103,10 +101,7 @@ export default function CreateProjectPage() {
     [semestersQuery.data?.items],
   );
 
-  const courseListParams = useMemo(
-    () => ({ programId: programId || undefined }),
-    [programId],
-  );
+  const courseListParams = useMemo(() => ({ programId: programId || undefined }), [programId]);
 
   const toggleTag = (tagId: string) => {
     setSelectedTags((prev) =>
@@ -120,14 +115,14 @@ export default function CreateProjectPage() {
         <SuccessPopup open={open} message={message} onClose={closeSuccess} />
 
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('createTitle')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('createDescription')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('createDescription')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle>{t('formTitle')}</CardTitle>
             <CardDescription>{t('formDescription')}</CardDescription>
@@ -158,9 +153,7 @@ export default function CreateProjectPage() {
                   onChange={setCourseId}
                   listParams={courseListParams}
                   filterSemesterIds={
-                    academicYearId && filterSemesterIds.length > 0
-                      ? filterSemesterIds
-                      : undefined
+                    academicYearId && filterSemesterIds.length > 0 ? filterSemesterIds : undefined
                   }
                   emptyMessage={
                     !programId
@@ -175,7 +168,9 @@ export default function CreateProjectPage() {
                 <label className="text-sm font-medium">{t('projectTitle')}</label>
                 <Input
                   value={title}
-                  onChange={(e) => { setTitle(e.target.value); }}
+                  onChange={(e) => {
+                    setTitle(e.target.value);
+                  }}
                   placeholder={t('projectTitlePlaceholder')}
                 />
               </div>
@@ -194,9 +189,11 @@ export default function CreateProjectPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('projectType')}</label>
                 <select
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
                   value={projectType}
-                  onChange={(e) => { setProjectType(e.target.value as ProjectTypeSpec); }}
+                  onChange={(e) => {
+                    setProjectType(e.target.value as ProjectTypeSpec);
+                  }}
                 >
                   {PROJECT_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -208,9 +205,11 @@ export default function CreateProjectPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('difficulty')}</label>
                 <select
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
                   value={difficulty}
-                  onChange={(e) => { setDifficulty(e.target.value as ProjectDifficulty); }}
+                  onChange={(e) => {
+                    setDifficulty(e.target.value as ProjectDifficulty);
+                  }}
                 >
                   {DIFFICULTIES.map((d) => (
                     <option key={d} value={d}>
@@ -222,9 +221,11 @@ export default function CreateProjectPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('category')}</label>
                 <select
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
                   value={categoryId}
-                  onChange={(e) => { setCategoryId(e.target.value); }}
+                  onChange={(e) => {
+                    setCategoryId(e.target.value);
+                  }}
                 >
                   <option value="">{t('selectCategory')}</option>
                   {categories.map((c) => (
@@ -239,42 +240,52 @@ export default function CreateProjectPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('objective')}</label>
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 value={objective}
-                onChange={(e) => { setObjective(e.target.value); }}
+                onChange={(e) => {
+                  setObjective(e.target.value);
+                }}
               />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('problemStatement')}</label>
               <textarea
-                className="min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-24 w-full rounded-md border px-3 py-2 text-sm"
                 value={problemStatement}
-                onChange={(e) => { setProblemStatement(e.target.value); }}
+                onChange={(e) => {
+                  setProblemStatement(e.target.value);
+                }}
               />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('learningOutcomes')}</label>
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 value={learningOutcomes}
-                onChange={(e) => { setLearningOutcomes(e.target.value); }}
+                onChange={(e) => {
+                  setLearningOutcomes(e.target.value);
+                }}
                 placeholder={t('learningOutcomesPlaceholder')}
               />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('descriptionLabel')}</label>
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 value={description}
-                onChange={(e) => { setDescription(e.target.value); }}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                }}
               />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('instructionsLabel')}</label>
               <textarea
-                className="min-h-32 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-32 w-full rounded-md border px-3 py-2 text-sm"
                 value={instructions}
-                onChange={(e) => { setInstructions(e.target.value); }}
+                onChange={(e) => {
+                  setInstructions(e.target.value);
+                }}
               />
             </div>
 
@@ -288,7 +299,9 @@ export default function CreateProjectPage() {
                       type="button"
                       size="sm"
                       variant={selectedTags.includes(tag.id) ? 'default' : 'outline'}
-                      onClick={() => { toggleTag(tag.id); }}
+                      onClick={() => {
+                        toggleTag(tag.id);
+                      }}
                     >
                       {tag.name}
                     </Button>
@@ -300,37 +313,75 @@ export default function CreateProjectPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('teamSizeMin')}</label>
-                <Input type="number" value={minimumTeamSize} onChange={(e) => { setMinimumTeamSize(e.target.value); }} />
+                <Input
+                  type="number"
+                  value={minimumTeamSize}
+                  onChange={(e) => {
+                    setMinimumTeamSize(e.target.value);
+                  }}
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('teamSizeMax')}</label>
-                <Input type="number" value={maximumTeamSize} onChange={(e) => { setMaximumTeamSize(e.target.value); }} />
+                <Input
+                  type="number"
+                  value={maximumTeamSize}
+                  onChange={(e) => {
+                    setMaximumTeamSize(e.target.value);
+                  }}
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('totalMarks')}</label>
-                <Input type="number" value={totalMarks} onChange={(e) => { setTotalMarks(e.target.value); }} />
+                <Input
+                  type="number"
+                  value={totalMarks}
+                  onChange={(e) => {
+                    setTotalMarks(e.target.value);
+                  }}
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('passingMarks')}</label>
-                <Input type="number" value={passingMarks} onChange={(e) => { setPassingMarks(e.target.value); }} />
+                <Input
+                  type="number"
+                  value={passingMarks}
+                  onChange={(e) => {
+                    setPassingMarks(e.target.value);
+                  }}
+                />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('startDate')}</label>
-                <Input type="date" value={startDate} onChange={(e) => { setStartDate(e.target.value); }} />
+                <Input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => {
+                    setStartDate(e.target.value);
+                  }}
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('due')}</label>
-                <Input type="date" value={dueDate} onChange={(e) => { setDueDate(e.target.value); }} />
+                <Input
+                  type="date"
+                  value={dueDate}
+                  onChange={(e) => {
+                    setDueDate(e.target.value);
+                  }}
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t('submissionDeadline')}</label>
                 <Input
                   type="date"
                   value={submissionDeadline}
-                  onChange={(e) => { setSubmissionDeadline(e.target.value); }}
+                  onChange={(e) => {
+                    setSubmissionDeadline(e.target.value);
+                  }}
                 />
               </div>
             </div>
@@ -338,14 +389,16 @@ export default function CreateProjectPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('resources')}</label>
               <textarea
-                className="min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="border-input bg-background min-h-20 w-full rounded-md border px-3 py-2 text-sm"
                 value={resources}
-                onChange={(e) => { setResources(e.target.value); }}
+                onChange={(e) => {
+                  setResources(e.target.value);
+                }}
                 placeholder={t('resourcesPlaceholder')}
               />
             </div>
 
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p className="text-destructive text-sm">{error}</p> : null}
             <div className="flex gap-2">
               <Button
                 disabled={createMutation.isPending || !courseId || !title}
@@ -359,7 +412,10 @@ export default function CreateProjectPage() {
                       objective: objective || null,
                       problemStatement: problemStatement || null,
                       learningOutcomes: learningOutcomes
-                        ? learningOutcomes.split('\n').map((s) => s.trim()).filter(Boolean)
+                        ? learningOutcomes
+                            .split('\n')
+                            .map((s) => s.trim())
+                            .filter(Boolean)
                         : [],
                       description: description || null,
                       instructions: instructions || null,

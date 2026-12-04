@@ -9,7 +9,9 @@ export interface ListResult<T> {
   limit: number;
 }
 
-interface DocWithId { _id: Types.ObjectId }
+interface DocWithId {
+  _id: Types.ObjectId;
+}
 
 export class TenantSoftDeleteRepository<T extends DocWithId> {
   constructor(
@@ -77,9 +79,7 @@ export class TenantSoftDeleteRepository<T extends DocWithId> {
   }
 
   async findById(institutionId: string, id: string): Promise<T | null> {
-    return this.model
-      .findOne({ _id: id, institutionId, deletedAt: null })
-      .exec();
+    return this.model.findOne({ _id: id, institutionId, deletedAt: null }).exec();
   }
 
   async findByIdIncludingDeleted(institutionId: string, id: string): Promise<T | null> {
@@ -90,17 +90,9 @@ export class TenantSoftDeleteRepository<T extends DocWithId> {
     return this.model.create(data);
   }
 
-  async updateById(
-    institutionId: string,
-    id: string,
-    data: Partial<T>,
-  ): Promise<T | null> {
+  async updateById(institutionId: string, id: string, data: Partial<T>): Promise<T | null> {
     return this.model
-      .findOneAndUpdate(
-        { _id: id, institutionId, deletedAt: null },
-        { $set: data },
-        { new: true },
-      )
+      .findOneAndUpdate({ _id: id, institutionId, deletedAt: null }, { $set: data }, { new: true })
       .exec();
   }
 
@@ -125,9 +117,7 @@ export class TenantSoftDeleteRepository<T extends DocWithId> {
   }
 
   async hardDelete(institutionId: string, id: string): Promise<boolean> {
-    const res = await this.model
-      .deleteOne({ _id: id, institutionId })
-      .exec();
+    const res = await this.model.deleteOne({ _id: id, institutionId }).exec();
     return res.deletedCount > 0;
   }
 }

@@ -29,7 +29,11 @@ import {
   updateSectionSchema,
   updateSemesterSchema,
 } from '@learnova/validation';
-import { authenticate, requireAnyPermission, requirePermission } from '../../middlewares/auth.middleware.js';
+import {
+  authenticate,
+  requireAnyPermission,
+  requirePermission,
+} from '../../middlewares/auth.middleware.js';
 import { validate } from '../../middlewares/validate.middleware.js';
 import * as ctrl from '../../controllers/institution/institution.controller.js';
 import type { ResourceControllers } from '../../controllers/institution/institution.controller.js';

@@ -76,7 +76,11 @@ const objectIdParam = (name: string, description?: string): Json => ({
 
 const pageParams: Json[] = [
   { name: 'page', in: 'query', schema: { type: 'integer', minimum: 1, default: 1 } },
-  { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 } },
+  {
+    name: 'limit',
+    in: 'query',
+    schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+  },
   { name: 'q', in: 'query', schema: { type: 'string' }, description: 'Search query' },
   { name: 'sortBy', in: 'query', schema: { type: 'string' } },
   { name: 'sortOrder', in: 'query', schema: { type: 'string', enum: ['asc', 'desc'] } },
@@ -265,9 +269,7 @@ export const openApiDocument: Json = {
     '/api/v1/auth/sessions/{sessionId}': {
       delete: op('Revoke session', {
         tags: ['Auth'],
-        parameters: [
-          { name: 'sessionId', in: 'path', required: true, schema: { type: 'string' } },
-        ],
+        parameters: [{ name: 'sessionId', in: 'path', required: true, schema: { type: 'string' } }],
       }),
     },
 

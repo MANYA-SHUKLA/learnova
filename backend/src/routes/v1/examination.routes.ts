@@ -274,12 +274,7 @@ examinationRoutes.post(
 
 // ------------------------------------------------------------------ item
 
-examinationRoutes.post(
-  '/examinations',
-  ...writeAuth,
-  validate(createExamSchema),
-  ctrl.createExam,
-);
+examinationRoutes.post('/examinations', ...writeAuth, validate(createExamSchema), ctrl.createExam);
 
 examinationRoutes.get(
   '/examinations/:id',

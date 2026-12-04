@@ -32,7 +32,9 @@ export function SuccessPopup({
   useEffect(() => {
     if (!open) return;
     const timer = window.setTimeout(onClose, durationMs);
-    return () => { window.clearTimeout(timer); };
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [open, onClose, durationMs]);
 
   if (typeof document === 'undefined') return null;
@@ -48,15 +50,13 @@ export function SuccessPopup({
           exit={{ opacity: 0, y: -12, scale: 0.96 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className={cn(
-            'fixed top-4 z-[100] flex w-[min(calc(100vw-2rem),22rem)] items-start gap-3 rounded-xl border border-success/30 bg-background/95 p-3.5 shadow-soft-lg backdrop-blur-sm sm:top-6',
-            placement === 'top-right'
-              ? 'right-4 sm:right-6'
-              : 'left-1/2 -translate-x-1/2',
+            'border-success/30 bg-background/95 shadow-soft-lg fixed top-4 z-[100] flex w-[min(calc(100vw-2rem),22rem)] items-start gap-3 rounded-xl border p-3.5 backdrop-blur-sm sm:top-6',
+            placement === 'top-right' ? 'right-4 sm:right-6' : 'left-1/2 -translate-x-1/2',
             className,
           )}
         >
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
-          <p className="min-w-0 flex-1 text-sm font-medium text-foreground">{message}</p>
+          <CheckCircle2 className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
+          <p className="text-foreground min-w-0 flex-1 text-sm font-medium">{message}</p>
           <Button
             type="button"
             variant="ghost"

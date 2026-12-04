@@ -17,9 +17,11 @@ export default function InstitutionAcademicStandingPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+              {t('title')}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <Button
             disabled={computeMutation.isPending}
@@ -36,7 +38,7 @@ export default function InstitutionAcademicStandingPage() {
         ) : (
           <div className="space-y-3">
             {rows.slice(0, 50).map((row) => (
-              <Card key={row.id} className="rounded-2xl border-border/80 p-4">
+              <Card key={row.id} className="border-border/80 rounded-2xl p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{row.standing ?? '—'}</span>
                   <Badge variant="outline">GPA {row.semesterGpa ?? '—'}</Badge>

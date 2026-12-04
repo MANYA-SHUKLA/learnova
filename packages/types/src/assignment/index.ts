@@ -17,25 +17,11 @@ export type AssignmentStatus = 'draft' | 'published' | 'archived' | 'closed';
 export type AssignmentVisibility = 'institution' | 'enrolled' | 'faculty';
 
 export type AssignmentSubmissionStatus =
-  | 'draft'
-  | 'submitted'
-  | 'late'
-  | 'returned'
-  | 'graded'
-  | 'missing';
+  'draft' | 'submitted' | 'late' | 'returned' | 'graded' | 'missing';
 
-export type AssignmentSubmissionType =
-  | 'text'
-  | 'file'
-  | 'link'
-  | 'mixed';
+export type AssignmentSubmissionType = 'text' | 'file' | 'link' | 'mixed';
 
-export type AssignmentGradingMethod =
-  | 'manual'
-  | 'rubric'
-  | 'pass_fail'
-  | 'marks'
-  | 'percentage';
+export type AssignmentGradingMethod = 'manual' | 'rubric' | 'pass_fail' | 'marks' | 'percentage';
 
 export interface AssignmentFileRef {
   id: ID;

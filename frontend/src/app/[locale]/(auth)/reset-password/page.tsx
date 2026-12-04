@@ -1,12 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  CardContent,
-  CardFooter,
-  Spinner,
-} from '@learnova/ui';
+import { Button, CardContent, CardFooter, Spinner } from '@learnova/ui';
 import { ArrowLeft, LockKeyhole } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -67,8 +62,7 @@ function ResetPasswordForm() {
           router.replace('/login');
         }, 1500);
       } catch (err) {
-        const message =
-          err instanceof ApiClientError ? err.message : tCommon('error');
+        const message = err instanceof ApiClientError ? err.message : tCommon('error');
         setError('root', { message });
       }
     })(event);
@@ -76,7 +70,12 @@ function ResetPasswordForm() {
 
   if (!tokenFromUrl) {
     return (
-      <AuthCardShell brand="company" icon={LockKeyhole} title={tCommon('error')} description={t('description')}>
+      <AuthCardShell
+        brand="company"
+        icon={LockKeyhole}
+        title={tCommon('error')}
+        description={t('description')}
+      >
         <CardFooter className={authFooterClassName}>
           <AuthButtonMotion>
             <Button asChild className={authPrimaryButtonClassName}>
@@ -85,7 +84,7 @@ function ResetPasswordForm() {
           </AuthButtonMotion>
           <Link
             href="/login"
-            className="group/back inline-flex items-center justify-center gap-1.5 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+            className="group/back text-muted-foreground hover:text-foreground inline-flex items-center justify-center gap-1.5 text-sm transition-colors duration-200"
           >
             <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover/back:-translate-x-1" />
             {tForgot('backToSignIn')}
@@ -96,7 +95,12 @@ function ResetPasswordForm() {
   }
 
   return (
-    <AuthCardShell brand="company" icon={LockKeyhole} title={t('title')} description={t('description')}>
+    <AuthCardShell
+      brand="company"
+      icon={LockKeyhole}
+      title={t('title')}
+      description={t('description')}
+    >
       <form onSubmit={onSubmit} noValidate>
         <CardContent className={authContentClassName}>
           <input type="hidden" {...register('token')} />
@@ -104,9 +108,7 @@ function ResetPasswordForm() {
           {errors.root?.message ? (
             <AuthAlert variant="error">{errors.root.message}</AuthAlert>
           ) : null}
-          {successMessage ? (
-            <AuthAlert variant="success">{successMessage}</AuthAlert>
-          ) : null}
+          {successMessage ? <AuthAlert variant="success">{successMessage}</AuthAlert> : null}
 
           <div className="space-y-2">
             <label htmlFor="password" className="text-sm font-medium">
@@ -120,7 +122,7 @@ function ResetPasswordForm() {
               {...register('password')}
             />
             {errors.password ? (
-              <p className="text-xs text-danger">{errors.password.message}</p>
+              <p className="text-danger text-xs">{errors.password.message}</p>
             ) : null}
           </div>
 
@@ -136,7 +138,7 @@ function ResetPasswordForm() {
               {...register('confirmPassword')}
             />
             {errors.confirmPassword ? (
-              <p className="text-xs text-danger">{errors.confirmPassword.message}</p>
+              <p className="text-danger text-xs">{errors.confirmPassword.message}</p>
             ) : null}
           </div>
         </CardContent>
@@ -160,7 +162,7 @@ function ResetPasswordForm() {
           </AuthButtonMotion>
           <Link
             href="/login"
-            className="group/back inline-flex items-center justify-center gap-1.5 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+            className="group/back text-muted-foreground hover:text-foreground inline-flex items-center justify-center gap-1.5 text-sm transition-colors duration-200"
           >
             <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover/back:-translate-x-1" />
             {tForgot('backToSignIn')}

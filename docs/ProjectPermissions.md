@@ -4,28 +4,28 @@ Enterprise project management uses three permission keys scoped by role and enro
 
 ## Permission keys
 
-| Permission | Description |
-| --- | --- |
-| `project:read` | View projects, teams, submissions, comments, reviews, grades |
-| `project:write` | Create/update own work: teams, submissions, peer reviews; faculty grade & approve teams |
-| `project:manage` | Institution-wide CRUD, bulk ops, assign faculty, analytics |
+| Permission       | Description                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `project:read`   | View projects, teams, submissions, comments, reviews, grades                            |
+| `project:write`  | Create/update own work: teams, submissions, peer reviews; faculty grade & approve teams |
+| `project:manage` | Institution-wide CRUD, bulk ops, assign faculty, analytics                              |
 
 ## Role matrix
 
-| Action | student | faculty | institution_admin | teaching_assistant |
-| --- | --- | --- | --- | --- |
-| View published projects (enrolled) | ✓ | ✓ | ✓ | ✓ |
-| Create / edit institution projects | — | ✓ (own/courses) | ✓ | ✓ |
-| Bulk publish / archive / delete | — | — | ✓ | ✓ |
-| Bulk assign faculty | — | — | ✓ | — |
-| Form / join team | ✓ | — | — | — |
-| Approve / reject team | — | ✓ | ✓ | ✓ |
-| Invite / transfer leadership | ✓ (leader) | — | — | — |
-| Submit work | ✓ | — | — | — |
-| Grade submissions | — | ✓ | ✓ | ✓ |
-| Comments CRUD / resolve | ✓ (own thread) | ✓ | ✓ | ✓ |
-| Peer review | ✓ | — | — | — |
-| Faculty review | — | ✓ | ✓ | ✓ |
+| Action                             | student        | faculty         | institution_admin | teaching_assistant |
+| ---------------------------------- | -------------- | --------------- | ----------------- | ------------------ |
+| View published projects (enrolled) | ✓              | ✓               | ✓                 | ✓                  |
+| Create / edit institution projects | —              | ✓ (own/courses) | ✓                 | ✓                  |
+| Bulk publish / archive / delete    | —              | —               | ✓                 | ✓                  |
+| Bulk assign faculty                | —              | —               | ✓                 | —                  |
+| Form / join team                   | ✓              | —               | —                 | —                  |
+| Approve / reject team              | —              | ✓               | ✓                 | ✓                  |
+| Invite / transfer leadership       | ✓ (leader)     | —               | —                 | —                  |
+| Submit work                        | ✓              | —               | —                 | —                  |
+| Grade submissions                  | —              | ✓               | ✓                 | ✓                  |
+| Comments CRUD / resolve            | ✓ (own thread) | ✓               | ✓                 | ✓                  |
+| Peer review                        | ✓              | —               | —                 | —                  |
+| Faculty review                     | —              | ✓               | ✓                 | ✓                  |
 
 ## Scoping rules
 

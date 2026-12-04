@@ -6,10 +6,7 @@ export {
   PermissionRepository,
 } from './role.repository.js';
 export { sessionRepository, SessionRepository } from './session.repository.js';
-export {
-  refreshTokenRepository,
-  RefreshTokenRepository,
-} from './refresh-token.repository.js';
+export { refreshTokenRepository, RefreshTokenRepository } from './refresh-token.repository.js';
 export {
   passwordResetTokenRepository,
   emailVerificationTokenRepository,

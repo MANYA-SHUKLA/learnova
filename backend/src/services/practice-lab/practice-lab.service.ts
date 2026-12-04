@@ -39,11 +39,7 @@ import { ProblemTestCaseModel } from '../../models/problem-test-case.model.js';
 import { StudentCodeSubmissionModel } from '../../models/student-code-submission.model.js';
 import { LabProgressModel } from '../../models/lab-progress.model.js';
 import { PracticeLabModel } from '../../models/practice-lab.model.js';
-import {
-  ForbiddenError,
-  NotFoundError,
-  ValidationError,
-} from '../../utils/errors/index.js';
+import { ForbiddenError, NotFoundError, ValidationError } from '../../utils/errors/index.js';
 import { practiceLabRepository } from '../../repositories/practice-lab/index.js';
 import { getSocketServer } from '../../socket/server-ref.js';
 import {
@@ -139,7 +135,7 @@ function toLabDto(doc: {
     status: doc.status,
     difficulty: doc.difficulty,
     estimatedMinutes: doc.estimatedMinutes ?? null,
-    languages: doc.languages as PracticeLanguage[],
+    languages: doc.languages,
     allowRun: doc.allowRun,
     allowSubmit: doc.allowSubmit,
     maxSubmissions: doc.maxSubmissions,
@@ -202,8 +198,8 @@ function toProblemDto(
     tags: doc.tags ?? [],
     memoryLimitMB: doc.memoryLimitMB,
     timeLimitMS: doc.timeLimitMS,
-    allowedLanguages: doc.allowedLanguages as PracticeLanguage[],
-    boilerplates: (doc.boilerplates ?? []) as LabProblem['boilerplates'],
+    allowedLanguages: doc.allowedLanguages,
+    boilerplates: doc.boilerplates ?? [],
     solutionCode: includePrivate ? (doc.solutionCode ?? null) : null,
     editorial: includePrivate ? (doc.editorial ?? null) : null,
     order: doc.order ?? 0,
@@ -294,8 +290,7 @@ function toSubmissionDto(doc: {
     results: (doc.results ?? []).map((r) => ({
       ...r,
       testCaseId: String(r.testCaseId),
-      expectedOutput:
-        r.visibility === 'hidden' ? null : (r.expectedOutput ?? null),
+      expectedOutput: r.visibility === 'hidden' ? null : (r.expectedOutput ?? null),
       stdout: r.visibility === 'hidden' && !r.passed ? null : (r.stdout ?? null),
     })),
     judge0Token: doc.judge0Token ?? null,
@@ -354,7 +349,10 @@ class PracticeLabService {
   private async audit(
     event: Parameters<typeof practiceLabRepository.logAudit>[0]['event'],
     actor: ActorContext,
-    meta: Omit<Parameters<typeof practiceLabRepository.logAudit>[0], 'event' | 'userId' | 'email' | 'institutionId'> & {
+    meta: Omit<
+      Parameters<typeof practiceLabRepository.logAudit>[0],
+      'event' | 'userId' | 'email' | 'institutionId'
+    > & {
       institutionId: string;
     },
   ) {
@@ -418,7 +416,10 @@ class PracticeLabService {
     if (!course) throw new NotFoundError('Course not found');
   }
 
-  private async assertLabWrite(lab: { createdBy?: { toString(): string } | null }, actor: ActorContext) {
+  private async assertLabWrite(
+    lab: { createdBy?: { toString(): string } | null },
+    actor: ActorContext,
+  ) {
     if (canManage(actor)) return;
     if (actor.role === 'faculty' && lab.createdBy?.toString() === actor.userId) return;
     if (actor.role === 'faculty') {
@@ -464,13 +465,17 @@ class PracticeLabService {
       throw new ValidationError('Run execution does not match this problem');
     }
     if (execution.language !== input.language) {
-      throw new ValidationError('Code or language changed since last run — run again before submitting');
+      throw new ValidationError(
+        'Code or language changed since last run — run again before submitting',
+      );
     }
     if (execution.sourceCode !== input.sourceCode) {
       throw new ValidationError('Code changed since last run — run again before submitting');
     }
     if (execution.status !== 'accepted') {
-      throw new ValidationError('Last run did not succeed — fix errors and run again before submitting');
+      throw new ValidationError(
+        'Last run did not succeed — fix errors and run again before submitting',
+      );
     }
     if (input.sampleOutput != null && input.sampleOutput !== '') {
       if (!outputsMatch(execution.stdout, input.sampleOutput)) {
@@ -642,7 +647,7 @@ class PracticeLabService {
     const lab = await practiceLabRepository.findLabById(institutionId, id);
     if (!lab) throw new NotFoundError('Practice lab not found');
     await this.assertLabWrite(lab, actor);
-    if (!canTransitionStatus(lab.status as PracticeLab['status'], to)) {
+    if (!canTransitionStatus(lab.status, to)) {
       throw new ValidationError(`Cannot transition from ${lab.status} to ${to}`);
     }
     const updated = await practiceLabRepository.updateLab(institutionId, id, {
@@ -755,9 +760,15 @@ class PracticeLabService {
     return toLabDto(clone);
   }
 
-  async exportLabs(query: { courseId?: string; status?: string; format?: string }, actor: ActorContext) {
+  async exportLabs(
+    query: { courseId?: string; status?: string; format?: string },
+    actor: ActorContext,
+  ) {
     const institutionId = requireTenant(actor);
-    const filter = practiceLabRepository.buildLabFilter(institutionId, query as PracticeLabListQuery);
+    const filter = practiceLabRepository.buildLabFilter(
+      institutionId,
+      query as PracticeLabListQuery,
+    );
     const result = await practiceLabRepository.listLabs(filter, {
       page: 1,
       limit: 1000,
@@ -832,7 +843,10 @@ class PracticeLabService {
     const institutionId = requireTenant(actor);
     const problem = await practiceLabRepository.findProblemById(institutionId, id);
     if (!problem) throw new NotFoundError('Problem not found');
-    const lab = await practiceLabRepository.findLabById(institutionId, String(problem.practiceLabId));
+    const lab = await practiceLabRepository.findLabById(
+      institutionId,
+      String(problem.practiceLabId),
+    );
     if (!lab) throw new NotFoundError('Practice lab not found');
     if (actor.role === 'student') {
       if (lab.status !== 'published') {
@@ -850,8 +864,7 @@ class PracticeLabService {
     if (!lab) throw new NotFoundError('Practice lab not found');
     await this.assertLabWrite(lab, actor);
 
-    const languages =
-      input.allowedLanguages ?? (lab.languages as PracticeLanguage[]) ?? ['python'];
+    const languages = input.allowedLanguages ?? lab.languages ?? ['python'];
     const slug = input.slug ?? slugifyProblemTitle(input.title);
 
     const doc = await practiceLabRepository.createProblem({
@@ -872,8 +885,9 @@ class PracticeLabService {
       memoryLimitMB: input.memoryLimitMB ?? 256,
       timeLimitMS: input.timeLimitMS ?? 2000,
       allowedLanguages: languages,
-      boilerplates:
-        input.boilerplates?.length ? input.boilerplates : defaultBoilerplates(languages),
+      boilerplates: input.boilerplates?.length
+        ? input.boilerplates
+        : defaultBoilerplates(languages),
       solutionCode: input.solutionCode ?? null,
       editorial: input.editorial ?? null,
       order: input.order ?? lab.problemCount ?? 0,
@@ -901,7 +915,10 @@ class PracticeLabService {
     const institutionId = requireTenant(actor);
     const problem = await practiceLabRepository.findProblemById(institutionId, id);
     if (!problem) throw new NotFoundError('Problem not found');
-    const lab = await practiceLabRepository.findLabById(institutionId, String(problem.practiceLabId));
+    const lab = await practiceLabRepository.findLabById(
+      institutionId,
+      String(problem.practiceLabId),
+    );
     if (!lab) throw new NotFoundError('Practice lab not found');
     await this.assertLabWrite(lab, actor);
 
@@ -921,7 +938,10 @@ class PracticeLabService {
     const institutionId = requireTenant(actor);
     const problem = await practiceLabRepository.findProblemById(institutionId, id);
     if (!problem) throw new NotFoundError('Problem not found');
-    const lab = await practiceLabRepository.findLabById(institutionId, String(problem.practiceLabId));
+    const lab = await practiceLabRepository.findLabById(
+      institutionId,
+      String(problem.practiceLabId),
+    );
     if (!lab) throw new NotFoundError('Practice lab not found');
     await this.assertLabWrite(lab, actor);
     await practiceLabRepository.softDeleteProblem(institutionId, id, actor.userId);
@@ -989,7 +1009,10 @@ class PracticeLabService {
     const institutionId = requireTenant(actor);
     const problem = await practiceLabRepository.findProblemById(institutionId, input.problemId);
     if (!problem) throw new NotFoundError('Problem not found');
-    const lab = await practiceLabRepository.findLabById(institutionId, String(problem.practiceLabId));
+    const lab = await practiceLabRepository.findLabById(
+      institutionId,
+      String(problem.practiceLabId),
+    );
     if (!lab) throw new NotFoundError('Practice lab not found');
     await this.assertLabWrite(lab, actor);
 
@@ -1064,7 +1087,7 @@ class PracticeLabService {
     }
 
     let practiceLabId = input.practiceLabId ?? null;
-    let problemId = input.problemId ?? null;
+    const problemId = input.problemId ?? null;
     let timeLimitMS = 2000;
     let memoryLimitMB = 256;
     let stdin = input.stdin ?? '';
@@ -1163,7 +1186,10 @@ class PracticeLabService {
 
     const problem = await practiceLabRepository.findProblemById(institutionId, input.problemId);
     if (!problem) throw new NotFoundError('Problem not found');
-    const lab = await practiceLabRepository.findLabById(institutionId, String(problem.practiceLabId));
+    const lab = await practiceLabRepository.findLabById(
+      institutionId,
+      String(problem.practiceLabId),
+    );
     if (!lab) throw new NotFoundError('Practice lab not found');
     if (lab.status !== 'published') throw new ValidationError('Lab is not open for submissions');
     if (!lab.allowSubmit) throw new ValidationError('Submit is disabled for this lab');
@@ -1253,7 +1279,7 @@ class PracticeLabService {
           id: String(tc._id),
           input: tc.input,
           expectedOutput: tc.expectedOutput,
-          visibility: tc.visibility as 'public' | 'hidden',
+          visibility: tc.visibility,
           weight: tc.weight,
           timeoutMS: tc.timeoutMS,
           memoryLimitMB: tc.memoryLimitMB,
@@ -1397,7 +1423,8 @@ class PracticeLabService {
           runtimeErrors,
           compilationErrors,
           successRate,
-          lastSolvedAt: input.verdict === 'accepted' ? new Date() : existing?.lastSolvedAt ?? null,
+          lastSolvedAt:
+            input.verdict === 'accepted' ? new Date() : (existing?.lastSolvedAt ?? null),
           completedAt,
           streakDays,
           timeSpentSeconds,
@@ -1541,9 +1568,12 @@ class PracticeLabService {
       throw new ValidationError('practiceLabId required for lab leaderboard');
     }
 
-    let progressRows = query.practiceLabId
+    const progressRows = query.practiceLabId
       ? await practiceLabRepository.listProgressForLab(institutionId, query.practiceLabId)
-      : await LabProgressModel.find({ institutionId }).sort({ problemsSolved: -1 }).limit(200).exec();
+      : await LabProgressModel.find({ institutionId })
+          .sort({ problemsSolved: -1 })
+          .limit(200)
+          .exec();
 
     if (query.problemId) {
       const accepted = await StudentCodeSubmissionModel.aggregate([
@@ -1570,7 +1600,9 @@ class PracticeLabService {
       const entries: LeaderboardEntry[] = [];
       let rank = 1;
       for (const row of accepted) {
-        const user = await StudentModel.findById(row._id).select('userId firstName lastName').lean();
+        const user = await StudentModel.findById(row._id)
+          .select('userId firstName lastName')
+          .lean();
         const display =
           user && 'firstName' in user
             ? `${(user as { firstName?: string }).firstName ?? ''} ${(user as { lastName?: string }).lastName ?? ''}`.trim()
@@ -1699,10 +1731,9 @@ class PracticeLabService {
 
   async facultyDashboard(actor: ActorContext): Promise<FacultyPracticeLabDashboard> {
     const institutionId = requireTenant(actor);
-    const labFilter =
-      canManage(actor)
-        ? { institutionId, deletedAt: null }
-        : { institutionId, createdBy: actor.userId, deletedAt: null };
+    const labFilter = canManage(actor)
+      ? { institutionId, deletedAt: null }
+      : { institutionId, createdBy: actor.userId, deletedAt: null };
 
     const labs = await PracticeLabModel.find(labFilter).select('_id').lean();
     const labIds = labs.map((l) => l._id);
@@ -1819,7 +1850,7 @@ class PracticeLabService {
       recentActivity: recent.map((r) => ({
         problemId: String(r.problemId),
         title: titleMap.get(String(r.problemId)) ?? 'Problem',
-        verdict: r.verdict as StudentSubmission['verdict'],
+        verdict: r.verdict,
         at: toIso(r.createdAt) ?? new Date().toISOString(),
       })),
       languageStatistics: langStats.map((l) => ({

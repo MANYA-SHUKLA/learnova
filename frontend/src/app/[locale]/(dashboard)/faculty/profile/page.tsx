@@ -98,7 +98,10 @@ export default function FacultyProfilePage() {
     }
   };
 
-  const set = <K extends keyof FacultyUpdateProfileBody>(key: K, value: FacultyUpdateProfileBody[K]) => {
+  const set = <K extends keyof FacultyUpdateProfileBody>(
+    key: K,
+    value: FacultyUpdateProfileBody[K],
+  ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -113,23 +116,19 @@ export default function FacultyProfilePage() {
       <div className="space-y-6">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tight">My Profile</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-1 text-sm">
             View and update your faculty profile information.
           </p>
         </div>
 
-        <Card className="overflow-hidden rounded-2xl border-border/80 bg-hero">
+        <Card className="border-border/80 bg-hero overflow-hidden rounded-2xl">
           <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-            <div className="flex size-24 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background">
+            <div className="border-border bg-background flex size-24 items-center justify-center overflow-hidden rounded-2xl border">
               {faculty.profilePhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={faculty.profilePhoto}
-                  alt=""
-                  className="size-full object-cover"
-                />
+                <img src={faculty.profilePhoto} alt="" className="size-full object-cover" />
               ) : (
-                <span className="font-display text-2xl font-semibold text-primary">
+                <span className="font-display text-primary text-2xl font-semibold">
                   {faculty.firstName[0]}
                   {faculty.lastName[0]}
                 </span>
@@ -161,7 +160,7 @@ export default function FacultyProfilePage() {
                   'Upload / replace'
                 )}
               </Button>
-              {photoError ? <p className="text-xs text-danger">{photoError}</p> : null}
+              {photoError ? <p className="text-danger text-xs">{photoError}</p> : null}
             </div>
           </CardContent>
         </Card>
@@ -173,7 +172,10 @@ export default function FacultyProfilePage() {
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             {[
-              ['Full name', `${faculty.firstName} ${faculty.middleName ? faculty.middleName + ' ' : ''}${faculty.lastName}`],
+              [
+                'Full name',
+                `${faculty.firstName} ${faculty.middleName ? faculty.middleName + ' ' : ''}${faculty.lastName}`,
+              ],
               ['Employee ID', faculty.employeeId],
               ['Faculty Code', faculty.facultyCode],
               ['Email', faculty.email],
@@ -183,7 +185,7 @@ export default function FacultyProfilePage() {
               ['Date of birth', faculty.dateOfBirth?.slice(0, 10) ?? '—'],
             ].map(([label, value]) => (
               <div key={label}>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                   {label}
                 </p>
                 <p className="mt-1 text-sm font-medium">{value}</p>
@@ -216,7 +218,7 @@ export default function FacultyProfilePage() {
                 ['Postal code', faculty.postalCode],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                     {label}
                   </p>
                   <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -224,7 +226,13 @@ export default function FacultyProfilePage() {
               ))}
             </CardContent>
             <CardContent>
-              <Button onClick={() => { setEditing(true); }}>Edit contact details</Button>
+              <Button
+                onClick={() => {
+                  setEditing(true);
+                }}
+              >
+                Edit contact details
+              </Button>
             </CardContent>
           </Card>
         ) : (
@@ -234,7 +242,7 @@ export default function FacultyProfilePage() {
               <CardDescription>Update your contact and office information.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {error ? <p className="text-sm text-danger">{error}</p> : null}
+              {error ? <p className="text-danger text-sm">{error}</p> : null}
               <div className="grid gap-4 sm:grid-cols-2">
                 {[
                   ['phone', 'Phone'],
@@ -255,8 +263,14 @@ export default function FacultyProfilePage() {
                   <div key={key} className="space-y-1.5">
                     <label className="text-sm font-medium">{label}</label>
                     <Input
-                      value={String(form[key as keyof FacultyUpdateProfileBody] ?? faculty[key as keyof typeof faculty] ?? '')}
-                      onChange={(e) => { set(key as keyof FacultyUpdateProfileBody, e.target.value || null); }}
+                      value={String(
+                        form[key as keyof FacultyUpdateProfileBody] ??
+                          faculty[key as keyof typeof faculty] ??
+                          '',
+                      )}
+                      onChange={(e) => {
+                        set(key as keyof FacultyUpdateProfileBody, e.target.value || null);
+                      }}
                     />
                   </div>
                 ))}
@@ -264,9 +278,11 @@ export default function FacultyProfilePage() {
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Bio</label>
                 <textarea
-                  className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background min-h-28 w-full rounded-lg border px-3 py-2 text-sm"
                   value={String(form.bio ?? faculty.bio ?? '')}
-                  onChange={(e) => { set('bio', e.target.value || null); }}
+                  onChange={(e) => {
+                    set('bio', e.target.value || null);
+                  }}
                 />
               </div>
               <div className="flex gap-2">
@@ -313,7 +329,7 @@ export default function FacultyProfilePage() {
               ['Contact relation', faculty.emergencyContactRelation],
             ].map(([label, value]) => (
               <div key={label}>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                   {label}
                 </p>
                 <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -325,7 +341,9 @@ export default function FacultyProfilePage() {
         <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Academic details</CardTitle>
-            <CardDescription>Your academic qualifications and research areas (read-only).</CardDescription>
+            <CardDescription>
+              Your academic qualifications and research areas (read-only).
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {[
@@ -336,7 +354,7 @@ export default function FacultyProfilePage() {
               ['Research areas', faculty.researchAreas?.join(', ')],
             ].map(([label, value]) => (
               <div key={label}>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                   {label}
                 </p>
                 <p className="mt-1 text-sm font-medium">{value || '—'}</p>

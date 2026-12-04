@@ -1,14 +1,7 @@
 import { APP_ROUTES } from '@learnova/constants';
 import { Button } from '@learnova/ui';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import {
-  BookOpen,
-  ClipboardCheck,
-  Code2,
-  LineChart,
-  ShieldCheck,
-  Terminal,
-} from 'lucide-react';
+import { BookOpen, ClipboardCheck, Code2, LineChart, ShieldCheck, Terminal } from 'lucide-react';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { ctaButtonClass } from '@/lib/cta';
@@ -62,20 +55,17 @@ export default async function FeaturesPage({ params }: PageProps) {
   return (
     <>
       <SiteHeader campusPortal={campusPortal} />
-      <main className="w-full font-body">
-        <section className="relative overflow-hidden border-b border-border">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-hero"
-          />
+      <main className="font-body w-full">
+        <section className="border-border relative overflow-hidden border-b">
+          <div aria-hidden className="bg-hero pointer-events-none absolute inset-0" />
           <div className={siteContainer('relative pb-16 pt-20 text-center sm:pb-20 sm:pt-24')}>
-            <p className="font-display text-5xl font-bold tracking-tight text-primary sm:text-6xl">
+            <p className="font-display text-primary text-5xl font-bold tracking-tight sm:text-6xl">
               {t('brand')}
             </p>
-            <h1 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="font-display mt-5 text-3xl font-bold tracking-tight sm:text-5xl">
               {t('title')}
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+            <p className="text-muted-foreground mx-auto mt-4 max-w-2xl text-base sm:text-lg">
               {t('subtitle')}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -92,15 +82,15 @@ export default async function FeaturesPage({ params }: PageProps) {
               {FEATURES.map(({ icon: Icon, titleKey, bodyKey }) => (
                 <div
                   key={titleKey}
-                  className="card-interactive rounded-2xl border border-border bg-card p-6 shadow-soft-sm sm:p-7"
+                  className="card-interactive border-border bg-card shadow-soft-sm rounded-2xl border p-6 sm:p-7"
                 >
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <span className="bg-primary/10 text-primary inline-flex size-11 items-center justify-center rounded-xl">
                     <Icon className="size-5" />
                   </span>
-                  <h2 className="mt-5 font-display text-lg font-semibold text-foreground">
+                  <h2 className="font-display text-foreground mt-5 text-lg font-semibold">
                     {t(titleKey)}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed sm:text-base">
                     {t(bodyKey)}
                   </p>
                 </div>

@@ -64,9 +64,10 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
   const [actionsMenuId, setActionsMenuId] = useState<string | null>(null);
   const [creatingLessonModuleId, setCreatingLessonModuleId] = useState<string | null>(null);
   const [newLessonTitle, setNewLessonTitle] = useState('');
-  const [pendingDelete, setPendingDelete] = useState<{ type: 'module' | 'lesson'; id: string } | null>(
-    null,
-  );
+  const [pendingDelete, setPendingDelete] = useState<{
+    type: 'module' | 'lesson';
+    id: string;
+  } | null>(null);
 
   const selectedLessonId = useBuilderStore((s) => s.selectedLessonId);
   const setSelectedLesson = useBuilderStore((s) => s.setSelectedLesson);
@@ -223,12 +224,14 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
   });
 
   return (
-    <div className="flex h-full flex-col border-r border-border bg-background">
-      <div className="border-b border-border px-4 py-3">
+    <div className="border-border bg-background flex h-full flex-col border-r">
+      <div className="border-border border-b px-4 py-3">
         <Input
           placeholder="Search modules & lessons…"
           value={searchQuery}
-          onChange={(e) => { setSearchQuery(e.target.value); }}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+          }}
           className="mb-2"
         />
         {!isCreatingModule ? (
@@ -237,7 +240,9 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
             variant="outline"
             size="sm"
             className="w-full"
-            onClick={() => { setIsCreatingModule(true); }}
+            onClick={() => {
+              setIsCreatingModule(true);
+            }}
           >
             <Plus className="size-4" />
             Add Module
@@ -248,7 +253,9 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
               autoFocus
               placeholder="Module title"
               value={newModuleTitle}
-              onChange={(e) => { setNewModuleTitle(e.target.value); }}
+              onChange={(e) => {
+                setNewModuleTitle(e.target.value);
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') void handleCreateModule();
                 if (e.key === 'Escape') setIsCreatingModule(false);
@@ -267,7 +274,9 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => { setIsCreatingModule(false); }}
+                onClick={() => {
+                  setIsCreatingModule(false);
+                }}
               >
                 Cancel
               </Button>
@@ -284,7 +293,9 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
                 key={mod.id}
                 module={mod}
                 isExpanded={expandedModules.has(mod.id)}
-                onToggle={() => { toggleModule(mod.id); }}
+                onToggle={() => {
+                  toggleModule(mod.id);
+                }}
                 isEditing={editingModuleId === mod.id}
                 editTitle={editModuleTitle}
                 onEditTitleChange={setEditModuleTitle}
@@ -293,10 +304,18 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
                   setEditModuleTitle(mod.title);
                 }}
                 onSaveEdit={() => handleRenameModule(mod.id)}
-                onCancelEdit={() => { setEditingModuleId(null); }}
-                onDelete={() => { handleDeleteModule(mod.id); }}
-                onDuplicate={() => { handleDuplicateModule(mod.id); }}
-                onAddLesson={() => { startCreateLesson(mod.id); }}
+                onCancelEdit={() => {
+                  setEditingModuleId(null);
+                }}
+                onDelete={() => {
+                  handleDeleteModule(mod.id);
+                }}
+                onDuplicate={() => {
+                  handleDuplicateModule(mod.id);
+                }}
+                onAddLesson={() => {
+                  startCreateLesson(mod.id);
+                }}
                 creatingLesson={creatingLessonModuleId === mod.id}
                 newLessonTitle={newLessonTitle}
                 onNewLessonTitleChange={setNewLessonTitle}
@@ -311,7 +330,9 @@ export function ModuleSidebar({ courseId, modules }: ModuleSidebarProps) {
                     confirmDeleteModule(mod.id);
                   }
                 }}
-                onCancelDelete={() => { setPendingDelete(null); }}
+                onCancelDelete={() => {
+                  setPendingDelete(null);
+                }}
                 selectedLessonId={selectedLessonId}
                 onSelectLesson={setSelectedLesson}
                 onDeleteLesson={handleDeleteLesson}
@@ -402,7 +423,7 @@ function ModuleItem({
   return (
     <div ref={setNodeRef} style={style} className="mb-1">
       <div
-        className="group relative flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-muted/60"
+        className="hover:bg-muted/60 group relative flex items-center gap-2 rounded-lg px-2 py-1.5"
         onContextMenu={(e) => {
           e.preventDefault();
           setActionsMenuId(showActions ? null : `module-${module.id}`);
@@ -413,25 +434,27 @@ function ModuleItem({
           {...attributes}
           {...listeners}
           aria-label={`Reorder module ${module.title}`}
-          className="cursor-grab rounded-sm active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="focus-visible:ring-ring cursor-grab rounded-sm focus-visible:outline-none focus-visible:ring-2 active:cursor-grabbing"
         >
-          <GripVertical className="size-4 text-muted-foreground" />
+          <GripVertical className="text-muted-foreground size-4" />
         </button>
         <button type="button" onClick={onToggle} className="flex items-center gap-1 text-sm">
           <ChevronRight
             className={`size-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
           />
           {isExpanded ? (
-            <FolderOpen className="size-4 text-primary" />
+            <FolderOpen className="text-primary size-4" />
           ) : (
-            <Folder className="size-4 text-muted-foreground" />
+            <Folder className="text-muted-foreground size-4" />
           )}
         </button>
         {isEditing ? (
           <Input
             autoFocus
             value={editTitle}
-            onChange={(e) => { onEditTitleChange(e.target.value); }}
+            onChange={(e) => {
+              onEditTitleChange(e.target.value);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter') onSaveEdit();
               if (e.key === 'Escape') onCancelEdit();
@@ -449,79 +472,95 @@ function ModuleItem({
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => { setActionsMenuId(showActions ? null : `module-${module.id}`); }}
+          onClick={() => {
+            setActionsMenuId(showActions ? null : `module-${module.id}`);
+          }}
         >
           <MoreVertical className="size-4" />
         </Button>
       </div>
       {showActions ? (
-        <div className="mb-1 ml-8 rounded-lg border border-border bg-background p-1 shadow-lg">
+        <div className="border-border bg-background mb-1 ml-8 rounded-lg border p-1 shadow-lg">
           {pendingDelete?.type === 'module' && pendingDelete.id === module.id ? (
             <div className="space-y-2 p-2">
-              <p className="text-xs text-muted-foreground">Delete this module and all its lessons?</p>
+              <p className="text-muted-foreground text-xs">
+                Delete this module and all its lessons?
+              </p>
               <div className="flex gap-2">
-                <Button type="button" size="sm" variant="danger" className="flex-1" onClick={onConfirmDelete}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="danger"
+                  className="flex-1"
+                  onClick={onConfirmDelete}
+                >
                   Delete
                 </Button>
-                <Button type="button" size="sm" variant="outline" className="flex-1" onClick={onCancelDelete}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={onCancelDelete}
+                >
                   Cancel
                 </Button>
               </div>
             </div>
           ) : (
             <>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start"
-            onClick={() => {
-              onAddLesson();
-              setActionsMenuId(null);
-            }}
-          >
-            <Plus className="size-4" />
-            Add Lesson
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start"
-            onClick={() => {
-              onStartEdit();
-              setActionsMenuId(null);
-            }}
-          >
-            <Edit2 className="size-4" />
-            Rename
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start"
-            onClick={() => {
-              onDuplicate();
-              setActionsMenuId(null);
-            }}
-          >
-            <Copy className="size-4" />
-            Duplicate
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start text-destructive"
-            onClick={() => {
-              onDelete();
-              setActionsMenuId(null);
-            }}
-          >
-            <Trash2 className="size-4" />
-            Delete
-          </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start"
+                onClick={() => {
+                  onAddLesson();
+                  setActionsMenuId(null);
+                }}
+              >
+                <Plus className="size-4" />
+                Add Lesson
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start"
+                onClick={() => {
+                  onStartEdit();
+                  setActionsMenuId(null);
+                }}
+              >
+                <Edit2 className="size-4" />
+                Rename
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start"
+                onClick={() => {
+                  onDuplicate();
+                  setActionsMenuId(null);
+                }}
+              >
+                <Copy className="size-4" />
+                Duplicate
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="text-destructive w-full justify-start"
+                onClick={() => {
+                  onDelete();
+                  setActionsMenuId(null);
+                }}
+              >
+                <Trash2 className="size-4" />
+                Delete
+              </Button>
             </>
           )}
         </div>
@@ -537,23 +576,33 @@ function ModuleItem({
                 key={lesson.id}
                 lesson={lesson}
                 isSelected={selectedLessonId === lesson.id}
-                onSelect={() => { onSelectLesson(lesson.id); }}
-                onDelete={() => { onDeleteLesson(lesson.id); }}
-                onDuplicate={() => { onDuplicateLesson(lesson.id); }}
+                onSelect={() => {
+                  onSelectLesson(lesson.id);
+                }}
+                onDelete={() => {
+                  onDeleteLesson(lesson.id);
+                }}
+                onDuplicate={() => {
+                  onDuplicateLesson(lesson.id);
+                }}
                 pendingDelete={pendingDelete}
-                onConfirmDelete={() => { onConfirmDeleteLesson(lesson.id); }}
+                onConfirmDelete={() => {
+                  onConfirmDeleteLesson(lesson.id);
+                }}
                 onCancelDelete={onCancelDelete}
                 actionsMenuId={actionsMenuId}
                 setActionsMenuId={setActionsMenuId}
               />
             ))}
             {creatingLesson ? (
-              <div className="space-y-2 rounded-lg border border-border/80 bg-muted/20 p-2">
+              <div className="border-border/80 bg-muted/20 space-y-2 rounded-lg border p-2">
                 <Input
                   autoFocus
                   placeholder="Lesson title"
                   value={newLessonTitle}
-                  onChange={(e) => { onNewLessonTitleChange(e.target.value); }}
+                  onChange={(e) => {
+                    onNewLessonTitleChange(e.target.value);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') onSubmitCreateLesson();
                     if (e.key === 'Escape') onCancelCreateLesson();
@@ -574,7 +623,7 @@ function ModuleItem({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="ml-2 w-[calc(100%-0.5rem)] justify-start text-muted-foreground"
+                className="text-muted-foreground ml-2 w-[calc(100%-0.5rem)] justify-start"
                 onClick={onAddLesson}
               >
                 <Plus className="size-4" />
@@ -641,73 +690,90 @@ function LessonItem({
           {...attributes}
           {...listeners}
           aria-label={`Reorder lesson ${lesson.title}`}
-          className="cursor-grab rounded-sm active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="focus-visible:ring-ring cursor-grab rounded-sm focus-visible:outline-none focus-visible:ring-2 active:cursor-grabbing"
         >
-          <GripVertical className="size-4 text-muted-foreground" />
+          <GripVertical className="text-muted-foreground size-4" />
         </button>
-        <FileText className="size-4 text-muted-foreground" />
+        <FileText className="text-muted-foreground size-4" />
         <button
           type="button"
           onClick={onSelect}
           aria-current={isSelected ? 'true' : undefined}
-          className="flex-1 truncate text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          className="focus-visible:ring-ring flex-1 truncate rounded-sm text-left text-sm focus-visible:outline-none focus-visible:ring-2"
         >
           {lesson.title}
         </button>
-        <Badge variant={lesson.status === 'published' ? 'default' : 'secondary'} className="text-xs">
+        <Badge
+          variant={lesson.status === 'published' ? 'default' : 'secondary'}
+          className="text-xs"
+        >
           {formatLessonStatus(lesson.status as never)}
         </Badge>
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => { setActionsMenuId(showActions ? null : `lesson-${lesson.id}`); }}
+          onClick={() => {
+            setActionsMenuId(showActions ? null : `lesson-${lesson.id}`);
+          }}
         >
           <MoreVertical className="size-4" />
         </Button>
       </div>
       {showActions ? (
-        <div className="mb-1 ml-6 rounded-lg border border-border bg-background p-1 shadow-lg">
+        <div className="border-border bg-background mb-1 ml-6 rounded-lg border p-1 shadow-lg">
           {pendingDelete?.type === 'lesson' && pendingDelete.id === lesson.id ? (
             <div className="space-y-2 p-2">
-              <p className="text-xs text-muted-foreground">Delete this lesson?</p>
+              <p className="text-muted-foreground text-xs">Delete this lesson?</p>
               <div className="flex gap-2">
-                <Button type="button" size="sm" variant="danger" className="flex-1" onClick={onConfirmDelete}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="danger"
+                  className="flex-1"
+                  onClick={onConfirmDelete}
+                >
                   Delete
                 </Button>
-                <Button type="button" size="sm" variant="outline" className="flex-1" onClick={onCancelDelete}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={onCancelDelete}
+                >
                   Cancel
                 </Button>
               </div>
             </div>
           ) : (
             <>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start"
-            onClick={() => {
-              onDuplicate();
-              setActionsMenuId(null);
-            }}
-          >
-            <Copy className="size-4" />
-            Duplicate
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start text-destructive"
-            onClick={() => {
-              onDelete();
-              setActionsMenuId(null);
-            }}
-          >
-            <Trash2 className="size-4" />
-            Delete
-          </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start"
+                onClick={() => {
+                  onDuplicate();
+                  setActionsMenuId(null);
+                }}
+              >
+                <Copy className="size-4" />
+                Duplicate
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="text-destructive w-full justify-start"
+                onClick={() => {
+                  onDelete();
+                  setActionsMenuId(null);
+                }}
+              >
+                <Trash2 className="size-4" />
+                Delete
+              </Button>
             </>
           )}
         </div>

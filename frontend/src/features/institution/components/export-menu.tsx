@@ -21,7 +21,9 @@ export function ExportMenu({ filename, headers, rows, disabled }: ExportMenuProp
         variant="outline"
         size="sm"
         disabled={Boolean(disabled) || rows.length === 0}
-        onClick={() => { exportToCsv(filename, headers, rows); }}
+        onClick={() => {
+          exportToCsv(filename, headers, rows);
+        }}
       >
         <Download className="size-3.5" />
         CSV
@@ -31,7 +33,9 @@ export function ExportMenu({ filename, headers, rows, disabled }: ExportMenuProp
         variant="outline"
         size="sm"
         disabled={disabled}
-        onClick={() => { window.print(); }}
+        onClick={() => {
+          window.print();
+        }}
       >
         <Printer className="size-3.5" />
         {t('printPdf')}

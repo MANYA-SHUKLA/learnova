@@ -355,10 +355,7 @@ export async function seedExaminations(
       attendanceCreated += 1;
     }
 
-    if (
-      (status === 'started' || status === 'completed') &&
-      devicesCreated < deviceTarget
-    ) {
+    if ((status === 'started' || status === 'completed') && devicesCreated < deviceTarget) {
       await ExamDeviceModel.create({
         institutionId: oid,
         attemptId: attempt._id,

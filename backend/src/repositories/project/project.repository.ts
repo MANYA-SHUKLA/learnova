@@ -9,10 +9,7 @@ import {
   ProjectMilestoneModel,
   type ProjectMilestoneDocument,
 } from '../../models/project-milestone.model.js';
-import {
-  ProjectTeamModel,
-  type ProjectTeamDocument,
-} from '../../models/project-team.model.js';
+import { ProjectTeamModel, type ProjectTeamDocument } from '../../models/project-team.model.js';
 import {
   ProjectSubmissionModel,
   type ProjectSubmissionDocument,
@@ -29,18 +26,12 @@ import {
   ProjectCommentModel,
   type ProjectCommentDocument,
 } from '../../models/project-comment.model.js';
-import {
-  ProjectTagModel,
-  type ProjectTagDocument,
-} from '../../models/project-tag.model.js';
+import { ProjectTagModel, type ProjectTagDocument } from '../../models/project-tag.model.js';
 import {
   ProjectCategoryModel,
   type ProjectCategoryDocument,
 } from '../../models/project-category.model.js';
-import {
-  ProjectGradeModel,
-  type ProjectGradeDocument,
-} from '../../models/project-grade.model.js';
+import { ProjectGradeModel, type ProjectGradeDocument } from '../../models/project-grade.model.js';
 import {
   ProjectProgressModel,
   type ProjectProgressDocument,
@@ -135,7 +126,9 @@ export class ProjectRepository {
       filter.tags = toObjectId(query.tagId);
     }
     if (query.published !== undefined) {
-      filter.status = query.published ? { $in: ['published', 'open'] } : { $nin: ['published', 'open'] };
+      filter.status = query.published
+        ? { $in: ['published', 'open'] }
+        : { $nin: ['published', 'open'] };
     }
 
     if (query.due === 'upcoming') {
@@ -148,15 +141,21 @@ export class ProjectRepository {
 
     if (query.q) {
       const regex = new RegExp(escapeRegex(query.q), 'i');
-      filter.$or = [{ title: regex }, { description: regex }, { instructions: regex }, { objective: regex }];
+      filter.$or = [
+        { title: regex },
+        { description: regex },
+        { instructions: regex },
+        { objective: regex },
+      ];
     }
 
     return filter;
   }
 
-  resolveProjectSort(
-    query: Pick<ExtendedProjectListQuery, 'sortBy' | 'sortOrder'>,
-  ): { field: string; dir: 1 | -1 } {
+  resolveProjectSort(query: Pick<ExtendedProjectListQuery, 'sortBy' | 'sortOrder'>): {
+    field: string;
+    dir: 1 | -1;
+  } {
     const sortOrder = query.sortOrder === 'asc' ? 1 : -1;
     const sortBy = String(query.sortBy ?? 'createdAt');
     if (sortBy === 'newest') return { field: 'createdAt', dir: -1 };
@@ -245,10 +244,7 @@ export class ProjectRepository {
     return { items, total, page, limit };
   }
 
-  async findProjectById(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectDocument | null> {
+  async findProjectById(institutionId: string, id: string): Promise<ProjectDocument | null> {
     return ProjectModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -284,10 +280,7 @@ export class ProjectRepository {
     ).exec();
   }
 
-  async softDeleteProject(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectDocument | null> {
+  async softDeleteProject(institutionId: string, id: string): Promise<ProjectDocument | null> {
     return ProjectModel.findOneAndUpdate(
       { _id: id, institutionId: toObjectId(institutionId), deletedAt: null },
       { $set: { deletedAt: new Date() } },
@@ -301,10 +294,7 @@ export class ProjectRepository {
 
   // ---------------------------------------------------------------- milestones
 
-  async listMilestones(
-    institutionId: string,
-    projectId: string,
-  ): Promise<MilestoneListResult> {
+  async listMilestones(institutionId: string, projectId: string): Promise<MilestoneListResult> {
     const filter = {
       institutionId: toObjectId(institutionId),
       projectId: toObjectId(projectId),
@@ -404,10 +394,7 @@ export class ProjectRepository {
     return { items, total, page, limit };
   }
 
-  async findTeamById(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectTeamDocument | null> {
+  async findTeamById(institutionId: string, id: string): Promise<ProjectTeamDocument | null> {
     return ProjectTeamModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -451,10 +438,7 @@ export class ProjectRepository {
     ).exec();
   }
 
-  async softDeleteTeam(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectTeamDocument | null> {
+  async softDeleteTeam(institutionId: string, id: string): Promise<ProjectTeamDocument | null> {
     return ProjectTeamModel.findOneAndUpdate(
       { _id: id, institutionId: toObjectId(institutionId), deletedAt: null },
       { $set: { deletedAt: new Date(), status: 'rejected' } },
@@ -593,10 +577,7 @@ export class ProjectRepository {
 
   // ------------------------------------------------------------------- reviews
 
-  async findReviewById(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectReviewDocument | null> {
+  async findReviewById(institutionId: string, id: string): Promise<ProjectReviewDocument | null> {
     return ProjectReviewModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -773,7 +754,14 @@ export class ProjectRepository {
             count: 1,
           },
         },
-        { $group: { _id: '$courseId', courseCode: { $first: '$courseCode' }, title: { $first: '$title' }, count: { $sum: 1 } } },
+        {
+          $group: {
+            _id: '$courseId',
+            courseCode: { $first: '$courseCode' },
+            title: { $first: '$title' },
+            count: { $sum: 1 },
+          },
+        },
         { $project: { courseId: '$_id', courseCode: 1, title: 1, count: 1 } },
         { $sort: { count: -1 } },
         { $limit: 10 },
@@ -855,10 +843,7 @@ export class ProjectRepository {
     return ProjectMemberModel.create(data);
   }
 
-  async findMemberById(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectMemberDocument | null> {
+  async findMemberById(institutionId: string, id: string): Promise<ProjectMemberDocument | null> {
     return ProjectMemberModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -879,10 +864,7 @@ export class ProjectRepository {
     }).exec();
   }
 
-  async listMembersByTeam(
-    institutionId: string,
-    teamId: string,
-  ): Promise<ProjectMemberDocument[]> {
+  async listMembersByTeam(institutionId: string, teamId: string): Promise<ProjectMemberDocument[]> {
     return ProjectMemberModel.find({
       institutionId: toObjectId(institutionId),
       teamId: toObjectId(teamId),
@@ -914,10 +896,7 @@ export class ProjectRepository {
     ).exec();
   }
 
-  async softDeleteMember(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectMemberDocument | null> {
+  async softDeleteMember(institutionId: string, id: string): Promise<ProjectMemberDocument | null> {
     return ProjectMemberModel.findOneAndUpdate(
       { _id: id, institutionId: toObjectId(institutionId), deletedAt: null },
       { $set: { deletedAt: new Date() } },
@@ -945,10 +924,7 @@ export class ProjectRepository {
     return ProjectCommentModel.find(filter).sort({ createdAt: 1 }).exec();
   }
 
-  async findCommentById(
-    institutionId: string,
-    id: string,
-  ): Promise<ProjectCommentDocument | null> {
+  async findCommentById(institutionId: string, id: string): Promise<ProjectCommentDocument | null> {
     return ProjectCommentModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),

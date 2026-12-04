@@ -6,14 +6,11 @@ import { GraduationCap, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { ErrorState } from '@/features/institution';
-import {
-  ReportExportMenu,
-  useInstitutionReport,
-} from '@/features/reports';
+import { ReportExportMenu, useInstitutionReport } from '@/features/reports';
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+    <Card className="border-border/80 shadow-soft-sm rounded-2xl">
       <CardHeader>
         <CardDescription>{label}</CardDescription>
         <CardTitle className="text-2xl">{value}</CardTitle>
@@ -32,11 +29,11 @@ export default function InstitutionReportsPage() {
       <div className="space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <ReportExportMenu scope="institution" />
         </div>
@@ -50,7 +47,10 @@ export default function InstitutionReportsPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatCard label={t('stats.students')} value={data?.overview.totalStudents ?? 0} />
               <StatCard label={t('stats.faculty')} value={data?.overview.totalFaculty ?? 0} />
-              <StatCard label={t('stats.activeCourses')} value={data?.overview.activeCourses ?? 0} />
+              <StatCard
+                label={t('stats.activeCourses')}
+                value={data?.overview.activeCourses ?? 0}
+              />
               <StatCard
                 label={t('stats.courseCompletion')}
                 value={`${data?.overview.courseCompletionRate ?? 0}%`}
@@ -65,35 +65,36 @@ export default function InstitutionReportsPage() {
               />
             </div>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <Users className="size-4 text-primary" />
+                  <Users className="text-primary size-4" />
                   {t('departmentsTitle')}
                 </CardTitle>
                 <CardDescription>{t('departmentsDescription')}</CardDescription>
               </CardHeader>
-              <div className="divide-y divide-border px-6 pb-6 text-sm">
+              <div className="divide-border divide-y px-6 pb-6 text-sm">
                 {(data?.departments ?? []).slice(0, 20).map((row) => (
                   <div key={row.departmentId ?? row.label} className="flex justify-between py-3">
                     <span className="font-medium">{row.label}</span>
                     <span className="text-muted-foreground">
-                      {row.studentCount} {t('studentsShort')} · {row.averageProgress}% {t('progressShort')}
+                      {row.studentCount} {t('studentsShort')} · {row.averageProgress}%{' '}
+                      {t('progressShort')}
                     </span>
                   </div>
                 ))}
               </div>
             </Card>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <GraduationCap className="size-4 text-primary" />
+                  <GraduationCap className="text-primary size-4" />
                   {t('semestersTitle')}
                 </CardTitle>
                 <CardDescription>{t('semestersDescription')}</CardDescription>
               </CardHeader>
-              <div className="divide-y divide-border px-6 pb-6 text-sm">
+              <div className="divide-border divide-y px-6 pb-6 text-sm">
                 {(data?.semesters ?? []).map((row) => (
                   <div key={row.semesterId} className="flex justify-between py-3">
                     <span className="font-medium">{row.label}</span>

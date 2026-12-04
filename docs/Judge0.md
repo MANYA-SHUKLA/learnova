@@ -30,11 +30,11 @@ Leave `JUDGE0_API_KEY` empty for the local stack (no auth).
 
 ## Config
 
-| Env | Purpose |
-| --- | --- |
-| `JUDGE0_API_URL` | Base URL (e.g. `http://localhost:2358`) |
-| `JUDGE0_API_KEY` | Optional auth token |
-| `JUDGE0_TIMEOUT_MS` | Poll / request timeout (default 15000) |
+| Env                  | Purpose                                           |
+| -------------------- | ------------------------------------------------- |
+| `JUDGE0_API_URL`     | Base URL (e.g. `http://localhost:2358`)           |
+| `JUDGE0_API_KEY`     | Optional auth token                               |
+| `JUDGE0_TIMEOUT_MS`  | Poll / request timeout (default 15000)            |
 | `ENABLE_CODE_RUNNER` | Documented flag (execution uses `JUDGE0_API_URL`) |
 
 Docker stack: [`docker/development/judge0/docker-compose.yml`](../docker/development/judge0/docker-compose.yml)
@@ -68,11 +68,11 @@ JUDGE0_API_KEY=your-token
 
 ## Troubleshooting
 
-| Issue | Fix |
-| --- | --- |
-| `ECONNREFUSED :2358` | Run `pnpm docker:judge0` |
-| Judge0 slow first run | Wait for Postgres + workers (~1–2 min) |
+| Issue                      | Fix                                                                |
+| -------------------------- | ------------------------------------------------------------------ |
+| `ECONNREFUSED :2358`       | Run `pnpm docker:judge0`                                           |
+| Judge0 slow first run      | Wait for Postgres + workers (~1–2 min)                             |
 | `seed:practice-labs` fails | Run `seed:practice-lab-bootstrap` or `seed:enrollment-stack` first |
-| Student sees no labs | Enroll student in course linked to published lab |
+| Student sees no labs       | Enroll student in course linked to published lab                   |
 
 Stop Judge0: `pnpm docker:judge0:down`

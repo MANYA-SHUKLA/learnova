@@ -86,8 +86,7 @@ export const assignmentApi = {
     return { items: data.items, meta: meta ?? emptyMeta(params.page, params.limit) };
   },
 
-  getSubmission: (id: string) =>
-    apiClient.get<AssignmentSubmission>(`${base}/submissions/${id}`),
+  getSubmission: (id: string) => apiClient.get<AssignmentSubmission>(`${base}/submissions/${id}`),
 
   saveDraft: (body: SubmitBody) =>
     apiClient.post<AssignmentSubmission>(`${base}/submissions/draft`, body),
@@ -116,11 +115,9 @@ export const assignmentApi = {
     return { items: data.items, meta: meta ?? emptyMeta(params.page, params.limit) };
   },
 
-  facultyDashboard: () =>
-    apiClient.get<AssignmentFacultyDashboard>(`${base}/dashboard/faculty`),
+  facultyDashboard: () => apiClient.get<AssignmentFacultyDashboard>(`${base}/dashboard/faculty`),
 
-  studentDashboard: () =>
-    apiClient.get<AssignmentStudentDashboard>(`${base}/dashboard/student`),
+  studentDashboard: () => apiClient.get<AssignmentStudentDashboard>(`${base}/dashboard/student`),
 
   institutionDashboard: () =>
     apiClient.get<AssignmentInstitutionDashboard>(`${base}/dashboard/institution`),

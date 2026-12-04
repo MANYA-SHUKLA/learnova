@@ -41,8 +41,8 @@ export function RoleWelcome({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
       >
-        <p className="text-sm font-medium text-primary">{roleLabel}</p>
-        <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        <p className="text-primary text-sm font-medium">{roleLabel}</p>
+        <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
           {title}
         </h1>
       </motion.div>
@@ -52,15 +52,15 @@ export function RoleWelcome({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.06 }}
       >
-        <Card className="overflow-hidden border-border/80 shadow-soft-md">
-          <div className="border-b border-border bg-hero px-6 py-6 sm:px-8">
+        <Card className="border-border/80 shadow-soft-md overflow-hidden">
+          <div className="border-border bg-hero border-b px-6 py-6 sm:px-8">
             <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
               {name ? welcomeNamed(name) : welcome}
             </p>
-            <p className="mt-2 text-sm text-muted-foreground sm:text-base">{preparingLine}</p>
+            <p className="text-muted-foreground mt-2 text-sm sm:text-base">{preparingLine}</p>
           </div>
           <CardContent className="space-y-6 px-6 py-6 sm:px-8">
-            <p className="text-sm leading-relaxed text-muted-foreground">{modulesIntro}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">{modulesIntro}</p>
             <ul className="space-y-3">
               {modules.map((module, index) => (
                 <motion.li
@@ -68,16 +68,16 @@ export function RoleWelcome({
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.25, delay: 0.1 + index * 0.04 }}
-                  className="flex items-center gap-3 text-sm font-medium text-foreground"
+                  className="text-foreground flex items-center gap-3 text-sm font-medium"
                 >
-                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
+                  <span className="bg-success/15 text-success inline-flex size-6 shrink-0 items-center justify-center rounded-full">
                     <Check className="size-3.5" strokeWidth={2.5} />
                   </span>
                   {module}
                 </motion.li>
               ))}
             </ul>
-            <p className="border-t border-border pt-5 text-sm text-muted-foreground">
+            <p className="border-border text-muted-foreground border-t pt-5 text-sm">
               {contactAdmin}
             </p>
           </CardContent>

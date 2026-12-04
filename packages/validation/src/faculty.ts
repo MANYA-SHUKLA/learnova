@@ -36,12 +36,7 @@ export const facultyDesignationSchema = z.enum([
   'custom',
 ]);
 
-export const facultyGenderSchema = z.enum([
-  'male',
-  'female',
-  'other',
-  'prefer_not_to_say',
-]);
+export const facultyGenderSchema = z.enum(['male', 'female', 'other', 'prefer_not_to_say']);
 
 export const facultyListQuerySchema = z.object({
   q: z.string().trim().min(1).max(200).optional(),
@@ -61,12 +56,7 @@ export const facultyListQuerySchema = z.object({
   experienceMin: z.coerce.number().min(0).max(60).optional(),
   experienceMax: z.coerce.number().min(0).max(60).optional(),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
   sortBy: z.string().optional(),
   sortOrder: z.enum(['asc', 'desc']).optional(),
 });
@@ -74,12 +64,7 @@ export const facultyListQuerySchema = z.object({
 export const facultySearchQuerySchema = z.object({
   q: z.string().trim().min(1).max(200),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
 });
 
 export const facultyIdParamsSchema = z.object({
@@ -150,7 +135,11 @@ export const createFacultySchema = facultyObjectSchema.superRefine((data, ctx) =
 });
 
 export const updateFacultySchema = facultyObjectSchema.partial().superRefine((data, ctx) => {
-  if (data.designation === 'custom' && data.customDesignation !== undefined && !data.customDesignation?.trim()) {
+  if (
+    data.designation === 'custom' &&
+    data.customDesignation !== undefined &&
+    !data.customDesignation?.trim()
+  ) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       message: 'Custom designation is required',

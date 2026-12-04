@@ -4,18 +4,18 @@ Peer and faculty reviews on project submissions (Step **11**).
 
 ## Model
 
-| Field | Description |
-| --- | --- |
-| `projectId` | Parent project |
-| `submissionId` | Submission being reviewed |
-| `reviewerId` | Student or faculty user |
-| `reviewType` | `peer` · `faculty` |
-| `score` / `rating` | Numeric score |
-| `feedback` | Written feedback |
-| `suggestions` | Improvement suggestions |
-| `approval` | Whether work is approved |
+| Field              | Description                      |
+| ------------------ | -------------------------------- |
+| `projectId`        | Parent project                   |
+| `submissionId`     | Submission being reviewed        |
+| `reviewerId`       | Student or faculty user          |
+| `reviewType`       | `peer` · `faculty`               |
+| `score` / `rating` | Numeric score                    |
+| `feedback`         | Written feedback                 |
+| `suggestions`      | Improvement suggestions          |
+| `approval`         | Whether work is approved         |
 | `revisionRequired` | Whether resubmission is required |
-| `status` | `draft` · `submitted` |
+| `status`           | `draft` · `submitted`            |
 
 ## Flow
 

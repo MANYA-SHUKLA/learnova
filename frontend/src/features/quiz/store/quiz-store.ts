@@ -29,17 +29,21 @@ const initialDraft: QuizBuilderDraft = {
 
 export const useQuizBuilderStore = create<QuizBuilderState>((set) => ({
   draft: initialDraft,
-  setDraft: (partial) =>
-    { set((state) => ({
+  setDraft: (partial) => {
+    set((state) => ({
       draft: { ...state.draft, ...partial, dirty: true },
-    })); },
-  resetDraft: () => { set({ draft: initialDraft }); },
-  markSaved: () =>
-    { set((state) => ({
+    }));
+  },
+  resetDraft: () => {
+    set({ draft: initialDraft });
+  },
+  markSaved: () => {
+    set((state) => ({
       draft: {
         ...state.draft,
         dirty: false,
         lastSavedAt: new Date().toISOString(),
       },
-    })); },
+    }));
+  },
 }));

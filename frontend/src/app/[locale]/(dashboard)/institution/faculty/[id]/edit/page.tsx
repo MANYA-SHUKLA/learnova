@@ -33,8 +33,8 @@ export default function EditFacultyPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-        <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">
+        <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+        <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
           {t('title', { name: query.data.fullName })}
         </h1>
       </div>

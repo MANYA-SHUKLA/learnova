@@ -4,17 +4,17 @@ BullMQ on Redis. Producers in API; consumers in worker.
 
 ## Queues
 
-| Queue | Purpose |
-| --- | --- |
-| `email` | Outbound mail |
-| `notifications` | Push / in-app notifications |
-| `certificate` | Certificate generation |
-| `ai` | AI jobs |
-| `compile` | Code compile / Judge0 handoff |
-| `analytics` | Metrics aggregation |
-| `audit` | Audit trail persistence |
-| `cleanup` | TTL / GC tasks |
-| `grading` | Exam/lab grading (kept) |
+| Queue           | Purpose                       |
+| --------------- | ----------------------------- |
+| `email`         | Outbound mail                 |
+| `notifications` | Push / in-app notifications   |
+| `certificate`   | Certificate generation        |
+| `ai`            | AI jobs                       |
+| `compile`       | Code compile / Judge0 handoff |
+| `analytics`     | Metrics aggregation           |
+| `audit`         | Audit trail persistence       |
+| `cleanup`       | TTL / GC tasks                |
+| `grading`       | Exam/lab grading (kept)       |
 
 ## Per-queue capabilities
 

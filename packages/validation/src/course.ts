@@ -7,27 +7,11 @@ const optionalUrl = z.string().url().optional().nullable();
 const stringList = (maxItems: number, maxLen: number) =>
   z.array(z.string().trim().min(1).max(maxLen)).max(maxItems).optional().default([]);
 
-export const courseStatusSchema = z.enum([
-  'draft',
-  'review',
-  'published',
-  'archived',
-  'scheduled',
-]);
+export const courseStatusSchema = z.enum(['draft', 'review', 'published', 'archived', 'scheduled']);
 
-export const courseVisibilitySchema = z.enum([
-  'private',
-  'institution',
-  'public',
-  'invite_only',
-]);
+export const courseVisibilitySchema = z.enum(['private', 'institution', 'public', 'invite_only']);
 
-export const courseDifficultySchema = z.enum([
-  'beginner',
-  'intermediate',
-  'advanced',
-  'expert',
-]);
+export const courseDifficultySchema = z.enum(['beginner', 'intermediate', 'advanced', 'expert']);
 
 export const courseCategorySchema = z.enum([
   'programming',
@@ -43,12 +27,7 @@ export const courseCategorySchema = z.enum([
   'custom',
 ]);
 
-export const courseEnrollmentModeSchema = z.enum([
-  'open',
-  'approval',
-  'invite',
-  'closed',
-]);
+export const courseEnrollmentModeSchema = z.enum(['open', 'approval', 'invite', 'closed']);
 
 export const courseListQuerySchema = z.object({
   q: z.string().trim().min(1).max(200).optional(),
@@ -70,12 +49,7 @@ export const courseListQuerySchema = z.object({
     .optional()
     .transform((v) => v === 'true'),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
   sortBy: z
     .enum(['createdAt', 'updatedAt', 'title', 'credits', 'estimatedHours', 'courseCode'])
     .optional(),
@@ -85,12 +59,7 @@ export const courseListQuerySchema = z.object({
 export const courseSearchQuerySchema = z.object({
   q: z.string().trim().min(1).max(200),
   page: z.coerce.number().int().min(1).default(PAGINATION.DEFAULT_PAGE),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(PAGINATION.MAX_LIMIT)
-    .default(PAGINATION.DEFAULT_LIMIT),
+  limit: z.coerce.number().int().min(1).max(PAGINATION.MAX_LIMIT).default(PAGINATION.DEFAULT_LIMIT),
 });
 
 export const courseIdParamsSchema = z.object({

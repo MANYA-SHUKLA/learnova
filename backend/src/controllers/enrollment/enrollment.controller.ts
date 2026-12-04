@@ -68,10 +68,7 @@ export async function getEnrollmentStats(req: Request, res: Response, next: Next
 
 export async function createEnrollment(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await enrollmentService.create(
-      req.body as CreateEnrollmentInput,
-      actorFrom(req),
-    );
+    const data = await enrollmentService.create(req.body as CreateEnrollmentInput, actorFrom(req));
     sendCreated(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

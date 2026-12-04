@@ -4,21 +4,21 @@ Learnova backend infrastructure (Step 2+) — no business domains.
 
 ## Scope
 
-| Layer | Location |
-| --- | --- |
-| Config | `packages/config` + `backend/src/config` |
-| Logger | `packages/logger` |
-| Mongo / Redis | `backend/src/database` |
-| Cache | `backend/src/cache` |
-| Queues | `backend/src/queues` |
-| Storage | `backend/src/storage` |
-| Mail | `backend/src/mail` |
-| Events | `backend/src/events` + `packages/events` |
-| Errors | `backend/src/utils/errors` |
-| Health | `/api/v1/health`, `/live`, `/ready`, `/version` |
-| Monitoring | `backend/src/monitoring` |
-| Security prep | `backend/src/security` |
-| Worker | `worker` |
+| Layer         | Location                                        |
+| ------------- | ----------------------------------------------- |
+| Config        | `packages/config` + `backend/src/config`        |
+| Logger        | `packages/logger`                               |
+| Mongo / Redis | `backend/src/database`                          |
+| Cache         | `backend/src/cache`                             |
+| Queues        | `backend/src/queues`                            |
+| Storage       | `backend/src/storage`                           |
+| Mail          | `backend/src/mail`                              |
+| Events        | `backend/src/events` + `packages/events`        |
+| Errors        | `backend/src/utils/errors`                      |
+| Health        | `/api/v1/health`, `/live`, `/ready`, `/version` |
+| Monitoring    | `backend/src/monitoring`                        |
+| Security prep | `backend/src/security`                          |
+| Worker        | `worker`                                        |
 
 ## Startup sequence
 

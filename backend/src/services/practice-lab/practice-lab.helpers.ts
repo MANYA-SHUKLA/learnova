@@ -18,21 +18,13 @@ import {
   mapJudge0StatusToExecutionStatus,
 } from '@learnova/shared';
 
-export {
-  normalizeOutput,
-  outputsMatch,
-  computeSubmissionScore,
-  mapJudge0StatusToExecutionStatus,
-};
+export { normalizeOutput, outputsMatch, computeSubmissionScore, mapJudge0StatusToExecutionStatus };
 
 /** @deprecated Prefer ASSESSMENT_ENROLLMENT_STATUSES */
 export const ACTIVE_ENROLLMENT_STATUSES = ASSESSMENT_ENROLLMENT_STATUSES;
 
 export function canTransitionStatus(from: PracticeLabStatus, to: PracticeLabStatus): boolean {
-  return canTransitionLifecycle(
-    from as AssessmentLifecycleStatus,
-    to as AssessmentLifecycleStatus,
-  );
+  return canTransitionLifecycle(from, to);
 }
 
 export type AttemptCheck = AttemptCheckResult;

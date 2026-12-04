@@ -131,7 +131,10 @@ async function main(): Promise<void> {
 
   const repairedCases = await repairPracticeLabTestCases(institutionId);
   if (repairedCases > 0) {
-    logger.info({ count: repairedCases }, 'Repaired practice lab test cases to match problem samples');
+    logger.info(
+      { count: repairedCases },
+      'Repaired practice lab test cases to match problem samples',
+    );
   }
 
   logger.info(result, 'Practice lab bootstrap completed');

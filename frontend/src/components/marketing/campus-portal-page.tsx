@@ -20,7 +20,14 @@ const ROLE_CARDS = [
   { key: 'admin' as const, icon: Shield },
 ];
 
-const CAPABILITY_KEYS = ['timetable', 'courses', 'assessments', 'grades', 'notices', 'support'] as const;
+const CAPABILITY_KEYS = [
+  'timetable',
+  'courses',
+  'assessments',
+  'grades',
+  'notices',
+  'support',
+] as const;
 
 export function CampusPortalPage({
   portal,
@@ -43,7 +50,8 @@ export function CampusPortalPage({
     settings?.notices && settings.notices.length > 0
       ? settings.notices
       : [t('notices.item1'), t('notices.item2'), t('notices.item3')];
-  const supportEmail = settings?.supportEmail || t('help.emailFallback', { default: 'academic office' });
+  const supportEmail =
+    settings?.supportEmail || t('help.emailFallback', { default: 'academic office' });
   const officialCredit = settings?.officialCredit || t('credit.official');
   const developerCredit = settings?.developerCredit || t('credit.developer');
   const showPlatformLink = settings?.showPlatformLink !== false;
@@ -55,12 +63,12 @@ export function CampusPortalPage({
   }, [isAuthenticated, isLoading, router, user?.role]);
 
   return (
-    <main className="w-full max-w-[100vw] overflow-x-clip font-body">
+    <main className="font-body w-full max-w-[100vw] overflow-x-clip">
       <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-hero" />
+        <div aria-hidden className="bg-hero pointer-events-none absolute inset-0" />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent"
+          className="from-background pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t to-transparent"
         />
 
         <div className={siteContainer('relative pb-16 pt-16 sm:pb-24 sm:pt-20 lg:pt-24')}>
@@ -80,13 +88,13 @@ export function CampusPortalPage({
                 size="lg"
               />
             </div>
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-primary">
+            <p className="font-display text-primary text-sm font-semibold uppercase tracking-[0.14em]">
               {eyebrow}
             </p>
-            <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h1 className="font-display text-foreground mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               {title}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="text-muted-foreground mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">
               {subtitle}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -103,15 +111,15 @@ export function CampusPortalPage({
             {ROLE_CARDS.map(({ key, icon: Icon }) => (
               <div
                 key={key}
-                className="card-interactive flex flex-col rounded-2xl border border-border bg-card/90 p-6 shadow-soft-md backdrop-blur-sm"
+                className="card-interactive border-border bg-card/90 shadow-soft-md flex flex-col rounded-2xl border p-6 backdrop-blur-sm"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="bg-primary/10 text-primary flex size-11 items-center justify-center rounded-xl">
                   <Icon className="size-5" aria-hidden />
                 </div>
-                <h2 className="mt-4 font-display text-lg font-semibold text-foreground">
+                <h2 className="font-display text-foreground mt-4 text-lg font-semibold">
                   {t(`roles.${key}.title`)}
                 </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
                   {t(`roles.${key}.description`)}
                 </p>
                 <Button asChild variant="secondary" className="mt-6 w-full">
@@ -124,47 +132,53 @@ export function CampusPortalPage({
       </section>
 
       <section className={siteContainer('py-12')}>
-        <h2 className="text-center font-display text-xl font-semibold">{t('capabilities.title')}</h2>
+        <h2 className="font-display text-center text-xl font-semibold">
+          {t('capabilities.title')}
+        </h2>
         <div className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITY_KEYS.map((key) => (
-            <div key={key} className="rounded-xl border border-border bg-card/80 p-4 text-sm">
-              <p className="font-medium text-foreground">{t(`capabilities.items.${key}.title`)}</p>
-              <p className="mt-1 text-muted-foreground">{t(`capabilities.items.${key}.body`)}</p>
+            <div key={key} className="border-border bg-card/80 rounded-xl border p-4 text-sm">
+              <p className="text-foreground font-medium">{t(`capabilities.items.${key}.title`)}</p>
+              <p className="text-muted-foreground mt-1">{t(`capabilities.items.${key}.body`)}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-border bg-muted/30 py-10 sm:py-12">
+      <section className="border-border bg-muted/30 border-y py-10 sm:py-12">
         <div className={siteContainer()}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent-foreground">
-                <CalendarDays className="size-6 text-primary" aria-hidden />
+              <div className="bg-accent/15 text-accent-foreground flex size-12 shrink-0 items-center justify-center rounded-xl">
+                <CalendarDays className="text-primary size-6" aria-hidden />
               </div>
               <div>
-                <h2 className="font-display text-lg font-semibold text-foreground">{t('notices.title')}</h2>
-                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <h2 className="font-display text-foreground text-lg font-semibold">
+                  {t('notices.title')}
+                </h2>
+                <ul className="text-muted-foreground mt-3 space-y-2 text-sm">
                   {notices.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
             </div>
-            <div className="rounded-xl border border-border bg-background p-5 lg:max-w-sm">
-              <p className="text-sm font-medium text-foreground">
+            <div className="border-border bg-background rounded-xl border p-5 lg:max-w-sm">
+              <p className="text-foreground text-sm font-medium">
                 {settings?.officeLabel || t('help.title')}
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">{t('help.description')}</p>
+              <p className="text-muted-foreground mt-2 text-sm">{t('help.description')}</p>
               {supportEmail.includes('@') ? (
                 <a
                   href={`mailto:${supportEmail}`}
-                  className={cn('mt-3 inline-block text-sm font-medium text-primary hover:underline')}
+                  className={cn(
+                    'text-primary mt-3 inline-block text-sm font-medium hover:underline',
+                  )}
                 >
                   {supportEmail}
                 </a>
               ) : (
-                <p className="mt-3 text-sm text-muted-foreground">{supportEmail}</p>
+                <p className="text-muted-foreground mt-3 text-sm">{supportEmail}</p>
               )}
             </div>
           </div>
@@ -172,16 +186,16 @@ export function CampusPortalPage({
       </section>
 
       <section className={siteContainer('py-12 sm:py-16')}>
-        <p className="text-center text-sm font-medium text-foreground">{officialCredit}</p>
-        <p className="mt-2 text-center text-xs text-muted-foreground">{developerCredit}</p>
+        <p className="text-foreground text-center text-sm font-medium">{officialCredit}</p>
+        <p className="text-muted-foreground mt-2 text-center text-xs">{developerCredit}</p>
         {showPlatformLink ? (
-          <p className="mt-4 text-center text-xs text-muted-foreground">
+          <p className="text-muted-foreground mt-4 text-center text-xs">
             <Link href={APP_ROUTES.HOME} className="text-primary hover:underline">
               {t('aboutPlatform')}
             </Link>
           </p>
         ) : null}
-        <p className="mt-6 text-center text-xs text-muted-foreground">
+        <p className="text-muted-foreground mt-6 text-center text-xs">
           {tCommon('madeWithLove.project')} · {t('poweredBy', { app: tCommon('appName') })}
         </p>
       </section>

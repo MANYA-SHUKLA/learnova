@@ -1,9 +1,6 @@
 import type { NotificationType } from '@learnova/constants';
 import { isFeatureEnabled, FEATURE_FLAGS } from '@learnova/feature-flags';
-import type {
-  CreateCourseAnnouncementInput,
-  NotificationListQuery,
-} from '@learnova/validation';
+import type { CreateCourseAnnouncementInput, NotificationListQuery } from '@learnova/validation';
 import { Types } from 'mongoose';
 import { UserModel } from '../../models/user.model.js';
 import { StudentModel } from '../../models/student.model.js';
@@ -31,7 +28,7 @@ export interface ActorContext {
   role: string;
 }
 
-export type NotifyInput = {
+export interface NotifyInput {
   institutionId: string;
   userId: string;
   type: NotificationType;
@@ -41,7 +38,7 @@ export type NotifyInput = {
   dedupeKey?: string | null;
   emailHtml?: string;
   emailText?: string;
-};
+}
 
 function requireTenant(actor: ActorContext): string {
   if (!actor.institutionId) throw new ForbiddenError('Institution context required');
@@ -62,7 +59,7 @@ async function emailEnabledForInstitution(institutionId: string): Promise<boolea
     .lean()
     .exec();
   const raw = settings?.notificationSettings as Record<string, unknown> | undefined;
-  if (raw?.['emailEnabled'] === false) return false;
+  if (raw?.emailEnabled === false) return false;
   return true;
 }
 
@@ -148,7 +145,7 @@ export class NotificationService {
       .lean()
       .exec();
     const emailMap = await this.userIdsFromEmails(
-      students.map((s) => s.email as string),
+      students.map((s) => s.email),
       institutionId,
     );
     return [...emailMap.values()];
@@ -217,7 +214,7 @@ export class NotificationService {
       userIds.map((userId) => ({
         institutionId,
         userId,
-        type: 'course_announcement' as NotificationType,
+        type: 'course_announcement',
         title: input.title,
         body: input.body,
         data: {
@@ -250,7 +247,10 @@ export class NotificationService {
     };
 
     const [assignments, projects] = await Promise.all([
-      AssignmentModel.find(assignmentFilter).select('institutionId courseId title dueDate').lean().exec(),
+      AssignmentModel.find(assignmentFilter)
+        .select('institutionId courseId title dueDate')
+        .lean()
+        .exec(),
       ProjectModel.find(projectFilter).select('institutionId courseId title dueDate').lean().exec(),
     ]);
 
@@ -269,9 +269,9 @@ export class NotificationService {
         userIds.map((userId) => ({
           institutionId: instId,
           userId,
-          type: 'assignment_due' as NotificationType,
-          title: `Assignment due: ${assignment.title as string}`,
-          body: `Your assignment "${assignment.title as string}" is due ${due}.`,
+          type: 'assignment_due',
+          title: `Assignment due: ${assignment.title}`,
+          body: `Your assignment "${assignment.title}" is due ${due}.`,
           data: { courseId, assignmentId: String(assignment._id) },
           dedupeKey: `assignment_due:${String(assignment._id)}:${userId}`,
         })),
@@ -292,9 +292,9 @@ export class NotificationService {
         userIds.map((userId) => ({
           institutionId: instId,
           userId,
-          type: 'project_deadline' as NotificationType,
-          title: `Project deadline: ${project.title as string}`,
-          body: `Your project "${project.title as string}" is due ${due}.`,
+          type: 'project_deadline',
+          title: `Project deadline: ${project.title}`,
+          body: `Your project "${project.title}" is due ${due}.`,
           data: { courseId, projectId: String(project._id) },
           dedupeKey: `project_deadline:${String(project._id)}:${userId}`,
         })),
@@ -325,9 +325,9 @@ export class NotificationService {
       userIds.map((userId) => ({
         institutionId,
         userId,
-        type: 'exam_scheduled' as NotificationType,
-        title: `Exam scheduled: ${exam.title as string}`,
-        body: `Your exam "${exam.title as string}" is scheduled for ${when}.`,
+        type: 'exam_scheduled',
+        title: `Exam scheduled: ${exam.title}`,
+        body: `Your exam "${exam.title}" is scheduled for ${when}.`,
         data: { examId: payload.examId, courseId },
         dedupeKey: `exam_scheduled:${payload.examId}:${userId}`,
       })),
@@ -352,18 +352,18 @@ export class NotificationService {
       .lean()
       .exec();
     const emailMap = await this.userIdsFromEmails(
-      students.map((s) => s.email as string),
+      students.map((s) => s.email),
       payload.institutionId,
     );
 
     const course = await CourseModel.findById(payload.courseId).select('title').lean().exec();
-    const courseTitle = (course?.title as string) ?? 'your course';
+    const courseTitle = course?.title! ?? 'your course';
 
     await this.notifyMany(
       [...emailMap.values()].map((userId) => ({
         institutionId: payload.institutionId,
         userId,
-        type: 'grade_published' as NotificationType,
+        type: 'grade_published',
         title: `Grades published: ${courseTitle}`,
         body: `Official grades for ${courseTitle} have been published. View them in your gradebook.`,
         data: { courseId: payload.courseId },
@@ -379,8 +379,8 @@ export class NotificationService {
       .exec();
     if (!student) return;
     const institutionId = String(student.institutionId);
-    const emailMap = await this.userIdsFromEmails([student.email as string], institutionId);
-    const notifyUserId = emailMap.get((student.email as string).toLowerCase());
+    const emailMap = await this.userIdsFromEmails([student.email], institutionId);
+    const notifyUserId = emailMap.get(student.email.toLowerCase());
     if (!notifyUserId) return;
 
     await this.notify({

@@ -27,11 +27,11 @@ Demo seed accounts use a fixed password with `mustChangePassword: false` for loc
 
 ## Roles present in Learnova
 
-| Role | Who | Login | Dashboard |
-| --- | --- | --- | --- |
+| Role                  | Who                                                                            | Login            | Dashboard             |
+| --------------------- | ------------------------------------------------------------------------------ | ---------------- | --------------------- |
 | **Institution Admin** | University / college administrator (IT, LMS admin, Academic Office, ERP admin) | Email + password | Institution Dashboard |
-| **Faculty** | Teachers (Assistant/Associate Professor, Professor, HOD, Lecturer, …) | Email + password | Faculty Dashboard |
-| **Student** | Enrolled learners (B.Tech, M.Tech, MCA, MBA, PhD, …) | Email + password | Student Dashboard |
+| **Faculty**           | Teachers (Assistant/Associate Professor, Professor, HOD, Lecturer, …)          | Email + password | Faculty Dashboard     |
+| **Student**           | Enrolled learners (B.Tech, M.Tech, MCA, MBA, PhD, …)                           | Email + password | Student Dashboard     |
 
 Future roles (`parent`, `teaching_assistant`, …) may exist in the RBAC matrix but are **not** provisioned in the current product workflow.
 
@@ -94,11 +94,11 @@ Login
 
 Post-login redirect is automatic by role (`dashboardPathForRole` / `resolvePostLoginPath`):
 
-| Role | Destination |
-| --- | --- |
+| Role              | Destination                         |
+| ----------------- | ----------------------------------- |
 | Institution Admin | `/institution/dashboard` (or setup) |
-| Faculty | `/faculty/dashboard` |
-| Student | `/student/dashboard` |
+| Faculty           | `/faculty/dashboard`                |
+| Student           | `/student/dashboard`                |
 
 ---
 
@@ -115,25 +115,25 @@ Admin **create** flows inside the authenticated Faculty/Student modules are inte
 
 ## Access matrix
 
-| Role | Created by | Can sign up | Login | Dashboard |
-| --- | --- | --- | --- | --- |
-| Institution Admin | Institution Registration | Yes (institution onboarding only) | Email + Password | Institution |
-| Faculty | Institution Admin | No | Email + Password (system temp) | Faculty (after mandatory password change) |
-| Student | Institution Admin | No | Email + Password (system temp) | Student (after mandatory password change) |
+| Role              | Created by               | Can sign up                       | Login                          | Dashboard                                 |
+| ----------------- | ------------------------ | --------------------------------- | ------------------------------ | ----------------------------------------- |
+| Institution Admin | Institution Registration | Yes (institution onboarding only) | Email + Password               | Institution                               |
+| Faculty           | Institution Admin        | No                                | Email + Password (system temp) | Faculty (after mandatory password change) |
+| Student           | Institution Admin        | No                                | Email + Password (system temp) | Student (after mandatory password change) |
 
 ---
 
 ## Implementation map
 
-| Concern | Location |
-| --- | --- |
-| Institution register | `auth.service.registerInstitution`, `/register-institution` |
-| Shared login | `auth.service.login`, `/login` |
-| Role redirect | `frontend/src/lib/auth/redirects.ts` |
-| Faculty login user | `provisionLoginUser({ role: 'faculty' })` on faculty create |
-| Student login user | `provisionLoginUser({ role: 'student' })` on student create |
-| Temp password | Random 12-char via `generateTemporaryPassword()` · bcrypt hashed · `mustChangePassword` |
-| Demo accounts | `seed:demo` → fixed `Demo@12345` with `mustChangePassword: false` |
+| Concern              | Location                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| Institution register | `auth.service.registerInstitution`, `/register-institution`                             |
+| Shared login         | `auth.service.login`, `/login`                                                          |
+| Role redirect        | `frontend/src/lib/auth/redirects.ts`                                                    |
+| Faculty login user   | `provisionLoginUser({ role: 'faculty' })` on faculty create                             |
+| Student login user   | `provisionLoginUser({ role: 'student' })` on student create                             |
+| Temp password        | Random 12-char via `generateTemporaryPassword()` · bcrypt hashed · `mustChangePassword` |
+| Demo accounts        | `seed:demo` → fixed `Demo@12345` with `mustChangePassword: false`                       |
 
 ---
 

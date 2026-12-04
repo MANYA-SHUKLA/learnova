@@ -14,11 +14,7 @@ import { EXAM_DEFAULTS } from '@learnova/constants';
 import { examinationEngine } from '../examination-engine/index.js';
 import { examinationRepository } from '../../repositories/examination/index.js';
 import { emitAttemptLive, emitExamLive } from '../../socket/exam-live.js';
-import {
-  ConflictError,
-  ForbiddenError,
-  NotFoundError,
-} from '../../utils/errors/index.js';
+import { ConflictError, ForbiddenError, NotFoundError } from '../../utils/errors/index.js';
 import type { ActorContext } from './examination.service.js';
 
 function oid(id: string): Types.ObjectId {
@@ -34,7 +30,10 @@ function toDto(doc: { _id: Types.ObjectId; toObject?: () => Record<string, unkno
     typeof doc.toObject === 'function'
       ? doc.toObject()
       : (doc as unknown as Record<string, unknown>);
-  const { _id, __v, ...rest } = raw as Record<string, unknown> & { _id: Types.ObjectId; __v?: number };
+  const { _id, __v, ...rest } = raw as Record<string, unknown> & {
+    _id: Types.ObjectId;
+    __v?: number;
+  };
   return { id: String(_id), ...rest };
 }
 
@@ -89,7 +88,8 @@ export async function createPublishedExamVersion(
         randomizeQuestions: s.randomizeQuestions,
         randomQuestionCount: s.randomQuestionCount,
       })),
-      reconnectionGraceMinutes: exam.reconnectionGraceMinutes ?? EXAM_DEFAULTS.RECONNECTION_GRACE_MINUTES,
+      reconnectionGraceMinutes:
+        exam.reconnectionGraceMinutes ?? EXAM_DEFAULTS.RECONNECTION_GRACE_MINUTES,
     },
     publishedAt: new Date(),
     publishedBy: oid(actorId),
@@ -113,15 +113,18 @@ export async function createPublishedExamVersion(
   return version;
 }
 
-export async function resolveVersionSnapshot(institutionId: string, exam: {
-  _id: Types.ObjectId;
-  publishedVersionId?: Types.ObjectId | null;
-  questionIds: Types.ObjectId[];
-  rules: Record<string, unknown>;
-  proctoring: Record<string, unknown>;
-  schedule: Record<string, unknown>;
-  reconnectionGraceMinutes?: number | null;
-}) {
+export async function resolveVersionSnapshot(
+  institutionId: string,
+  exam: {
+    _id: Types.ObjectId;
+    publishedVersionId?: Types.ObjectId | null;
+    questionIds: Types.ObjectId[];
+    rules: Record<string, unknown>;
+    proctoring: Record<string, unknown>;
+    schedule: Record<string, unknown>;
+    reconnectionGraceMinutes?: number | null;
+  },
+) {
   if (!exam.publishedVersionId) return exam;
   const version = await examinationRepository.findExamVersionById(
     institutionId,
@@ -214,7 +217,10 @@ export async function listTemplates(actor: ActorContext) {
 export async function createExamFromTemplate(
   input: CreateExamFromTemplateInput,
   actor: ActorContext,
-  createExamFn: (body: Record<string, unknown>, actor: ActorContext) => Promise<Record<string, unknown>>,
+  createExamFn: (
+    body: Record<string, unknown>,
+    actor: ActorContext,
+  ) => Promise<Record<string, unknown>>,
 ) {
   const institutionId = actor.institutionId!;
   const template = await examinationRepository.findTemplateById(institutionId, input.templateId);
@@ -271,9 +277,7 @@ export async function assignInvigilators(input: AssignInvigilatorsInput, actor: 
 
 export async function listInvigilators(examId: string, actor: ActorContext) {
   const institutionId = actor.institutionId!;
-  return (await examinationRepository.listInvigilators(institutionId, examId)).map((r) =>
-    toDto(r),
-  );
+  return (await examinationRepository.listInvigilators(institutionId, examId)).map((r) => toDto(r));
 }
 
 export async function assertInvigilatorPermission(
@@ -286,22 +290,21 @@ export async function assertInvigilatorPermission(
   const row = await examinationRepository.findInvigilator(institutionId, examId, actor.userId);
   if (!row) throw new ForbiddenError('Not assigned as invigilator for this exam');
   const order = { view_only: 1, monitor: 2, intervene: 3 };
-  if (order[row.role as keyof typeof order] < order[required]) {
+  if (order[row.role] < order[required]) {
     throw new ForbiddenError(`Invigilator role ${row.role} cannot perform this action`);
   }
 }
 
-export async function getIncidentTimeline(
-  examId: string,
-  actor: ActorContext,
-  attemptId?: string,
-) {
+export async function getIncidentTimeline(examId: string, actor: ActorContext, attemptId?: string) {
   const institutionId = actor.institutionId!;
   const rows = await examinationRepository.listIncidents(institutionId, examId, attemptId);
   return rows.map((r) => toDto(r));
 }
 
-export async function upsertAccessibility(input: UpsertExamAccessibilityInput, actor: ActorContext) {
+export async function upsertAccessibility(
+  input: UpsertExamAccessibilityInput,
+  actor: ActorContext,
+) {
   const institutionId = actor.institutionId!;
   const doc = await examinationRepository.upsertAccessibility({
     institutionId: oid(institutionId),

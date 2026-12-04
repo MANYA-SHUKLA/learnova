@@ -14,11 +14,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/lib/i18n/routing';
 import { useAuth } from '@/providers/auth-provider';
-import {
-  useLogoutAllMutation,
-  useRevokeSessionMutation,
-  useSessions,
-} from '@/features/auth';
+import { useLogoutAllMutation, useRevokeSessionMutation, useSessions } from '@/features/auth';
 
 function formatDate(value: string) {
   try {
@@ -36,9 +32,13 @@ export default function SessionsPage() {
   const tCommon = useTranslations('common');
   const router = useRouter();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
-  const { data: sessions, isLoading, isError, error, refetch } = useSessions(
-    isAuthenticated && !authLoading,
-  );
+  const {
+    data: sessions,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useSessions(isAuthenticated && !authLoading);
   const revokeMutation = useRevokeSessionMutation();
   const logoutAllMutation = useLogoutAllMutation();
 
@@ -85,7 +85,7 @@ export default function SessionsPage() {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="min-w-0">
           <h1 className="font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t('description')}</p>
         </div>
         <Button
           variant="danger"
@@ -107,7 +107,7 @@ export default function SessionsPage() {
       {isError ? (
         <Card className="mb-4">
           <CardContent className="flex items-center justify-between gap-4 pt-6">
-            <p className="text-sm text-danger">
+            <p className="text-danger text-sm">
               {error instanceof Error ? error.message : t('loadFailed')}
             </p>
             <Button variant="outline" size="sm" onClick={() => void refetch()}>
@@ -132,7 +132,7 @@ export default function SessionsPage() {
               {session.isCurrent ? <Badge variant="success">{t('current')}</Badge> : null}
             </CardHeader>
             <CardContent className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 {t('startedExpires', {
                   started: formatDate(session.createdAt),
                   expires: formatDate(session.expiresAt),
@@ -152,7 +152,7 @@ export default function SessionsPage() {
 
         {!isLoading && (sessions?.length ?? 0) === 0 ? (
           <Card>
-            <CardContent className="pt-6 text-sm text-muted-foreground">{t('empty')}</CardContent>
+            <CardContent className="text-muted-foreground pt-6 text-sm">{t('empty')}</CardContent>
           </Card>
         ) : null}
       </div>

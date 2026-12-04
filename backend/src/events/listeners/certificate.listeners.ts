@@ -12,17 +12,17 @@ interface AutoIssueSettings {
 function readAutoIssueSettings(raw: unknown): AutoIssueSettings {
   if (!raw || typeof raw !== 'object') return {};
   const settings = raw as Record<string, unknown>;
-  const autoIssue = settings['autoIssue'];
+  const autoIssue = settings.autoIssue;
   if (autoIssue && typeof autoIssue === 'object') {
     const nested = autoIssue as Record<string, unknown>;
     return {
-      autoIssueCourseCompletion: nested['courseCompletion'] === true,
-      publishOnAutoIssue: nested['publishOnIssue'] !== false,
+      autoIssueCourseCompletion: nested.courseCompletion === true,
+      publishOnAutoIssue: nested.publishOnIssue !== false,
     };
   }
   return {
-    autoIssueCourseCompletion: settings['autoIssueCourseCompletion'] === true,
-    publishOnAutoIssue: settings['publishOnAutoIssue'] !== false,
+    autoIssueCourseCompletion: settings.autoIssueCourseCompletion === true,
+    publishOnAutoIssue: settings.publishOnAutoIssue !== false,
   };
 }
 

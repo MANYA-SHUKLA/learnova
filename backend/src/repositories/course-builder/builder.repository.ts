@@ -1,13 +1,7 @@
 import { Types } from 'mongoose';
 import type { BuilderSearchQuery } from '@learnova/validation';
-import {
-  CourseModuleModel,
-  type CourseModuleDocument,
-} from '../../models/course-module.model.js';
-import {
-  CourseLessonModel,
-  type CourseLessonDocument,
-} from '../../models/course-lesson.model.js';
+import { CourseModuleModel, type CourseModuleDocument } from '../../models/course-module.model.js';
+import { CourseLessonModel, type CourseLessonDocument } from '../../models/course-lesson.model.js';
 import {
   CourseResourceModel,
   type CourseResourceDocument,
@@ -31,10 +25,10 @@ function escapeRegex(value: string) {
 
 export interface BuilderTreeModule {
   module: CourseModuleDocument;
-  lessons: Array<{
+  lessons: {
     lesson: CourseLessonDocument;
     resources: CourseResourceDocument[];
-  }>;
+  }[];
 }
 
 export class BuilderRepository {
@@ -272,7 +266,7 @@ export class BuilderRepository {
     return doc.save();
   }
 
-  async reorderModules(updates: Array<{ id: string; orderIndex: number }>): Promise<void> {
+  async reorderModules(updates: { id: string; orderIndex: number }[]): Promise<void> {
     const bulk = CourseModuleModel.collection.initializeUnorderedBulkOp();
     for (const { id, orderIndex } of updates) {
       bulk.find({ _id: toObjectId(id) }).updateOne({ $set: { orderIndex } });
@@ -282,7 +276,7 @@ export class BuilderRepository {
     }
   }
 
-  async reorderLessons(updates: Array<{ id: string; orderIndex: number }>): Promise<void> {
+  async reorderLessons(updates: { id: string; orderIndex: number }[]): Promise<void> {
     const bulk = CourseLessonModel.collection.initializeUnorderedBulkOp();
     for (const { id, orderIndex } of updates) {
       bulk.find({ _id: toObjectId(id) }).updateOne({ $set: { orderIndex } });
@@ -292,7 +286,7 @@ export class BuilderRepository {
     }
   }
 
-  async reorderResources(updates: Array<{ id: string; orderIndex: number }>): Promise<void> {
+  async reorderResources(updates: { id: string; orderIndex: number }[]): Promise<void> {
     const bulk = CourseResourceModel.collection.initializeUnorderedBulkOp();
     for (const { id, orderIndex } of updates) {
       bulk.find({ _id: toObjectId(id) }).updateOne({ $set: { orderIndex } });

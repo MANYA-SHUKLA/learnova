@@ -1,11 +1,6 @@
 import type { ID } from '../common/index.js';
 
-export type FacultyStatus =
-  | 'active'
-  | 'on_leave'
-  | 'suspended'
-  | 'retired'
-  | 'archived';
+export type FacultyStatus = 'active' | 'on_leave' | 'suspended' | 'retired' | 'archived';
 
 export type FacultyEmploymentType =
   | 'full_time'

@@ -55,9 +55,9 @@ describe('course validation', () => {
 
   it('validates bulk operations', () => {
     expect(courseBulkIdsSchema.safeParse({ ids: [OID, OID] }).success).toBe(true);
-    expect(
-      courseBulkStatusSchema.safeParse({ ids: [OID], status: 'published' }).success,
-    ).toBe(true);
+    expect(courseBulkStatusSchema.safeParse({ ids: [OID], status: 'published' }).success).toBe(
+      true,
+    );
     expect(
       courseBulkAssignFacultySchema.safeParse({
         ids: [OID],

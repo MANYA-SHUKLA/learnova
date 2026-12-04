@@ -26,10 +26,7 @@ import {
 } from '../../utils/errors/index.js';
 import { courseRepository } from '../../repositories/course/course.repository.js';
 import { resolveCourseCreateIds } from '../id/entity-id.helpers.js';
-import {
-  buildFacultyCourseFilter,
-  facultyCanAccessCourse,
-} from '../access/faculty-scope.js';
+import { buildFacultyCourseFilter, facultyCanAccessCourse } from '../access/faculty-scope.js';
 import { pruneSoeLearningCatalog } from '../institution/prune-soe-enrollments.js';
 
 export interface ActorContext {
@@ -66,9 +63,7 @@ function toDto(doc: {
     } else if (value instanceof Date) {
       normalized[key] = value.toISOString();
     } else if (Array.isArray(value)) {
-      normalized[key] = value.map((item) =>
-        item instanceof Types.ObjectId ? String(item) : item,
-      );
+      normalized[key] = value.map((item) => (item instanceof Types.ObjectId ? String(item) : item));
     } else {
       normalized[key] = value;
     }
@@ -78,9 +73,7 @@ function toDto(doc: {
     id: String(_id),
     ...normalized,
     deletedAt:
-      rest.deletedAt instanceof Date
-        ? rest.deletedAt.toISOString()
-        : (rest.deletedAt ?? null),
+      rest.deletedAt instanceof Date ? rest.deletedAt.toISOString() : (rest.deletedAt ?? null),
   };
 }
 
@@ -127,7 +120,7 @@ function escapeCsv(value: unknown): string {
   return str;
 }
 
-function rowsToCsv(rows: Array<Record<string, unknown>>): string {
+function rowsToCsv(rows: Record<string, unknown>[]): string {
   const lines = [CSV_HEADERS.join(',')];
   for (const row of rows) {
     lines.push(CSV_HEADERS.map((h) => escapeCsv(row[h])).join(','));
@@ -263,7 +256,10 @@ export class CourseService {
       }
     }
 
-    const patch: Record<string, unknown> = { ...input, updatedBy: new Types.ObjectId(actor.userId) };
+    const patch: Record<string, unknown> = {
+      ...input,
+      updatedBy: new Types.ObjectId(actor.userId),
+    };
     if (input.courseCode) patch.courseCode = input.courseCode.toUpperCase();
     if (input.slug) patch.slug = input.slug.toLowerCase();
     if (input.programIds) {
@@ -456,7 +452,8 @@ export class CourseService {
         title: doc.title,
         courseCode: doc.courseCode,
         status: doc.status,
-        updatedAt: doc.updatedAt instanceof Date ? doc.updatedAt.toISOString() : String(doc.updatedAt),
+        updatedAt:
+          doc.updatedAt instanceof Date ? doc.updatedAt.toISOString() : String(doc.updatedAt),
       })),
     };
   }
@@ -478,11 +475,7 @@ export class CourseService {
 
   async bulkPublish(input: CourseBulkIdsInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const modified = await courseRepository.bulkUpdateStatus(
-      institutionId,
-      input.ids,
-      'published',
-    );
+    const modified = await courseRepository.bulkUpdateStatus(institutionId, input.ids, 'published');
     await this.audit('course.published', actor, institutionId, null, {
       bulk: true,
       ids: input.ids,
@@ -500,11 +493,7 @@ export class CourseService {
 
   async bulkUnpublish(input: CourseBulkIdsInput, actor: ActorContext) {
     const institutionId = requireTenant(actor);
-    const modified = await courseRepository.bulkUpdateStatus(
-      institutionId,
-      input.ids,
-      'draft',
-    );
+    const modified = await courseRepository.bulkUpdateStatus(institutionId, input.ids, 'draft');
     await this.audit('course.updated', actor, institutionId, null, {
       bulk: true,
       action: 'unpublish',
@@ -618,15 +607,20 @@ export class CourseService {
     const programIds = [
       ...(defaults?.programIds ?? []),
       ...(row.programId?.trim() ? [row.programId.trim()] : []),
-      ...(row.programIds?.split('|').map((id) => id.trim()).filter(Boolean) ?? []),
+      ...(row.programIds
+        ?.split('|')
+        .map((id) => id.trim())
+        .filter(Boolean) ?? []),
     ];
     const semesterIds = [
       ...(defaults?.semesterIds ?? []),
       ...(row.semesterId?.trim() ? [row.semesterId.trim()] : []),
-      ...(row.semesterIds?.split('|').map((id) => id.trim()).filter(Boolean) ?? []),
+      ...(row.semesterIds
+        ?.split('|')
+        .map((id) => id.trim())
+        .filter(Boolean) ?? []),
     ];
-    const departmentId =
-      row.departmentId?.trim() || defaults?.departmentId?.trim() || null;
+    const departmentId = row.departmentId?.trim() || defaults?.departmentId?.trim() || null;
     return {
       programIds: [...new Set(programIds)],
       semesterIds: [...new Set(semesterIds)],
@@ -634,12 +628,12 @@ export class CourseService {
     };
   }
 
-  previewImport(rows: Array<Record<string, string>>) {
-    const errors: Array<{ row: number; field?: string; message: string }> = [];
+  previewImport(rows: Record<string, string>[]) {
+    const errors: { row: number; field?: string; message: string }[] = [];
     let validRows = 0;
     let duplicates = 0;
     const seen = new Set<string>();
-    const sample: Array<Record<string, string>> = [];
+    const sample: Record<string, string>[] = [];
 
     rows.forEach((row, index) => {
       const parsed = createCourseSchema.safeParse({
@@ -788,7 +782,7 @@ export class CourseService {
     return {
       imported: createdIds.length,
       failed: 0,
-      errors: [] as Array<{ row: number; message: string }>,
+      errors: [] as { row: number; message: string }[],
       courseIds: createdIds,
       totalRows: preview.totalRows,
       validRows: preview.validRows,
@@ -814,7 +808,7 @@ export class CourseService {
       limit: 5000,
     });
 
-    const rows: Array<Record<string, unknown>> = list.items.map((doc) => {
+    const rows: Record<string, unknown>[] = list.items.map((doc) => {
       const dto = toDto(doc);
       return {
         ...dto,
@@ -853,9 +847,7 @@ export class CourseService {
 
     return {
       contentType:
-        query.format === 'excel'
-          ? 'application/vnd.ms-excel'
-          : 'text/csv; charset=utf-8',
+        query.format === 'excel' ? 'application/vnd.ms-excel' : 'text/csv; charset=utf-8',
       filename: query.format === 'excel' ? 'course-export.xls' : 'course-export.csv',
       body: Buffer.from(csv, 'utf8'),
     };

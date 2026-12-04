@@ -99,14 +99,12 @@ export const timetableApi = {
     return { items: data.items, meta: meta ?? emptyMeta(params?.page, params?.limit) };
   },
 
-  create: (body: CreateTimetableBody) =>
-    apiClient.post<Timetable>(API_ROUTES.TIMETABLES, body),
+  create: (body: CreateTimetableBody) => apiClient.post<Timetable>(API_ROUTES.TIMETABLES, body),
 
   generate: (body: GenerateTimetableBody) =>
     apiClient.post<GenerateTimetableResult>(`${API_ROUTES.TIMETABLES}/generate`, body),
 
-  publish: (id: string) =>
-    apiClient.patch<Timetable>(`${API_ROUTES.TIMETABLES}/${id}/publish`),
+  publish: (id: string) => apiClient.patch<Timetable>(`${API_ROUTES.TIMETABLES}/${id}/publish`),
 
   listSlots: async (
     timetableId: string,

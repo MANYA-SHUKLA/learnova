@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { type Types } from 'mongoose';
 import type { GradebookListQuery } from '@learnova/validation';
 import { GradebookEntryModel } from '../../models/gradebook-entry.model.js';
 import { CourseGradeSummaryModel } from '../../models/course-grade-summary.model.js';
@@ -82,11 +82,7 @@ export const gradebookRepository = {
     ).exec();
   },
 
-  async listEntriesForStudentCourse(
-    institutionId: string,
-    courseId: string,
-    studentId: string,
-  ) {
+  async listEntriesForStudentCourse(institutionId: string, courseId: string, studentId: string) {
     return GradebookEntryModel.find({
       institutionId: oid(institutionId),
       courseId: oid(courseId),
@@ -445,37 +441,37 @@ export const gradebookRepository = {
   async aggregateCourseStats(institutionId: string, courseId: string) {
     const [entryCount, finalizedSummaries, publishedSummaries, lockedSummaries, avgResult] =
       await Promise.all([
-      GradebookEntryModel.countDocuments({
-        institutionId: oid(institutionId),
-        courseId: oid(courseId),
-        status: { $ne: 'superseded' },
-      }).exec(),
-      CourseGradeSummaryModel.countDocuments({
-        institutionId: oid(institutionId),
-        courseId: oid(courseId),
-        status: { $in: ['finalized', 'published'] },
-      }).exec(),
-      CourseGradeSummaryModel.countDocuments({
-        institutionId: oid(institutionId),
-        courseId: oid(courseId),
-        published: true,
-      }).exec(),
-      CourseGradeSummaryModel.countDocuments({
-        institutionId: oid(institutionId),
-        courseId: oid(courseId),
-        locked: true,
-      }).exec(),
-      CourseGradeSummaryModel.aggregate<{ avg: number | null }>([
-        {
-          $match: {
-            institutionId: oid(institutionId),
-            courseId: oid(courseId),
-            weightedPercentage: { $ne: null },
+        GradebookEntryModel.countDocuments({
+          institutionId: oid(institutionId),
+          courseId: oid(courseId),
+          status: { $ne: 'superseded' },
+        }).exec(),
+        CourseGradeSummaryModel.countDocuments({
+          institutionId: oid(institutionId),
+          courseId: oid(courseId),
+          status: { $in: ['finalized', 'published'] },
+        }).exec(),
+        CourseGradeSummaryModel.countDocuments({
+          institutionId: oid(institutionId),
+          courseId: oid(courseId),
+          published: true,
+        }).exec(),
+        CourseGradeSummaryModel.countDocuments({
+          institutionId: oid(institutionId),
+          courseId: oid(courseId),
+          locked: true,
+        }).exec(),
+        CourseGradeSummaryModel.aggregate<{ avg: number | null }>([
+          {
+            $match: {
+              institutionId: oid(institutionId),
+              courseId: oid(courseId),
+              weightedPercentage: { $ne: null },
+            },
           },
-        },
-        { $group: { _id: null, avg: { $avg: '$weightedPercentage' } } },
-      ]).exec(),
-    ]);
+          { $group: { _id: null, avg: { $avg: '$weightedPercentage' } } },
+        ]).exec(),
+      ]);
 
     return {
       entryCount,
@@ -528,11 +524,7 @@ export const gradebookRepository = {
     };
   },
 
-  async listEntriesForStudents(
-    institutionId: string,
-    courseId: string,
-    studentIds: string[],
-  ) {
+  async listEntriesForStudents(institutionId: string, courseId: string, studentIds: string[]) {
     if (studentIds.length === 0) return [];
     return GradebookEntryModel.find({
       institutionId: oid(institutionId),
@@ -579,7 +571,7 @@ export const gradebookRepository = {
   },
 
   async createModerationRecords(
-    records: Array<{
+    records: {
       institutionId: string;
       courseId: string;
       courseGradeId?: string | null;
@@ -588,7 +580,7 @@ export const gradebookRepository = {
       actorId?: string | null;
       actorRole?: string | null;
       notes?: string | null;
-    }>,
+    }[],
   ) {
     if (records.length === 0) return [];
     return GradeModerationRecordModel.insertMany(
@@ -621,7 +613,7 @@ export const gradebookRepository = {
     courseGradeId: string;
     version: number;
     summary: Record<string, unknown>;
-    entries: Array<Record<string, unknown>>;
+    entries: Record<string, unknown>[];
     frozenAt: Date;
     frozenBy?: string | null;
   }) {
@@ -648,12 +640,7 @@ export const gradebookRepository = {
     return GradebookSnapshotModel.find(filter).sort({ version: -1 }).exec();
   },
 
-  async getSnapshot(
-    institutionId: string,
-    courseId: string,
-    studentId: string,
-    version: number,
-  ) {
+  async getSnapshot(institutionId: string, courseId: string, studentId: string, version: number) {
     return GradebookSnapshotModel.findOne({
       institutionId: oid(institutionId),
       courseId: oid(courseId),

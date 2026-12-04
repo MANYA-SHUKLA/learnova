@@ -163,12 +163,7 @@ practiceLabRoutes.delete(
   ctrl.deleteTestCase,
 );
 
-practiceLabRoutes.post(
-  '/practice-labs/run',
-  ...writeAuth,
-  validate(runCodeSchema),
-  ctrl.runCode,
-);
+practiceLabRoutes.post('/practice-labs/run', ...writeAuth, validate(runCodeSchema), ctrl.runCode);
 
 practiceLabRoutes.post(
   '/practice-labs/submit',

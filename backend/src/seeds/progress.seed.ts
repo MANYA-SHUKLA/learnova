@@ -57,7 +57,10 @@ export async function seedProgress(
 
   const existing = await CourseProgressModel.countDocuments({ institutionId: oid });
   if (existing > 0 && !options.force) {
-    logger.info({ existing }, 'Course progress already exists, skipping (set SEED_FORCE=1 to replace)');
+    logger.info(
+      { existing },
+      'Course progress already exists, skipping (set SEED_FORCE=1 to replace)',
+    );
     return {
       courseProgress: existing,
       moduleProgress: 0,
@@ -91,9 +94,7 @@ export async function seedProgress(
     .exec();
 
   if (enrollments.length === 0) {
-    throw new Error(
-      'No active/approved enrollments found. Run seed:enrollments first.',
-    );
+    throw new Error('No active/approved enrollments found. Run seed:enrollments first.');
   }
 
   const courseIds = [...new Set(enrollments.map((e) => String(e.courseId)))];
@@ -251,11 +252,7 @@ export async function seedProgress(
       for (let i = 0; i < courseLessons.length; i++) {
         const lesson = courseLessons[i]!;
         const shouldComplete = i < targetComplete;
-        const watchPercentage = shouldComplete
-          ? 100
-          : i === targetComplete
-            ? randomInt(10, 90)
-            : 0;
+        const watchPercentage = shouldComplete ? 100 : i === targetComplete ? randomInt(10, 90) : 0;
         const readingPercentage = shouldComplete
           ? 100
           : i === targetComplete
@@ -293,8 +290,8 @@ export async function seedProgress(
         });
 
         if (watchPercentage > 0 || readingPercentage > 0) {
-          currentModuleId = lesson.moduleId as Types.ObjectId;
-          currentLessonId = lesson._id as Types.ObjectId;
+          currentModuleId = lesson.moduleId;
+          currentLessonId = lesson._id;
         }
       }
 
@@ -327,10 +324,7 @@ export async function seedProgress(
         });
       }
 
-      progressPercentage = computeCompletionPercentage(
-        completedLessonCount,
-        courseLessons.length,
-      );
+      progressPercentage = computeCompletionPercentage(completedLessonCount, courseLessons.length);
       status = deriveLearningStatus({
         completedCount: completedLessonCount,
         totalCount: courseLessons.length,

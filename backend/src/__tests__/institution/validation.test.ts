@@ -38,9 +38,7 @@ describe('institution validation schemas', () => {
   });
 
   it('validates campus, department, and program payloads', () => {
-    expect(
-      createCampusSchema.safeParse({ name: 'Main Campus', code: 'MAIN' }).success,
-    ).toBe(true);
+    expect(createCampusSchema.safeParse({ name: 'Main Campus', code: 'MAIN' }).success).toBe(true);
     expect(
       createDepartmentSchema.safeParse({
         schoolId: '507f1f77bcf86cd799439011',

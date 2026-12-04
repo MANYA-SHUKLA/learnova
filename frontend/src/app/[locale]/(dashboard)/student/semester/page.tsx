@@ -27,22 +27,25 @@ export default function StudentSemesterPage() {
     <PermissionGate permission={PERMISSIONS.GRADEBOOK_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             Semester Results
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-2 text-sm">
             Aggregated semester GPA and credit totals from published course grades.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            { label: 'Semester GPA', value: dash?.semesterGpa != null ? dash.semesterGpa.toFixed(2) : '—' },
+            {
+              label: 'Semester GPA',
+              value: dash?.semesterGpa != null ? dash.semesterGpa.toFixed(2) : '—',
+            },
             { label: 'CGPA', value: dash?.cgpa != null ? dash.cgpa.toFixed(2) : '—' },
             { label: 'Published courses', value: dash?.publishedCourses },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -53,7 +56,7 @@ export default function StudentSemesterPage() {
           ))}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">Semester breakdown</CardTitle>
             <CardDescription>Credit-weighted GPA per academic semester</CardDescription>
@@ -77,12 +80,15 @@ export default function StudentSemesterPage() {
               />
             </div>
           ) : (
-            <div className="divide-y divide-border/60">
+            <div className="divide-border/60 divide-y">
               {semesters.map((row) => (
                 <div key={row.id} className="flex items-center justify-between p-4 text-sm">
                   <span>
-                    {displayName(semestersCatalog.data?.items, row.semesterId, (semester) => semester.name) ??
-                      'Semester'}
+                    {displayName(
+                      semestersCatalog.data?.items,
+                      row.semesterId,
+                      (semester) => semester.name,
+                    ) ?? 'Semester'}
                   </span>
                   <span>
                     GPA {row.semesterGpa != null ? row.semesterGpa.toFixed(2) : '—'} ·{' '}

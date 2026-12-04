@@ -4,28 +4,28 @@ Enterprise quiz management uses three permission keys scoped by role and enrollm
 
 ## Permission keys
 
-| Permission | Description |
-| --- | --- |
-| `quiz:read` | View quizzes, question banks, attempts, results, analytics |
-| `quiz:write` | Create/update quizzes and questions; start and submit attempts |
-| `quiz:manage` | Institution-wide CRUD, bulk ops, import, stats, audit |
+| Permission    | Description                                                    |
+| ------------- | -------------------------------------------------------------- |
+| `quiz:read`   | View quizzes, question banks, attempts, results, analytics     |
+| `quiz:write`  | Create/update quizzes and questions; start and submit attempts |
+| `quiz:manage` | Institution-wide CRUD, bulk ops, import, stats, audit          |
 
 ## Role matrix
 
-| Action | student | faculty | institution_admin | teaching_assistant |
-| --- | --- | --- | --- | --- |
-| View published quizzes (enrolled) | ✓ | ✓ | ✓ | ✓ |
-| Create / edit quizzes | — | ✓ (own/courses) | ✓ | ✓ |
-| Manage question banks | — | ✓ | ✓ | ✓ |
-| Start / submit attempts | ✓ | — | — | — |
-| Save incremental answers | ✓ | — | — | — |
-| View own attempt results | ✓ | — | — | — |
-| Per-quiz analytics | — | ✓ (scoped) | ✓ | ✓ |
-| Bulk publish / archive / delete | — | — | ✓ | — |
-| Bulk assign faculty | — | — | ✓ | — |
-| Institution stats / audit | — | — | ✓ | — |
-| Import / export quizzes | — | — | ✓ | — |
-| Institution dashboard | — | — | ✓ | — |
+| Action                            | student | faculty         | institution_admin | teaching_assistant |
+| --------------------------------- | ------- | --------------- | ----------------- | ------------------ |
+| View published quizzes (enrolled) | ✓       | ✓               | ✓                 | ✓                  |
+| Create / edit quizzes             | —       | ✓ (own/courses) | ✓                 | ✓                  |
+| Manage question banks             | —       | ✓               | ✓                 | ✓                  |
+| Start / submit attempts           | ✓       | —               | —                 | —                  |
+| Save incremental answers          | ✓       | —               | —                 | —                  |
+| View own attempt results          | ✓       | —               | —                 | —                  |
+| Per-quiz analytics                | —       | ✓ (scoped)      | ✓                 | ✓                  |
+| Bulk publish / archive / delete   | —       | —               | ✓                 | —                  |
+| Bulk assign faculty               | —       | —               | ✓                 | —                  |
+| Institution stats / audit         | —       | —               | ✓                 | —                  |
+| Import / export quizzes           | —       | —               | ✓                 | —                  |
+| Institution dashboard             | —       | —               | ✓                 | —                  |
 
 ## Scoping rules
 

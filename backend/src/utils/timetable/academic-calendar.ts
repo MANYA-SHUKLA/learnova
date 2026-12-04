@@ -29,7 +29,10 @@ export function oppositeTerm(term: string): SemesterTerm | null {
 }
 
 /** Odd: 1 July–31 December of `year`. Even: 1 January–31 May of `year`. */
-export function semesterDateRange(year: number, term: SemesterTerm): { startDate: Date; endDate: Date } {
+export function semesterDateRange(
+  year: number,
+  term: SemesterTerm,
+): { startDate: Date; endDate: Date } {
   if (term === 'odd') {
     return {
       startDate: new Date(Date.UTC(year, 6, 1)),

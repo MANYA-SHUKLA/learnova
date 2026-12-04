@@ -80,8 +80,7 @@ export const bullmqConfig = {
 export const loggingConfig = {
   level: env.LOG_LEVEL,
   pretty:
-    env.LOG_PRETTY === 'true' ||
-    (env.LOG_PRETTY !== 'false' && env.NODE_ENV === 'development'),
+    env.LOG_PRETTY === 'true' || (env.LOG_PRETTY !== 'false' && env.NODE_ENV === 'development'),
   serviceName: env.LOG_SERVICE_NAME ?? 'learnova-api',
   dir: env.LOG_DIR ?? './logs',
   maxFiles: env.LOG_MAX_FILES ?? 14,
@@ -126,7 +125,7 @@ export const cookiesConfig = {
       : env.COOKIE_SECURE === 'false'
         ? false
         : env.NODE_ENV === 'production',
-  sameSite: (env.COOKIE_SAME_SITE ?? 'lax'),
+  sameSite: env.COOKIE_SAME_SITE ?? 'lax',
   domain: env.COOKIE_DOMAIN,
   path: env.COOKIE_PATH ?? '/',
 } as const;

@@ -36,7 +36,7 @@ export default function StudentTranscriptPage() {
           description={t('description')}
         />
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('recordTitle')}</CardTitle>
             {recordQuery.isLoading ? (
@@ -65,12 +65,14 @@ export default function StudentTranscriptPage() {
         <CertificateListCard
           title={t('listTitle')}
           description={t('listDescription')}
-          icon={<FileText className="size-4 text-primary" />}
+          icon={<FileText className="text-primary size-4" />}
           isLoading={transcriptsQuery.isLoading}
           isError={transcriptsQuery.isError}
           errorMessage={t('error')}
           onRetry={() => transcriptsQuery.refetch()}
-          emptyTitle={transcripts.length === 0 && !transcriptsQuery.isLoading ? t('emptyTitle') : undefined}
+          emptyTitle={
+            transcripts.length === 0 && !transcriptsQuery.isLoading ? t('emptyTitle') : undefined
+          }
           emptyDescription={t('emptyDescription')}
         >
           {transcripts.map((row) => (

@@ -30,8 +30,13 @@ const examBlueprintSchema = new Schema(
   { timestamps: true, collection: 'exam_blueprints' },
 );
 
-examBlueprintSchema.index({ institutionId: 1, name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } });
+examBlueprintSchema.index(
+  { institutionId: 1, name: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } },
+);
 
-export type ExamBlueprintDocument = InferSchemaType<typeof examBlueprintSchema> & { _id: Types.ObjectId };
+export type ExamBlueprintDocument = InferSchemaType<typeof examBlueprintSchema> & {
+  _id: Types.ObjectId;
+};
 
 export const ExamBlueprintModel = model('ExamBlueprint', examBlueprintSchema);

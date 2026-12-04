@@ -22,12 +22,12 @@ Gradebook (14)
 
 ## Packages
 
-| Package | Path | Responsibility |
-| --- | --- | --- |
-| `@learnova/types` | `packages/types/src/assessment` | Interfaces & unions |
-| `@learnova/constants` | `packages/constants/src/assessment` | Enums, file limits, enrollment gate, permission helper |
-| `@learnova/validation` | `packages/validation/src/assessment.ts` | Zod schemas (deadlines, attempts, marks, grade, feedback, upload) |
-| `@learnova/shared` | `packages/shared/src/assessment` | Pure helpers (lifecycle, window, attempts, grade outcome) + **question engine** (rendering, auto-evaluation, scoring, analytics) |
+| Package                | Path                                    | Responsibility                                                                                                                   |
+| ---------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `@learnova/types`      | `packages/types/src/assessment`         | Interfaces & unions                                                                                                              |
+| `@learnova/constants`  | `packages/constants/src/assessment`     | Enums, file limits, enrollment gate, permission helper                                                                           |
+| `@learnova/validation` | `packages/validation/src/assessment.ts` | Zod schemas (deadlines, attempts, marks, grade, feedback, upload)                                                                |
+| `@learnova/shared`     | `packages/shared/src/assessment`        | Pure helpers (lifecycle, window, attempts, grade outcome) + **question engine** (rendering, auto-evaluation, scoring, analytics) |
 
 Import helpers from `@learnova/shared` (or `@learnova/shared/assessment`).
 
@@ -117,15 +117,15 @@ Question storage remains in the Quiz module (`Question`, `QuestionBank`). Exams 
 
 ## What stays module-specific
 
-| Module | Owns |
-| --- | --- |
-| Assignments | Types (homework/essay/…), ERP attachment UX, assignment routes/UI |
-| Labs | Problem bank, practice UX — **execution via Coding Engine** |
-| Coding Engine | Judge0, languages, evaluate/score, execution history (shared) |
-| Projects | Team/milestone/submission/review collaboration — **via Collaboration Engine**; evaluation ready only (no marks in Step 11) |
-| Quizzes | Question banks, quiz builder, routes/UI — **via Assessment Core question engine** |
-| Exams | Scheduling, proctoring, seating, integrity — **reuse Assessment Core question engine** for MCQ/quiz questions and **Coding Engine** for code questions |
-| Gradebook | Aggregation across activities |
+| Module        | Owns                                                                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Assignments   | Types (homework/essay/…), ERP attachment UX, assignment routes/UI                                                                                      |
+| Labs          | Problem bank, practice UX — **execution via Coding Engine**                                                                                            |
+| Coding Engine | Judge0, languages, evaluate/score, execution history (shared)                                                                                          |
+| Projects      | Team/milestone/submission/review collaboration — **via Collaboration Engine**; evaluation ready only (no marks in Step 11)                             |
+| Quizzes       | Question banks, quiz builder, routes/UI — **via Assessment Core question engine**                                                                      |
+| Exams         | Scheduling, proctoring, seating, integrity — **reuse Assessment Core question engine** for MCQ/quiz questions and **Coding Engine** for code questions |
+| Gradebook     | Aggregation across activities                                                                                                                          |
 
 ## Assignments integration
 

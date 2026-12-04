@@ -197,8 +197,7 @@ async function main(): Promise<void> {
       const term = i % 2 === 1 ? ('odd' as const) : ('even' as const);
       // One term at a time. Odd = July–December, even = January–May. Years 1–4 share a term.
       const pair = Math.floor((i - 1) / 2);
-      const semStart =
-        term === 'odd' ? new Date(2025 + pair, 6, 1) : new Date(2026 + pair, 0, 1);
+      const semStart = term === 'odd' ? new Date(2025 + pair, 6, 1) : new Date(2026 + pair, 0, 1);
       const semEnd =
         term === 'odd'
           ? new Date(semStart.getFullYear(), 11, 31)
@@ -278,9 +277,7 @@ async function main(): Promise<void> {
     deletedAt: null,
   });
   const facultyIds = (
-    await FacultyModel.find({ institutionId: institutionOid, deletedAt: null })
-      .select('_id')
-      .lean()
+    await FacultyModel.find({ institutionId: institutionOid, deletedAt: null }).select('_id').lean()
   ).map((d) => String(d._id));
 
   while (facultyCount < counts.faculty) {
@@ -315,9 +312,7 @@ async function main(): Promise<void> {
     deletedAt: null,
   });
   const studentIds = (
-    await StudentModel.find({ institutionId: institutionOid, deletedAt: null })
-      .select('_id')
-      .lean()
+    await StudentModel.find({ institutionId: institutionOid, deletedAt: null }).select('_id').lean()
   ).map((d) => String(d._id));
 
   while (studentCount < counts.students) {
@@ -355,9 +350,7 @@ async function main(): Promise<void> {
     deletedAt: null,
   });
   const courseIds = (
-    await CourseModel.find({ institutionId: institutionOid, deletedAt: null })
-      .select('_id')
-      .lean()
+    await CourseModel.find({ institutionId: institutionOid, deletedAt: null }).select('_id').lean()
   ).map((d) => String(d._id));
 
   const categories = [

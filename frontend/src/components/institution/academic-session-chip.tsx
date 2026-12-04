@@ -64,12 +64,12 @@ export function AcademicSessionChip({ className, compact }: AcademicSessionChipP
     <Badge
       variant="secondary"
       className={cn(
-        'max-w-full gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 font-normal text-foreground',
+        'border-primary/20 bg-primary/5 text-foreground max-w-full gap-1.5 rounded-full border px-2.5 py-1 font-normal',
         className,
       )}
       title={t('currentLabel')}
     >
-      <CalendarRange className="size-3.5 shrink-0 text-primary" aria-hidden />
+      <CalendarRange className="text-primary size-3.5 shrink-0" aria-hidden />
       <span className="truncate text-xs font-medium">{label}</span>
     </Badge>
   );

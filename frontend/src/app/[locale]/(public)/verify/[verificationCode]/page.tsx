@@ -22,22 +22,26 @@ export default function VerifyCertificatePage() {
   return (
     <>
       <SiteHeader campusPortal={campusPortal} />
-      <main className="relative w-full flex-1 font-body">
+      <main className="font-body relative w-full flex-1">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-5%,_hsl(var(--primary)/0.16),_transparent_55%),radial-gradient(ellipse_40%_30%_at_85%_15%,_hsl(var(--accent)/0.12),_transparent_50%)]"
         />
-        <div className={siteContainer('relative flex min-h-[calc(100vh-8rem)] flex-col justify-center py-16 sm:py-20')}>
+        <div
+          className={siteContainer(
+            'relative flex min-h-[calc(100vh-8rem)] flex-col justify-center py-16 sm:py-20',
+          )}
+        >
           <div className="mx-auto w-full max-w-2xl">
             <div className="mb-8 text-center">
-              <div className="mx-auto mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-soft-sm">
+              <div className="bg-primary/10 text-primary shadow-soft-sm mx-auto mb-4 inline-flex size-14 items-center justify-center rounded-2xl">
                 <ShieldCheck className="size-7" />
               </div>
-              <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-              <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+              <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
                 {t('title')}
               </h1>
-              <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground sm:text-base">
+              <p className="text-muted-foreground mx-auto mt-3 max-w-lg text-sm sm:text-base">
                 {t('description')}
               </p>
             </div>
@@ -45,7 +49,7 @@ export default function VerifyCertificatePage() {
             {verifyQuery.isLoading ? (
               <Skeleton className="h-56 rounded-2xl" />
             ) : (
-              <Card className="rounded-2xl border-border/80 bg-card/95 shadow-soft-md backdrop-blur-sm">
+              <Card className="border-border/80 bg-card/95 shadow-soft-md rounded-2xl backdrop-blur-sm">
                 <CardHeader className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <CardTitle className="text-lg">{t('resultTitle')}</CardTitle>

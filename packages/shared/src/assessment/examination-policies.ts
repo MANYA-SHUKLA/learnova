@@ -87,7 +87,10 @@ export function canCheckIn(schedule: ExamSchedule, now: Date = new Date()): bool
   return window.phase === 'check_in' || window.phase === 'registration';
 }
 
-export function canStartExamAttempt(schedule: ExamSchedule, now: Date = new Date()): ExamWindowResult {
+export function canStartExamAttempt(
+  schedule: ExamSchedule,
+  now: Date = new Date(),
+): ExamWindowResult {
   const window = evaluateExamWindow(schedule, now);
   if (window.phase === 'active' || window.phase === 'grace') {
     return { allowed: true, phase: window.phase };

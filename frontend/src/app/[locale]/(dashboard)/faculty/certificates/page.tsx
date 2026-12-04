@@ -37,7 +37,7 @@ export default function FacultyCertificatesPage() {
           description={t('description')}
         />
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('eligibleTitle')}</CardTitle>
             <CardDescription>{t('eligibleDescription')}</CardDescription>
@@ -47,9 +47,9 @@ export default function FacultyCertificatesPage() {
             ) : (
               <div className="mt-4 space-y-2">
                 {!courseId ? (
-                  <p className="text-sm text-muted-foreground">{t('eligibleHint')}</p>
+                  <p className="text-muted-foreground text-sm">{t('eligibleHint')}</p>
                 ) : eligible.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t('eligibleEmpty')}</p>
+                  <p className="text-muted-foreground text-sm">{t('eligibleEmpty')}</p>
                 ) : (
                   eligible.map((student) => (
                     <div
@@ -85,7 +85,7 @@ export default function FacultyCertificatesPage() {
         <CertificateListCard
           title={t('listTitle')}
           description={t('listDescription')}
-          icon={<Award className="size-4 text-primary" />}
+          icon={<Award className="text-primary size-4" />}
           isLoading={listQuery.isLoading}
           isError={listQuery.isError}
           errorMessage={t('error')}

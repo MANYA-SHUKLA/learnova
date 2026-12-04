@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  getPermissionsForRole,
-  hasPermission,
-} from '@learnova/shared';
+import { getPermissionsForRole, hasPermission } from '@learnova/shared';
 
 describe('institution permissions', () => {
   it('allows institution_admin to read and manage institution', () => {

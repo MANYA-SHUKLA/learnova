@@ -32,10 +32,7 @@ const sectionSchema = new Schema(
   { timestamps: true, collection: 'sections' },
 );
 
-sectionSchema.index(
-  { institutionId: 1, programId: 1, semesterId: 1, name: 1 },
-  { unique: true },
-);
+sectionSchema.index({ institutionId: 1, programId: 1, semesterId: 1, name: 1 }, { unique: true });
 
 export type SectionDocument = InferSchemaType<typeof sectionSchema> & {
   _id: Types.ObjectId;

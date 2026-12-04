@@ -45,13 +45,16 @@ export default function SectionsPage() {
       id: 'program',
       header: tf('program'),
       cell: (r) => programOptions.find((program) => program.value === r.programId)?.label ?? '—',
-      exportValue: (r) => programOptions.find((program) => program.value === r.programId)?.label ?? '',
+      exportValue: (r) =>
+        programOptions.find((program) => program.value === r.programId)?.label ?? '',
     },
     {
       id: 'semester',
       header: tf('semester'),
-      cell: (r) => semesterOptions.find((semester) => semester.value === r.semesterId)?.label ?? '—',
-      exportValue: (r) => semesterOptions.find((semester) => semester.value === r.semesterId)?.label ?? '',
+      cell: (r) =>
+        semesterOptions.find((semester) => semester.value === r.semesterId)?.label ?? '—',
+      exportValue: (r) =>
+        semesterOptions.find((semester) => semester.value === r.semesterId)?.label ?? '',
     },
   ];
 
@@ -61,18 +64,14 @@ export default function SectionsPage() {
       label: tf('program'),
       type: 'select',
       required: true,
-      options: programOptions.length
-        ? programOptions
-        : [{ value: '', label: tf('noPrograms') }],
+      options: programOptions.length ? programOptions : [{ value: '', label: tf('noPrograms') }],
     },
     {
       name: 'semesterId',
       label: tf('semester'),
       type: 'select',
       required: true,
-      options: semesterOptions.length
-        ? semesterOptions
-        : [{ value: '', label: tf('noSemesters') }],
+      options: semesterOptions.length ? semesterOptions : [{ value: '', label: tf('noSemesters') }],
     },
     { name: 'name', label: tf('name'), type: 'text', required: true, placeholder: 'A' },
     {

@@ -1,6 +1,14 @@
 'use client';
 
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Spinner } from '@learnova/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Spinner,
+} from '@learnova/ui';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -17,16 +25,16 @@ function ForbiddenContent() {
 
   return (
     <div className="flex min-h-[60vh] flex-1 items-center justify-center px-4">
-      <Card className="w-full max-w-lg rounded-2xl shadow-soft-md">
+      <Card className="shadow-soft-md w-full max-w-lg rounded-2xl">
         <CardHeader className="text-center">
-          <p className="text-5xl font-semibold text-primary">403</p>
+          <p className="text-primary text-5xl font-semibold">403</p>
           <CardTitle className="pt-2">{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-center">
           {from ? (
-            <p className="text-xs text-muted-foreground">
-              {t('attempted')}: <code className="rounded bg-muted px-1">{from}</code>
+            <p className="text-muted-foreground text-xs">
+              {t('attempted')}: <code className="bg-muted rounded px-1">{from}</code>
             </p>
           ) : null}
           <Button asChild>

@@ -310,15 +310,45 @@ const PHD_SEM1 = s(
 export const SECTION_PLANS: SectionPlan[] = [
   { sectionLabel: 'B.Tech CSE Sem I', programCode: 'BT-CSE', semesterNumber: 1, slots: SEM1_CSE },
   { sectionLabel: 'B.Tech ECE Sem I', programCode: 'BT-ECE', semesterNumber: 1, slots: SEM1_ECE },
-  { sectionLabel: 'M.Tech CSE Sem I', programCode: 'MT-CSE', semesterNumber: 1, slots: MT_CSE_SEM1 },
-  { sectionLabel: 'M.Tech ECE Sem I', programCode: 'MT-ECE', semesterNumber: 1, slots: MT_ECE_SEM1 },
-  { sectionLabel: 'M.Tech MST Sem I', programCode: 'MT-MST', semesterNumber: 1, slots: MT_MST_SEM1 },
+  {
+    sectionLabel: 'M.Tech CSE Sem I',
+    programCode: 'MT-CSE',
+    semesterNumber: 1,
+    slots: MT_CSE_SEM1,
+  },
+  {
+    sectionLabel: 'M.Tech ECE Sem I',
+    programCode: 'MT-ECE',
+    semesterNumber: 1,
+    slots: MT_ECE_SEM1,
+  },
+  {
+    sectionLabel: 'M.Tech MST Sem I',
+    programCode: 'MT-MST',
+    semesterNumber: 1,
+    slots: MT_MST_SEM1,
+  },
   { sectionLabel: 'Ph.D Sem I', programCode: 'PHD', semesterNumber: 1, slots: PHD_SEM1 },
   { sectionLabel: 'B.Tech CSE Sem III', programCode: 'BT-CSE', semesterNumber: 3, slots: SEM3_CSE },
   { sectionLabel: 'B.Tech ECE Sem III', programCode: 'BT-ECE', semesterNumber: 3, slots: SEM3_ECE },
-  { sectionLabel: 'M.Tech CSE Sem III', programCode: 'MT-CSE', semesterNumber: 3, slots: RESEARCH_SEM3 },
-  { sectionLabel: 'M.Tech ECE Sem III', programCode: 'MT-ECE', semesterNumber: 3, slots: RESEARCH_SEM3 },
-  { sectionLabel: 'M.Tech MST Sem III', programCode: 'MT-MST', semesterNumber: 3, slots: RESEARCH_SEM3 },
+  {
+    sectionLabel: 'M.Tech CSE Sem III',
+    programCode: 'MT-CSE',
+    semesterNumber: 3,
+    slots: RESEARCH_SEM3,
+  },
+  {
+    sectionLabel: 'M.Tech ECE Sem III',
+    programCode: 'MT-ECE',
+    semesterNumber: 3,
+    slots: RESEARCH_SEM3,
+  },
+  {
+    sectionLabel: 'M.Tech MST Sem III',
+    programCode: 'MT-MST',
+    semesterNumber: 3,
+    slots: RESEARCH_SEM3,
+  },
   { sectionLabel: 'B.Tech CSE Sem V', programCode: 'BT-CSE', semesterNumber: 5, slots: SEM5_CSE },
   { sectionLabel: 'B.Tech ECE Sem V', programCode: 'BT-ECE', semesterNumber: 5, slots: SEM5_ECE },
   { sectionLabel: 'B.Tech CSE Sem VII', programCode: 'BT-CSE', semesterNumber: 7, slots: SEM7_CSE },
@@ -328,6 +358,4 @@ export const SECTION_PLANS: SectionPlan[] = [
 ];
 
 /** Default Monsoon seed: B.Tech CSE/ECE only (one section per running semester). */
-export const BTECH_SECTION_PLANS = SECTION_PLANS.filter((p) =>
-  p.programCode.startsWith('BT-'),
-);
+export const BTECH_SECTION_PLANS = SECTION_PLANS.filter((p) => p.programCode.startsWith('BT-'));

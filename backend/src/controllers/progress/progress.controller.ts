@@ -14,10 +14,7 @@ import type {
 } from '@learnova/validation';
 import { UnauthorizedError } from '../../utils/errors/index.js';
 import { sendCreated, sendSuccess } from '../../utils/response/index.js';
-import {
-  progressService,
-  type ActorContext,
-} from '../../services/progress/progress.service.js';
+import { progressService, type ActorContext } from '../../services/progress/progress.service.js';
 
 function actorFrom(req: Request): ActorContext {
   if (!req.user) throw new UnauthorizedError();
@@ -55,10 +52,7 @@ export async function getCourseProgress(req: Request, res: Response, next: NextF
 
 export async function getResume(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await progressService.getResume(
-      req.params.courseId as string,
-      actorFrom(req),
-    );
+    const data = await progressService.getResume(req.params.courseId as string, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -67,10 +61,7 @@ export async function getResume(req: Request, res: Response, next: NextFunction)
 
 export async function openLesson(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await progressService.openLesson(
-      req.body as OpenLessonInput,
-      actorFrom(req),
-    );
+    const data = await progressService.openLesson(req.body as OpenLessonInput, actorFrom(req));
     sendCreated(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -163,10 +154,7 @@ export async function createBookmark(req: Request, res: Response, next: NextFunc
 
 export async function deleteBookmark(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await progressService.deleteBookmark(
-      req.params.id as string,
-      actorFrom(req),
-    );
+    const data = await progressService.deleteBookmark(req.params.id as string, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -187,10 +175,7 @@ export async function listNotes(req: Request, res: Response, next: NextFunction)
 
 export async function createNote(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await progressService.createNote(
-      req.body as CreateNoteInput,
-      actorFrom(req),
-    );
+    const data = await progressService.createNote(req.body as CreateNoteInput, actorFrom(req));
     sendCreated(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

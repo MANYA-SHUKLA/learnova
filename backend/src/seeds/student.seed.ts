@@ -152,7 +152,7 @@ export async function seedStudents(institutionId: string, refs: SeedRefs): Promi
   const deleteResult = await StudentModel.deleteMany({ institutionId: instOid });
   logger.info({ institutionId, deleted: deleteResult.deletedCount }, 'Deleted existing students');
 
-  const students: Array<Record<string, unknown>> = [];
+  const students: Record<string, unknown>[] = [];
   const usedEmails = new Set<string>();
   const usedStudentIds = new Set<string>();
   const usedAdmissionNumbers = new Set<string>();
@@ -235,7 +235,9 @@ export async function seedStudents(institutionId: string, refs: SeedRefs): Promi
       dateOfBirth,
       bloodGroup: randomItem(BLOOD_GROUPS),
       nationality: 'India',
-      religion: randomBool(0.8) ? randomItem(['Hindu', 'Muslim', 'Christian', 'Sikh', 'Other']) : null,
+      religion: randomBool(0.8)
+        ? randomItem(['Hindu', 'Muslim', 'Christian', 'Sikh', 'Other'])
+        : null,
       category: randomBool(0.7) ? randomItem(['General', 'OBC', 'SC', 'ST']) : null,
       address: randomBool(0.8) ? `${randomInt(1, 999)} Main Street, ${city}` : null,
       city,
@@ -247,7 +249,9 @@ export async function seedStudents(institutionId: string, refs: SeedRefs): Promi
       guardianPhone: randomBool(0.9) ? `+919${String(randomInt(100000000, 999999999))}` : null,
       guardianEmail: randomBool(0.5) ? `${lastName.toLowerCase()}guardian@gmail.com` : null,
       emergencyContactName: randomBool(0.8) ? `Mrs. ${lastName}` : null,
-      emergencyContactPhone: randomBool(0.8) ? `+918${String(randomInt(100000000, 999999999))}` : null,
+      emergencyContactPhone: randomBool(0.8)
+        ? `+918${String(randomInt(100000000, 999999999))}`
+        : null,
       admissionDate,
       expectedGraduationDate,
       programDuration: 4,
@@ -259,8 +263,12 @@ export async function seedStudents(institutionId: string, refs: SeedRefs): Promi
       bio: randomBool(0.4)
         ? `${yearOfStudy === 1 ? 'First' : yearOfStudy === 2 ? 'Second' : yearOfStudy === 3 ? 'Third' : 'Fourth'} year student interested in technology and innovation.`
         : null,
-      linkedin: randomBool(0.3) ? `https://linkedin.com/in/${firstName.toLowerCase()}${lastName.toLowerCase()}` : null,
-      website: randomBool(0.1) ? `https://${firstName.toLowerCase()}${lastName.toLowerCase()}.dev` : null,
+      linkedin: randomBool(0.3)
+        ? `https://linkedin.com/in/${firstName.toLowerCase()}${lastName.toLowerCase()}`
+        : null,
+      website: randomBool(0.1)
+        ? `https://${firstName.toLowerCase()}${lastName.toLowerCase()}.dev`
+        : null,
       isActive: status === 'active',
       status,
       createdBy: null,

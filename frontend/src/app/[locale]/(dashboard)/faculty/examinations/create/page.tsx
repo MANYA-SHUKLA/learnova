@@ -73,12 +73,12 @@ export default function FacultyCreateExamPage() {
     <PermissionGate permission={PERMISSIONS.EXAMINATION_WRITE} enforce>
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('formTitle')}</CardTitle>
             <CardDescription>{t('formDescription')}</CardDescription>

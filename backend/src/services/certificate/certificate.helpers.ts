@@ -39,7 +39,7 @@ export async function allocateTranscriptNumber(institutionId: string): Promise<s
   return formatCertificateNumber(CERTIFICATE_DEFAULTS.NUMBER_PREFIX, year, row.sequence, 'TRN');
 }
 
-export function rowsToCsv(headers: string[], rows: Array<Record<string, unknown>>): string {
+export function rowsToCsv(headers: string[], rows: Record<string, unknown>[]): string {
   const escape = (value: unknown): string => {
     const str = value == null ? '' : String(value);
     return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;

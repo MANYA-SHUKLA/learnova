@@ -116,7 +116,7 @@ export default function StudentDetailPage() {
       <CardContent className="grid gap-3 sm:grid-cols-2">
         {rows.map(([label, value]) => (
           <div key={label}>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
               {label}
             </p>
             <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -141,7 +141,7 @@ export default function StudentDetailPage() {
               <h1 className="font-display text-2xl font-semibold tracking-tight">
                 {student.fullName}
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="text-muted-foreground mt-1 text-sm">
                 {student.studentId} · {student.admissionNumber}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -200,18 +200,14 @@ export default function StudentDetailPage() {
           </div>
         </div>
 
-        <Card className="overflow-hidden rounded-2xl border-border/80 bg-hero">
+        <Card className="border-border/80 bg-hero overflow-hidden rounded-2xl">
           <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-            <div className="flex size-24 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background">
+            <div className="border-border bg-background flex size-24 items-center justify-center overflow-hidden rounded-2xl border">
               {student.profilePhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={student.profilePhoto}
-                  alt=""
-                  className="size-full object-cover"
-                />
+                <img src={student.profilePhoto} alt="" className="size-full object-cover" />
               ) : (
-                <span className="font-display text-2xl font-semibold text-primary">
+                <span className="font-display text-primary text-2xl font-semibold">
                   {student.firstName[0]}
                   {student.lastName[0]}
                 </span>
@@ -219,7 +215,9 @@ export default function StudentDetailPage() {
             </div>
             <div className="space-y-2">
               <CardTitle className="text-base">Profile photo</CardTitle>
-              <CardDescription>Upload, replace, or preview via storage abstraction.</CardDescription>
+              <CardDescription>
+                Upload, replace, or preview via storage abstraction.
+              </CardDescription>
               <input
                 ref={fileRef}
                 type="file"
@@ -245,7 +243,7 @@ export default function StudentDetailPage() {
                   )}
                 </Button>
               </PermissionGate>
-              {photoError ? <p className="text-xs text-danger">{photoError}</p> : null}
+              {photoError ? <p className="text-danger text-xs">{photoError}</p> : null}
             </div>
           </CardContent>
         </Card>
@@ -324,17 +322,19 @@ export default function StudentDetailPage() {
               <PasswordInput
                 placeholder="Current password"
                 value={passwordForm.currentPassword}
-                onChange={(e) =>
-                  { setPasswordForm((p) => ({ ...p, currentPassword: e.target.value })); }
-                }
+                onChange={(e) => {
+                  setPasswordForm((p) => ({ ...p, currentPassword: e.target.value }));
+                }}
               />
               <PasswordInput
                 placeholder="New password"
                 value={passwordForm.newPassword}
-                onChange={(e) => { setPasswordForm((p) => ({ ...p, newPassword: e.target.value })); }}
+                onChange={(e) => {
+                  setPasswordForm((p) => ({ ...p, newPassword: e.target.value }));
+                }}
               />
-              {passwordError ? <p className="text-sm text-danger">{passwordError}</p> : null}
-              {passwordMessage ? <p className="text-sm text-success">{passwordMessage}</p> : null}
+              {passwordError ? <p className="text-danger text-sm">{passwordError}</p> : null}
+              {passwordMessage ? <p className="text-success text-sm">{passwordMessage}</p> : null}
               <Button
                 type="button"
                 disabled={passwordPending}
@@ -379,15 +379,15 @@ export default function StudentDetailPage() {
             {auditQuery.isLoading ? (
               <Skeleton className="h-20 w-full" />
             ) : (auditQuery.data?.items.length ?? 0) === 0 ? (
-              <p className="text-sm text-muted-foreground">No audit events yet.</p>
+              <p className="text-muted-foreground text-sm">No audit events yet.</p>
             ) : (
               auditQuery.data?.items.map((item) => (
                 <div
                   key={String(item['id'])}
-                  className="rounded-xl border border-border/70 px-3 py-2 text-sm"
+                  className="border-border/70 rounded-xl border px-3 py-2 text-sm"
                 >
                   <p className="font-medium">{String(item['event'])}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-muted-foreground text-xs">
                     {String(item['createdAt'])}
                     {item['email'] ? ` · ${String(item['email'])}` : ''}
                   </p>

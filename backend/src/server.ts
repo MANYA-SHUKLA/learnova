@@ -3,13 +3,15 @@ import { createServer } from 'node:http';
 import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { appConfig } from './config/app.js';
+import { connectMongo, connectRedis, disconnectMongo, disconnectRedis } from './database/index.js';
 import {
-  connectMongo,
-  connectRedis,
-  disconnectMongo,
-  disconnectRedis,
-} from './database/index.js';
-import { registerInfrastructureListeners, registerCertificateListeners, registerNotificationListeners, registerProgressListeners, startDueReminderScheduler, startTimetableReminderScheduler } from './events/index.js';
+  registerInfrastructureListeners,
+  registerCertificateListeners,
+  registerNotificationListeners,
+  registerProgressListeners,
+  startDueReminderScheduler,
+  startTimetableReminderScheduler,
+} from './events/index.js';
 import { closeQueues, initQueues } from './queues/index.js';
 import { getStorage } from './storage/index.js';
 import { getMailer } from './mail/index.js';
@@ -64,10 +66,7 @@ async function bootstrap(): Promise<void> {
   createSocketServer(httpServer);
 
   httpServer.listen(env.PORT, env.HOST, () => {
-    logger.info(
-      { host: env.HOST, port: env.PORT, env: env.NODE_ENV },
-      'Learnova API listening',
-    );
+    logger.info({ host: env.HOST, port: env.PORT, env: env.NODE_ENV }, 'Learnova API listening');
   });
 
   const shutdown = (signal: string): void => {

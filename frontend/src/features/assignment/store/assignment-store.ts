@@ -19,8 +19,16 @@ const initial = {
 
 export const useAssignmentStore = create<AssignmentFiltersState>((set) => ({
   ...initial,
-  setStatus: (status) => { set({ status }); },
-  setSearch: (search) => { set({ search }); },
-  setCourseId: (courseId) => { set({ courseId }); },
-  reset: () => { set(initial); },
+  setStatus: (status) => {
+    set({ status });
+  },
+  setSearch: (search) => {
+    set({ search });
+  },
+  setCourseId: (courseId) => {
+    set({ courseId });
+  },
+  reset: () => {
+    set(initial);
+  },
 }));

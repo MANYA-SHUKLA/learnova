@@ -337,8 +337,7 @@ export function useUpdateMilestoneMutation() {
 export function useDeleteMilestoneMutation() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id }: { id: string; projectId: string }) =>
-      projectApi.deleteMilestone(id),
+    mutationFn: ({ id }: { id: string; projectId: string }) => projectApi.deleteMilestone(id),
     onSuccess: async (_data, vars) => {
       await qc.invalidateQueries({ queryKey: projectKeys.milestones(vars.projectId) });
     },
@@ -348,8 +347,7 @@ export function useDeleteMilestoneMutation() {
 export function useCompleteMilestoneMutation() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id }: { id: string; projectId: string }) =>
-      projectApi.completeMilestone(id),
+    mutationFn: ({ id }: { id: string; projectId: string }) => projectApi.completeMilestone(id),
     onSuccess: async (_data, vars) => {
       await qc.invalidateQueries({ queryKey: projectKeys.milestones(vars.projectId) });
     },
@@ -554,8 +552,7 @@ export function useUpdateCommentMutation() {
 export function useDeleteCommentMutation() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id }: { id: string; projectId: string }) =>
-      projectApi.deleteComment(id),
+    mutationFn: ({ id }: { id: string; projectId: string }) => projectApi.deleteComment(id),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: [...projectKeys.all, 'comments'] });
     },
@@ -565,8 +562,7 @@ export function useDeleteCommentMutation() {
 export function useResolveCommentMutation() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id }: { id: string; projectId: string }) =>
-      projectApi.resolveComment(id),
+    mutationFn: ({ id }: { id: string; projectId: string }) => projectApi.resolveComment(id),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: [...projectKeys.all, 'comments'] });
     },

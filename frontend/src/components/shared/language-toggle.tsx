@@ -107,7 +107,7 @@ export function LanguageToggle({ className, size = 'sm' }: LanguageToggleProps) 
             role="listbox"
             aria-label="Language"
             style={{ top: menuPos.top, right: menuPos.right }}
-            className="fixed z-[100] min-w-[9.5rem] overflow-hidden rounded-xl border border-border bg-popover p-1 shadow-soft-md"
+            className="border-border bg-popover shadow-soft-md fixed z-[100] min-w-[9.5rem] overflow-hidden rounded-xl border p-1"
           >
             {locales.map((code) => (
               <button
@@ -118,13 +118,15 @@ export function LanguageToggle({ className, size = 'sm' }: LanguageToggleProps) 
                 className={cn(
                   'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors',
                   code === locale
-                    ? 'bg-primary/10 font-semibold text-primary'
+                    ? 'bg-primary/10 text-primary font-semibold'
                     : 'text-foreground hover:bg-muted',
                 )}
-                onClick={() => { switchLocale(code); }}
+                onClick={() => {
+                  switchLocale(code);
+                }}
               >
                 <span>{LOCALE_NAMES[code]}</span>
-                <span className="text-xs text-muted-foreground">{LOCALE_LABELS[code]}</span>
+                <span className="text-muted-foreground text-xs">{LOCALE_LABELS[code]}</span>
               </button>
             ))}
           </div>,
@@ -144,7 +146,9 @@ export function LanguageToggle({ className, size = 'sm' }: LanguageToggleProps) 
         aria-haspopup="listbox"
         aria-busy={pending}
         disabled={pending}
-        onClick={() => { setOpen((v) => !v); }}
+        onClick={() => {
+          setOpen((v) => !v);
+        }}
         className={cn(size === 'sm' && 'gap-1.5 px-2.5')}
       >
         <Languages className="size-4" />

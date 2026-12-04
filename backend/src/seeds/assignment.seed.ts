@@ -104,7 +104,14 @@ export async function seedAssignments(
   if (existing > 0 && !options.force) {
     if (existing >= assignmentTarget) {
       logger.info({ existing }, 'Assignments already exist, skipping seed (set SEED_FORCE=1)');
-      return { rubrics: 0, assignments: existing, submissions: 0, grades: 0, comments: 0, auditLogs: 0 };
+      return {
+        rubrics: 0,
+        assignments: existing,
+        submissions: 0,
+        grades: 0,
+        comments: 0,
+        auditLogs: 0,
+      };
     }
     logger.warn({ existing }, 'Partial assignment data found — clearing and reseeding');
   }
@@ -232,7 +239,15 @@ export async function seedAssignments(
 
       const roll = Math.random();
       const status =
-        roll < 0.1 ? 'draft' : roll < 0.25 ? (late ? 'late' : 'submitted') : roll < 0.9 ? 'graded' : 'returned';
+        roll < 0.1
+          ? 'draft'
+          : roll < 0.25
+            ? late
+              ? 'late'
+              : 'submitted'
+            : roll < 0.9
+              ? 'graded'
+              : 'returned';
       const isGraded = status === 'graded' || status === 'returned';
       const gradeId = isGraded ? new Types.ObjectId() : null;
 

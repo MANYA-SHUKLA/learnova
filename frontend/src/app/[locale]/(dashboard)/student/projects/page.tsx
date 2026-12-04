@@ -50,11 +50,11 @@ export default function StudentProjectsPage() {
       <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
           <Button asChild variant="outline">
             <Link href={STUDENT_MY_TEAM}>{t('myTeams')}</Link>
@@ -70,7 +70,7 @@ export default function StudentProjectsPage() {
             { label: t('stats.submissionHistory'), value: dash?.submissionHistory?.length },
             { label: t('stats.reviewFeedback'), value: dash?.reviewFeedback?.length },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -81,7 +81,7 @@ export default function StudentProjectsPage() {
           ))}
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('listTitle')}</CardTitle>
             <CardDescription>{t('listDescription')}</CardDescription>
@@ -98,7 +98,7 @@ export default function StudentProjectsPage() {
                 description={t('emptyDescription')}
               />
             ) : (
-              <ul className="divide-y divide-border rounded-xl border">
+              <ul className="divide-border divide-y rounded-xl border">
                 {rows.map((row) => (
                   <li
                     key={row.id}
@@ -110,14 +110,12 @@ export default function StudentProjectsPage() {
                         <Badge variant="secondary">{formatProjectStatus(row.status)}</Badge>
                         <Badge variant="outline">{formatProjectType(row.projectType)}</Badge>
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {t('due')}: {formatDueDate(row.dueDate)} · {row.totalMarks} {t('marks')}
                       </p>
                     </div>
                     <Button asChild size="sm">
-                      <Link href={`${APP_ROUTES.STUDENT_PROJECTS}/${row.id}`}>
-                        {t('open')}
-                      </Link>
+                      <Link href={`${APP_ROUTES.STUDENT_PROJECTS}/${row.id}`}>{t('open')}</Link>
                     </Button>
                   </li>
                 ))}
@@ -130,18 +128,22 @@ export default function StudentProjectsPage() {
                   variant="outline"
                   size="sm"
                   disabled={!meta.hasPrevPage}
-                  onClick={() => { setPage((p) => Math.max(1, p - 1)); }}
+                  onClick={() => {
+                    setPage((p) => Math.max(1, p - 1));
+                  }}
                 >
                   {t('previous')}
                 </Button>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-muted-foreground text-sm">
                   {meta.page} / {meta.totalPages}
                 </span>
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={!meta.hasNextPage}
-                  onClick={() => { setPage((p) => p + 1); }}
+                  onClick={() => {
+                    setPage((p) => p + 1);
+                  }}
                 >
                   {t('next')}
                 </Button>

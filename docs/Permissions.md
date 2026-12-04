@@ -9,8 +9,8 @@ Defined in `packages/shared/src/permissions/index.ts` and seeded via `pnpm seed:
 ## Middleware usage
 
 ```typescript
-authenticate({ required: true })
-requirePermission(PERMISSIONS.COURSE_READ)
+authenticate({ required: true });
+requirePermission(PERMISSIONS.COURSE_READ);
 ```
 
 Permissions are embedded in the JWT at login from the role matrix (and DB role sync when applicable).

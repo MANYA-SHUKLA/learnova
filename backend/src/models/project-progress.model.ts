@@ -38,10 +38,7 @@ const projectProgressSchema = new Schema(
   { timestamps: true, collection: 'project_progress' },
 );
 
-projectProgressSchema.index(
-  { projectId: 1, studentId: 1, deletedAt: 1 },
-  { unique: true },
-);
+projectProgressSchema.index({ projectId: 1, studentId: 1, deletedAt: 1 }, { unique: true });
 
 export type ProjectProgressDocument = InferSchemaType<typeof projectProgressSchema> & {
   _id: Types.ObjectId;

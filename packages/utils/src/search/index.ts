@@ -12,8 +12,5 @@ export function escapeRegex(value: string): string {
 export function toSearchRegexSource(q: string): string {
   const normalized = normalizeSearchQuery(q);
   if (!normalized) return '';
-  return escapeRegex(normalized)
-    .split(' ')
-    .filter(Boolean)
-    .join('.*');
+  return escapeRegex(normalized).split(' ').filter(Boolean).join('.*');
 }

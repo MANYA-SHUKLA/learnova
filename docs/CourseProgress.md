@@ -16,25 +16,25 @@ One **course progress** row per `(institutionId, studentId, courseId)`, linked t
 
 ## Course progress fields
 
-| Field | Notes |
-| --- | --- |
-| `progressPercentage` | 0–100 from published lesson completion (or modules if no lessons) |
-| `status` | `not_started` · `in_progress` · `completed` · `paused` |
-| `startedAt` / `lastAccessedAt` / `completedAt` | Lifecycle timestamps |
-| `timeSpentMinutes` | Accumulated from sessions + lesson updates |
-| `estimatedRemainingMinutes` | From content `estimatedMinutes` × remaining % |
-| `currentModuleId` / `currentLessonId` | Resume pointers |
-| `resumePosition` | `scrollY` · `videoSeconds` · `markdownOffset` · `lastResourceId` |
-| `bookmarksCount` / `notesCount` | Denormalized counters |
+| Field                                          | Notes                                                             |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| `progressPercentage`                           | 0–100 from published lesson completion (or modules if no lessons) |
+| `status`                                       | `not_started` · `in_progress` · `completed` · `paused`            |
+| `startedAt` / `lastAccessedAt` / `completedAt` | Lifecycle timestamps                                              |
+| `timeSpentMinutes`                             | Accumulated from sessions + lesson updates                        |
+| `estimatedRemainingMinutes`                    | From content `estimatedMinutes` × remaining %                     |
+| `currentModuleId` / `currentLessonId`          | Resume pointers                                                   |
+| `resumePosition`                               | `scrollY` · `videoSeconds` · `markdownOffset` · `lastResourceId`  |
+| `bookmarksCount` / `notesCount`                | Denormalized counters                                             |
 
 ## Module progress
 
-| Field | Notes |
-| --- | --- |
-| `completionPercentage` | Completed published lessons / total in module |
-| `status` | Derived from lesson completions / visits |
-| `timeSpentMinutes` | Module-level time (when tracked) |
-| `startedAt` / `completedAt` / `lastAccessedAt` | |
+| Field                                          | Notes                                         |
+| ---------------------------------------------- | --------------------------------------------- |
+| `completionPercentage`                         | Completed published lessons / total in module |
+| `status`                                       | Derived from lesson completions / visits      |
+| `timeSpentMinutes`                             | Module-level time (when tracked)              |
+| `startedAt` / `completedAt` / `lastAccessedAt` |                                               |
 
 Unique on `(institutionId, studentId, moduleId)`. Rollup emits `module_completed` activity + audit + `module.completed` event the first time a module reaches 100%.
 
@@ -42,11 +42,11 @@ Unique on `(institutionId, studentId, moduleId)`. Rollup emits `module_completed
 
 Per student/resource:
 
-| Field | Notes |
-| --- | --- |
-| `viewed` / `downloaded` / `completed` | Flags |
-| `timeSpentSeconds` | Additive |
-| `status` | `not_started` → `in_progress` (view/download/time) → `completed` |
+| Field                                 | Notes                                                            |
+| ------------------------------------- | ---------------------------------------------------------------- |
+| `viewed` / `downloaded` / `completed` | Flags                                                            |
+| `timeSpentSeconds`                    | Additive                                                         |
+| `status`                              | `not_started` → `in_progress` (view/download/time) → `completed` |
 
 Does **not** drive course % by itself — lesson completion does. Emits `resource_viewed` / `resource_downloaded` activities on first transition.
 
@@ -54,17 +54,17 @@ Does **not** drive course % by itself — lesson completion does. Emits `resourc
 
 Base: `/api/v1`
 
-| Method | Path | Permission |
-| --- | --- | --- |
-| GET | `/progress/me` | `progress:read` |
-| GET | `/progress/course/:courseId` | `progress:read` |
-| GET | `/progress/resume/:courseId` | `progress:read` |
-| POST | `/progress/resources` | `progress:write` |
-| GET | `/progress/dashboard/student` | `progress:read` |
-| GET | `/progress/dashboard/faculty?courseId=` | `progress:read` |
-| GET | `/progress/dashboard/institution` | `progress:manage` |
-| GET | `/progress/stats` | `progress:read` |
-| GET | `/progress/search` | `progress:read` |
+| Method | Path                                    | Permission        |
+| ------ | --------------------------------------- | ----------------- |
+| GET    | `/progress/me`                          | `progress:read`   |
+| GET    | `/progress/course/:courseId`            | `progress:read`   |
+| GET    | `/progress/resume/:courseId`            | `progress:read`   |
+| POST   | `/progress/resources`                   | `progress:write`  |
+| GET    | `/progress/dashboard/student`           | `progress:read`   |
+| GET    | `/progress/dashboard/faculty?courseId=` | `progress:read`   |
+| GET    | `/progress/dashboard/institution`       | `progress:manage` |
+| GET    | `/progress/stats`                       | `progress:read`   |
+| GET    | `/progress/search`                      | `progress:read`   |
 
 `GET /progress/course/:courseId` returns course progress plus published modules/lessons with nested progress. Requires active/approved enrollment.
 

@@ -17,13 +17,13 @@ Node **22** (see `.nvmrc`). Package manager **pnpm@10.32.1** (`packageManager` i
 
 ### Import settings
 
-| Setting | Value |
-| --- | --- |
-| Framework | Next.js |
-| Root Directory | `frontend` |
-| Install Command | *(from `vercel.json`)* `cd .. && corepack enable && pnpm install --frozen-lockfile` |
-| Build Command | *(from `vercel.json`)* `cd .. && pnpm exec turbo run build --filter=@learnova/frontend` |
-| Output | `.next` (default) |
+| Setting         | Value                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------- |
+| Framework       | Next.js                                                                                 |
+| Root Directory  | `frontend`                                                                              |
+| Install Command | _(from `vercel.json`)_ `cd .. && corepack enable && pnpm install --frozen-lockfile`     |
+| Build Command   | _(from `vercel.json`)_ `cd .. && pnpm exec turbo run build --filter=@learnova/frontend` |
+| Output          | `.next` (default)                                                                       |
 
 Config file: [`frontend/vercel.json`](../frontend/vercel.json)
 
@@ -31,12 +31,12 @@ In Project Settings → General, enable **Include source files outside of the Ro
 
 ### Environment variables
 
-| Variable | Example |
-| --- | --- |
-| `NEXT_PUBLIC_APP_URL` | `https://your-app.vercel.app` |
-| `NEXT_PUBLIC_API_URL` | `https://learnova-api.onrender.com/api/v1` |
-| `NEXT_PUBLIC_WS_URL` | `https://learnova-api.onrender.com` |
-| `NEXT_PUBLIC_DEFAULT_LOCALE` | `en` |
+| Variable                     | Example                                    |
+| ---------------------------- | ------------------------------------------ |
+| `NEXT_PUBLIC_APP_URL`        | `https://your-app.vercel.app`              |
+| `NEXT_PUBLIC_API_URL`        | `https://learnova-api.onrender.com/api/v1` |
+| `NEXT_PUBLIC_WS_URL`         | `https://learnova-api.onrender.com`        |
+| `NEXT_PUBLIC_DEFAULT_LOCALE` | `en`                                       |
 
 ---
 
@@ -48,28 +48,28 @@ Connect the repo and use root [`render.yaml`](../render.yaml). Service build/sta
 
 ### Option B — Root Directory = `backend`
 
-| Setting | Value |
-| --- | --- |
-| Root Directory | `backend` |
-| Runtime | Node |
-| Build Command | `bash scripts/render-build.sh` |
-| Start Command | `bash scripts/render-start.sh` |
-| Health Check Path | `/api/v1/live` |
+| Setting           | Value                          |
+| ----------------- | ------------------------------ |
+| Root Directory    | `backend`                      |
+| Runtime           | Node                           |
+| Build Command     | `bash scripts/render-build.sh` |
+| Start Command     | `bash scripts/render-start.sh` |
+| Health Check Path | `/api/v1/live`                 |
 
 Those scripts `cd` to the monorepo root, then `pnpm install` + turbo build / start. See [`backend/render.yaml`](../backend/render.yaml) notes.
 
 ### Environment variables (required)
 
-| Variable | Notes |
-| --- | --- |
-| `NODE_ENV` | `production` |
-| `HOST` | `0.0.0.0` |
-| `MONGODB_URI` | Atlas (or other) connection string |
-| `REDIS_URL` | Redis / Upstash / Render Redis |
-| `JWT_ACCESS_SECRET` | ≥ 32 chars |
-| `JWT_REFRESH_SECRET` | ≥ 32 chars |
-| `CORS_ORIGINS` | Your Vercel origin(s), comma-separated e.g. `https://your-app.vercel.app` |
-| `COOKIE_SECURE` | `true` |
+| Variable             | Notes                                                                     |
+| -------------------- | ------------------------------------------------------------------------- |
+| `NODE_ENV`           | `production`                                                              |
+| `HOST`               | `0.0.0.0`                                                                 |
+| `MONGODB_URI`        | Atlas (or other) connection string                                        |
+| `REDIS_URL`          | Redis / Upstash / Render Redis                                            |
+| `JWT_ACCESS_SECRET`  | ≥ 32 chars                                                                |
+| `JWT_REFRESH_SECRET` | ≥ 32 chars                                                                |
+| `CORS_ORIGINS`       | Your Vercel origin(s), comma-separated e.g. `https://your-app.vercel.app` |
+| `COOKIE_SECURE`      | `true`                                                                    |
 
 `PORT` is injected by Render — do not hardcode it. The API already reads `process.env.PORT`.
 

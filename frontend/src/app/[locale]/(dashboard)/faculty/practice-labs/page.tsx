@@ -33,9 +33,9 @@ export default function FacultyPracticeLabsPage() {
     <PermissionGate permission={PERMISSIONS.LAB_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">Practice Labs</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold">Your coding labs</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-primary text-sm font-medium">Practice Labs</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold">Your coding labs</h1>
+          <p className="text-muted-foreground mt-2 text-sm">
             Create problems, review attempts, and track success rates.
           </p>
         </div>
@@ -77,11 +77,17 @@ export default function FacultyPracticeLabsPage() {
             ) : listQuery.isLoading ? (
               <Skeleton className="h-24 w-full" />
             ) : rows.length === 0 ? (
-              <EmptyState title="No labs yet" description="Create a practice lab for your course." />
+              <EmptyState
+                title="No labs yet"
+                description="Create a practice lab for your course."
+              />
             ) : (
-              <ul className="divide-y divide-border/60">
+              <ul className="divide-border/60 divide-y">
                 {rows.map((lab) => (
-                  <li key={lab.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <li
+                    key={lab.id}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3"
+                  >
                     <div>
                       <p className="font-medium">{lab.title}</p>
                       <div className="mt-1 flex gap-2 text-xs">
@@ -91,7 +97,12 @@ export default function FacultyPracticeLabsPage() {
                     </div>
                     <div className="flex gap-2">
                       {lab.status === 'draft' ? (
-                        <Button size="sm" onClick={() => { publish.mutate(lab.id); }}>
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            publish.mutate(lab.id);
+                          }}
+                        >
                           Publish
                         </Button>
                       ) : null}

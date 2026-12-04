@@ -79,14 +79,12 @@ export const enrollmentApi = {
     return { items: data?.items ?? [], meta: meta ?? emptyMeta(params?.page, params?.limit) };
   },
 
-  create: (body: EnrollmentCreateBody) =>
-    apiClient.post<Enrollment>(API_ROUTES.ENROLLMENTS, body),
+  create: (body: EnrollmentCreateBody) => apiClient.post<Enrollment>(API_ROUTES.ENROLLMENTS, body),
 
   update: (id: string, body: EnrollmentUpdateBody) =>
     apiClient.patch<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}`, body),
 
-  approve: (id: string) =>
-    apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/approve`),
+  approve: (id: string) => apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/approve`),
 
   reject: (id: string, reason?: string) =>
     apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/reject`, { reason }),
@@ -94,13 +92,11 @@ export const enrollmentApi = {
   withdraw: (id: string, reason?: string) =>
     apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/withdraw`, { reason }),
 
-  complete: (id: string) =>
-    apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/complete`),
+  complete: (id: string) => apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/complete`),
 
   archive: (id: string) => apiClient.delete<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}`),
 
-  restore: (id: string) =>
-    apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/restore`),
+  restore: (id: string) => apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/${id}/restore`),
 
   bulkApprove: (body: EnrollmentBulkApproveBody) =>
     apiClient.post<{ modified: number }>(`${API_ROUTES.ENROLLMENTS}/bulk/approve`, body),
@@ -115,9 +111,7 @@ export const enrollmentApi = {
     apiClient.post<Enrollment>(`${API_ROUTES.ENROLLMENTS}/self-enroll`, body),
 
   waitlist: () =>
-    apiClient.get<{ items: EnrollmentWaitlistEntry[] }>(
-      `${API_ROUTES.ENROLLMENTS}/waitlist`,
-    ),
+    apiClient.get<{ items: EnrollmentWaitlistEntry[] }>(`${API_ROUTES.ENROLLMENTS}/waitlist`),
 
   leaveWaitlist: (courseId: string) =>
     apiClient.post(`${API_ROUTES.ENROLLMENTS}/waitlist/${courseId}/leave`),

@@ -57,10 +57,7 @@ export async function resolveProvisionIdentifiers(
   overrides?: { slug?: string; code?: string },
 ): Promise<{ slug: string; code: string }> {
   const trimmedSlug = overrides?.slug?.trim().toLowerCase();
-  const baseSlug =
-    trimmedSlug ||
-    generateSlug(institutionName).slice(0, 48) ||
-    'campus';
+  const baseSlug = trimmedSlug || generateSlug(institutionName).slice(0, 48) || 'campus';
   const slug = await ensureUniqueSlug(baseSlug, institutionSlugExists);
 
   const baseCode = overrides?.code?.trim().toUpperCase() || baseCodeFromName(institutionName, slug);

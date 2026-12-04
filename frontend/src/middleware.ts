@@ -70,9 +70,7 @@ function stripLocale(pathname: string): string {
 
 function matchesPrefix(path: string, prefixes: readonly string[]): boolean {
   const normalized = path === '' ? '/' : path;
-  return prefixes.some(
-    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`),
-  );
+  return prefixes.some((prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`));
 }
 
 function isPublicAuthRoute(pathWithoutLocale: string): boolean {
@@ -89,10 +87,12 @@ export default async function middleware(request: NextRequest) {
   const roleCookie = request.cookies.get(MIDDLEWARE_AUTH.ROLE_COOKIE_NAME)?.value ?? null;
   const activeRole = await parseRoleCookie(roleCookie);
 
-  if (LEGACY_SUPERADMIN_SIGN_IN.includes(pathWithoutLocale as (typeof LEGACY_SUPERADMIN_SIGN_IN)[number])) {
-    return NextResponse.redirect(
-      new URL(`/${locale}${APP_ROUTES.SUPERADMIN_LOGIN}`, request.url),
-    );
+  if (
+    LEGACY_SUPERADMIN_SIGN_IN.includes(
+      pathWithoutLocale as (typeof LEGACY_SUPERADMIN_SIGN_IN)[number],
+    )
+  ) {
+    return NextResponse.redirect(new URL(`/${locale}${APP_ROUTES.SUPERADMIN_LOGIN}`, request.url));
   }
 
   const isProtected = matchesPrefix(pathWithoutLocale, PROTECTED_PATH_PREFIXES);

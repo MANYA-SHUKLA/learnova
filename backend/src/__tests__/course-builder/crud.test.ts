@@ -27,7 +27,12 @@ describe('course builder CRUD operations', () => {
   });
 
   it('validates reorder persistence', () => {
-    const workflow = ['validate_payload', 'persist_order_indexes', 'audit_reordered', 'publish_event'];
+    const workflow = [
+      'validate_payload',
+      'persist_order_indexes',
+      'audit_reordered',
+      'publish_event',
+    ];
     expect(workflow).toContain('persist_order_indexes');
   });
 

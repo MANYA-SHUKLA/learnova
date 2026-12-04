@@ -40,8 +40,7 @@ export const notificationApi = {
 
   unreadCount: () => apiClient.get<{ unreadCount: number }>(`${base}/unread-count`),
 
-  markRead: (notificationId: string) =>
-    apiClient.post(`${base}/${notificationId}/read`, {}),
+  markRead: (notificationId: string) => apiClient.post(`${base}/${notificationId}/read`, {}),
 
   markAllRead: () => apiClient.post(`${base}/read-all`, {}),
 

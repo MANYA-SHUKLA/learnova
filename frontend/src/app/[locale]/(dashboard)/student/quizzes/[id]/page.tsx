@@ -34,9 +34,15 @@ export default function StudentQuizAttemptPage() {
   const submitMutation = useSubmitQuizMutation();
 
   const [attemptId, setAttemptId] = useState<string | null>(null);
-  const [questions, setQuestions] = useState<{ id: string; question: string; options?: { id: string; optionText: string }[] }[]>([]);
+  const [questions, setQuestions] = useState<
+    { id: string; question: string; options?: { id: string; optionText: string }[] }[]
+  >([]);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
-  const [result, setResult] = useState<{ score: number; percentage: number; passed: boolean } | null>(null);
+  const [result, setResult] = useState<{
+    score: number;
+    percentage: number;
+    passed: boolean;
+  } | null>(null);
 
   const quiz = quizQuery.data;
   const canStart = useMemo(
@@ -98,17 +104,21 @@ export default function StudentQuizAttemptPage() {
           <Skeleton className="h-32 w-full rounded-2xl" />
         ) : quiz ? (
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{quiz.title}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+              {quiz.title}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm">
               {formatQuizType(quiz.quizType)} · {formatDuration(quiz.durationMinutes)} ·{' '}
               {quiz.passingMarks}/{quiz.totalMarks} {t('passMarks')}
             </p>
             {quiz.instructions ? (
-              <Card className="mt-4 rounded-2xl border-border/80">
+              <Card className="border-border/80 mt-4 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">{t('instructions')}</CardTitle>
-                  <CardDescription className="whitespace-pre-wrap">{quiz.instructions}</CardDescription>
+                  <CardDescription className="whitespace-pre-wrap">
+                    {quiz.instructions}
+                  </CardDescription>
                 </CardHeader>
               </Card>
             ) : null}
@@ -116,7 +126,7 @@ export default function StudentQuizAttemptPage() {
         ) : null}
 
         {result ? (
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-base">{t('resultTitle')}</CardTitle>
               <CardDescription>
@@ -141,7 +151,7 @@ export default function StudentQuizAttemptPage() {
         {attemptId && !result ? (
           <div className="space-y-6">
             {questions.map((q, index) => (
-              <Card key={q.id} className="rounded-2xl border-border/80">
+              <Card key={q.id} className="border-border/80 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-base">
                     {index + 1}. {q.question}
@@ -158,7 +168,9 @@ export default function StudentQuizAttemptPage() {
                               ? 'border-primary bg-primary/5'
                               : 'border-border/80 hover:border-primary/40'
                           }`}
-                          onClick={() => { toggleOption(q.id, opt.id, false); }}
+                          onClick={() => {
+                            toggleOption(q.id, opt.id, false);
+                          }}
                         >
                           {opt.optionText}
                         </button>

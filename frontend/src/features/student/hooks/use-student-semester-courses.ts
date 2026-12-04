@@ -77,10 +77,7 @@ export function useStudentSemesterCourses(enabled = true) {
     );
   }, [enrollmentsQuery.data, semesterId, programId, catalogCourseIds]);
 
-  const courseIds = useMemo(
-    () => new Set(enrollments.map((row) => row.courseId)),
-    [enrollments],
-  );
+  const courseIds = useMemo(() => new Set(enrollments.map((row) => row.courseId)), [enrollments]);
 
   return {
     semesterId,

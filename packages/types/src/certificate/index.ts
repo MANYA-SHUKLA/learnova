@@ -18,13 +18,7 @@ export type CertificateDocumentType =
   | 'distinction';
 
 export type CertificateStatus =
-  | 'draft'
-  | 'generated'
-  | 'issued'
-  | 'published'
-  | 'revoked'
-  | 'archived'
-  | 'expired';
+  'draft' | 'generated' | 'issued' | 'published' | 'revoked' | 'archived' | 'expired';
 
 export type TranscriptType = 'semester' | 'complete' | 'course_wise' | 'official';
 

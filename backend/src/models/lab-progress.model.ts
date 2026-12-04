@@ -31,10 +31,7 @@ const labProgressSchema = new Schema(
   { timestamps: true, collection: 'lab_progress' },
 );
 
-labProgressSchema.index(
-  { institutionId: 1, practiceLabId: 1, studentId: 1 },
-  { unique: true },
-);
+labProgressSchema.index({ institutionId: 1, practiceLabId: 1, studentId: 1 }, { unique: true });
 
 export type LabProgressDocument = InferSchemaType<typeof labProgressSchema> & {
   _id: Types.ObjectId;

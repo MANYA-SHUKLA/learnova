@@ -25,23 +25,23 @@ Exam-specific code should only add:
 
 ## Location
 
-| Layer | Path |
-| --- | --- |
-| Engine orchestration | `backend/src/services/coding-engine/` |
-| Pure scoring | `@learnova/shared` → `coding/*` (also `@learnova/shared/coding`) |
-| Language constants | `@learnova/constants` → `practice-lab` language catalog |
-| Judge0 client | `coding-engine/judge0.client.ts` |
+| Layer                | Path                                                             |
+| -------------------- | ---------------------------------------------------------------- |
+| Engine orchestration | `backend/src/services/coding-engine/`                            |
+| Pure scoring         | `@learnova/shared` → `coding/*` (also `@learnova/shared/coding`) |
+| Language constants   | `@learnova/constants` → `practice-lab` language catalog          |
+| Judge0 client        | `coding-engine/judge0.client.ts`                                 |
 
 ## Reusable services
 
-| Service | Responsibility |
-| --- | --- |
-| `judge0Client` | Sandboxed execution (Docker via Judge0 CE) + offline mock |
-| `codingLanguageService` | Language catalog, Judge0 ids, Monaco ids, boilerplates |
-| `CodingEngine.run()` | Interactive run + execution history persistence |
-| `CodingEngine.evaluate()` | Hidden/public test case evaluation + weighted scoring |
-| `CodingEngineStorage` | Pluggable submission / history storage |
-| Shared scoring | `normalizeOutput`, `outputsMatch`, `computeSubmissionScore`, `mapJudge0StatusToExecutionStatus` |
+| Service                   | Responsibility                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------- |
+| `judge0Client`            | Sandboxed execution (Docker via Judge0 CE) + offline mock                                       |
+| `codingLanguageService`   | Language catalog, Judge0 ids, Monaco ids, boilerplates                                          |
+| `CodingEngine.run()`      | Interactive run + execution history persistence                                                 |
+| `CodingEngine.evaluate()` | Hidden/public test case evaluation + weighted scoring                                           |
+| `CodingEngineStorage`     | Pluggable submission / history storage                                                          |
+| Shared scoring            | `normalizeOutput`, `outputsMatch`, `computeSubmissionScore`, `mapJudge0StatusToExecutionStatus` |
 
 ## Usage (Practice Lab)
 

@@ -545,7 +545,7 @@ export class ProjectService {
         limit: query.limit ?? 20,
         sortBy: query.sortBy ?? 'createdAt',
         sortOrder: query.sortOrder ?? 'desc',
-      } as ProjectListQuery,
+      },
       actor,
     );
   }
@@ -858,9 +858,7 @@ export class ProjectService {
     if (!project) throw new NotFoundError('Project not found');
     await this.assertProjectWriteAccess(project, actor, institutionId);
 
-    const order =
-      input.order ??
-      (await projectRepository.countMilestones(input.projectId));
+    const order = input.order ?? (await projectRepository.countMilestones(input.projectId));
 
     const doc = await projectRepository.createMilestone({
       institutionId: oid(institutionId),
@@ -1075,10 +1073,7 @@ export class ProjectService {
       throw new ConflictError('Team is pending faculty approval');
     }
 
-    const project = await projectRepository.findProjectById(
-      institutionId,
-      String(team.projectId),
-    );
+    const project = await projectRepository.findProjectById(institutionId, String(team.projectId));
     if (!project) throw new NotFoundError('Project not found');
     if (project.status !== 'published' && project.status !== 'open') {
       throw new ForbiddenError('Project is not open for team formation');
@@ -1205,10 +1200,7 @@ export class ProjectService {
     const team = await projectRepository.findTeamById(institutionId, teamId);
     if (!team) throw new NotFoundError('Team not found');
 
-    const project = await projectRepository.findProjectById(
-      institutionId,
-      String(team.projectId),
-    );
+    const project = await projectRepository.findProjectById(institutionId, String(team.projectId));
     if (!project) throw new NotFoundError('Project not found');
 
     if (actor.role === 'student') {
@@ -1248,10 +1240,7 @@ export class ProjectService {
     const team = await projectRepository.findTeamById(institutionId, teamId);
     if (!team) throw new NotFoundError('Team not found');
 
-    const project = await projectRepository.findProjectById(
-      institutionId,
-      String(team.projectId),
-    );
+    const project = await projectRepository.findProjectById(institutionId, String(team.projectId));
     if (!project) throw new NotFoundError('Project not found');
     await this.assertProjectReadAccess(project, actor, institutionId);
 
@@ -1263,10 +1252,7 @@ export class ProjectService {
     const team = await projectRepository.findTeamById(institutionId, teamId);
     if (!team) throw new NotFoundError('Team not found');
 
-    const project = await projectRepository.findProjectById(
-      institutionId,
-      String(team.projectId),
-    );
+    const project = await projectRepository.findProjectById(institutionId, String(team.projectId));
     if (!project) throw new NotFoundError('Project not found');
 
     if (actor.role === 'student') {
@@ -1327,10 +1313,7 @@ export class ProjectService {
         throw new ForbiddenError('Access denied');
       }
     } else if (!canManage(actor)) {
-      const project = await projectRepository.findProjectById(
-        institutionId,
-        String(doc.projectId),
-      );
+      const project = await projectRepository.findProjectById(institutionId, String(doc.projectId));
       if (!project) throw new NotFoundError('Project not found');
       await this.assertProjectWriteAccess(project, actor, institutionId);
     }
@@ -1346,11 +1329,7 @@ export class ProjectService {
       throw new ForbiddenError('Project is not open for submissions');
     }
 
-    const { student, teamId } = await this.resolveSubmissionContext(
-      project,
-      actor,
-      institutionId,
-    );
+    const { student, teamId } = await this.resolveSubmissionContext(project, actor, institutionId);
 
     const payload = {
       ...this.submissionPayload(input),
@@ -1405,14 +1384,10 @@ export class ProjectService {
     const project = await projectRepository.findProjectById(institutionId, input.projectId);
     if (!project) throw new NotFoundError('Project not found');
 
-    const { student, teamId } = await this.resolveSubmissionContext(
-      project,
-      actor,
-      institutionId,
-    );
+    const { student, teamId } = await this.resolveSubmissionContext(project, actor, institutionId);
 
     const window = evaluateSubmissionWindow({
-      status: project.status as ProjectStatus,
+      status: project.status,
       dueDate: project.dueDate ?? null,
       closeDate: project.closeDate ?? null,
       allowLateSubmission: project.lateSubmissionAllowed,
@@ -1566,7 +1541,7 @@ export class ProjectService {
 
     const check = canMarkEvaluationReady({
       submissionStatus: submission.status,
-      evaluationStatus: submission.evaluationStatus as 'pending' | 'ready' | 'exported' | undefined,
+      evaluationStatus: submission.evaluationStatus,
     });
     if (!check.ok) {
       throw new ConflictError(check.reason);
@@ -1727,10 +1702,7 @@ export class ProjectService {
     const doc = await projectRepository.findReviewById(institutionId, id);
     if (!doc) throw new NotFoundError('Review not found');
 
-    const project = await projectRepository.findProjectById(
-      institutionId,
-      String(doc.projectId),
-    );
+    const project = await projectRepository.findProjectById(institutionId, String(doc.projectId));
     if (!project) throw new NotFoundError('Project not found');
     await this.assertProjectReadAccess(project, actor, institutionId);
 
@@ -1871,12 +1843,7 @@ export class ProjectService {
       projectId: { $in: projectIds },
     };
 
-    const [
-      projectsCreated,
-      activeTeams,
-      pendingReviews,
-      pendingEvaluation,
-    ] = await Promise.all([
+    const [projectsCreated, activeTeams, pendingReviews, pendingEvaluation] = await Promise.all([
       ProjectModel.countDocuments({
         institutionId: institutionOid,
         deletedAt: null,
@@ -1915,23 +1882,23 @@ export class ProjectService {
     const courseIds = await this.enrolledCourseIds(student._id, institutionId);
 
     const [publishedProjects, submissions] = await Promise.all([
-        ProjectModel.find({
-          institutionId: institutionOid,
-          deletedAt: null,
-          status: { $in: ['published', 'open'] },
-          courseId: { $in: courseIds },
-        })
-          .select('_id allowPeerReview peerReviewsRequired')
-          .exec(),
-        ProjectSubmissionModel.find({
-          institutionId: institutionOid,
-          deletedAt: null,
-          studentId: student._id,
-          status: { $ne: 'draft' },
-        })
-          .select('status projectId _id')
-          .exec(),
-      ]);
+      ProjectModel.find({
+        institutionId: institutionOid,
+        deletedAt: null,
+        status: { $in: ['published', 'open'] },
+        courseId: { $in: courseIds },
+      })
+        .select('_id allowPeerReview peerReviewsRequired')
+        .exec(),
+      ProjectSubmissionModel.find({
+        institutionId: institutionOid,
+        deletedAt: null,
+        studentId: student._id,
+        status: { $ne: 'draft' },
+      })
+        .select('status projectId _id')
+        .exec(),
+    ]);
 
     return {
       myProjects: publishedProjects.length,
@@ -1955,10 +1922,7 @@ export class ProjectService {
     }
 
     const stats = await projectRepository.getStats(institutionId);
-    const submissionRate = computeSubmissionRate(
-      stats.totalSubmissions,
-      stats.published * 10,
-    );
+    const submissionRate = computeSubmissionRate(stats.totalSubmissions, stats.published * 10);
 
     return {
       totalProjects: stats.total,
@@ -1989,7 +1953,7 @@ export class ProjectService {
     const student = await this.resolveStudent(actor, institutionId);
     const courseIds = await this.enrolledCourseIds(student._id, institutionId);
 
-    let filter = projectRepository.buildProjectFilter(institutionId, query);
+    const filter = projectRepository.buildProjectFilter(institutionId, query);
     mergeAnd(filter, {
       courseId: { $in: courseIds },
       status: { $in: ['published', 'open'] },
@@ -2007,7 +1971,11 @@ export class ProjectService {
   async bulkPublish(ids: string[], actor: ActorContext) {
     const institutionId = requireTenant(actor);
     if (actor.role === 'student') throw new ForbiddenError('Students cannot bulk publish');
-    const modified = await projectRepository.bulkUpdateProjectStatus(institutionId, ids, 'published');
+    const modified = await projectRepository.bulkUpdateProjectStatus(
+      institutionId,
+      ids,
+      'published',
+    );
     for (const id of ids) {
       eventBus.emit(EVENTS.PROJECT_PUBLISHED, { projectId: id, institutionId });
     }
@@ -2017,7 +1985,11 @@ export class ProjectService {
   async bulkArchive(ids: string[], actor: ActorContext) {
     const institutionId = requireTenant(actor);
     if (actor.role === 'student') throw new ForbiddenError('Students cannot bulk archive');
-    const modified = await projectRepository.bulkUpdateProjectStatus(institutionId, ids, 'archived');
+    const modified = await projectRepository.bulkUpdateProjectStatus(
+      institutionId,
+      ids,
+      'archived',
+    );
     return { modified };
   }
 
@@ -2300,10 +2272,7 @@ export class ProjectService {
     await this.assertProjectReadAccess(project, actor, institutionId);
 
     if (input.parentCommentId) {
-      const parent = await projectRepository.findCommentById(
-        institutionId,
-        input.parentCommentId,
-      );
+      const parent = await projectRepository.findCommentById(institutionId, input.parentCommentId);
       if (!parent) throw new NotFoundError('Parent comment not found');
     }
 
@@ -2328,11 +2297,7 @@ export class ProjectService {
     return toDto(doc);
   }
 
-  async replyToComment(
-    commentId: string,
-    body: string,
-    actor: ActorContext,
-  ) {
+  async replyToComment(commentId: string, body: string, actor: ActorContext) {
     const institutionId = requireTenant(actor);
     const parent = await projectRepository.findCommentById(institutionId, commentId);
     if (!parent) throw new NotFoundError('Comment not found');

@@ -25,7 +25,7 @@ export default function DashboardHomePage() {
   }, [isLoading, isAuthenticated, user, router]);
 
   return (
-    <div className="flex flex-1 items-center justify-center bg-background py-24">
+    <div className="bg-background flex flex-1 items-center justify-center py-24">
       <Spinner size="lg" />
     </div>
   );

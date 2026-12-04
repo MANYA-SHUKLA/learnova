@@ -42,9 +42,9 @@ export function StatCard({
           <div className="min-w-0 flex-1 space-y-3">
             <p className="text-label text-muted-foreground">{label}</p>
             {loading ? (
-              <div className="h-8 w-24 animate-pulse rounded-lg bg-muted" />
+              <div className="bg-muted h-8 w-24 animate-pulse rounded-lg" />
             ) : (
-              <p className="font-display text-3xl font-semibold tabular-nums tracking-tight text-foreground transition-transform duration-300 group-hover:translate-x-0.5">
+              <p className="font-display text-foreground text-3xl font-semibold tabular-nums tracking-tight transition-transform duration-300 group-hover:translate-x-0.5">
                 {value}
               </p>
             )}
@@ -52,7 +52,7 @@ export function StatCard({
               {trend ? (
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-full px-2 py-0.5 text-caption font-medium',
+                    'text-caption inline-flex items-center rounded-full px-2 py-0.5 font-medium',
                     trend.positive ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger',
                   )}
                 >
@@ -65,15 +65,18 @@ export function StatCard({
           {Icon ? (
             <span
               className={cn(
-                'flex size-11 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-glow',
+                'group-hover:shadow-glow flex size-11 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110',
                 accentRing[accent],
               )}
             >
-              <Icon className="size-5 transition-transform duration-300 group-hover:scale-105" aria-hidden />
+              <Icon
+                className="size-5 transition-transform duration-300 group-hover:scale-105"
+                aria-hidden
+              />
             </span>
           ) : null}
         </div>
-        {action ? <div className="mt-4 border-t border-border/60 pt-4">{action}</div> : null}
+        {action ? <div className="border-border/60 mt-4 border-t pt-4">{action}</div> : null}
       </CardContent>
     </Card>
   );
@@ -87,13 +90,6 @@ export function StatGrid({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        'grid gap-4 sm:grid-cols-2 xl:grid-cols-4',
-        className,
-      )}
-    >
-      {children}
-    </div>
+    <div className={cn('grid gap-4 sm:grid-cols-2 xl:grid-cols-4', className)}>{children}</div>
   );
 }

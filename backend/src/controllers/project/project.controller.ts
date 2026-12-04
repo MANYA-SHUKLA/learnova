@@ -71,7 +71,10 @@ export async function getProjectStats(req: Request, res: Response, next: NextFun
 
 export async function listProjectAudit(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await projectService.listAudit(req.query.projectId as string | undefined, actorFrom(req));
+    const data = await projectService.listAudit(
+      req.query.projectId as string | undefined,
+      actorFrom(req),
+    );
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -220,10 +223,7 @@ export async function uploadProjectAttachment(req: Request, res: Response, next:
 
 export async function importProjects(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await projectService.import(
-      req.body as ProjectImportConfirmInput,
-      actorFrom(req),
-    );
+    const data = await projectService.import(req.body as ProjectImportConfirmInput, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -234,10 +234,7 @@ export async function importProjects(req: Request, res: Response, next: NextFunc
 
 export async function listMilestones(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await projectService.listMilestones(
-      req.query.projectId as string,
-      actorFrom(req),
-    );
+    const data = await projectService.listMilestones(req.query.projectId as string, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

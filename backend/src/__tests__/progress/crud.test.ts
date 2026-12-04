@@ -36,18 +36,10 @@ describe('progress completion rules', () => {
   });
 
   it('derives learning status for module/course rollup', () => {
-    expect(
-      deriveLearningStatus({ completedCount: 0, totalCount: 5 }),
-    ).toBe('not_started');
-    expect(
-      deriveLearningStatus({ completedCount: 2, totalCount: 5 }),
-    ).toBe('in_progress');
-    expect(
-      deriveLearningStatus({ completedCount: 5, totalCount: 5 }),
-    ).toBe('completed');
-    expect(
-      deriveLearningStatus({ completedCount: 1, totalCount: 5, paused: true }),
-    ).toBe('paused');
+    expect(deriveLearningStatus({ completedCount: 0, totalCount: 5 })).toBe('not_started');
+    expect(deriveLearningStatus({ completedCount: 2, totalCount: 5 })).toBe('in_progress');
+    expect(deriveLearningStatus({ completedCount: 5, totalCount: 5 })).toBe('completed');
+    expect(deriveLearningStatus({ completedCount: 1, totalCount: 5, paused: true })).toBe('paused');
   });
 
   it('module completes when all published lessons complete', () => {
@@ -64,9 +56,9 @@ describe('progress completion rules', () => {
   it('course completes when all published modules/lessons complete', () => {
     const published = 10;
     const completed = 10;
-    expect(
-      deriveLearningStatus({ completedCount: completed, totalCount: published }),
-    ).toBe('completed');
+    expect(deriveLearningStatus({ completedCount: completed, totalCount: published })).toBe(
+      'completed',
+    );
   });
 
   it('estimates remaining minutes from progress', () => {

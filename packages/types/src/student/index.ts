@@ -1,13 +1,7 @@
 import type { ID } from '../common/index.js';
 
 export type StudentStatus =
-  | 'active'
-  | 'inactive'
-  | 'suspended'
-  | 'graduated'
-  | 'dropped'
-  | 'transferred'
-  | 'archived';
+  'active' | 'inactive' | 'suspended' | 'graduated' | 'dropped' | 'transferred' | 'archived';
 
 export type StudentGender = 'male' | 'female' | 'other' | 'prefer_not_to_say';
 

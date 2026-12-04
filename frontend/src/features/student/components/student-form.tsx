@@ -113,8 +113,9 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
   useEffect(() => {
     const year = Number(form.yearOfStudy);
     if (!form.yearOfStudy.trim() || Number.isNaN(year) || year < 1) return;
-    const fromProgram = programsQuery.data?.items.find((p) => p.id === form.programId)
-      ?.durationYears;
+    const fromProgram = programsQuery.data?.items.find(
+      (p) => p.id === form.programId,
+    )?.durationYears;
     const parsedDuration = form.programDuration ? Number(form.programDuration) : null;
     const programDuration =
       parsedDuration && !Number.isNaN(parsedDuration)
@@ -250,7 +251,9 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
             email: credentials.email,
             temporaryPassword: credentials.temporaryPassword,
           }}
-          onDone={() => { router.push(APP_ROUTES.INSTITUTION_STUDENTS); }}
+          onDone={() => {
+            router.push(APP_ROUTES.INSTITUTION_STUDENTS);
+          }}
         />
       </PermissionGate>
     );
@@ -273,7 +276,9 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
         readOnly={opts?.readOnly}
         placeholder={opts?.placeholder}
         autoComplete={opts?.autoComplete}
-        onChange={(e) => { set(key, e.target.value); }}
+        onChange={(e) => {
+          set(key, e.target.value);
+        }}
       />
     </div>
   );
@@ -285,8 +290,10 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
         type="checkbox"
         checked={Boolean(form[key])}
         disabled={pending}
-        onChange={(e) => { set(key, e.target.checked); }}
-        className="h-4 w-4 rounded border-input"
+        onChange={(e) => {
+          set(key, e.target.checked);
+        }}
+        className="border-input h-4 w-4 rounded"
       />
       <label htmlFor={key} className="text-sm font-medium">
         {label}
@@ -296,17 +303,17 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
 
   return (
     <PermissionGate permission={PERMISSIONS.STUDENT_MANAGE} enforce>
-      <Card className="mx-auto w-full max-w-3xl rounded-2xl border-border/80 shadow-soft-md">
+      <Card className="border-border/80 shadow-soft-md mx-auto w-full max-w-3xl rounded-2xl">
         <CardHeader>
           <CardTitle>{mode === 'create' ? 'Create student' : 'Edit student'}</CardTitle>
           <CardDescription>
-            Choose degree program and semester first — the section list only shows matching
-            classes (e.g. B.Tech CSE Sem V for 3rd-year CSE, not ECE).
+            Choose degree program and semester first — the section list only shows matching classes
+            (e.g. B.Tech CSE Sem V for 3rd-year CSE, not ECE).
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {error ? (
-            <p className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
+            <p className="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2 text-sm">
               {error}
             </p>
           ) : null}
@@ -315,10 +322,13 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
             {mode === 'edit' ? (
               <>
                 {field('studentId', 'Student ID', { autoComplete: 'off', readOnly: true })}
-                {field('admissionNumber', 'Admission number', { autoComplete: 'off', readOnly: true })}
+                {field('admissionNumber', 'Admission number', {
+                  autoComplete: 'off',
+                  readOnly: true,
+                })}
               </>
             ) : (
-              <p className="col-span-full text-sm text-muted-foreground">
+              <p className="text-muted-foreground col-span-full text-sm">
                 Student ID and admission number will be assigned automatically when you save.
               </p>
             )}
@@ -339,9 +349,30 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
             {field('nationality', 'Nationality')}
             {field('religion', 'Religion')}
             {field('category', 'Category')}
-            <CampusSelect id="campusId" value={form.campusId} disabled={pending} onChange={(value) => { set('campusId', value); }} />
-            <SchoolSelect id="schoolId" value={form.schoolId} disabled={pending} onChange={(value) => { set('schoolId', value); }} />
-            <DepartmentSelect id="departmentId" value={form.departmentId} disabled={pending} onChange={(value) => { set('departmentId', value); }} />
+            <CampusSelect
+              id="campusId"
+              value={form.campusId}
+              disabled={pending}
+              onChange={(value) => {
+                set('campusId', value);
+              }}
+            />
+            <SchoolSelect
+              id="schoolId"
+              value={form.schoolId}
+              disabled={pending}
+              onChange={(value) => {
+                set('schoolId', value);
+              }}
+            />
+            <DepartmentSelect
+              id="departmentId"
+              value={form.departmentId}
+              disabled={pending}
+              onChange={(value) => {
+                set('departmentId', value);
+              }}
+            />
             <ProgramSelect
               id="programId"
               btechOnly
@@ -349,22 +380,38 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
               disabled={pending}
               onChange={onProgramChange}
             />
-            <AcademicYearSelect id="academicYearId" value={form.academicYearId} disabled={pending} onChange={(value) => { set('academicYearId', value); }} />
-            <SemesterSelect id="semesterId" value={form.semesterId} disabled={pending} onChange={onSemesterChange} />
+            <AcademicYearSelect
+              id="academicYearId"
+              value={form.academicYearId}
+              disabled={pending}
+              onChange={(value) => {
+                set('academicYearId', value);
+              }}
+            />
+            <SemesterSelect
+              id="semesterId"
+              value={form.semesterId}
+              disabled={pending}
+              onChange={onSemesterChange}
+            />
             <SectionSelect
               id="sectionId"
               value={form.sectionId}
               programId={form.programId}
               semesterId={form.semesterId}
               disabled={pending}
-              onChange={(value) => { set('sectionId', value); }}
+              onChange={(value) => {
+                set('sectionId', value);
+              }}
             />
             <BatchSelect
               id="batchId"
               value={form.batchId}
               programId={form.programId}
               disabled={pending}
-              onChange={(value) => { set('batchId', value); }}
+              onChange={(value) => {
+                set('batchId', value);
+              }}
             />
             {field('admissionDate', 'Admission date', { type: 'date' })}
             {field('expectedGraduationDate', 'Expected graduation date', { type: 'date' })}
@@ -379,7 +426,9 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
               label="Gender"
               value={form.gender || ''}
               disabled={pending}
-              onChange={(v) => { set('gender', v); }}
+              onChange={(v) => {
+                set('gender', v);
+              }}
               options={[
                 { value: '', label: 'Not set' },
                 ...GENDERS.map((g) => ({ value: g, label: STUDENT_GENDER_LABELS[g] })),
@@ -390,7 +439,9 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
               label="Status"
               value={form.status}
               disabled={pending}
-              onChange={(v) => { set('status', v); }}
+              onChange={(v) => {
+                set('status', v);
+              }}
               options={STATUSES.filter((s) => s !== 'archived').map((s) => ({
                 value: s,
                 label: STUDENT_STATUS_LABELS[s],
@@ -451,10 +502,12 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
             </label>
             <textarea
               id="bio"
-              className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+              className="border-input bg-background min-h-28 w-full rounded-lg border px-3 py-2 text-sm"
               value={form.bio}
               disabled={pending}
-              onChange={(e) => { set('bio', e.target.value); }}
+              onChange={(e) => {
+                set('bio', e.target.value);
+              }}
             />
           </div>
         </CardContent>
@@ -475,7 +528,9 @@ export function StudentForm({ mode, initial }: StudentFormProps) {
             type="button"
             variant="outline"
             disabled={pending}
-            onClick={() => { router.push(APP_ROUTES.INSTITUTION_STUDENTS); }}
+            onClick={() => {
+              router.push(APP_ROUTES.INSTITUTION_STUDENTS);
+            }}
           >
             Cancel
           </Button>
@@ -507,10 +562,12 @@ function SelectField({
       </label>
       <select
         id={id}
-        className="flex h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+        className="border-input bg-background flex h-11 w-full rounded-lg border px-3 text-sm"
         value={value}
         disabled={disabled}
-        onChange={(e) => { onChange(e.target.value); }}
+        onChange={(e) => {
+          onChange(e.target.value);
+        }}
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

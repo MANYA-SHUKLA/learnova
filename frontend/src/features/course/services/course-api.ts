@@ -130,5 +130,6 @@ export const courseApi = {
   uploadThumbnail: (id: string, body: CourseThumbnailUploadBody) =>
     apiClient.post<Course>(`${API_ROUTES.COURSES}/${id}/thumbnail`, body),
 
-  removeThumbnail: (id: string) => apiClient.delete<Course>(`${API_ROUTES.COURSES}/${id}/thumbnail`),
+  removeThumbnail: (id: string) =>
+    apiClient.delete<Course>(`${API_ROUTES.COURSES}/${id}/thumbnail`),
 };

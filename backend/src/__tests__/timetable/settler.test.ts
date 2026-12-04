@@ -197,8 +197,12 @@ describe('timetable settler', () => {
       ],
     });
     expect(result.assignments[0]?.facultyId).toBe('f2');
-    expect(result.slots.some((slot) => slot.facultyId === 'f2' && slot.startTime === '09:00')).toBe(false);
-    expect(result.slots.some((slot) => slot.facultyId === 'f2' && slot.startTime === '10:00')).toBe(true);
+    expect(result.slots.some((slot) => slot.facultyId === 'f2' && slot.startTime === '09:00')).toBe(
+      false,
+    );
+    expect(result.slots.some((slot) => slot.facultyId === 'f2' && slot.startTime === '10:00')).toBe(
+      true,
+    );
   });
 
   it('does not schedule a course into a section of another program', () => {
@@ -230,7 +234,9 @@ describe('timetable settler', () => {
 
     expect(result.slots.length).toBeGreaterThan(0);
     expect(result.slots.every((slot) => DEFAULT_WORKING_DAYS.includes(slot.dayOfWeek))).toBe(true);
-    expect(result.slots.every((slot) => slot.startTime >= '09:00' && slot.endTime <= '18:00')).toBe(true);
+    expect(result.slots.every((slot) => slot.startTime >= '09:00' && slot.endTime <= '18:00')).toBe(
+      true,
+    );
     expect(
       result.slots.every((slot) =>
         DEFAULT_LECTURE_ROOMS.includes(slot.room as (typeof DEFAULT_LECTURE_ROOMS)[number]),
@@ -267,9 +273,11 @@ describe('timetable settler', () => {
     });
 
     expect(result.slots.length).toBeGreaterThan(0);
-    expect(result.slots.every((slot) => DEFAULT_LAB_ROOMS.includes(slot.room as (typeof DEFAULT_LAB_ROOMS)[number]))).toBe(
-      true,
-    );
+    expect(
+      result.slots.every((slot) =>
+        DEFAULT_LAB_ROOMS.includes(slot.room as (typeof DEFAULT_LAB_ROOMS)[number]),
+      ),
+    ).toBe(true);
   });
 
   it('keeps a subject shared by CSE and ECE as one combined class', () => {
@@ -320,7 +328,9 @@ describe('timetable settler', () => {
       ],
     });
 
-    const mathsSlots = result.slots.filter((slot) => slot.courseTitle === 'Engineering Mathematics I');
+    const mathsSlots = result.slots.filter(
+      (slot) => slot.courseTitle === 'Engineering Mathematics I',
+    );
     const meetings = new Map<string, typeof mathsSlots>();
     for (const slot of mathsSlots) {
       const key = `${slot.dayOfWeek}|${slot.startTime}|${slot.room}|${slot.facultyId}`;
@@ -334,7 +344,11 @@ describe('timetable settler', () => {
       expect(group.map((slot) => slot.sectionId).sort()).toEqual(['cse-y1', 'ece-y1']);
       expect(new Set(group.map((slot) => slot.facultyId)).size).toBe(1);
     }
-    expect(result.assignments.filter((row) => row.courseTitle === 'Engineering Mathematics I').map((row) => row.facultyId)).toEqual([
+    expect(
+      result.assignments
+        .filter((row) => row.courseTitle === 'Engineering Mathematics I')
+        .map((row) => row.facultyId),
+    ).toEqual([
       meetings.values().next().value?.[0]?.facultyId,
       meetings.values().next().value?.[0]?.facultyId,
     ]);
@@ -349,7 +363,9 @@ describe('timetable settler', () => {
     }
 
     const roomsAtNine = new Set(
-      result.slots.filter((slot) => slot.dayOfWeek === 'mon' && slot.startTime === '09:00').map((slot) => slot.room),
+      result.slots
+        .filter((slot) => slot.dayOfWeek === 'mon' && slot.startTime === '09:00')
+        .map((slot) => slot.room),
     );
     expect(roomsAtNine.size).toBeLessThanOrEqual(3);
     expect(result.warnings.some((warning) => warning.includes('combined class'))).toBe(true);
@@ -392,8 +408,20 @@ describe('timetable settler', () => {
       const year = String(4 - index);
       const courses: CourseRecord[] = [];
       const facultyRows: FacultyRecord[] = [
-        { id: `cse-f-${year}`, name: `CSE ${year}`, departmentId: 'cse', specialization: null, courseIds: [] },
-        { id: `ece-f-${year}`, name: `ECE ${year}`, departmentId: 'ece', specialization: null, courseIds: [] },
+        {
+          id: `cse-f-${year}`,
+          name: `CSE ${year}`,
+          departmentId: 'cse',
+          specialization: null,
+          courseIds: [],
+        },
+        {
+          id: `ece-f-${year}`,
+          name: `ECE ${year}`,
+          departmentId: 'ece',
+          specialization: null,
+          courseIds: [],
+        },
       ];
       for (const branch of ['CSE', 'ECE'] as const) {
         for (const subject of subjects) {

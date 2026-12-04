@@ -18,9 +18,7 @@ export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-export function omitUndefined<T extends Record<string, unknown>>(
-  obj: T,
-): Partial<T> {
+export function omitUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
   const result: Partial<T> = {};
   for (const key of Object.keys(obj) as (keyof T)[]) {
     if (obj[key] !== undefined) {

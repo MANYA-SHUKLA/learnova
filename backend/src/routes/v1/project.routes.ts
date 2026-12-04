@@ -136,11 +136,7 @@ projectRoutes.get('/projects/dashboard/faculty', ...readAuth, ctrl.facultyDashbo
 
 projectRoutes.get('/projects/dashboard/student', ...readAuth, ctrl.studentDashboard);
 
-projectRoutes.get(
-  '/projects/dashboard/institution',
-  ...manageAuth,
-  ctrl.institutionDashboard,
-);
+projectRoutes.get('/projects/dashboard/institution', ...manageAuth, ctrl.institutionDashboard);
 
 projectRoutes.get(
   '/projects/export',
@@ -380,12 +376,7 @@ projectRoutes.patch(
 
 // ------------------------------------------------------------------------- item
 
-projectRoutes.post(
-  '/projects',
-  ...writeAuth,
-  validate(createProjectSchema),
-  ctrl.createProject,
-);
+projectRoutes.post('/projects', ...writeAuth, validate(createProjectSchema), ctrl.createProject);
 
 projectRoutes.get(
   '/projects/:id',

@@ -79,7 +79,7 @@ export function mailMuted(text: string): string {
 }
 
 /** Credential / detail card — pale indigo panel like marketing cards */
-export function mailDetailCard(rows: Array<{ label: string; value: string; mono?: boolean }>): string {
+export function mailDetailCard(rows: { label: string; value: string; mono?: boolean }[]): string {
   const items = rows
     .map((row) => {
       const valueStyle = row.mono

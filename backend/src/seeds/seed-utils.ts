@@ -17,7 +17,10 @@ export async function resolveSeedInstitutionId(): Promise<string> {
   }
 
   institutionId = String(first._id);
-  logger.warn({ institutionId, name: first.name }, 'SEED_INSTITUTION_ID not set — using first institution');
+  logger.warn(
+    { institutionId, name: first.name },
+    'SEED_INSTITUTION_ID not set — using first institution',
+  );
   return institutionId;
 }
 
@@ -25,4 +28,9 @@ export function seedForceEnabled(): boolean {
   return process.env.SEED_FORCE === '1' || process.env.SEED_FORCE === 'true';
 }
 
-export { getSeedCounts, resolveSeedProfile, type SeedCounts, type SeedProfileName } from './seed-config.js';
+export {
+  getSeedCounts,
+  resolveSeedProfile,
+  type SeedCounts,
+  type SeedProfileName,
+} from './seed-config.js';

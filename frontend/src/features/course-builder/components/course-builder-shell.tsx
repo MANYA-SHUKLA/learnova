@@ -7,7 +7,13 @@
 import { useEffect } from 'react';
 import { APP_ROUTES } from '@learnova/constants';
 import { Button } from '@learnova/ui';
-import { ChevronRight, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from 'lucide-react';
+import {
+  ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
+} from 'lucide-react';
 import { useCourse } from '@/features/course';
 import { Link } from '@/lib/i18n/routing';
 import { useBuilderStore } from '../store/builder-store';
@@ -28,7 +34,10 @@ interface CourseBuilderShellProps {
   audience?: 'institution' | 'faculty';
 }
 
-export function CourseBuilderShell({ courseId, audience = 'institution' }: CourseBuilderShellProps) {
+export function CourseBuilderShell({
+  courseId,
+  audience = 'institution',
+}: CourseBuilderShellProps) {
   const query = useBuilderTree(courseId);
   const courseQuery = useCourse(courseId);
   const selectedLessonId = useBuilderStore((s) => s.selectedLessonId);
@@ -39,19 +48,21 @@ export function CourseBuilderShell({ courseId, audience = 'institution' }: Cours
   const reset = useBuilderStore((s) => s.reset);
 
   useEffect(() => {
-    return () => { reset(); };
+    return () => {
+      reset();
+    };
   }, [reset]);
 
   if (query.isLoading) {
     return (
       <div className="flex h-screen">
-        <div className="w-80 border-r border-border">
+        <div className="border-border w-80 border-r">
           <BuilderSidebarSkeleton />
         </div>
         <div className="flex-1">
           <BuilderEditorSkeleton />
         </div>
-        <div className="w-80 border-l border-border">
+        <div className="border-border w-80 border-l">
           <BuilderPropertiesSkeleton />
         </div>
       </div>
@@ -63,7 +74,7 @@ export function CourseBuilderShell({ courseId, audience = 'institution' }: Cours
       <div className="flex h-screen items-center justify-center">
         <div className="text-center">
           <h2 className="font-display text-xl font-semibold">Failed to load builder</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-2 text-sm">
             {query.error instanceof Error ? query.error.message : 'Unknown error'}
           </p>
           <Button onClick={() => void query.refetch()} className="mt-4">
@@ -79,39 +90,57 @@ export function CourseBuilderShell({ courseId, audience = 'institution' }: Cours
   const coursesHref =
     audience === 'faculty' ? APP_ROUTES.FACULTY_COURSES : APP_ROUTES.INSTITUTION_COURSES;
   const courseHref =
-    audience === 'faculty' ? APP_ROUTES.FACULTY_COURSES : `${APP_ROUTES.INSTITUTION_COURSES}/${courseId}`;
+    audience === 'faculty'
+      ? APP_ROUTES.FACULTY_COURSES
+      : `${APP_ROUTES.INSTITUTION_COURSES}/${courseId}`;
   const selectedLesson = selectedLessonId
     ? tree.modules.flatMap((m) => m.lessons).find((l) => l.id === selectedLessonId)
     : null;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="bg-background flex h-screen overflow-hidden">
       {!sidebarCollapsed ? (
-        <div className="w-80 shrink-0 border-r border-border/80 bg-sidebar/50 backdrop-blur-sm">
+        <div className="border-border/80 bg-sidebar/50 w-80 shrink-0 border-r backdrop-blur-sm">
           <ModuleSidebar courseId={courseId} modules={tree.modules} />
         </div>
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-background/90 px-4 py-2.5 backdrop-blur-md">
-          <Button type="button" variant="ghost" size="sm" className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring" onClick={toggleSidebar}>
-            {sidebarCollapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+        <div className="border-border/80 bg-background/90 flex items-center justify-between gap-3 border-b px-4 py-2.5 backdrop-blur-md">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="focus-visible:ring-ring rounded-xl focus-visible:ring-2"
+            onClick={toggleSidebar}
+          >
+            {sidebarCollapsed ? (
+              <PanelLeftOpen className="size-4" />
+            ) : (
+              <PanelLeftClose className="size-4" />
+            )}
             {sidebarCollapsed ? 'Outline' : 'Hide outline'}
           </Button>
           <div className="min-w-0 flex-1 text-center">
-            <nav aria-label="Breadcrumb" className="mb-1 flex items-center justify-center gap-1 text-caption text-muted-foreground">
-              <Link href={coursesHref} className="hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+            <nav
+              aria-label="Breadcrumb"
+              className="text-caption text-muted-foreground mb-1 flex items-center justify-center gap-1"
+            >
+              <Link
+                href={coursesHref}
+                className="hover:text-primary focus-visible:ring-ring rounded-sm focus-visible:outline-none focus-visible:ring-2"
+              >
                 Courses
               </Link>
               <ChevronRight className="size-3.5 shrink-0" aria-hidden />
               <Link
                 href={courseHref}
-                className="max-w-[10rem] truncate hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm sm:max-w-xs"
+                className="hover:text-primary focus-visible:ring-ring max-w-[10rem] truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 sm:max-w-xs"
               >
                 {courseTitle}
               </Link>
               <ChevronRight className="size-3.5 shrink-0" aria-hidden />
-              <span className="truncate font-medium text-foreground">Builder</span>
+              <span className="text-foreground truncate font-medium">Builder</span>
             </nav>
             <p className="text-caption text-muted-foreground">
               {tree.modules.length} modules ·{' '}
@@ -120,14 +149,24 @@ export function CourseBuilderShell({ courseId, audience = 'institution' }: Cours
           </div>
           <div className="flex items-center gap-2">
             <AiContentPanel courseId={courseId} onSaved={() => void query.refetch()} />
-            <Button type="button" variant="ghost" size="sm" className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring" onClick={toggleProperties}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="focus-visible:ring-ring rounded-xl focus-visible:ring-2"
+              onClick={toggleProperties}
+            >
               {propertiesCollapsed ? 'Properties' : 'Hide properties'}
-              {propertiesCollapsed ? <PanelRightOpen className="size-4" /> : <PanelRightClose className="size-4" />}
+              {propertiesCollapsed ? (
+                <PanelRightOpen className="size-4" />
+              ) : (
+                <PanelRightClose className="size-4" />
+              )}
             </Button>
           </div>
         </div>
 
-        <div className="flex-1 overflow-hidden bg-muted/10">
+        <div className="bg-muted/10 flex-1 overflow-hidden">
           {tree.modules.length === 0 ? (
             <BuilderEmptyState type="no-modules" />
           ) : !selectedLesson ? (
@@ -139,7 +178,7 @@ export function CourseBuilderShell({ courseId, audience = 'institution' }: Cours
       </div>
 
       {!propertiesCollapsed && selectedLesson ? (
-        <div className="w-80 shrink-0 overflow-y-auto border-l border-border/80 bg-card/80 backdrop-blur-sm">
+        <div className="border-border/80 bg-card/80 w-80 shrink-0 overflow-y-auto border-l backdrop-blur-sm">
           <LessonProperties courseId={courseId} lesson={selectedLesson} />
         </div>
       ) : null}

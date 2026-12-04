@@ -39,9 +39,7 @@ function parseBool(value: string | undefined, fallback: boolean): boolean {
 
 export type FeatureFlagMap = Record<FeatureFlag, boolean>;
 
-export function resolveFeatureFlags(
-  env: NodeJS.ProcessEnv = process.env,
-): FeatureFlagMap {
+export function resolveFeatureFlags(env: NodeJS.ProcessEnv = process.env): FeatureFlagMap {
   const flags = { ...FEATURE_FLAG_DEFAULTS };
   for (const key of Object.values(FEATURE_FLAGS)) {
     flags[key] = parseBool(env[key], FEATURE_FLAG_DEFAULTS[key]);
@@ -49,9 +47,6 @@ export function resolveFeatureFlags(
   return flags;
 }
 
-export function isFeatureEnabled(
-  flag: FeatureFlag,
-  env: NodeJS.ProcessEnv = process.env,
-): boolean {
+export function isFeatureEnabled(flag: FeatureFlag, env: NodeJS.ProcessEnv = process.env): boolean {
   return parseBool(env[flag], FEATURE_FLAG_DEFAULTS[flag]);
 }

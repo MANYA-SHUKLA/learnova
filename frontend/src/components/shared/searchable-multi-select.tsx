@@ -69,7 +69,9 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
   const triggerLabel = useMemo(() => {
     if (values.length === 0) return null;
     if (values.length === 1) {
-      return options.find((option) => option.value === values[0])?.label ?? `${values.length} selected`;
+      return (
+        options.find((option) => option.value === values[0])?.label ?? `${values.length} selected`
+      );
     }
     return `${values.length} selected`;
   }, [options, values]);
@@ -103,7 +105,9 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
   const openDropdown = () => {
     if (isDisabled || open) return;
     setOpen(true);
-    window.requestAnimationFrame(() => { setPanelVisible(true); });
+    window.requestAnimationFrame(() => {
+      setPanelVisible(true);
+    });
   };
 
   const toggleDropdown = () => {
@@ -145,7 +149,7 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
           {label}
         </label>
       ) : null}
-      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      {hint ? <p className="text-muted-foreground text-xs">{hint}</p> : null}
 
       <div ref={containerRef} className="relative">
         <button
@@ -156,7 +160,10 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
           aria-controls={listboxId}
           aria-haspopup="listbox"
           disabled={isDisabled}
-          className={cn(triggerClassName, open && 'border-primary/50 bg-muted/20 ring-2 ring-primary/15')}
+          className={cn(
+            triggerClassName,
+            open && 'border-primary/50 bg-muted/20 ring-primary/15 ring-2',
+          )}
           onClick={toggleDropdown}
         >
           <span
@@ -169,8 +176,8 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
           </span>
           <ChevronDown
             className={cn(
-              'h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out',
-              open && 'rotate-180 text-primary',
+              'text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200 ease-out',
+              open && 'text-primary rotate-180',
             )}
           />
         </button>
@@ -183,14 +190,16 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
               panelVisible ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0',
             )}
           >
-            <div className="border-b border-border/60 bg-muted/20 p-2">
+            <div className="border-border/60 bg-muted/20 border-b p-2">
               <Input
                 ref={searchRef}
                 value={query}
-                onChange={(e) => { setQuery(e.target.value); }}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                }}
                 placeholder={searchPlaceholder}
                 autoComplete="off"
-                className="h-9 rounded-lg border-border/70 bg-background"
+                className="border-border/70 bg-background h-9 rounded-lg"
                 aria-label={searchPlaceholder}
               />
             </div>
@@ -203,9 +212,9 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
               style={{ maxHeight: `${visibleRows * 2.5}rem` }}
             >
               {loading ? (
-                <p className="px-3 py-3 text-sm text-muted-foreground">Loading options…</p>
+                <p className="text-muted-foreground px-3 py-3 text-sm">Loading options…</p>
               ) : filtered.length === 0 ? (
-                <p className="px-3 py-3 text-sm text-muted-foreground">{emptyMessage}</p>
+                <p className="text-muted-foreground px-3 py-3 text-sm">{emptyMessage}</p>
               ) : (
                 filtered.map((option) => {
                   const checked = values.includes(option.value);
@@ -213,19 +222,23 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
                     <label
                       key={option.value}
                       className={cn(
-                        'group flex cursor-pointer items-start gap-2.5 px-3 py-2.5 text-sm transition-all duration-150 ease-out hover:bg-primary/10 hover:pl-4',
+                        'hover:bg-primary/10 group flex cursor-pointer items-start gap-2.5 px-3 py-2.5 text-sm transition-all duration-150 ease-out hover:pl-4',
                         checked && 'bg-primary/10 pl-4',
                       )}
-                      onMouseDown={(e) => { e.preventDefault(); }}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                      }}
                     >
                       <input
                         type="checkbox"
-                        className="mt-0.5 h-4 w-4 rounded border-input accent-primary transition-transform duration-150 group-hover:scale-110"
+                        className="border-input accent-primary mt-0.5 h-4 w-4 rounded transition-transform duration-150 group-hover:scale-110"
                         checked={checked}
                         disabled={isDisabled || option.disabled}
-                        onChange={() => { toggle(option.value); }}
+                        onChange={() => {
+                          toggle(option.value);
+                        }}
                       />
-                      <span className={cn('truncate', checked && 'font-medium text-primary')}>
+                      <span className={cn('truncate', checked && 'text-primary font-medium')}>
                         {option.label}
                       </span>
                     </label>
@@ -238,7 +251,7 @@ export function SearchableMultiSelect(props: SearchableMultiSelectProps) {
       </div>
 
       {values.length > 0 ? (
-        <p className="text-xs text-muted-foreground">{values.length} selected</p>
+        <p className="text-muted-foreground text-xs">{values.length} selected</p>
       ) : null}
     </div>
   );

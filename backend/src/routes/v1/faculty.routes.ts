@@ -75,12 +75,7 @@ facultyRoutes.patch(
   ctrl.updateOwnFacultyProfile,
 );
 
-facultyRoutes.post(
-  '/faculty',
-  ...manageAuth,
-  validate(createFacultySchema),
-  ctrl.createFaculty,
-);
+facultyRoutes.post('/faculty', ...manageAuth, validate(createFacultySchema), ctrl.createFaculty);
 
 facultyRoutes.post(
   '/faculty/import/preview',

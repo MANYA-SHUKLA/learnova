@@ -33,9 +33,13 @@ Monsoon 2026 implementation notes:
 - Shared subjects at the same time/faculty/room are combined sessions (both section labels).
 `.trim();
 
-type CatalogRow = { code: string; subject: string; faculty: string };
+interface CatalogRow {
+  code: string;
+  subject: string;
+  faculty: string;
+}
 
-export type JnuSemesterCatalog = {
+export interface JnuSemesterCatalog {
   /** Same course code + faculty for both B.Tech CSE and B.Tech ECE — one combined class when time/room match. */
   shared: CatalogRow[];
   cseOnly: CatalogRow[];
@@ -44,7 +48,7 @@ export type JnuSemesterCatalog = {
   ece: CatalogRow[];
   codes: Set<string>;
   sharedCodes: Set<string>;
-};
+}
 
 /** Physics uses EN201N (CSE) and EN201 (ECE) but is one shared subject in the official grid. */
 export const JNU_PHYSICS_CROSS_BRANCH = {
@@ -69,21 +73,53 @@ function semCatalog(
 export const JNU_BTECH_SEMESTER_CATALOG: Record<number, JnuSemesterCatalog> = {
   1: semCatalog(
     [
-      { code: 'EN104N', subject: 'Engineering Foundation-I (Computer Programming)', faculty: 'Dr. Ankit Kumar Jaiswal' },
-      { code: 'EN103', subject: 'Engineering Mathematics-I (Calculus and Transform)', faculty: 'Dr. Shashank Vadlamani' },
+      {
+        code: 'EN104N',
+        subject: 'Engineering Foundation-I (Computer Programming)',
+        faculty: 'Dr. Ankit Kumar Jaiswal',
+      },
+      {
+        code: 'EN103',
+        subject: 'Engineering Mathematics-I (Calculus and Transform)',
+        faculty: 'Dr. Shashank Vadlamani',
+      },
       { code: 'EN102', subject: 'Environmental Studies', faculty: 'Dr. K. Kranthi Kumar' },
-      { code: 'EN106M', subject: 'Engineering Drawing & Visualization', faculty: 'Dr. B. Sangmesh' },
+      {
+        code: 'EN106M',
+        subject: 'Engineering Drawing & Visualization',
+        faculty: 'Dr. B. Sangmesh',
+      },
       { code: 'EN108N', subject: 'English in Practice', faculty: 'Dr. Sandesha Rayapa' },
     ],
-    [{ code: 'EN201N', subject: 'Physics', faculty: 'Dr. Arvind Kumar / Dr. Lavish Kumar Singh / SPS Faculty' }],
-    [{ code: 'EN201', subject: 'Physics', faculty: 'Dr. Arvind Kumar / Dr. Lavish Kumar Singh / SPS Faculty' }],
+    [
+      {
+        code: 'EN201N',
+        subject: 'Physics',
+        faculty: 'Dr. Arvind Kumar / Dr. Lavish Kumar Singh / SPS Faculty',
+      },
+    ],
+    [
+      {
+        code: 'EN201',
+        subject: 'Physics',
+        faculty: 'Dr. Arvind Kumar / Dr. Lavish Kumar Singh / SPS Faculty',
+      },
+    ],
   ),
   3: semCatalog(
     [
       { code: 'EN303', subject: 'Digital Logic and Systems Design', faculty: 'Dr. Lakshmi Priya' },
-      { code: 'EN308', subject: 'Engineering Foundation-III (Introduction to AI)', faculty: 'Dr. Deepak Sharma' },
+      {
+        code: 'EN308',
+        subject: 'Engineering Foundation-III (Introduction to AI)',
+        faculty: 'Dr. Deepak Sharma',
+      },
       { code: 'EN469', subject: 'Linear Algebra', faculty: 'Dr. Rituraj Singh' },
-      { code: 'EN476', subject: 'Object Oriented Programming with JAVA', faculty: 'Dr. Anupama Namburu' },
+      {
+        code: 'EN476',
+        subject: 'Object Oriented Programming with JAVA',
+        faculty: 'Dr. Anupama Namburu',
+      },
       { code: 'EN405', subject: 'Data Base Management Systems', faculty: 'Dr. Benay Kumar Ray' },
     ],
     [],
@@ -92,7 +128,11 @@ export const JNU_BTECH_SEMESTER_CATALOG: Record<number, JnuSemesterCatalog> = {
   5: semCatalog(
     [
       { code: 'EN502', subject: 'Machine Learning', faculty: 'Dr. Jyoti Singh Kirar' },
-      { code: 'EN478N', subject: 'Professional Ethics and Technical Writing', faculty: 'Dr. Lavish Kumar Singh / New Faculty' },
+      {
+        code: 'EN478N',
+        subject: 'Professional Ethics and Technical Writing',
+        faculty: 'Dr. Lavish Kumar Singh / New Faculty',
+      },
     ],
     [
       { code: 'EN501', subject: 'Operating Systems', faculty: 'Dr. Anupama Namburu' },
@@ -101,7 +141,11 @@ export const JNU_BTECH_SEMESTER_CATALOG: Record<number, JnuSemesterCatalog> = {
       { code: 'EN453', subject: 'Software Engineering', faculty: 'Dr. Ankit Chaudhary' },
     ],
     [
-      { code: 'EN510N', subject: 'Electromagnetic Field Theory', faculty: 'Dr. Ashwini Kumar Arya' },
+      {
+        code: 'EN510N',
+        subject: 'Electromagnetic Field Theory',
+        faculty: 'Dr. Ashwini Kumar Arya',
+      },
       { code: 'EN511', subject: 'Control Systems', faculty: 'Dr. Renuka Devi' },
       { code: 'EN514M', subject: 'Microprocessors', faculty: 'Dr. Pushpendra Singh' },
       { code: 'EN408', subject: 'Analog Electronics', faculty: 'Dr. Ayushi Barthwal' },

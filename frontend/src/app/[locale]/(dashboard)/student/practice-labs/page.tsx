@@ -32,9 +32,9 @@ export default function StudentPracticeLabsPage() {
       <div className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-primary">Practice Labs</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold">Solve & practice</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="text-primary text-sm font-medium">Practice Labs</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold">Solve & practice</h1>
+            <p className="text-muted-foreground mt-2 text-sm">
               Write code in the browser, run tests, submit, and track your streak.
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function StudentPracticeLabsPage() {
                   description="Published practice problems will appear here."
                 />
               ) : (
-                <ul className="divide-y divide-border/60">
+                <ul className="divide-border/60 divide-y">
                   {problems.map((p) => (
                     <li key={p.id} className="flex items-center justify-between gap-3 py-3">
                       <div>
@@ -88,7 +88,7 @@ export default function StudentPracticeLabsPage() {
                         >
                           {p.title}
                         </Link>
-                        <div className="mt-1 flex gap-2 text-xs text-muted-foreground">
+                        <div className="text-muted-foreground mt-1 flex gap-2 text-xs">
                           <Badge variant="outline">{formatDifficulty(p.difficulty)}</Badge>
                           <span>{p.tags.slice(0, 3).join(', ')}</span>
                         </div>
@@ -109,13 +109,13 @@ export default function StudentPracticeLabsPage() {
             </CardHeader>
             <CardContent>
               {(dash?.recentActivity ?? []).length === 0 ? (
-                <p className="text-sm text-muted-foreground">No recent submissions.</p>
+                <p className="text-muted-foreground text-sm">No recent submissions.</p>
               ) : (
                 <ul className="space-y-3">
                   {dash?.recentActivity.map((item) => (
                     <li key={`${item.problemId}-${item.at}`} className="text-sm">
                       <p className="font-medium">{item.title}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {formatVerdict(item.verdict)} · {new Date(item.at).toLocaleString()}
                       </p>
                     </li>

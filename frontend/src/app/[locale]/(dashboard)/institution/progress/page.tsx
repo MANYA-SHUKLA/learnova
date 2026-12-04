@@ -56,19 +56,17 @@ export default function InstitutionProgressPage() {
     <PermissionGate permission={PERMISSIONS.PROGRESS_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         {dashboardQuery.isError ? (
           <ErrorState
             message={
-              dashboardQuery.error instanceof Error
-                ? dashboardQuery.error.message
-                : t('loadError')
+              dashboardQuery.error instanceof Error ? dashboardQuery.error.message : t('loadError')
             }
             onRetry={() => void dashboardQuery.refetch()}
           />
@@ -77,7 +75,7 @@ export default function InstitutionProgressPage() {
         <ProgressStatCards items={stats} loading={dashboardQuery.isLoading} />
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">{t('byDepartment')}</CardTitle>
               <CardDescription>{t('byDepartmentDescription')}</CardDescription>
@@ -88,16 +86,16 @@ export default function InstitutionProgressPage() {
                   <Skeleton key={i} className="h-12 w-full rounded-xl" />
                 ))
               ) : (data?.byDepartment.length ?? 0) === 0 ? (
-                <p className="text-sm text-muted-foreground">{t('noData')}</p>
+                <p className="text-muted-foreground text-sm">{t('noData')}</p>
               ) : (
                 data?.byDepartment.map((row) => (
                   <div
                     key={row.departmentId ?? row.label}
-                    className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2.5"
+                    className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2.5"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{row.label}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {t('studentsCount', { count: row.count })}
                       </p>
                     </div>
@@ -108,7 +106,7 @@ export default function InstitutionProgressPage() {
             </CardContent>
           </Card>
 
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">{t('byProgram')}</CardTitle>
               <CardDescription>{t('byProgramDescription')}</CardDescription>
@@ -119,16 +117,16 @@ export default function InstitutionProgressPage() {
                   <Skeleton key={i} className="h-12 w-full rounded-xl" />
                 ))
               ) : (data?.byProgram.length ?? 0) === 0 ? (
-                <p className="text-sm text-muted-foreground">{t('noData')}</p>
+                <p className="text-muted-foreground text-sm">{t('noData')}</p>
               ) : (
                 data?.byProgram.map((row) => (
                   <div
                     key={row.programId ?? row.label}
-                    className="flex items-center justify-between rounded-xl border border-border/70 px-3 py-2.5"
+                    className="border-border/70 flex items-center justify-between rounded-xl border px-3 py-2.5"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{row.label}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {t('studentsCount', { count: row.count })}
                       </p>
                     </div>
@@ -140,7 +138,7 @@ export default function InstitutionProgressPage() {
           </Card>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">{t('mostActive')}</CardTitle>
             <CardDescription>{t('mostActiveDescription')}</CardDescription>
@@ -151,16 +149,16 @@ export default function InstitutionProgressPage() {
                 <Skeleton key={i} className="h-14 w-full rounded-xl" />
               ))
             ) : (data?.mostActiveCourses.length ?? 0) === 0 ? (
-              <p className="text-sm text-muted-foreground">{t('noData')}</p>
+              <p className="text-muted-foreground text-sm">{t('noData')}</p>
             ) : (
               data?.mostActiveCourses.map((course) => (
                 <div
                   key={course.courseId}
-                  className="flex flex-col gap-2 rounded-xl border border-border/70 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                  className="border-border/70 flex flex-col gap-2 rounded-xl border px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{course.title}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-muted-foreground text-xs">
                       {course.hours}h · {formatPercent(course.averageProgress)}
                     </p>
                   </div>

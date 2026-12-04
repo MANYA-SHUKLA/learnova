@@ -48,9 +48,7 @@ export class EmailVerificationTokenRepository {
     return EmailVerificationTokenModel.create(data);
   }
 
-  async findValidByHash(
-    tokenHash: string,
-  ): Promise<EmailVerificationTokenDocument | null> {
+  async findValidByHash(tokenHash: string): Promise<EmailVerificationTokenDocument | null> {
     return EmailVerificationTokenModel.findOne({
       tokenHash,
       usedAt: null,

@@ -164,7 +164,9 @@ export function CourseImportPanel() {
           type="button"
           size="sm"
           variant={mode === 'file' ? 'default' : 'outline'}
-          onClick={() => { setMode('file'); }}
+          onClick={() => {
+            setMode('file');
+          }}
         >
           {t('modeFile')}
         </Button>
@@ -172,7 +174,9 @@ export function CourseImportPanel() {
           type="button"
           size="sm"
           variant={mode === 'program' ? 'default' : 'outline'}
-          onClick={() => { setMode('program'); }}
+          onClick={() => {
+            setMode('program');
+          }}
         >
           {t('modeProgram')}
         </Button>
@@ -210,12 +214,12 @@ export function CourseImportPanel() {
                   onChange={(e) => void onPdfFile(e.target.files?.[0] ?? null)}
                 />
                 {pdfLoading ? (
-                  <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <p className="text-muted-foreground flex items-center gap-2 text-xs">
                     <Spinner size="sm" />
                     {t('pdfParsing')}
                   </p>
                 ) : (
-                  <p className="text-xs text-muted-foreground">{t('pdfHint')}</p>
+                  <p className="text-muted-foreground text-xs">{t('pdfHint')}</p>
                 )}
               </div>
             </div>
@@ -348,7 +352,9 @@ export function CourseImportPanel() {
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => { setManualRows((prev) => [...prev, emptyManualRow()]); }}
+                onClick={() => {
+                  setManualRows((prev) => [...prev, emptyManualRow()]);
+                }}
               >
                 <Plus className="size-4" />
                 {t('addRow')}
@@ -362,10 +368,10 @@ export function CourseImportPanel() {
         </Card>
       )}
 
-      {error ? <p className="text-sm text-danger">{error}</p> : null}
+      {error ? <p className="text-danger text-sm">{error}</p> : null}
 
       {preview ? (
-        <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-4 text-sm">
+        <div className="border-border bg-muted/20 space-y-2 rounded-xl border p-4 text-sm">
           <p>{t('totalRows', { count: preview.totalRows })}</p>
           <p>{t('valid', { count: preview.validRows })}</p>
           <p>{t('invalid', { count: preview.invalidRows })}</p>

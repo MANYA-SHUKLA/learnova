@@ -69,7 +69,9 @@ import type { UserEntity } from '../../repositories/auth/user.repository.js';
 import { computeLockUntil, parseUserAgent, type ClientContext } from './auth.utils.js';
 
 function frontendBaseUrl(): string {
-  return (env.CORS_ORIGINS ?? 'http://localhost:3000').split(',')[0]?.trim() ?? 'http://localhost:3000';
+  return (
+    (env.CORS_ORIGINS ?? 'http://localhost:3000').split(',')[0]?.trim() ?? 'http://localhost:3000'
+  );
 }
 
 function toAuthUser(
@@ -103,8 +105,8 @@ async function loadInstitutionBranding(
     .exec();
   if (!doc) return null;
   return {
-    name: doc.name as string,
-    shortName: doc.shortName as string,
+    name: doc.name,
+    shortName: doc.shortName,
     logo: (doc.logo as string | null) ?? null,
     favicon: (doc.favicon as string | null) ?? null,
   };
@@ -254,10 +256,7 @@ async function assertPasswordNotReused(
   }
 }
 
-async function sendVerificationEmail(
-  user: UserEntity,
-  ctx: ClientContext,
-): Promise<void> {
+async function sendVerificationEmail(user: UserEntity, ctx: ClientContext): Promise<void> {
   await emailVerificationTokenRepository.invalidateForUser(String(user._id));
   const raw = generateRandomToken(32);
   await emailVerificationTokenRepository.create({
@@ -394,10 +393,7 @@ export class AuthService {
   async login(input: LoginInput, ctx: ClientContext) {
     const user = await userRepository.findByEmail(input.email);
 
-    const fail = async (
-      reason: string,
-      status: 'auth' | 'forbidden' = 'auth',
-    ): Promise<never> => {
+    const fail = async (reason: string, status: 'auth' | 'forbidden' = 'auth'): Promise<never> => {
       await loginAttemptRepository.create({
         email: input.email,
         ipAddress: ctx.ipAddress,
@@ -773,11 +769,7 @@ export class AuthService {
     return { message: 'Password has been reset. Please sign in.' };
   }
 
-  async changePassword(
-    userId: string,
-    input: ChangePasswordInput,
-    ctx: ClientContext,
-  ) {
+  async changePassword(userId: string, input: ChangePasswordInput, ctx: ClientContext) {
     const user = await userRepository.findById(userId);
     if (!user) throw new NotFoundError('User not found');
 
@@ -832,9 +824,7 @@ export class AuthService {
   }
 
   async verifyEmail(input: VerifyEmailInput, ctx: ClientContext) {
-    const token = await emailVerificationTokenRepository.findValidByHash(
-      sha256Hash(input.token),
-    );
+    const token = await emailVerificationTokenRepository.findValidByHash(sha256Hash(input.token));
     if (!token) {
       throw new AuthenticationError('Invalid or expired verification token');
     }

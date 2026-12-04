@@ -9,19 +9,16 @@ interface DashboardRouteShellProps {
 }
 
 /** Full-page session gate for `(dashboard)/layout.tsx` (auth / redirects). */
-export function DashboardRouteShell({
-  message = 'Loading…',
-  className,
-}: DashboardRouteShellProps) {
+export function DashboardRouteShell({ message = 'Loading…', className }: DashboardRouteShellProps) {
   return (
     <div
       className={cn(
-        'flex min-h-[50vh] flex-1 flex-col items-center justify-center gap-3 bg-background',
+        'bg-background flex min-h-[50vh] flex-1 flex-col items-center justify-center gap-3',
         className,
       )}
     >
       <Spinner size="lg" />
-      <p className="text-sm text-muted-foreground">{message}</p>
+      <p className="text-muted-foreground text-sm">{message}</p>
     </div>
   );
 }

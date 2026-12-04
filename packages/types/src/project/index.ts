@@ -17,21 +17,11 @@ export type ProjectVisibility = 'institution' | 'enrolled' | 'faculty';
 export type ProjectDifficulty = 'beginner' | 'intermediate' | 'advanced' | 'expert';
 
 export type ProjectSubmissionStatus =
-  | 'draft'
-  | 'submitted'
-  | 'late'
-  | 'returned'
-  | 'graded'
-  | 'missing';
+  'draft' | 'submitted' | 'late' | 'returned' | 'graded' | 'missing';
 
 export type ProjectDeliveryType = 'text' | 'file' | 'link' | 'mixed';
 
-export type ProjectGradingMethod =
-  | 'manual'
-  | 'rubric'
-  | 'pass_fail'
-  | 'marks'
-  | 'percentage';
+export type ProjectGradingMethod = 'manual' | 'rubric' | 'pass_fail' | 'marks' | 'percentage';
 
 export type ProjectTeamStatus = 'pending' | 'approved' | 'rejected' | 'completed';
 
@@ -56,10 +46,7 @@ export type ProjectReviewType = 'peer' | 'faculty';
 export type ProjectReviewStatus = 'draft' | 'submitted';
 
 export type ProjectProgressStatus =
-  | 'not_started'
-  | 'in_progress'
-  | 'submitted'
-  | 'evaluation_ready';
+  'not_started' | 'in_progress' | 'submitted' | 'evaluation_ready';
 
 export type ProjectEvaluationStatus = 'pending' | 'ready' | 'exported';
 
@@ -381,9 +368,19 @@ export interface ProjectFacultyDashboard {
 export interface ProjectStudentDashboard {
   myProjects: number;
   currentTeam: ProjectTeam | null;
-  milestones: Array<{ milestoneId: string; title: string; status: ProjectMilestoneStatus; dueDate: string | null }>;
+  milestones: Array<{
+    milestoneId: string;
+    title: string;
+    status: ProjectMilestoneStatus;
+    dueDate: string | null;
+  }>;
   upcomingDeadlines: Array<{ projectId: string; title: string; dueDate: string }>;
-  submissionHistory: Array<{ submissionId: string; projectId: string; status: ProjectSubmissionStatus; submittedAt: string | null }>;
+  submissionHistory: Array<{
+    submissionId: string;
+    projectId: string;
+    status: ProjectSubmissionStatus;
+    submittedAt: string | null;
+  }>;
   reviewFeedback: Array<{ reviewId: string; score: number | null; feedback: string | null }>;
 }
 

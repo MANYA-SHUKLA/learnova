@@ -114,7 +114,10 @@ export async function seedCertificates(
     if (exists) continue;
 
     const [student, course] = await Promise.all([
-      StudentModel.findById(summary.studentId).select('fullName rollNumber programId').lean().exec(),
+      StudentModel.findById(summary.studentId)
+        .select('fullName rollNumber programId')
+        .lean()
+        .exec(),
       CourseModel.findById(summary.courseId).select('title courseCode').lean().exec(),
     ]);
     if (!student || !course) continue;
@@ -124,13 +127,13 @@ export async function seedCertificates(
     const certificateNumber = await allocateCertificateNumber(institutionId);
     const verificationURL = buildVerificationUrl(getPublicBaseUrl(), verificationCode);
     const party = {
-      institutionName: institution.name as string,
+      institutionName: institution.name,
       institutionLogo: (institution.logo as string | null) ?? null,
-      studentName: student.fullName as string,
+      studentName: student.fullName,
       studentRollNumber: (student.rollNumber as string | null) ?? null,
       programName: null,
-      courseTitle: course.title as string,
-      courseCode: course.courseCode as string,
+      courseTitle: course.title,
+      courseCode: course.courseCode,
     };
 
     await AcademicCertificateModel.create({
@@ -197,7 +200,10 @@ export async function seedCertificates(
         if (exists) continue;
 
         const [student, course] = await Promise.all([
-          StudentModel.findById(summary.studentId).select('fullName rollNumber programId').lean().exec(),
+          StudentModel.findById(summary.studentId)
+            .select('fullName rollNumber programId')
+            .lean()
+            .exec(),
           CourseModel.findById(summary.courseId).select('title courseCode').lean().exec(),
         ]);
         if (!student || !course) continue;
@@ -206,13 +212,13 @@ export async function seedCertificates(
         const now = new Date();
         const certificateNumber = await allocateCertificateNumber(institutionId);
         const party = {
-          institutionName: institution.name as string,
+          institutionName: institution.name,
           institutionLogo: (institution.logo as string | null) ?? null,
-          studentName: student.fullName as string,
+          studentName: student.fullName,
           studentRollNumber: (student.rollNumber as string | null) ?? null,
           programName: null,
-          courseTitle: course.title as string,
-          courseCode: course.courseCode as string,
+          courseTitle: course.title,
+          courseCode: course.courseCode,
         };
 
         await AcademicCertificateModel.create({
@@ -290,9 +296,9 @@ export async function seedCertificates(
       const course = courseMap.get(String(summary.courseId));
       return {
         courseId: summary.courseId,
-        courseCode: (course?.courseCode as string | undefined) ?? null,
-        courseTitle: (course?.title as string | undefined) ?? 'Course',
-        credits: (course?.credits as number | undefined) ?? 0,
+        courseCode: course?.courseCode ?? null,
+        courseTitle: course?.title ?? 'Course',
+        credits: course?.credits ?? 0,
         letterGrade: summary.letterGrade,
         gradePoints: summary.gradePoints,
         percentage: summary.percentage,
@@ -309,9 +315,9 @@ export async function seedCertificates(
     ]);
 
     const party = {
-      institutionName: institution.name as string,
+      institutionName: institution.name,
       institutionLogo: (institution.logo as string | null) ?? null,
-      studentName: student.fullName as string,
+      studentName: student.fullName,
       studentRollNumber: (student.rollNumber as string | null) ?? null,
       programName: null,
     };

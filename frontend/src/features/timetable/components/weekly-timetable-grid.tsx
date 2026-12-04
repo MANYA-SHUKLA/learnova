@@ -34,10 +34,16 @@ function formatTimeRange(timeKey: string): string {
   return `${start} – ${end}`;
 }
 
-function slotsAt(slots: TimetableSlot[], day: TimetableDayOfWeek, timeKey: string): TimetableSlot[] {
+function slotsAt(
+  slots: TimetableSlot[],
+  day: TimetableDayOfWeek,
+  timeKey: string,
+): TimetableSlot[] {
   const [start, end] = timeKey.split('|');
   return collapseCombinedSlots(
-    slots.filter((slot) => slot.dayOfWeek === day && slot.startTime === start && slot.endTime === end),
+    slots.filter(
+      (slot) => slot.dayOfWeek === day && slot.startTime === start && slot.endTime === end,
+    ),
   );
 }
 
@@ -74,10 +80,10 @@ function TimetableCell({ slots }: { slots: TimetableSlot[] }) {
           key={slot.id}
           className="rounded-lg border border-white/80 bg-white/70 p-2 shadow-sm backdrop-blur-sm"
         >
-          <p className="text-sm font-semibold leading-tight text-foreground">{slot.courseTitle}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">{slot.sectionName}</p>
-          <p className="text-xs font-medium text-foreground/80">{slot.room}</p>
-          <p className="text-[11px] text-muted-foreground">{slot.facultyName}</p>
+          <p className="text-foreground text-sm font-semibold leading-tight">{slot.courseTitle}</p>
+          <p className="text-muted-foreground mt-0.5 text-xs">{slot.sectionName}</p>
+          <p className="text-foreground/80 text-xs font-medium">{slot.room}</p>
+          <p className="text-muted-foreground text-[11px]">{slot.facultyName}</p>
         </div>
       ))}
     </div>
@@ -117,7 +123,7 @@ export function WeeklyTimetableGrid({
   return (
     <div
       className={cn(
-        'timetable-grid relative overflow-hidden rounded-3xl border-4 border-white bg-gradient-to-br from-sky-50 via-amber-50 to-rose-50 p-4 shadow-soft-md sm:p-6',
+        'timetable-grid shadow-soft-md relative overflow-hidden rounded-3xl border-4 border-white bg-gradient-to-br from-sky-50 via-amber-50 to-rose-50 p-4 sm:p-6',
         className,
       )}
     >
@@ -151,7 +157,9 @@ export function WeeklyTimetableGrid({
           <div className="inline-block rounded-2xl border-2 border-orange-200 bg-orange-100/90 px-6 py-2 shadow-sm">
             <h2 className="text-xl font-bold tracking-wide text-violet-900 sm:text-2xl">{title}</h2>
           </div>
-          {subtitle ? <p className="text-sm font-medium text-muted-foreground">{subtitle}</p> : null}
+          {subtitle ? (
+            <p className="text-muted-foreground text-sm font-medium">{subtitle}</p>
+          ) : null}
         </div>
       ) : null}
 
@@ -181,7 +189,7 @@ export function WeeklyTimetableGrid({
               <tr>
                 <td
                   colSpan={gridDays.length + 1}
-                  className="rounded-xl bg-white/80 px-4 py-8 text-center text-muted-foreground"
+                  className="text-muted-foreground rounded-xl bg-white/80 px-4 py-8 text-center"
                 >
                   —
                 </td>

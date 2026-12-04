@@ -162,7 +162,10 @@ export function scoreQuestionAttempt(
     evaluated.push(evaluateQuestionAnswer(question, answer, settings.negativeMarking));
   }
 
-  const score = Math.max(0, evaluated.reduce((sum, item) => sum + item.marksAwarded, 0));
+  const score = Math.max(
+    0,
+    evaluated.reduce((sum, item) => sum + item.marksAwarded, 0),
+  );
   const correct = evaluated.filter((e) => e.isCorrect === true).length;
   const incorrect = evaluated.filter((e) => e.isCorrect === false).length;
   const skipped = evaluated.filter((e) => e.skipped).length;

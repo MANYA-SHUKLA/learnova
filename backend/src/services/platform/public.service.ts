@@ -40,9 +40,9 @@ export class PublicService {
       .lean()
       .exec();
     return docs.map((doc) => ({
-      slug: doc.slug as string,
-      name: doc.name as string,
-      shortName: doc.shortName as string,
+      slug: doc.slug,
+      name: doc.name,
+      shortName: doc.shortName,
       logo: (doc.logo as string | null) ?? null,
     }));
   }
@@ -58,14 +58,12 @@ export class PublicService {
       .exec();
     if (!doc) throw new NotFoundError('Campus not found');
     return {
-      slug: doc.slug as string,
-      name: doc.name as string,
-      shortName: doc.shortName as string,
+      slug: doc.slug,
+      name: doc.name,
+      shortName: doc.shortName,
       logo: (doc.logo as string | null) ?? null,
       favicon: (doc.favicon as string | null) ?? null,
-      portalSettings: normalizePortalSettings(
-        doc.portalSettings as Record<string, unknown> | undefined,
-      ),
+      portalSettings: normalizePortalSettings(doc.portalSettings),
     };
   }
 }

@@ -37,17 +37,17 @@ Requires an **active** or **approved** enrollment. Progress rolls up from comple
 
 ## Permissions
 
-| Permission | Use |
-| --- | --- |
-| `progress:read` | Own / scoped progress, resume, bookmarks, notes, activity, dashboards, stats, search |
-| `progress:write` | Open/update/complete lessons, resource progress, sessions, bookmarks, notes |
-| `progress:manage` | Institution-wide progress analytics |
+| Permission        | Use                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| `progress:read`   | Own / scoped progress, resume, bookmarks, notes, activity, dashboards, stats, search |
+| `progress:write`  | Open/update/complete lessons, resource progress, sessions, bookmarks, notes          |
+| `progress:manage` | Institution-wide progress analytics                                                  |
 
-| Role | Access |
-| --- | --- |
-| Student | Own progress (matched by student email + institution) |
-| Faculty | Read/write analytics on assigned / coordinated courses (`courseId` required for faculty dashboard) |
-| Institution Admin | Full tenant progress + institution dashboard |
+| Role              | Access                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| Student           | Own progress (matched by student email + institution)                                              |
+| Faculty           | Read/write analytics on assigned / coordinated courses (`courseId` required for faculty dashboard) |
+| Institution Admin | Full tenant progress + institution dashboard                                                       |
 
 ## API base
 
@@ -55,15 +55,15 @@ Requires an **active** or **approved** enrollment. Progress rolls up from comple
 
 ## UI routes
 
-| Route | Audience |
-| --- | --- |
-| `/student/progress` | Continue learning + course list |
-| `/student/progress/course/:id` | Course outline progress |
-| `/student/bookmarks` | Bookmarks |
-| `/student/notes` | Notes |
-| `/student/activity` | Activity feed |
-| `/faculty/progress` | Per-course learner analytics |
-| `/institution/progress` | Institution engagement analytics |
+| Route                          | Audience                         |
+| ------------------------------ | -------------------------------- |
+| `/student/progress`            | Continue learning + course list  |
+| `/student/progress/course/:id` | Course outline progress          |
+| `/student/bookmarks`           | Bookmarks                        |
+| `/student/notes`               | Notes                            |
+| `/student/activity`            | Activity feed                    |
+| `/faculty/progress`            | Per-course learner analytics     |
+| `/institution/progress`        | Institution engagement analytics |
 
 ## Out of scope
 

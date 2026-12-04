@@ -9,12 +9,7 @@ import {
   UserModel,
 } from '../../models/index.js';
 
-const KEEP_COLLECTIONS = new Set([
-  'institutions',
-  'roles',
-  'permissions',
-  'platform_marketing',
-]);
+const KEEP_COLLECTIONS = new Set(['institutions', 'roles', 'permissions', 'platform_marketing']);
 
 /**
  * Hard-delete all Mongo data scoped to one institution, then remove the institution row.

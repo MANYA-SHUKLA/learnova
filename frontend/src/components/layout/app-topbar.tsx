@@ -1,14 +1,7 @@
 'use client';
 
 import { Button } from '@learnova/ui';
-import {
-  ChevronRight,
-  LogOut,
-  Menu,
-  Search,
-  Shield,
-  UserRound,
-} from 'lucide-react';
+import { ChevronRight, LogOut, Menu, Search, Shield, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LanguageToggle } from '@/components/shared/language-toggle';
@@ -107,7 +100,7 @@ export function AppTopbar() {
   }
 
   return (
-    <header className="sticky top-0 z-20 w-full min-w-0 border-b border-border/80 bg-background/85 backdrop-blur-md print:hidden">
+    <header className="border-border/80 bg-background/85 sticky top-0 z-20 w-full min-w-0 border-b backdrop-blur-md print:hidden">
       <div className={cn('flex h-14 min-w-0 items-center gap-2 sm:h-16 sm:gap-3', siteGutter)}>
         <Button
           type="button"
@@ -131,14 +124,16 @@ export function AppTopbar() {
             return (
               <div key={crumb.href} className="flex min-w-0 items-center gap-1">
                 {index > 0 ? (
-                  <ChevronRight className="size-3.5 shrink-0 text-muted-foreground/70" />
+                  <ChevronRight className="text-muted-foreground/70 size-3.5 shrink-0" />
                 ) : null}
                 {isLast ? (
-                  <span className="truncate text-sm font-medium text-foreground">{crumb.label}</span>
+                  <span className="text-foreground truncate text-sm font-medium">
+                    {crumb.label}
+                  </span>
                 ) : (
                   <Link
                     href={crumb.href}
-                    className="max-w-[8rem] truncate text-sm text-muted-foreground transition-colors hover:text-foreground xl:max-w-[12rem]"
+                    className="text-muted-foreground hover:text-foreground max-w-[8rem] truncate text-sm transition-colors xl:max-w-[12rem]"
                   >
                     {crumb.label}
                   </Link>
@@ -158,7 +153,9 @@ export function AppTopbar() {
             size="icon"
             className="shrink-0 lg:hidden"
             aria-label={tCommon('search')}
-            onClick={() => { setCommandPaletteOpen(true); }}
+            onClick={() => {
+              setCommandPaletteOpen(true);
+            }}
           >
             <Search />
           </Button>
@@ -181,15 +178,17 @@ export function AppTopbar() {
                 setProfileOpen((v) => !v);
               }}
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+              <span className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-full text-xs font-semibold">
                 {(user ? (user.firstName[0] ?? user.email[0] ?? 'U') : 'U').toUpperCase()}
               </span>
             </Button>
             {profileOpen ? (
-              <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-[min(100vw-1.5rem,14rem)] overflow-hidden rounded-xl border border-border bg-popover shadow-soft-md">
-                <div className="border-b border-border px-3 py-2.5">
-                  <p className="truncate text-sm font-medium">{user?.email ?? tCommon('account')}</p>
-                  <p className="truncate text-xs text-muted-foreground">
+              <div className="border-border bg-popover shadow-soft-md absolute right-0 top-[calc(100%+6px)] z-50 w-[min(100vw-1.5rem,14rem)] overflow-hidden rounded-xl border">
+                <div className="border-border border-b px-3 py-2.5">
+                  <p className="truncate text-sm font-medium">
+                    {user?.email ?? tCommon('account')}
+                  </p>
+                  <p className="text-muted-foreground truncate text-xs">
                     {[user?.firstName, user?.lastName].filter(Boolean).join(' ') ||
                       tCommon('signedIn')}
                   </p>
@@ -201,9 +200,9 @@ export function AppTopbar() {
                       onClick={() => {
                         setProfileOpen(false);
                       }}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
+                      className="hover:bg-muted flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
                     >
-                      <Shield className="size-4 text-muted-foreground" />
+                      <Shield className="text-muted-foreground size-4" />
                       {tItems('sessions')}
                     </Link>
                   ) : null}
@@ -211,7 +210,7 @@ export function AppTopbar() {
                     type="button"
                     onClick={() => void handleLogout()}
                     disabled={logoutMutation.isPending}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/10 disabled:opacity-60"
+                    className="text-danger hover:bg-danger/10 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors disabled:opacity-60"
                   >
                     <LogOut className="size-4" />
                     {logoutMutation.isPending ? tCommon('signingOut') : t('logout')}
@@ -225,14 +224,14 @@ export function AppTopbar() {
 
       <div
         className={cn(
-          'flex min-w-0 flex-col gap-2 border-t border-border/60 py-2 md:hidden',
+          'border-border/60 flex min-w-0 flex-col gap-2 border-t py-2 md:hidden',
           siteGutter,
         )}
       >
         <AcademicSessionChip compact className="w-fit max-w-full" />
         <div className="flex min-w-0 items-center gap-2">
-          <UserRound className="size-3.5 shrink-0 text-muted-foreground" />
-          <p className="min-w-0 truncate text-xs text-muted-foreground">
+          <UserRound className="text-muted-foreground size-3.5 shrink-0" />
+          <p className="text-muted-foreground min-w-0 truncate text-xs">
             {breadcrumbs.map((c) => c.label).join(' / ') || tItems('dashboard')}
           </p>
         </div>

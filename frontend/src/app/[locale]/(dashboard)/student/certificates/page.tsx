@@ -36,15 +36,21 @@ export default function StudentCertificatesPage() {
           <ErrorState message={t('error')} onRetry={() => dashQuery.refetch()} />
         ) : (
           <CertificateStatGrid loading={dashQuery.isLoading} columns={2}>
-            <CertificateStatCard label={t('stats.certificates')} value={dash?.certificateCount ?? 0} />
-            <CertificateStatCard label={t('stats.transcripts')} value={dash?.transcriptCount ?? 0} />
+            <CertificateStatCard
+              label={t('stats.certificates')}
+              value={dash?.certificateCount ?? 0}
+            />
+            <CertificateStatCard
+              label={t('stats.transcripts')}
+              value={dash?.transcriptCount ?? 0}
+            />
           </CertificateStatGrid>
         )}
 
         <CertificateListCard
           title={t('listTitle')}
           description={t('listDescription')}
-          icon={<Award className="size-4 text-primary" />}
+          icon={<Award className="text-primary size-4" />}
           isLoading={dashQuery.isLoading}
           emptyTitle={rows.length === 0 && !dashQuery.isLoading ? t('emptyTitle') : undefined}
           emptyDescription={t('emptyDescription')}

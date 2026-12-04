@@ -5,14 +5,8 @@
  * Do not reimplement Judge0 / scoring / language catalog in the exam module.
  */
 
-export {
-  CodingEngine,
-  createCodingEngine,
-} from './coding-engine.js';
-export {
-  codingLanguageService,
-  CodingLanguageService,
-} from './language.service.js';
+export { CodingEngine, createCodingEngine } from './coding-engine.js';
+export { codingLanguageService, CodingLanguageService } from './language.service.js';
 export {
   judge0Client,
   judge0IdForLanguage,
@@ -20,10 +14,7 @@ export {
   type Judge0Result,
   type CreateSubmissionInput,
 } from './judge0.client.js';
-export {
-  createPracticeLabCodingStorage,
-  labActivityRef,
-} from './practice-lab.storage.js';
+export { createPracticeLabCodingStorage, labActivityRef } from './practice-lab.storage.js';
 export type {
   CodingActivityKind,
   CodingActivityRef,

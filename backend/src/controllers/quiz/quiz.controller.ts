@@ -66,7 +66,10 @@ export async function getQuizStats(req: Request, res: Response, next: NextFuncti
 
 export async function listQuizAudit(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await quizService.listAudit(actorFrom(req), req.query.quizId as string | undefined);
+    const data = await quizService.listAudit(
+      actorFrom(req),
+      req.query.quizId as string | undefined,
+    );
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -229,10 +232,7 @@ export async function getQuizAnalytics(req: Request, res: Response, next: NextFu
 
 export async function listQuestionBanks(req: Request, res: Response, next: NextFunction) {
   try {
-    const result = await quizService.listQuestionBanks(
-      req.query as { page?: number; limit?: number; q?: string; status?: string },
-      actorFrom(req),
-    );
+    const result = await quizService.listQuestionBanks(req.query, actorFrom(req));
     sendPaginated(res, result.items, result.meta, { requestId: req.requestId });
   } catch (err) {
     next(err);
@@ -476,10 +476,7 @@ export async function getAttempt(req: Request, res: Response, next: NextFunction
 
 export async function listAttempts(req: Request, res: Response, next: NextFunction) {
   try {
-    const result = await quizService.listAttempts(
-      req.query as { quizId?: string; studentId?: string; page?: number; limit?: number },
-      actorFrom(req),
-    );
+    const result = await quizService.listAttempts(req.query, actorFrom(req));
     sendPaginated(res, result.items, result.meta, { requestId: req.requestId });
   } catch (err) {
     next(err);

@@ -50,12 +50,7 @@ export type {
 export type ProjectTypeSpec = ProjectType;
 export type ProjectTeamStatusSpec = ProjectTeamStatus;
 
-export type ProjectSortOption =
-  | 'newest'
-  | 'oldest'
-  | 'deadline'
-  | 'title'
-  | 'difficulty';
+export type ProjectSortOption = 'newest' | 'oldest' | 'deadline' | 'title' | 'difficulty';
 
 export type ProjectInvitationStatus = 'pending' | 'accepted' | 'rejected' | 'expired';
 
@@ -171,9 +166,17 @@ export interface MyTeamListResult {
   meta: PaginatedMeta;
 }
 
-export interface BulkIdsBody { ids: string[] }
-export interface BulkAssignFacultyBody { ids: string[]; facultyId: string }
-export interface BulkResult { modified: number; ids?: string[] }
+export interface BulkIdsBody {
+  ids: string[];
+}
+export interface BulkAssignFacultyBody {
+  ids: string[];
+  facultyId: string;
+}
+export interface BulkResult {
+  modified: number;
+  ids?: string[];
+}
 
 export interface ProjectCreateBody {
   courseId: string;
@@ -248,9 +251,15 @@ export interface JoinTeamBody {
   role?: ProjectTeamMemberRole;
 }
 
-export interface TeamInviteBody { studentId: string }
-export interface TeamTransferLeadershipBody { studentId: string }
-export interface TeamRejectBody { reason?: string | null }
+export interface TeamInviteBody {
+  studentId: string;
+}
+export interface TeamTransferLeadershipBody {
+  studentId: string;
+}
+export interface TeamRejectBody {
+  reason?: string | null;
+}
 
 export interface SubmitBody {
   projectId: string;

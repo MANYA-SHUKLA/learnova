@@ -10,7 +10,9 @@ import {
 } from './jnu-timetable-validator.js';
 
 /** CHECK TIMETABLE — audit all B.Tech progression semesters for an institution. */
-export async function auditJnuInstitutionTimetable(institutionId: string): Promise<JnuValidationReport> {
+export async function auditJnuInstitutionTimetable(
+  institutionId: string,
+): Promise<JnuValidationReport> {
   const institutionOid = new Types.ObjectId(institutionId);
   const semesters = await SemesterModel.find({
     institutionId: institutionOid,
@@ -27,21 +29,23 @@ export async function auditJnuInstitutionTimetable(institutionId: string): Promi
     status: 'active',
     deletedAt: null,
   })
-    .select('dayOfWeek startTime endTime facultyId facultyName sectionId sectionName room courseTitle')
+    .select(
+      'dayOfWeek startTime endTime facultyId facultyName sectionId sectionName room courseTitle',
+    )
     .lean()
     .exec();
 
   return validateJnuTimetable(
     slots.map((row) => ({
-      dayOfWeek: row.dayOfWeek as TimetableDayOfWeek,
-      startTime: row.startTime as string,
-      endTime: row.endTime as string,
+      dayOfWeek: row.dayOfWeek,
+      startTime: row.startTime,
+      endTime: row.endTime,
       facultyId: String(row.facultyId),
-      facultyName: row.facultyName as string,
+      facultyName: row.facultyName,
       sectionId: String(row.sectionId),
-      sectionName: row.sectionName as string,
-      room: row.room as string,
-      courseTitle: row.courseTitle as string,
+      sectionName: row.sectionName,
+      room: row.room,
+      courseTitle: row.courseTitle,
     })),
     { uncertainties: buildJnuSourceDatabase().uncertainties },
   );

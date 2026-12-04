@@ -4,14 +4,14 @@ Institution administrators manage reusable certificate templates before issuance
 
 ## Template fields
 
-| Field | Purpose |
-|-------|---------|
-| `name` | Template label in admin UI |
-| `documentType` | Which certificate types may use this template |
-| `titleTemplate` / `bodyTemplate` / `footerTemplate` | Rendered copy for PDF/HTML output |
-| `numberPrefix` | Institution prefix for numbers (`LNV-2026-CERT-0000001`) |
-| `design` | Header/footer HTML, logo, seal, watermark, colors, typography |
-| `signatures[]` | Registrar, dean, faculty, institution roles |
+| Field                                               | Purpose                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------- |
+| `name`                                              | Template label in admin UI                                    |
+| `documentType`                                      | Which certificate types may use this template                 |
+| `titleTemplate` / `bodyTemplate` / `footerTemplate` | Rendered copy for PDF/HTML output                             |
+| `numberPrefix`                                      | Institution prefix for numbers (`LNV-2026-CERT-0000001`)      |
+| `design`                                            | Header/footer HTML, logo, seal, watermark, colors, typography |
+| `signatures[]`                                      | Registrar, dean, faculty, institution roles                   |
 
 ## Rules
 

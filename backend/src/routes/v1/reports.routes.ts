@@ -31,11 +31,7 @@ reportsRoutes.get(
   ctrl.facultyReport,
 );
 
-reportsRoutes.get(
-  '/reports/student',
-  ...readAuth,
-  ctrl.studentReport,
-);
+reportsRoutes.get('/reports/student', ...readAuth, ctrl.studentReport);
 
 reportsRoutes.get(
   '/reports/export',

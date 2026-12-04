@@ -3,21 +3,12 @@ import type { ID } from '../common/index.js';
 export type OrgEntityStatus = 'active' | 'inactive' | 'archived';
 
 export type ProgramLevel =
-  | 'certificate'
-  | 'diploma'
-  | 'undergraduate'
-  | 'postgraduate'
-  | 'doctoral';
+  'certificate' | 'diploma' | 'undergraduate' | 'postgraduate' | 'doctoral';
 
 export type SemesterTerm = 'odd' | 'even' | 'summer';
 
 export type CalendarEventType =
-  | 'semester_start'
-  | 'semester_end'
-  | 'exam_start'
-  | 'exam_end'
-  | 'holiday'
-  | 'event';
+  'semester_start' | 'semester_end' | 'exam_start' | 'exam_end' | 'holiday' | 'event';
 
 export interface SoftDeleteFields {
   deletedAt: string | null;

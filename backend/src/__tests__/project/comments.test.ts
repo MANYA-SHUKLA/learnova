@@ -5,9 +5,9 @@ const OBJECT_ID = '507f1f77bcf86cd799439011';
 
 describe('project comments validation', () => {
   it('requires a non-empty body', () => {
-    expect(
-      createProjectCommentSchema.safeParse({ projectId: OBJECT_ID, body: '' }).success,
-    ).toBe(false);
+    expect(createProjectCommentSchema.safeParse({ projectId: OBJECT_ID, body: '' }).success).toBe(
+      false,
+    );
     expect(
       createProjectCommentSchema.safeParse({ projectId: OBJECT_ID, body: 'Looks good' }).success,
     ).toBe(true);

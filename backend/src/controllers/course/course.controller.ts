@@ -191,10 +191,7 @@ export async function bulkDeleteCourses(req: Request, res: Response, next: NextF
 
 export async function bulkStatusCourses(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await courseService.bulkStatus(
-      req.body as CourseBulkStatusInput,
-      actorFrom(req),
-    );
+    const data = await courseService.bulkStatus(req.body as CourseBulkStatusInput, actorFrom(req));
     sendSuccess(res, data, { requestId: req.requestId });
   } catch (err) {
     next(err);

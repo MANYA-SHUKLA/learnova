@@ -25,15 +25,15 @@ Use after **`pnpm build`** passes locally (Phase A gate).
    - Root Directory: `.` (blueprint) or `backend` + `render-build.sh` / `render-start.sh`
 3. Set env (see [Deploy.md](./Deploy.md)):
 
-| Variable | Example |
-| --- | --- |
-| `MONGODB_URI` | Atlas URI |
-| `REDIS_URL` | Upstash / Render Redis |
-| `JWT_ACCESS_SECRET` | ≥ 32 random chars |
-| `JWT_REFRESH_SECRET` | ≥ 32 random chars |
-| `CORS_ORIGINS` | `https://your-app.vercel.app` |
-| `COOKIE_SECURE` | `true` |
-| `HOST` | `0.0.0.0` |
+| Variable             | Example                       |
+| -------------------- | ----------------------------- |
+| `MONGODB_URI`        | Atlas URI                     |
+| `REDIS_URL`          | Upstash / Render Redis        |
+| `JWT_ACCESS_SECRET`  | ≥ 32 random chars             |
+| `JWT_REFRESH_SECRET` | ≥ 32 random chars             |
+| `CORS_ORIGINS`       | `https://your-app.vercel.app` |
+| `COOKIE_SECURE`      | `true`                        |
+| `HOST`               | `0.0.0.0`                     |
 
 4. Deploy → confirm `GET https://<api>/api/v1/live` returns OK.
 
@@ -43,12 +43,12 @@ Use after **`pnpm build`** passes locally (Phase A gate).
 2. Enable **Include source files outside Root Directory**
 3. Env:
 
-| Variable | Value |
-| --- | --- |
-| `NEXT_PUBLIC_APP_URL` | `https://your-app.vercel.app` |
-| `NEXT_PUBLIC_API_URL` | `https://<render-api>/api/v1` |
-| `NEXT_PUBLIC_WS_URL` | `https://<render-api>` |
-| `NEXT_PUBLIC_DEFAULT_LOCALE` | `en` |
+| Variable                     | Value                         |
+| ---------------------------- | ----------------------------- |
+| `NEXT_PUBLIC_APP_URL`        | `https://your-app.vercel.app` |
+| `NEXT_PUBLIC_API_URL`        | `https://<render-api>/api/v1` |
+| `NEXT_PUBLIC_WS_URL`         | `https://<render-api>`        |
+| `NEXT_PUBLIC_DEFAULT_LOCALE` | `en`                          |
 
 **Note:** JWT secrets live on **Render only**. Frontend does not need `JWT_ACCESS_SECRET`.
 
@@ -69,12 +69,12 @@ Demo logins (after seed): see README — admin / faculty.demo / student.demo.
 
 ### Manual E2E (3 roles)
 
-| Role | Login | Smoke paths |
-| --- | --- | --- |
-| **Institution Admin (SOE)** | `work.shuklamanya@gmail.com` / `Pass1234` at `/login` | Dashboard, courses, gradebook, certificates, reports, notifications |
-| **Super admin** | `shuklamanya99@gmail.com` / `Pass1234` at `/superadmin/login` | Console, demo queue, campus provisioning |
-| **Faculty** | `faculty.demo@learnova.test` | Assignments, quizzes, gradebook, reports |
-| **Student** | `student.demo@learnova.test` | Courses, grades, certificates, notifications |
+| Role                        | Login                                                         | Smoke paths                                                         |
+| --------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Institution Admin (SOE)** | `work.shuklamanya@gmail.com` / `Pass1234` at `/login`         | Dashboard, courses, gradebook, certificates, reports, notifications |
+| **Super admin**             | `shuklamanya99@gmail.com` / `Pass1234` at `/superadmin/login` | Console, demo queue, campus provisioning                            |
+| **Faculty**                 | `faculty.demo@learnova.test`                                  | Assignments, quizzes, gradebook, reports                            |
+| **Student**                 | `student.demo@learnova.test`                                  | Courses, grades, certificates, notifications                        |
 
 **RBAC:** Faculty must **not** open institution-only routes; student must **not** open faculty gradebook write paths → expect `/forbidden` or 403.
 

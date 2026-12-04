@@ -67,11 +67,11 @@ export default function StudentCourseProgressPage() {
             </Link>
           </Button>
           <div>
-            <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-            <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+            <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
           </div>
         </div>
 
@@ -91,7 +91,7 @@ export default function StudentCourseProgressPage() {
           </div>
         ) : (
           <>
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -100,20 +100,18 @@ export default function StudentCourseProgressPage() {
                         ? `${courseRecord.data.courseCode} — ${courseRecord.data.title}`
                         : 'Course'}
                     </p>
-                    <Badge variant="secondary">
-                      {formatLearningStatus(detail.course.status)}
-                    </Badge>
+                    <Badge variant="secondary">{formatLearningStatus(detail.course.status)}</Badge>
                     <Badge variant="outline">
                       {formatPercent(detail.course.progressPercentage)}
                     </Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-muted-foreground text-sm">
                     {formatMinutes(detail.course.timeSpentMinutes)} learned ·{' '}
                     {formatMinutes(detail.course.estimatedRemainingMinutes)} remaining
                   </p>
-                  <div className="h-2 w-full max-w-md overflow-hidden rounded-full bg-muted">
+                  <div className="bg-muted h-2 w-full max-w-md overflow-hidden rounded-full">
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="bg-primary h-full rounded-full"
                       style={{
                         width: `${Math.min(100, Math.max(0, detail.course.progressPercentage))}%`,
                       }}
@@ -123,9 +121,7 @@ export default function StudentCourseProgressPage() {
                 <Button
                   size="sm"
                   disabled={
-                    !resume?.currentModuleId ||
-                    !resume.currentLessonId ||
-                    openLesson.isPending
+                    !resume?.currentModuleId || !resume.currentLessonId || openLesson.isPending
                   }
                   onClick={() => void onResume()}
                 >
@@ -135,7 +131,7 @@ export default function StudentCourseProgressPage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-2xl border-border/80">
+            <Card className="border-border/80 rounded-2xl">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">{t('modulesTitle')}</CardTitle>
                 <CardDescription>{t('modulesDescription')}</CardDescription>
@@ -151,12 +147,12 @@ export default function StudentCourseProgressPage() {
                   detail.modules.map((module) => (
                     <div
                       key={module.id}
-                      className="space-y-3 rounded-xl border border-border/70 bg-muted/10 p-4"
+                      className="border-border/70 bg-muted/10 space-y-3 rounded-xl border p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <p className="font-medium">{module.title}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-muted-foreground text-xs">
                             {formatMinutes(module.estimatedMinutes)} ·{' '}
                             {module.progress
                               ? formatPercent(module.progress.completionPercentage)
@@ -175,9 +171,7 @@ export default function StudentCourseProgressPage() {
                               {formatLearningStatus(module.progress.status)}
                             </Badge>
                           ) : (
-                            <Badge variant="secondary">
-                              {formatLearningStatus('not_started')}
-                            </Badge>
+                            <Badge variant="secondary">{formatLearningStatus('not_started')}</Badge>
                           )}
                         </div>
                       </div>
@@ -189,14 +183,14 @@ export default function StudentCourseProgressPage() {
                             <li
                               key={lesson.id}
                               className={cn(
-                                'flex flex-col gap-2 rounded-lg border border-border/60 bg-background/70 px-3 py-2.5',
+                                'border-border/60 bg-background/70 flex flex-col gap-2 rounded-lg border px-3 py-2.5',
                                 active && 'border-primary/40 bg-primary/5',
                               )}
                             >
                               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                 <div className="min-w-0">
                                   <p className="truncate text-sm font-medium">{lesson.title}</p>
-                                  <p className="text-xs text-muted-foreground">
+                                  <p className="text-muted-foreground text-xs">
                                     {lesson.lessonType} · {formatMinutes(lesson.estimatedMinutes)}
                                     {lesson.progress
                                       ? ` · ${formatLearningStatus(lesson.progress.status)}`
@@ -244,13 +238,13 @@ export default function StudentCourseProgressPage() {
                                 </div>
                               </div>
                               {lesson.resources && lesson.resources.length > 0 ? (
-                                <ul className="space-y-1.5 border-l border-border/60 pl-3">
+                                <ul className="border-border/60 space-y-1.5 border-l pl-3">
                                   {lesson.resources.map((resource) => (
                                     <li
                                       key={resource.id}
                                       className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                                     >
-                                      <p className="text-xs text-muted-foreground">
+                                      <p className="text-muted-foreground text-xs">
                                         {resource.title}{' '}
                                         <span className="text-muted-foreground/70">
                                           ({resource.type})

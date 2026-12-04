@@ -40,9 +40,11 @@ export default function StudentExamCheckInPage() {
         ) : (
           <>
             <div>
-              <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-              <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{exam.title}</h1>
-              <p className="mt-2 text-sm text-muted-foreground">{formatExamType(exam.examType)}</p>
+              <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+              <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">
+                {exam.title}
+              </h1>
+              <p className="text-muted-foreground mt-2 text-sm">{formatExamType(exam.examType)}</p>
             </div>
 
             <ExamSystemCheck

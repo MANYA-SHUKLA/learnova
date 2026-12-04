@@ -80,7 +80,10 @@ export class PlatformMarketingService {
   async getPublicMarketing() {
     let doc = await PlatformMarketingModel.findOne({ singletonKey: SINGLETON_KEY }).exec();
     if (!doc) {
-      doc = await PlatformMarketingModel.create({ singletonKey: SINGLETON_KEY, ...defaultMarketing() });
+      doc = await PlatformMarketingModel.create({
+        singletonKey: SINGLETON_KEY,
+        ...defaultMarketing(),
+      });
     }
     return toDto(doc);
   }
@@ -91,7 +94,7 @@ export class PlatformMarketingService {
       { $set: input, $setOnInsert: { singletonKey: SINGLETON_KEY } },
       { upsert: true, new: true },
     ).exec();
-    return toDto(doc!);
+    return toDto(doc);
   }
 }
 

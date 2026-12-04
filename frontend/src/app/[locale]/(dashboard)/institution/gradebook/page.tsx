@@ -59,14 +59,14 @@ export default function InstitutionGradebookPage() {
     <PermissionGate permission={PERMISSIONS.GRADEBOOK_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <CardTitle className="text-base">{t('courseScope')}</CardTitle>
@@ -83,13 +83,17 @@ export default function InstitutionGradebookPage() {
                   <Button
                     variant="outline"
                     disabled={syncMutation.isPending}
-                    onClick={() => { syncMutation.mutate(activeCourseId); }}
+                    onClick={() => {
+                      syncMutation.mutate(activeCourseId);
+                    }}
                   >
                     {t('sync')}
                   </Button>
                   <Button
                     disabled={finalizeMutation.isPending}
-                    onClick={() => { finalizeMutation.mutate(activeCourseId); }}
+                    onClick={() => {
+                      finalizeMutation.mutate(activeCourseId);
+                    }}
                   >
                     {t('finalize')}
                   </Button>
@@ -114,7 +118,7 @@ export default function InstitutionGradebookPage() {
                     : '—',
               },
             ].map((stat) => (
-              <Card key={stat.label} className="rounded-2xl border-border/80">
+              <Card key={stat.label} className="border-border/80 rounded-2xl">
                 <CardHeader className="pb-2">
                   <CardDescription>{stat.label}</CardDescription>
                   <CardTitle className="text-2xl">
@@ -126,7 +130,7 @@ export default function InstitutionGradebookPage() {
           </div>
         ) : null}
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('listTitle')}</CardTitle>
             <CardDescription>{t('listDescription')}</CardDescription>
@@ -152,10 +156,14 @@ export default function InstitutionGradebookPage() {
             </div>
           ) : rows.length === 0 ? (
             <div className="p-6">
-              <EmptyState icon={GraduationCap} title={t('emptyTitle')} description={t('emptyDescription')} />
+              <EmptyState
+                icon={GraduationCap}
+                title={t('emptyTitle')}
+                description={t('emptyDescription')}
+              />
             </div>
           ) : (
-            <div className="divide-y divide-border/60">
+            <div className="divide-border/60 divide-y">
               {rows.map((entry) => (
                 <div
                   key={entry.id}
@@ -167,12 +175,14 @@ export default function InstitutionGradebookPage() {
                       <Badge variant="outline">{formatActivityKind(entry.activityKind)}</Badge>
                       <Badge variant="secondary">{entry.status}</Badge>
                     </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="text-muted-foreground mt-1 text-sm">
                       {formatMarks(entry.marksObtained, entry.totalMarks)} ·{' '}
                       {formatPercentage(entry.percentage)}
                     </p>
                   </div>
-                  <p className="text-sm text-muted-foreground">{t('weight', { value: entry.weightage })}</p>
+                  <p className="text-muted-foreground text-sm">
+                    {t('weight', { value: entry.weightage })}
+                  </p>
                 </div>
               ))}
             </div>

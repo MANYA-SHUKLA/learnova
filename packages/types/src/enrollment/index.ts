@@ -1,11 +1,6 @@
 import type { ID } from '../common/index.js';
 
-export type EnrollmentMethod =
-  | 'manual'
-  | 'bulk_import'
-  | 'self_enrollment'
-  | 'invite'
-  | 'api';
+export type EnrollmentMethod = 'manual' | 'bulk_import' | 'self_enrollment' | 'invite' | 'api';
 
 export type EnrollmentStatus =
   | 'pending'

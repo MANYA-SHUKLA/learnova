@@ -85,7 +85,10 @@ function programmeFromPlan(plan: SectionPlan): 'B.Tech CSE' | 'B.Tech ECE' {
 }
 
 export function courseCodeFromSlotKey(key: string): string {
-  const base = key.replace(/\s*\(.*\)$/, '').replace(/\s*—.*$/, '').trim();
+  const base = key
+    .replace(/\s*\(.*\)$/, '')
+    .replace(/\s*—.*$/, '')
+    .trim();
   return (base.split(/\s+/)[0] ?? key).toUpperCase();
 }
 
@@ -97,7 +100,7 @@ export function activityTypeFromSlotKey(key: string): JnuActivityType {
 }
 
 export function groupFromSlotKey(key: string): string | null {
-  const match = key.match(/G-\s*(I+|II|III|IV|\d+)/i);
+  const match = /G-\s*(I+|II|III|IV|\d+)/i.exec(key);
   if (!match) return null;
   return match[0].replace(/\s+/g, ' ').trim();
 }
@@ -114,20 +117,28 @@ export function buildJnuSourceDatabase(): JnuSourceDatabase {
   const uncertainties: string[] = [];
 
   for (const plan of BTECH_SECTION_PLANS) {
-    if (!JNU_BTECH_PROGRESSION_SEMESTERS.includes(plan.semesterNumber as (typeof JNU_BTECH_PROGRESSION_SEMESTERS)[number])) {
+    if (
+      !JNU_BTECH_PROGRESSION_SEMESTERS.includes(
+        plan.semesterNumber as (typeof JNU_BTECH_PROGRESSION_SEMESTERS)[number],
+      )
+    ) {
       continue;
     }
     const programme = programmeFromPlan(plan);
     for (const entry of plan.slots) {
-      const [day, periodIndex, courseKey, facultyCode, room] = entry as RawSlot;
+      const [day, periodIndex, courseKey, facultyCode, room] = entry;
       const period = MONSOON_PERIODS[periodIndex];
       if (!period) {
-        uncertainties.push(`Unknown period index ${periodIndex} for ${courseKey} (${plan.sectionLabel})`);
+        uncertainties.push(
+          `Unknown period index ${periodIndex} for ${courseKey} (${plan.sectionLabel})`,
+        );
         continue;
       }
       const meta = FACULTY_BY_CODE[facultyCode];
       if (!meta) {
-        uncertainties.push(`Unknown faculty code "${facultyCode}" for ${courseKey} (${plan.sectionLabel})`);
+        uncertainties.push(
+          `Unknown faculty code "${facultyCode}" for ${courseKey} (${plan.sectionLabel})`,
+        );
       }
       const courseCode = courseCodeFromSlotKey(courseKey);
       const subject = COURSE_TITLES[courseKey] ?? courseKey;
@@ -236,25 +247,29 @@ function findCourseForOfficialRow(
       const match = forProgram(alt);
       if (match) return match;
     }
-    const physicsShared = courses.find((c) => PHYSICS_CODE_ALIAS.has((c.courseCode ?? '').toUpperCase()));
+    const physicsShared = courses.find((c) =>
+      PHYSICS_CODE_ALIAS.has((c.courseCode ?? '').toUpperCase()),
+    );
     if (physicsShared) return physicsShared;
   }
 
   return courses.find(
     (c) =>
-      (c.courseCode ?? '').toUpperCase() === normalized &&
-      c.programIds.includes(section.programId),
+      (c.courseCode ?? '').toUpperCase() === normalized && c.programIds.includes(section.programId),
   );
 }
 
 function courseCodeFromKey(courseKey: string): string {
-  const base = courseKey.replace(/\s*\(.*\)$/, '').replace(/\s*—.*$/, '').trim();
+  const base = courseKey
+    .replace(/\s*\(.*\)$/, '')
+    .replace(/\s*—.*$/, '')
+    .trim();
   const token = base.split(/\s+/)[0] ?? courseKey;
   return token.toUpperCase();
 }
 
 function courseCodeFromSlotTitle(courseTitle: string): string {
-  const match = courseTitle.match(/^([A-Z0-9]+):/);
+  const match = /^([A-Z0-9]+):/.exec(courseTitle);
   return match?.[1]?.toUpperCase() ?? '';
 }
 
@@ -288,11 +303,15 @@ function applySharedConcurrentLabels(semesterNumber: number, slots: SettledSlot[
     if (!hasCse || !hasEce) continue;
 
     const csePart =
-      group.find((s) => s.sectionName.includes('B.Tech CSE'))?.sectionName.split(' + ')[0]?.trim() ??
-      '';
+      group
+        .find((s) => s.sectionName.includes('B.Tech CSE'))
+        ?.sectionName.split(' + ')[0]
+        ?.trim() ?? '';
     const ecePart =
-      group.find((s) => s.sectionName.includes('B.Tech ECE'))?.sectionName.split(' + ')[0]?.trim() ??
-      '';
+      group
+        .find((s) => s.sectionName.includes('B.Tech ECE'))
+        ?.sectionName.split(' + ')[0]
+        ?.trim() ?? '';
     const combined = sectionsCombinedLabel([csePart, ecePart].filter(Boolean));
     if (!combined) continue;
     for (const slot of group) {
@@ -312,7 +331,11 @@ function slotCountBySectionPrefix(slots: SettledSlot[], prefix: 'CSE' | 'ECE'): 
   return count;
 }
 
-function matchFacultyId(faculty: FacultyRecord[], facultyCode: string, facultyName: string): string | null {
+function matchFacultyId(
+  faculty: FacultyRecord[],
+  facultyCode: string,
+  facultyName: string,
+): string | null {
   const meta = FACULTY_BY_CODE[facultyCode];
   const needles = [facultyName, meta?.fullName]
     .filter((n): n is string => Boolean(n))
@@ -514,7 +537,9 @@ export function sourceDatabaseSummaryForSemester(semesterNumber: number): string
       faculty: row.facultyName,
       activities: [],
     };
-    entry.activities.push(`${row.activityType} ${row.dayOfWeek} ${row.startTime} ${row.room}${row.group ? ` ${row.group}` : ''}`);
+    entry.activities.push(
+      `${row.activityType} ${row.dayOfWeek} ${row.startTime} ${row.room}${row.group ? ` ${row.group}` : ''}`,
+    );
     acc[key] = entry;
     return acc;
   }, {});

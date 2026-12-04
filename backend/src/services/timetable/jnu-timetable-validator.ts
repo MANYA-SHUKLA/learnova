@@ -42,7 +42,10 @@ const LUNCH = { startTime: '13:00', endTime: '14:15' };
 const EXCLUDED_SECTION = /^(M\.Tech|Ph\.D)\b/i;
 
 function sectionIdsFromName(sectionName: string): string[] {
-  return sectionName.split('+').map((s) => s.trim()).filter(Boolean);
+  return sectionName
+    .split('+')
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 function overlapsLunch(startTime: string, endTime: string): boolean {
@@ -50,9 +53,7 @@ function overlapsLunch(startTime: string, endTime: string): boolean {
 }
 
 function isAllowedPeriod(startTime: string, endTime: string): boolean {
-  return JNU_SOE_MONSOON_PERIODS.some(
-    (p) => p.startTime === startTime && p.endTime === endTime,
-  );
+  return JNU_SOE_MONSOON_PERIODS.some((p) => p.startTime === startTime && p.endTime === endTime);
 }
 
 function isLabRoom(room: string): boolean {
@@ -185,13 +186,28 @@ export function formatValidationReport(report: JnuValidationReport): string {
     '--- JNU hard-constraint validation ---',
     ...report.summaryLines,
     ...(report.facultyClashes.length
-      ? ['Faculty:', ...report.facultyClashes.slice(0, 10).map((c) => `  ${c.dayOfWeek} ${c.startTime} ${c.detail}`)]
+      ? [
+          'Faculty:',
+          ...report.facultyClashes
+            .slice(0, 10)
+            .map((c) => `  ${c.dayOfWeek} ${c.startTime} ${c.detail}`),
+        ]
       : []),
     ...(report.roomClashes.length
-      ? ['Rooms:', ...report.roomClashes.slice(0, 10).map((c) => `  ${c.dayOfWeek} ${c.startTime} ${c.detail}`)]
+      ? [
+          'Rooms:',
+          ...report.roomClashes
+            .slice(0, 10)
+            .map((c) => `  ${c.dayOfWeek} ${c.startTime} ${c.detail}`),
+        ]
       : []),
     ...(report.cohortClashes.length
-      ? ['Cohorts:', ...report.cohortClashes.slice(0, 10).map((c) => `  ${c.dayOfWeek} ${c.startTime} ${c.detail}`)]
+      ? [
+          'Cohorts:',
+          ...report.cohortClashes
+            .slice(0, 10)
+            .map((c) => `  ${c.dayOfWeek} ${c.startTime} ${c.detail}`),
+        ]
       : []),
     ...(report.uncertainties.length
       ? ['Uncertainties:', ...report.uncertainties.slice(0, 10).map((u) => `  ${u}`)]

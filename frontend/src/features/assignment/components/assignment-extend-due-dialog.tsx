@@ -46,10 +46,10 @@ export function AssignmentExtendDueDialog({
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-background p-6 shadow-lg"
+        className="border-border bg-background w-full max-w-md space-y-4 rounded-2xl border p-6 shadow-lg"
       >
         <h2 className="text-lg font-semibold">{t('extendTitle')}</h2>
-        <p className="text-sm text-muted-foreground">{t('extendDescription')}</p>
+        <p className="text-muted-foreground text-sm">{t('extendDescription')}</p>
         <div className="space-y-3">
           <div className="space-y-1.5">
             <label htmlFor="extend-due" className="text-sm font-medium">
@@ -59,7 +59,9 @@ export function AssignmentExtendDueDialog({
               id="extend-due"
               type="datetime-local"
               value={dueDate}
-              onChange={(e) => { setDueDate(e.target.value); }}
+              onChange={(e) => {
+                setDueDate(e.target.value);
+              }}
             />
           </div>
           <div className="space-y-1.5">
@@ -70,12 +72,20 @@ export function AssignmentExtendDueDialog({
               id="extend-close"
               type="datetime-local"
               value={closeDate}
-              onChange={(e) => { setCloseDate(e.target.value); }}
+              onChange={(e) => {
+                setCloseDate(e.target.value);
+              }}
             />
           </div>
         </div>
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="ghost" onClick={() => { onOpenChange(false); }}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              onOpenChange(false);
+            }}
+          >
             {t('cancel')}
           </Button>
           <Button

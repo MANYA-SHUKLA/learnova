@@ -23,42 +23,22 @@ const COURSE_TITLES = {
     'Natural Language Processing',
     'Computer Vision',
   ],
-  cloud: [
-    'Cloud Computing Fundamentals',
-    'AWS Solutions Architect',
-    'DevOps and CI/CD',
-  ],
-  networking: [
-    'Computer Networks',
-    'Network Administration',
-    'Wireless Networks',
-  ],
+  cloud: ['Cloud Computing Fundamentals', 'AWS Solutions Architect', 'DevOps and CI/CD'],
+  networking: ['Computer Networks', 'Network Administration', 'Wireless Networks'],
   database: [
     'Database Management Systems',
     'SQL and NoSQL Databases',
     'Database Design and Optimization',
   ],
-  electronics: [
-    'Digital Electronics',
-    'Microprocessors and Microcontrollers',
-    'Embedded Systems',
-  ],
-  mechanical: [
-    'Thermodynamics',
-    'Fluid Mechanics',
-    'Machine Design',
-  ],
+  electronics: ['Digital Electronics', 'Microprocessors and Microcontrollers', 'Embedded Systems'],
+  mechanical: ['Thermodynamics', 'Fluid Mechanics', 'Machine Design'],
   mathematics: [
     'Calculus I',
     'Linear Algebra',
     'Discrete Mathematics',
     'Probability and Statistics',
   ],
-  general: [
-    'Communication Skills',
-    'Professional Ethics',
-    'Project Management',
-  ],
+  general: ['Communication Skills', 'Professional Ethics', 'Project Management'],
 };
 
 const DIFFICULTIES = ['beginner', 'intermediate', 'advanced', 'expert'] as const;
@@ -113,7 +93,7 @@ export async function seedCourses(institutionId: string, refs: SeedRefs): Promis
   const deleteResult = await CourseModel.deleteMany({ institutionId: instOid });
   logger.info({ institutionId, deleted: deleteResult.deletedCount }, 'Deleted existing courses');
 
-  const courses: Array<Record<string, unknown>> = [];
+  const courses: Record<string, unknown>[] = [];
   const usedCourseCodes = new Set<string>();
   const usedSlugs = new Set<string>();
 
@@ -174,10 +154,12 @@ export async function seedCourses(institutionId: string, refs: SeedRefs): Promis
       const tags = [];
       if (category === 'programming') tags.push('coding', 'software', 'development');
       if (category === 'cyber_security') tags.push('security', 'hacking', 'protection');
-      if (category === 'ai') tags.push('machine-learning', 'artificial-intelligence', 'data-science');
+      if (category === 'ai')
+        tags.push('machine-learning', 'artificial-intelligence', 'data-science');
       if (category === 'cloud') tags.push('aws', 'azure', 'cloud-computing');
       if (difficulty === 'beginner') tags.push('introductory', 'basics');
-      if (difficulty === 'advanced' || difficulty === 'expert') tags.push('advanced', 'professional');
+      if (difficulty === 'advanced' || difficulty === 'expert')
+        tags.push('advanced', 'professional');
 
       const learningObjectives = [
         `Understand the fundamentals of ${title.toLowerCase()}`,
@@ -245,7 +227,10 @@ export async function seedCourses(institutionId: string, refs: SeedRefs): Promis
         allowPreview: status === 'published' && randomBool(0.4),
         maxStudents: randomBool(0.3) ? randomInt(30, 100) : null,
         enrollmentMode: status === 'published' ? 'open' : 'closed',
-        publishDate: status === 'published' ? new Date(Date.now() - randomInt(1, 180) * 24 * 60 * 60 * 1000) : null,
+        publishDate:
+          status === 'published'
+            ? new Date(Date.now() - randomInt(1, 180) * 24 * 60 * 60 * 1000)
+            : null,
         archiveDate: status === 'archived' ? new Date() : null,
         seoTitle: title,
         seoDescription: `Learn ${title.toLowerCase()} at your own pace`,

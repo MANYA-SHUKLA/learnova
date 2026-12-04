@@ -129,10 +129,7 @@ export const studentApi = {
   bulkAssignSection: (body: StudentBulkAssignSectionBody) =>
     apiClient.post<{ modified: number }>(`${API_ROUTES.STUDENTS}/bulk/assign-section`, body),
 
-  previewImport: (
-    rows: Record<string, string>[],
-    mode: 'create_only' | 'upsert' = 'create_only',
-  ) =>
+  previewImport: (rows: Record<string, string>[], mode: 'create_only' | 'upsert' = 'create_only') =>
     apiClient.post<StudentImportPreview>(`${API_ROUTES.STUDENTS}/import/preview`, {
       rows,
       dryRun: true,

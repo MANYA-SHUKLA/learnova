@@ -29,12 +29,12 @@ Homework · Essay · Research · Presentation · Case Study · Document / PDF / 
 
 ## Status
 
-| Status | Meaning |
-| --- | --- |
-| `draft` | Editable, not visible to students |
+| Status      | Meaning                                       |
+| ----------- | --------------------------------------------- |
+| `draft`     | Editable, not visible to students             |
 | `published` | Visible to enrolled students (per visibility) |
-| `closed` | No new submissions |
-| `archived` | Soft-retired |
+| `closed`    | No new submissions                            |
+| `archived`  | Soft-retired                                  |
 
 ## Submission status
 
@@ -42,11 +42,11 @@ Homework · Essay · Research · Presentation · Case Study · Document / PDF / 
 
 ## Permissions
 
-| Permission | Roles |
-| --- | --- |
-| `assignment:read` | student, faculty, institution_admin |
-| `assignment:write` | student (own submit/comment), faculty (own assignments + grading), institution_admin |
-| `assignment:manage` | institution_admin |
+| Permission          | Roles                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `assignment:read`   | student, faculty, institution_admin                                                  |
+| `assignment:write`  | student (own submit/comment), faculty (own assignments + grading), institution_admin |
+| `assignment:manage` | institution_admin                                                                    |
 
 **Scoping**
 
@@ -60,11 +60,11 @@ Base: `/api/v1/assignments` — see [AssignmentAPI.md](./AssignmentAPI.md)
 
 ## UI routes
 
-| Role | Path |
-| --- | --- |
-| Institution | `/institution/assignments` |
-| Faculty | `/faculty/assignments` |
-| Student | `/student/assignments`, `/student/assignments/:id` |
+| Role        | Path                                               |
+| ----------- | -------------------------------------------------- |
+| Institution | `/institution/assignments`                         |
+| Faculty     | `/faculty/assignments`                             |
+| Student     | `/student/assignments`, `/student/assignments/:id` |
 
 ## Related docs
 

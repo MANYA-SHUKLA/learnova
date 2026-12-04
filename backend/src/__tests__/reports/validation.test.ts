@@ -17,7 +17,9 @@ describe('reports validation', () => {
   });
 
   it('supports excel and pdf formats', () => {
-    expect(reportsExportQuerySchema.parse({ scope: 'student', format: 'excel' }).format).toBe('excel');
+    expect(reportsExportQuerySchema.parse({ scope: 'student', format: 'excel' }).format).toBe(
+      'excel',
+    );
     expect(reportsExportQuerySchema.parse({ scope: 'student', format: 'pdf' }).format).toBe('pdf');
   });
 });

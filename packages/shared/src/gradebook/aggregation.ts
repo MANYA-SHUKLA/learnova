@@ -88,7 +88,9 @@ export function computeCgpa(
   return Math.round((weighted / credits) * 100) / 100;
 }
 
-export function sumMarks(rows: Array<{ marksObtained: number | null; totalMarks: number | null }>): {
+export function sumMarks(
+  rows: Array<{ marksObtained: number | null; totalMarks: number | null }>,
+): {
   earned: number;
   possible: number;
 } {

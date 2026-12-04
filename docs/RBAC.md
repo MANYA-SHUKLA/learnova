@@ -4,11 +4,11 @@ Active roles: `institution_admin`, `faculty`, `student`.
 
 ## Route prefixes (UI)
 
-| Prefix | Role |
-| --- | --- |
+| Prefix           | Role                |
+| ---------------- | ------------------- |
 | `/institution/*` | `institution_admin` |
-| `/faculty/*` | `faculty` |
-| `/student/*` | `student` |
+| `/faculty/*`     | `faculty`           |
+| `/student/*`     | `student`           |
 
 Cross-role navigation returns **403** (Next.js middleware rewrite to `/forbidden`).
 
@@ -20,11 +20,11 @@ Source of truth: `packages/shared/src/permissions/index.ts`.
 
 ## Data scoping (beyond permissions)
 
-| Role | Scope |
-| --- | --- |
-| Faculty | Assigned/coordinator courses; enrolled students; own faculty profile |
-| Student | Own ERP record, enrollments, grades, submissions |
-| Institution admin | Full tenant |
+| Role              | Scope                                                                |
+| ----------------- | -------------------------------------------------------------------- |
+| Faculty           | Assigned/coordinator courses; enrolled students; own faculty profile |
+| Student           | Own ERP record, enrollments, grades, submissions                     |
+| Institution admin | Full tenant                                                          |
 
 Implemented in `backend/src/services/access/faculty-scope.ts` and applied in services.
 

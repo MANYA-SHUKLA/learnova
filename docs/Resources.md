@@ -12,9 +12,9 @@ Lesson-attached resources (Step 7.5).
 
 ## APIs (under `/api/v1/courses/:courseId/lessons/:lessonId`)
 
-| Method | Path |
-| --- | --- |
-| GET/POST | `/resources` |
+| Method       | Path                     |
+| ------------ | ------------------------ |
+| GET/POST     | `/resources`             |
 | PATCH/DELETE | `/resources/:resourceId` |
 
 Upload uses storage keys under `courses/{institutionId}/{courseId}/lessons/{lessonId}/resources/…`.

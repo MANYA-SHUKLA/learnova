@@ -139,12 +139,12 @@ export default function FacultyDashboardPage() {
         }
         meta={
           <>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/10 px-2.5 py-1 text-caption font-medium text-warning">
+            <span className="bg-warning/10 text-caption text-warning inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium">
               <Clock3 className="size-3.5" />
               {assignStats?.pendingReviews ?? 0} awaiting review
             </span>
             {(examStats?.examsInProgress ?? 0) > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-caption font-medium text-accent">
+              <span className="bg-accent/10 text-caption text-accent inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium">
                 <ShieldCheck className="size-3.5" />
                 {examStats?.examsInProgress} exam in progress
               </span>
@@ -246,15 +246,18 @@ export default function FacultyDashboardPage() {
         </div>
 
         <div className="space-y-6">
-          <Card interactive className="overflow-hidden border-warning/20 bg-gradient-to-br from-warning/5 via-background to-background">
+          <Card
+            interactive
+            className="border-warning/20 from-warning/5 via-background to-background overflow-hidden bg-gradient-to-br"
+          >
             <CardContent className="space-y-4 p-6">
               <div className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning">
+                <span className="bg-warning/10 text-warning flex size-10 shrink-0 items-center justify-center rounded-xl">
                   <AlertTriangle className="size-5" />
                 </span>
                 <div>
                   <p className="text-section-title">Today&apos;s workload</p>
-                  <p className="mt-1 text-caption">
+                  <p className="text-caption mt-1">
                     {(assignStats?.lateSubmissions ?? 0) > 0
                       ? `${assignStats?.lateSubmissions} late submissions need follow-up.`
                       : 'You are caught up on late work.'}
@@ -262,15 +265,15 @@ export default function FacultyDashboardPage() {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-border/60 bg-background/80 p-3">
+                <div className="border-border/60 bg-background/80 rounded-xl border p-3">
                   <p className="text-caption">Avg. grade</p>
-                  <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                  <p className="font-display mt-1 text-2xl font-semibold tabular-nums">
                     {assignStats?.averageGrade != null ? assignStats.averageGrade.toFixed(1) : '—'}
                   </p>
                 </div>
-                <div className="rounded-xl border border-border/60 bg-background/80 p-3">
+                <div className="border-border/60 bg-background/80 rounded-xl border p-3">
                   <p className="text-caption">Violations</p>
-                  <p className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                  <p className="font-display mt-1 text-2xl font-semibold tabular-nums">
                     {examStats ? `${Math.round(examStats.violationRate * 100)}%` : '—'}
                   </p>
                 </div>
@@ -294,11 +297,15 @@ export default function FacultyDashboardPage() {
             <CardContent className="space-y-4 p-6">
               <div>
                 <p className="text-section-title">Quick actions</p>
-                <p className="mt-1 text-caption">Jump into your most common teaching tasks</p>
+                <p className="text-caption mt-1">Jump into your most common teaching tasks</p>
               </div>
               <DashboardQuickActions
                 actions={[
-                  { label: 'Assignments', href: APP_ROUTES.FACULTY_ASSIGNMENTS, icon: ClipboardCheck },
+                  {
+                    label: 'Assignments',
+                    href: APP_ROUTES.FACULTY_ASSIGNMENTS,
+                    icon: ClipboardCheck,
+                  },
                   { label: 'Gradebook', href: APP_ROUTES.FACULTY_GRADEBOOK, icon: BookOpenCheck },
                   { label: 'Exams', href: APP_ROUTES.FACULTY_EXAMS, icon: GraduationCap },
                   { label: 'Projects', href: APP_ROUTES.FACULTY_PROJECTS, icon: FolderKanban },

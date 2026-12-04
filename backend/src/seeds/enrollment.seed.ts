@@ -14,13 +14,7 @@ const STATUSES = [
   'expired',
 ] as const;
 
-const ENROLLMENT_METHODS = [
-  'manual',
-  'bulk_import',
-  'self_enrollment',
-  'invite',
-  'api',
-] as const;
+const ENROLLMENT_METHODS = ['manual', 'bulk_import', 'self_enrollment', 'invite', 'api'] as const;
 const APPROVAL_STATUSES = ['pending', 'approved', 'rejected', 'not_required'] as const;
 const COMPLETION_STATUSES = ['not_started', 'in_progress', 'completed'] as const;
 
@@ -88,8 +82,8 @@ export async function seedEnrollments(
     await EnrollmentWaitlistModel.deleteMany({ institutionId: oid });
   }
 
-  const enrollments: Array<Record<string, unknown>> = [];
-  const waitlistEntries: Array<Record<string, unknown>> = [];
+  const enrollments: Record<string, unknown>[] = [];
+  const waitlistEntries: Record<string, unknown>[] = [];
   const startDate = new Date('2024-01-01');
   const endDate = new Date();
   const used = new Set<string>();
@@ -120,9 +114,7 @@ export async function seedEnrollments(
         institutionId: oid,
         studentId: new Types.ObjectId(studentId),
         courseId: new Types.ObjectId(courseId),
-        departmentId: randomBool(0.8)
-          ? new Types.ObjectId(randomItem(refs.departmentIds))
-          : null,
+        departmentId: randomBool(0.8) ? new Types.ObjectId(randomItem(refs.departmentIds)) : null,
         programId: randomBool(0.8) ? new Types.ObjectId(randomItem(refs.programIds)) : null,
         academicYearId: randomBool(0.8)
           ? new Types.ObjectId(randomItem(refs.academicYearIds))
@@ -135,8 +127,7 @@ export async function seedEnrollments(
         enrollmentMethod,
         enrollmentDate,
         approvalStatus,
-        approvedBy:
-          approvalStatus === 'approved' || approvalStatus === 'rejected' ? userOid : null,
+        approvedBy: approvalStatus === 'approved' || approvalStatus === 'rejected' ? userOid : null,
         withdrawReason: status === 'withdrawn' ? 'Personal reasons' : null,
         completionDate: status === 'completed' ? randomDate(enrollmentDate, endDate) : null,
         completionStatus,

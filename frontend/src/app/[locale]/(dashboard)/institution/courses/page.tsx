@@ -76,9 +76,7 @@ export default function CourseListPage() {
   const listQuery = useQuery({
     queryKey: [...courseKeys.list(listFilters), 'directory'] as const,
     queryFn: () =>
-      fetchAllListPages((p, limit) =>
-        courseApi.list({ ...listFilters, page: p, limit }),
-      ),
+      fetchAllListPages((p, limit) => courseApi.list({ ...listFilters, page: p, limit })),
     staleTime: 30_000,
     refetchOnMount: 'always',
   });
@@ -174,7 +172,9 @@ export default function CourseListPage() {
           <CardContent className="space-y-4">
             {listQuery.isError ? (
               <ErrorState
-                message={listQuery.error instanceof Error ? listQuery.error.message : t('loadError')}
+                message={
+                  listQuery.error instanceof Error ? listQuery.error.message : t('loadError')
+                }
                 onRetry={() => void listQuery.refetch()}
               />
             ) : (
@@ -193,7 +193,11 @@ export default function CourseListPage() {
                       variant="outline"
                       className="rounded-xl"
                       disabled={bulkPublish.isPending}
-                      onClick={() => void bulkPublish.mutateAsync(selected).then(() => { setSelected([]); })}
+                      onClick={() =>
+                        void bulkPublish.mutateAsync(selected).then(() => {
+                          setSelected([]);
+                        })
+                      }
                     >
                       {t('bulkPublish')}
                     </Button>
@@ -202,7 +206,11 @@ export default function CourseListPage() {
                       variant="outline"
                       className="rounded-xl"
                       disabled={bulkUnpublish.isPending}
-                      onClick={() => void bulkUnpublish.mutateAsync(selected).then(() => { setSelected([]); })}
+                      onClick={() =>
+                        void bulkUnpublish.mutateAsync(selected).then(() => {
+                          setSelected([]);
+                        })
+                      }
                     >
                       {t('bulkUnpublish')}
                     </Button>
@@ -211,7 +219,11 @@ export default function CourseListPage() {
                       variant="danger"
                       className="rounded-xl"
                       disabled={bulkArchive.isPending}
-                      onClick={() => void bulkArchive.mutateAsync(selected).then(() => { setSelected([]); })}
+                      onClick={() =>
+                        void bulkArchive.mutateAsync(selected).then(() => {
+                          setSelected([]);
+                        })
+                      }
                     >
                       {t('bulkArchive')}
                     </Button>
@@ -243,12 +255,14 @@ export default function CourseListPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         placeholder={t('searchPlaceholder')}
                         value={q}
-                        onChange={(e) => { setQ(e.target.value); }}
+                        onChange={(e) => {
+                          setQ(e.target.value);
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             setSearch(q.trim());
@@ -330,7 +344,7 @@ export default function CourseListPage() {
                     cell: (row) => (
                       <Link
                         href={`${APP_ROUTES.INSTITUTION_COURSES}/${row.id}`}
-                        className="font-medium hover:text-primary"
+                        className="hover:text-primary font-medium"
                       >
                         {row.title}
                       </Link>
@@ -340,7 +354,9 @@ export default function CourseListPage() {
                     id: 'category',
                     header: t('table.category'),
                     cell: (row) => (
-                      <span className="text-muted-foreground">{formatCourseCategory(row.category)}</span>
+                      <span className="text-muted-foreground">
+                        {formatCourseCategory(row.category)}
+                      </span>
                     ),
                   },
                   {
@@ -379,7 +395,7 @@ export default function CourseListPage() {
                     id: 'visibility',
                     header: t('table.visibility'),
                     cell: (row) => (
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-muted-foreground text-xs">
                         {formatCourseVisibility(row.visibility)}
                       </span>
                     ),
@@ -411,7 +427,7 @@ export default function CourseListPage() {
                           type="button"
                           size="sm"
                           variant="ghost"
-                          className="rounded-lg text-danger hover:text-danger"
+                          className="text-danger hover:text-danger rounded-lg"
                           disabled={archiveMutation.isPending}
                           onClick={() => {
                             if (window.confirm(t('confirmArchive'))) {
@@ -432,11 +448,13 @@ export default function CourseListPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="font-medium">{row.title}</p>
-                          <p className="font-mono text-xs text-muted-foreground">{row.courseCode}</p>
+                          <p className="text-muted-foreground font-mono text-xs">
+                            {row.courseCode}
+                          </p>
                         </div>
                         <Badge variant="secondary">{formatCourseStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         {formatCourseCategory(row.category)} · {row.credits} credits
                       </p>
                       <Button asChild size="sm" variant="outline" className="w-full rounded-xl">

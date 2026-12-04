@@ -1,11 +1,6 @@
 import type { ID } from '../common/index.js';
 
-export type QuizType =
-  | 'practice'
-  | 'lesson'
-  | 'module'
-  | 'course'
-  | 'revision';
+export type QuizType = 'practice' | 'lesson' | 'module' | 'course' | 'revision';
 
 export type QuizStatus = 'draft' | 'published' | 'archived' | 'closed';
 
@@ -23,12 +18,7 @@ export type QuestionType =
 
 export type QuestionDifficulty = 'easy' | 'medium' | 'hard';
 
-export type QuizAttemptStatus =
-  | 'started'
-  | 'submitted'
-  | 'completed'
-  | 'expired'
-  | 'abandoned';
+export type QuizAttemptStatus = 'started' | 'submitted' | 'completed' | 'expired' | 'abandoned';
 
 export type QuestionBankStatus = 'active' | 'archived';
 

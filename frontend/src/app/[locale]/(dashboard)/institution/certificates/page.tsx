@@ -81,10 +81,7 @@ export default function InstitutionCertificatesPage() {
   const rows = listQuery.data?.items ?? [];
   const templates = templatesQuery.data ?? [];
   const auditRows = auditQuery.data ?? [];
-  const autoIssue = useMemo(
-    () => readAutoIssue(settingsQuery.data),
-    [settingsQuery.data],
-  );
+  const autoIssue = useMemo(() => readAutoIssue(settingsQuery.data), [settingsQuery.data]);
 
   const handleAutoIssueToggle = (enabled: boolean) => {
     const current = settingsQuery.data?.certificateSettings ?? {};
@@ -119,13 +116,16 @@ export default function InstitutionCertificatesPage() {
         ) : (
           <CertificateStatGrid loading={dashQuery.isLoading}>
             <CertificateStatCard label={t('stats.issued')} value={dash?.issuedCount ?? 0} />
-            <CertificateStatCard label={t('stats.transcripts')} value={dash?.transcriptCount ?? 0} />
+            <CertificateStatCard
+              label={t('stats.transcripts')}
+              value={dash?.transcriptCount ?? 0}
+            />
             <CertificateStatCard label={t('stats.eligible')} value={dash?.pendingEligible ?? 0} />
             <CertificateStatCard label={t('stats.revoked')} value={dash?.revokedCount ?? 0} />
           </CertificateStatGrid>
         )}
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('autoIssueTitle')}</CardTitle>
             <CardDescription>{t('autoIssueDescription')}</CardDescription>
@@ -144,7 +144,7 @@ export default function InstitutionCertificatesPage() {
           </CardHeader>
         </Card>
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader className="gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <CardTitle className="text-base">{t('bulkTitle')}</CardTitle>
@@ -164,12 +164,16 @@ export default function InstitutionCertificatesPage() {
           </CardHeader>
         </Card>
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('manualIssueTitle')}</CardTitle>
             <CardDescription>{t('manualIssueDescription')}</CardDescription>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <CourseSelect value={manualCourseId} onChange={setManualCourseId} label={t('course')} />
+              <CourseSelect
+                value={manualCourseId}
+                onChange={setManualCourseId}
+                label={t('course')}
+              />
               <StudentSelect
                 value={manualStudentId}
                 onChange={setManualStudentId}
@@ -194,7 +198,7 @@ export default function InstitutionCertificatesPage() {
           </CardHeader>
         </Card>
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('templatesTitle')}</CardTitle>
             <CardDescription>{t('templatesDescription')}</CardDescription>
@@ -203,7 +207,10 @@ export default function InstitutionCertificatesPage() {
             ) : (
               <ul className="mt-3 space-y-2 text-sm">
                 {templates.map((tpl) => (
-                  <li key={tpl.id} className="flex items-center justify-between rounded-xl border px-3 py-2">
+                  <li
+                    key={tpl.id}
+                    className="flex items-center justify-between rounded-xl border px-3 py-2"
+                  >
                     <span>{tpl.name}</span>
                     <span className="text-muted-foreground">{tpl.documentType}</span>
                   </li>
@@ -243,7 +250,7 @@ export default function InstitutionCertificatesPage() {
         <CertificateListCard
           title={t('listTitle')}
           description={t('listDescription')}
-          icon={<Award className="size-4 text-primary" />}
+          icon={<Award className="text-primary size-4" />}
           isLoading={listQuery.isLoading}
           isError={listQuery.isError}
           errorMessage={t('error')}
@@ -295,7 +302,7 @@ export default function InstitutionCertificatesPage() {
           ))}
         </CertificateListCard>
 
-        <Card className="rounded-2xl border-border/80 shadow-soft-sm">
+        <Card className="border-border/80 shadow-soft-sm rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('auditTitle')}</CardTitle>
             <CardDescription>{t('auditDescription')}</CardDescription>
@@ -308,7 +315,7 @@ export default function InstitutionCertificatesPage() {
                 {auditRows.map((row) => (
                   <li key={row.id} className="rounded-xl border px-3 py-2">
                     <span className="font-medium">{row.event ?? 'event'}</span>
-                    <span className="ml-2 text-muted-foreground">{row.createdAt ?? ''}</span>
+                    <span className="text-muted-foreground ml-2">{row.createdAt ?? ''}</span>
                   </li>
                 ))}
               </ul>

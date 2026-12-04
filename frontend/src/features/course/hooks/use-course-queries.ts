@@ -2,11 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { courseApi } from '../services/course-api';
-import type {
-  CourseCreateBody,
-  CourseListParams,
-  CourseUpdateBody,
-} from '../types';
+import type { CourseCreateBody, CourseListParams, CourseUpdateBody } from '../types';
 
 export const courseKeys = {
   all: ['course'] as const,
@@ -60,7 +56,9 @@ export function useCreateCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: CourseCreateBody) => courseApi.create(body),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -80,7 +78,9 @@ export function useArchiveCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => courseApi.archive(id),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -88,7 +88,9 @@ export function useRestoreCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => courseApi.restore(id),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -96,7 +98,9 @@ export function usePublishCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => courseApi.publish(id),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -104,7 +108,9 @@ export function useUnpublishCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => courseApi.unpublish(id),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -112,7 +118,9 @@ export function useDuplicateCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => courseApi.duplicate(id),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -120,7 +128,9 @@ export function useBulkArchiveCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) => courseApi.bulkArchive({ ids }),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -128,7 +138,9 @@ export function useBulkPublishCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) => courseApi.bulkPublish({ ids }),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -136,7 +148,9 @@ export function useBulkUnpublishCourseMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) => courseApi.bulkUnpublish({ ids }),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 
@@ -147,7 +161,9 @@ export function useCourseImportMutation() {
       rows: Record<string, string>[];
       defaults?: { programIds?: string[]; semesterIds?: string[]; departmentId?: string };
     }) => courseApi.import(input.rows, false, input.defaults),
-    onSuccess: () => { invalidateCourse(queryClient); },
+    onSuccess: () => {
+      invalidateCourse(queryClient);
+    },
   });
 }
 

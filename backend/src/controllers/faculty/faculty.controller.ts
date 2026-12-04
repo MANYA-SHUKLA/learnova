@@ -16,10 +16,7 @@ import type {
 } from '@learnova/validation';
 import { UnauthorizedError } from '../../utils/errors/index.js';
 import { sendCreated, sendSuccess } from '../../utils/response/index.js';
-import {
-  facultyService,
-  type ActorContext,
-} from '../../services/faculty/faculty.service.js';
+import { facultyService, type ActorContext } from '../../services/faculty/faculty.service.js';
 
 function actorFrom(req: Request): ActorContext {
   if (!req.user) throw new UnauthorizedError();

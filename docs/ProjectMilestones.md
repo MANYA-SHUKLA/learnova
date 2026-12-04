@@ -4,16 +4,16 @@ Milestone tracking for long-running academic projects (Step **11**).
 
 ## Model
 
-| Field | Description |
-| --- | --- |
-| `projectId` | Parent project |
-| `title` | Milestone name |
-| `description` | Instructions / deliverables |
-| `milestoneType` | `proposal` · `design` · `implementation` · `testing` · `documentation` · `presentation` · `final_submission` · `custom` |
-| `dueDate` | Target completion |
-| `weight` / `weightage` | Percentage weight toward final grade |
-| `order` | Display order |
-| `status` | `pending` · `in_progress` · `completed` · `overdue` |
+| Field                  | Description                                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `projectId`            | Parent project                                                                                                          |
+| `title`                | Milestone name                                                                                                          |
+| `description`          | Instructions / deliverables                                                                                             |
+| `milestoneType`        | `proposal` · `design` · `implementation` · `testing` · `documentation` · `presentation` · `final_submission` · `custom` |
+| `dueDate`              | Target completion                                                                                                       |
+| `weight` / `weightage` | Percentage weight toward final grade                                                                                    |
+| `order`                | Display order                                                                                                           |
+| `status`               | `pending` · `in_progress` · `completed` · `overdue`                                                                     |
 
 ## Default milestone types
 

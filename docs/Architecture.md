@@ -61,23 +61,23 @@ BullMQ workers for `email`, `notifications`, `grading`, `analytics`, `audit`. Em
 
 ## Scalability
 
-| Concern | Approach |
-| --- | --- |
+| Concern              | Approach                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------ |
 | Horizontal API scale | Stateless Express + JWT; sticky sessions only for Socket.io (or Redis adapter later) |
-| Background work | BullMQ on Redis — scale worker replicas independently |
-| Cache | Redis key namespace (`REDIS_KEYS`) ready |
-| Frontend | Next.js standalone output; CDN for static; Turborepo remote cache ready |
-| Multi-tenant | `institutionId` on JWT payload and domain stubs |
-| i18n | Locale prefix + message catalogs; add locale by file + routing entry |
-| Modules | Feature folders + route mounts stay isolated until wired |
+| Background work      | BullMQ on Redis — scale worker replicas independently                                |
+| Cache                | Redis key namespace (`REDIS_KEYS`) ready                                             |
+| Frontend             | Next.js standalone output; CDN for static; Turborepo remote cache ready              |
+| Multi-tenant         | `institutionId` on JWT payload and domain stubs                                      |
+| i18n                 | Locale prefix + message catalogs; add locale by file + routing entry                 |
+| Modules              | Feature folders + route mounts stay isolated until wired                             |
 
 ## Environments
 
-| Env | Purpose |
-| --- | --- |
-| development | Local apps + Docker Mongo/Redis |
-| staging | Pre-prod images, staging compose |
-| production | Multi-stage Dockerfiles; prefer K8s/ECS/Cloud Run |
+| Env         | Purpose                                           |
+| ----------- | ------------------------------------------------- |
+| development | Local apps + Docker Mongo/Redis                   |
+| staging     | Pre-prod images, staging compose                  |
+| production  | Multi-stage Dockerfiles; prefer K8s/ECS/Cloud Run |
 
 ## What is intentionally not built
 

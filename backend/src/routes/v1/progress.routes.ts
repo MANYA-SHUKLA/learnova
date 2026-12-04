@@ -123,11 +123,7 @@ progressRoutes.delete(
   ctrl.deleteBookmark,
 );
 
-progressRoutes.get(
-  '/progress/notes/export',
-  ...readAuth,
-  ctrl.exportNotes,
-);
+progressRoutes.get('/progress/notes/export', ...readAuth, ctrl.exportNotes);
 
 progressRoutes.get(
   '/progress/notes',
@@ -136,12 +132,7 @@ progressRoutes.get(
   ctrl.listNotes,
 );
 
-progressRoutes.post(
-  '/progress/notes',
-  ...writeAuth,
-  validate(createNoteSchema),
-  ctrl.createNote,
-);
+progressRoutes.post('/progress/notes', ...writeAuth, validate(createNoteSchema), ctrl.createNote);
 
 progressRoutes.patch(
   '/progress/notes/:id',
@@ -169,11 +160,7 @@ progressRoutes.get('/progress/dashboard/student', ...readAuth, ctrl.studentDashb
 
 progressRoutes.get('/progress/dashboard/faculty', ...readAuth, ctrl.facultyDashboard);
 
-progressRoutes.get(
-  '/progress/dashboard/institution',
-  ...manageAuth,
-  ctrl.institutionDashboard,
-);
+progressRoutes.get('/progress/dashboard/institution', ...manageAuth, ctrl.institutionDashboard);
 
 progressRoutes.get('/progress/stats', ...readAuth, ctrl.getProgressStats);
 

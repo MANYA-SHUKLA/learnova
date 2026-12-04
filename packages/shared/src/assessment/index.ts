@@ -198,10 +198,7 @@ export function extensionForContentType(contentType: string): string {
   return map[contentType] ?? 'bin';
 }
 
-export {
-  evaluateQuestionAnswer,
-  scoreQuestionAttempt,
-} from './question-evaluation.js';
+export { evaluateQuestionAnswer, scoreQuestionAttempt } from './question-evaluation.js';
 
 export {
   renderQuestionForAttempt,

@@ -11,7 +11,7 @@ Access tokens carry `institutionId`. `tenantGuard()` rejects authenticated reque
 Repositories accept `institutionId` as the first argument and include it in every query:
 
 ```typescript
-CourseModel.findOne({ _id: id, institutionId, deletedAt: null })
+CourseModel.findOne({ _id: id, institutionId, deletedAt: null });
 ```
 
 ## Service layer

@@ -1,19 +1,8 @@
 /** Assessment Core constants — shared by Assignments, Labs, Quizzes, Exams */
 
-export const ASSESSMENT_KINDS = [
-  'assignment',
-  'lab',
-  'quiz',
-  'exam',
-  'project',
-] as const;
+export const ASSESSMENT_KINDS = ['assignment', 'lab', 'quiz', 'exam', 'project'] as const;
 
-export const ASSESSMENT_LIFECYCLE_STATUSES = [
-  'draft',
-  'published',
-  'archived',
-  'closed',
-] as const;
+export const ASSESSMENT_LIFECYCLE_STATUSES = ['draft', 'published', 'archived', 'closed'] as const;
 
 export const ASSESSMENT_VISIBILITIES = ['institution', 'enrolled', 'faculty'] as const;
 

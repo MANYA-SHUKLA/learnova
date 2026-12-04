@@ -117,7 +117,10 @@ export default function StudentProfilePage() {
     }
   };
 
-  const set = <K extends keyof StudentUpdateProfileBody>(key: K, value: StudentUpdateProfileBody[K]) => {
+  const set = <K extends keyof StudentUpdateProfileBody>(
+    key: K,
+    value: StudentUpdateProfileBody[K],
+  ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -132,23 +135,19 @@ export default function StudentProfilePage() {
       <div className="space-y-6">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tight">My Profile</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-1 text-sm">
             View and update your student profile information.
           </p>
         </div>
 
-        <Card className="overflow-hidden rounded-2xl border-border/80 bg-hero">
+        <Card className="border-border/80 bg-hero overflow-hidden rounded-2xl">
           <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-            <div className="flex size-24 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background">
+            <div className="border-border bg-background flex size-24 items-center justify-center overflow-hidden rounded-2xl border">
               {student.profilePhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={student.profilePhoto}
-                  alt=""
-                  className="size-full object-cover"
-                />
+                <img src={student.profilePhoto} alt="" className="size-full object-cover" />
               ) : (
-                <span className="font-display text-2xl font-semibold text-primary">
+                <span className="font-display text-primary text-2xl font-semibold">
                   {student.firstName[0]}
                   {student.lastName[0]}
                 </span>
@@ -180,7 +179,7 @@ export default function StudentProfilePage() {
                   'Upload / replace'
                 )}
               </Button>
-              {photoError ? <p className="text-xs text-danger">{photoError}</p> : null}
+              {photoError ? <p className="text-danger text-xs">{photoError}</p> : null}
             </div>
           </CardContent>
         </Card>
@@ -221,7 +220,7 @@ export default function StudentProfilePage() {
                   ['Status', formatStudentStatus(student.status)],
                 ].map(([label, value]) => (
                   <div key={label}>
-                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                       {label}
                     </p>
                     <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -238,125 +237,125 @@ export default function StudentProfilePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-              {error ? <p className="text-sm text-danger">{error}</p> : null}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Student ID
-                  </p>
-                  <p className="mt-1 text-sm font-medium">{student.studentId}</p>
+                {error ? <p className="text-danger text-sm">{error}</p> : null}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
+                      Student ID
+                    </p>
+                    <p className="mt-1 text-sm font-medium">{student.studentId}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
+                      Admission number
+                    </p>
+                    <p className="mt-1 text-sm font-medium">{student.admissionNumber}</p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
+                      Email
+                    </p>
+                    <p className="mt-1 text-sm font-medium">{student.email}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Admission number
-                  </p>
-                  <p className="mt-1 text-sm font-medium">{student.admissionNumber}</p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">First name</label>
+                    <Input
+                      value={form.firstName ?? student.firstName}
+                      onChange={(e) => {
+                        set('firstName', e.target.value);
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Middle name</label>
+                    <Input
+                      value={String(form.middleName ?? student.middleName ?? '')}
+                      onChange={(e) => {
+                        set('middleName', e.target.value || null);
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Last name</label>
+                    <Input
+                      value={form.lastName ?? student.lastName}
+                      onChange={(e) => {
+                        set('lastName', e.target.value);
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Roll number</label>
+                    <Input
+                      value={String(form.rollNumber ?? student.rollNumber ?? '')}
+                      onChange={(e) => {
+                        set('rollNumber', e.target.value || null);
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Gender</label>
+                    <select
+                      className="border-input bg-background h-10 w-full rounded-lg border px-3 text-sm"
+                      value={form.gender ?? student.gender ?? ''}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        set('gender', value ? (value as StudentGender) : null);
+                      }}
+                    >
+                      <option value="">Not specified</option>
+                      {(Object.keys(STUDENT_GENDER_LABELS) as StudentGender[]).map((key) => (
+                        <option key={key} value={key}>
+                          {STUDENT_GENDER_LABELS[key]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Date of birth</label>
+                    <Input
+                      type="date"
+                      value={
+                        form.dateOfBirth !== undefined
+                          ? (form.dateOfBirth ?? '')
+                          : (student.dateOfBirth?.slice(0, 10) ?? '')
+                      }
+                      onChange={(e) => {
+                        set('dateOfBirth', e.target.value || null);
+                      }}
+                    />
+                  </div>
                 </div>
-                <div className="sm:col-span-2">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Email
-                  </p>
-                  <p className="mt-1 text-sm font-medium">{student.email}</p>
-                </div>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">First name</label>
-                  <Input
-                    value={form.firstName ?? student.firstName}
-                    onChange={(e) => {
-                      set('firstName', e.target.value);
-                    }}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Middle name</label>
-                  <Input
-                    value={String(form.middleName ?? student.middleName ?? '')}
-                    onChange={(e) => {
-                      set('middleName', e.target.value || null);
-                    }}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Last name</label>
-                  <Input
-                    value={form.lastName ?? student.lastName}
-                    onChange={(e) => {
-                      set('lastName', e.target.value);
-                    }}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Roll number</label>
-                  <Input
-                    value={String(form.rollNumber ?? student.rollNumber ?? '')}
-                    onChange={(e) => {
-                      set('rollNumber', e.target.value || null);
-                    }}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Gender</label>
-                  <select
-                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-                    value={form.gender ?? student.gender ?? ''}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      set('gender', value ? (value as StudentGender) : null);
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    disabled={updateMutation.isPending}
+                    onClick={() => void onSubmit()}
+                  >
+                    {updateMutation.isPending ? (
+                      <>
+                        <Spinner size="sm" />
+                        Saving…
+                      </>
+                    ) : (
+                      'Save changes'
+                    )}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={updateMutation.isPending}
+                    onClick={() => {
+                      setEditingBasic(false);
+                      setForm({});
+                      setError(null);
                     }}
                   >
-                    <option value="">Not specified</option>
-                    {(Object.keys(STUDENT_GENDER_LABELS) as StudentGender[]).map((key) => (
-                      <option key={key} value={key}>
-                        {STUDENT_GENDER_LABELS[key]}
-                      </option>
-                    ))}
-                  </select>
+                    Cancel
+                  </Button>
                 </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Date of birth</label>
-                  <Input
-                    type="date"
-                    value={
-                      form.dateOfBirth !== undefined
-                        ? form.dateOfBirth ?? ''
-                        : student.dateOfBirth?.slice(0, 10) ?? ''
-                    }
-                    onChange={(e) => {
-                      set('dateOfBirth', e.target.value || null);
-                    }}
-                  />
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  type="button"
-                  disabled={updateMutation.isPending}
-                  onClick={() => void onSubmit()}
-                >
-                  {updateMutation.isPending ? (
-                    <>
-                      <Spinner size="sm" />
-                      Saving…
-                    </>
-                  ) : (
-                    'Save changes'
-                  )}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={updateMutation.isPending}
-                  onClick={() => {
-                    setEditingBasic(false);
-                    setForm({});
-                    setError(null);
-                  }}
-                >
-                  Cancel
-                </Button>
-              </div>
               </CardContent>
             </>
           )}
@@ -382,7 +381,7 @@ export default function StudentProfilePage() {
                 ['Postal code', student.postalCode],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                     {label}
                   </p>
                   <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -408,7 +407,7 @@ export default function StudentProfilePage() {
               <CardDescription>Update your contact information.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {error ? <p className="text-sm text-danger">{error}</p> : null}
+              {error ? <p className="text-danger text-sm">{error}</p> : null}
               <div className="grid gap-4 sm:grid-cols-2">
                 {[
                   ['phone', 'Phone'],
@@ -425,8 +424,14 @@ export default function StudentProfilePage() {
                   <div key={key} className="space-y-1.5">
                     <label className="text-sm font-medium">{label}</label>
                     <Input
-                      value={String(form[key as keyof StudentUpdateProfileBody] ?? student[key as keyof typeof student] ?? '')}
-                      onChange={(e) => { set(key as keyof StudentUpdateProfileBody, e.target.value || null); }}
+                      value={String(
+                        form[key as keyof StudentUpdateProfileBody] ??
+                          student[key as keyof typeof student] ??
+                          '',
+                      )}
+                      onChange={(e) => {
+                        set(key as keyof StudentUpdateProfileBody, e.target.value || null);
+                      }}
                     />
                   </div>
                 ))}
@@ -434,9 +439,11 @@ export default function StudentProfilePage() {
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Bio</label>
                 <textarea
-                  className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background min-h-28 w-full rounded-lg border px-3 py-2 text-sm"
                   value={String(form.bio ?? student.bio ?? '')}
-                  onChange={(e) => { set('bio', e.target.value || null); }}
+                  onChange={(e) => {
+                    set('bio', e.target.value || null);
+                  }}
                 />
               </div>
               <div className="flex gap-2">
@@ -501,7 +508,7 @@ export default function StudentProfilePage() {
                 ['Guardian email', student.guardianEmail],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                     {label}
                   </p>
                   <p className="mt-1 text-sm font-medium">{value || '—'}</p>
@@ -516,7 +523,7 @@ export default function StudentProfilePage() {
               <CardDescription>Update parent or guardian contact information.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {error ? <p className="text-sm text-danger">{error}</p> : null}
+              {error ? <p className="text-danger text-sm">{error}</p> : null}
               <div className="grid gap-4 sm:grid-cols-2">
                 {(
                   [
@@ -582,8 +589,7 @@ export default function StudentProfilePage() {
             {[
               [
                 'Branch',
-                academic?.branch ??
-                  (student.programId ? labels.program(student.programId) : null),
+                academic?.branch ?? (student.programId ? labels.program(student.programId) : null),
               ],
               [
                 'Department',
@@ -592,8 +598,7 @@ export default function StudentProfilePage() {
               ],
               [
                 'Section / class',
-                academic?.section ??
-                  (student.sectionId ? labels.section(student.sectionId) : null),
+                academic?.section ?? (student.sectionId ? labels.section(student.sectionId) : null),
               ],
               [
                 'Batch',
@@ -610,7 +615,7 @@ export default function StudentProfilePage() {
               ['Expected graduation', student.expectedGraduationDate?.slice(0, 10)],
             ].map(([label, value]) => (
               <div key={label}>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
                   {label}
                 </p>
                 <p className="mt-1 text-sm font-medium">{value || '—'}</p>

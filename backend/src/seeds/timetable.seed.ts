@@ -87,21 +87,67 @@ export async function seedTimetable(
   });
 
   const slotSpecs = [
-    { dayOfWeek: 'mon' as const, startTime: '09:00', endTime: '10:00', courseIdx: 0, sectionIdx: 0, facultyIdx: 0, room: 'Room 101' },
-    { dayOfWeek: 'mon' as const, startTime: '10:00', endTime: '11:00', courseIdx: 1, sectionIdx: 1, facultyIdx: 1, room: 'Room 102' },
-    { dayOfWeek: 'wed' as const, startTime: '09:00', endTime: '10:00', courseIdx: 0, sectionIdx: 1, facultyIdx: 0, room: 'Lab 3' },
-    { dayOfWeek: 'wed' as const, startTime: '14:00', endTime: '15:00', courseIdx: 1, sectionIdx: 0, facultyIdx: 1, room: 'Room 201' },
-    { dayOfWeek: 'fri' as const, startTime: '11:00', endTime: '12:00', courseIdx: 0, sectionIdx: 0, facultyIdx: 0, room: 'Room 101' },
-    { dayOfWeek: 'fri' as const, startTime: '11:00', endTime: '12:00', courseIdx: 1, sectionIdx: 1, facultyIdx: 1, room: 'Room 102' },
+    {
+      dayOfWeek: 'mon' as const,
+      startTime: '09:00',
+      endTime: '10:00',
+      courseIdx: 0,
+      sectionIdx: 0,
+      facultyIdx: 0,
+      room: 'Room 101',
+    },
+    {
+      dayOfWeek: 'mon' as const,
+      startTime: '10:00',
+      endTime: '11:00',
+      courseIdx: 1,
+      sectionIdx: 1,
+      facultyIdx: 1,
+      room: 'Room 102',
+    },
+    {
+      dayOfWeek: 'wed' as const,
+      startTime: '09:00',
+      endTime: '10:00',
+      courseIdx: 0,
+      sectionIdx: 1,
+      facultyIdx: 0,
+      room: 'Lab 3',
+    },
+    {
+      dayOfWeek: 'wed' as const,
+      startTime: '14:00',
+      endTime: '15:00',
+      courseIdx: 1,
+      sectionIdx: 0,
+      facultyIdx: 1,
+      room: 'Room 201',
+    },
+    {
+      dayOfWeek: 'fri' as const,
+      startTime: '11:00',
+      endTime: '12:00',
+      courseIdx: 0,
+      sectionIdx: 0,
+      facultyIdx: 0,
+      room: 'Room 101',
+    },
+    {
+      dayOfWeek: 'fri' as const,
+      startTime: '11:00',
+      endTime: '12:00',
+      courseIdx: 1,
+      sectionIdx: 1,
+      facultyIdx: 1,
+      room: 'Room 102',
+    },
   ];
 
   const slots = slotSpecs.map((spec) => {
     const course = courses[spec.courseIdx]!;
     const section = sections[spec.sectionIdx]!;
     const fac = faculty[spec.facultyIdx]!;
-    const facultyName =
-      (fac.fullName as string) ||
-      `${fac.firstName as string} ${fac.lastName as string}`.trim();
+    const facultyName = fac.fullName || `${fac.firstName} ${fac.lastName}`.trim();
     return {
       timetableId: timetable._id,
       institutionId: institutionOid,
@@ -110,9 +156,9 @@ export async function seedTimetable(
       startTime: spec.startTime,
       endTime: spec.endTime,
       courseId: course._id,
-      courseTitle: course.title as string,
+      courseTitle: course.title,
       sectionId: section._id,
-      sectionName: section.name as string,
+      sectionName: section.name,
       facultyId: fac._id,
       facultyName,
       room: spec.room,

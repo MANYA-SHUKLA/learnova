@@ -86,19 +86,15 @@ export default function StudentImportPage() {
     <PermissionGate permission={PERMISSIONS.STUDENT_MANAGE} enforce>
       <div className="mx-auto max-w-3xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t('description')}
-          </p>
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('uploadTitle')}</CardTitle>
-            <CardDescription>
-              {t('uploadDescription')}
-            </CardDescription>
+            <CardDescription>{t('uploadDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <fieldset className="space-y-2">
@@ -114,7 +110,9 @@ export default function StudentImportPage() {
                   />
                   <span>
                     <span className="font-medium">{t('modeUpsertTitle')}</span>
-                    <span className="mt-0.5 block text-muted-foreground">{t('modeUpsertHint')}</span>
+                    <span className="text-muted-foreground mt-0.5 block">
+                      {t('modeUpsertHint')}
+                    </span>
                   </span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-2 text-sm">
@@ -127,7 +125,9 @@ export default function StudentImportPage() {
                   />
                   <span>
                     <span className="font-medium">{t('modeCreateTitle')}</span>
-                    <span className="mt-0.5 block text-muted-foreground">{t('modeCreateHint')}</span>
+                    <span className="text-muted-foreground mt-0.5 block">
+                      {t('modeCreateHint')}
+                    </span>
                   </span>
                 </label>
               </div>
@@ -137,9 +137,9 @@ export default function StudentImportPage() {
               accept=".csv,text/csv"
               onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
             />
-            {error ? <p className="text-sm text-danger">{error}</p> : null}
+            {error ? <p className="text-danger text-sm">{error}</p> : null}
             {preview ? (
-              <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-4 text-sm">
+              <div className="border-border bg-muted/20 space-y-2 rounded-xl border p-4 text-sm">
                 <p>{t('totalRows', { count: preview.totalRows })}</p>
                 <p>{t('valid', { count: preview.validRows })}</p>
                 {importMode === 'upsert' && preview.createRows != null ? (
@@ -164,7 +164,12 @@ export default function StudentImportPage() {
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
-                disabled={!preview || preview.invalidRows > 0 || importMutation.isPending || rows.length === 0}
+                disabled={
+                  !preview ||
+                  preview.invalidRows > 0 ||
+                  importMutation.isPending ||
+                  rows.length === 0
+                }
                 onClick={() => void onImport()}
               >
                 {importMutation.isPending ? (

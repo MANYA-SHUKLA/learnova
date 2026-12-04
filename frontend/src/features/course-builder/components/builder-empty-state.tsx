@@ -15,9 +15,9 @@ export function BuilderEmptyState({ type, onCreateModule }: BuilderEmptyStatePro
     return (
       <div className="flex flex-1 items-center justify-center">
         <div className="max-w-sm text-center">
-          <FolderPlus className="mx-auto size-12 text-muted-foreground/60" />
-          <h3 className="mt-4 font-display text-lg font-semibold">No modules yet</h3>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <FolderPlus className="text-muted-foreground/60 mx-auto size-12" />
+          <h3 className="font-display mt-4 text-lg font-semibold">No modules yet</h3>
+          <p className="text-muted-foreground mt-2 text-sm">
             Create your first module to organize course lessons.
           </p>
           {onCreateModule ? (
@@ -34,10 +34,10 @@ export function BuilderEmptyState({ type, onCreateModule }: BuilderEmptyStatePro
   return (
     <div className="flex flex-1 items-center justify-center">
       <div className="max-w-sm text-center">
-        <h3 className="font-display text-lg font-semibold text-muted-foreground">
+        <h3 className="font-display text-muted-foreground text-lg font-semibold">
           Select a lesson
         </h3>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="text-muted-foreground mt-2 text-sm">
           Choose a lesson from the sidebar to edit its content and settings.
         </p>
       </div>

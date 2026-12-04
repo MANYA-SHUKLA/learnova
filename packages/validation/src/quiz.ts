@@ -1,20 +1,11 @@
 import { z } from 'zod';
 import { REGEX } from '@learnova/constants';
-import {
-  assessmentLifecycleStatusSchema,
-  assessmentVisibilitySchema,
-} from './assessment.js';
+import { assessmentLifecycleStatusSchema, assessmentVisibilitySchema } from './assessment.js';
 
 const objectIdField = z.string().regex(REGEX.OBJECT_ID, 'Invalid ObjectId');
 const optionalString = (max: number) => z.string().trim().max(max).optional().nullable();
 
-export const quizTypeSchema = z.enum([
-  'practice',
-  'lesson',
-  'module',
-  'course',
-  'revision',
-]);
+export const quizTypeSchema = z.enum(['practice', 'lesson', 'module', 'course', 'revision']);
 
 export const quizStatusSchema = assessmentLifecycleStatusSchema;
 export const quizVisibilitySchema = assessmentVisibilitySchema;

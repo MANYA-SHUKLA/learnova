@@ -57,9 +57,7 @@ describe('examination helpers', () => {
   });
 
   it('parses ISO dates', () => {
-    expect(parseDate('2026-08-07T10:00:00.000Z')?.toISOString()).toBe(
-      '2026-08-07T10:00:00.000Z',
-    );
+    expect(parseDate('2026-08-07T10:00:00.000Z')?.toISOString()).toBe('2026-08-07T10:00:00.000Z');
     expect(parseDate('invalid')).toBeNull();
   });
 

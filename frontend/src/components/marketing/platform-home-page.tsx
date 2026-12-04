@@ -171,15 +171,19 @@ function PlatformDemoRequestSection({
                   onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                 />
                 <textarea
-                  className="flex min-h-[96px] w-full rounded-xl border border-input bg-background px-3 py-2 text-sm"
+                  className="border-input bg-background flex min-h-[96px] w-full rounded-xl border px-3 py-2 text-sm"
                   placeholder={fieldMessage}
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 />
                 {demoMutation.error instanceof ApiClientError ? (
-                  <p className="text-sm text-destructive">{demoMutation.error.message}</p>
+                  <p className="text-destructive text-sm">{demoMutation.error.message}</p>
                 ) : null}
-                <Button type="submit" className={cn('w-full', marketingBtnPrimary)} disabled={demoMutation.isPending}>
+                <Button
+                  type="submit"
+                  className={cn('w-full', marketingBtnPrimary)}
+                  disabled={demoMutation.isPending}
+                >
                   {demoMutation.isPending ? sendingLabel : submitLabel}
                 </Button>
               </form>
@@ -216,7 +220,11 @@ function SectionHeading({
     tone === 'onDark' ? 'mt-3 text-base leading-relaxed text-white/80' : cn('mt-3', marketingBody);
 
   return (
-    <div className={cn(align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-[560px] text-left')}>
+    <div
+      className={cn(
+        align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-[560px] text-left',
+      )}
+    >
       {eyebrow ? <p className={eyebrowClass}>{eyebrow}</p> : null}
       <h2 className={cn(eyebrow ? 'mt-3' : '', titleClass)}>{title}</h2>
       {subtitle ? <p className={subtitleClass}>{subtitle}</p> : null}
@@ -285,7 +293,12 @@ export function PlatformHomePage({
 
   if (isLoading || !marketing) {
     return (
-      <div className={cn(marketingContainer, 'flex min-h-[50vh] items-center justify-center text-muted-foreground')}>
+      <div
+        className={cn(
+          marketingContainer,
+          'text-muted-foreground flex min-h-[50vh] items-center justify-center',
+        )}
+      >
         {tCommon('loading')}
       </div>
     );
@@ -296,12 +309,15 @@ export function PlatformHomePage({
   const heroSubtitle = marketingI18n.heroSubtitle;
   const heroTrust = marketingI18n.heroTagline;
   const heroCtaLabel = marketingI18n.heroCtaLabel;
-  const exploreLabel = tPlatform.has('explorePlatform') ? tPlatform('explorePlatform') : tPlatform('exploreModules');
+  const exploreLabel = tPlatform.has('explorePlatform')
+    ? tPlatform('explorePlatform')
+    : tPlatform('exploreModules');
 
   const highlightFeatures =
     marketingI18n.highlights.length > 0 ? marketingI18n.highlights : marketing.features;
 
-  const pricingTitle = marketingI18n.pricingTitle ?? marketing.pricingTitle ?? tPlatform('pricingTitle');
+  const pricingTitle =
+    marketingI18n.pricingTitle ?? marketing.pricingTitle ?? tPlatform('pricingTitle');
   const pricingBody =
     marketingI18n.pricingBody ??
     marketing.pricingBody ??
@@ -316,7 +332,7 @@ export function PlatformHomePage({
   const heroPills = ['heroPill1', 'heroPill2', 'heroPill3'] as const;
 
   return (
-    <main className={cn('marketing-site overflow-x-clip font-body', marketingPageBg)}>
+    <main className={cn('marketing-site font-body overflow-x-clip', marketingPageBg)}>
       {/* Hero */}
       <section className={cn('pt-12 lg:pt-16', marketingPageBg)}>
         <div className={cn(marketingContainer, 'pb-14 lg:pb-16')}>
@@ -338,7 +354,10 @@ export function PlatformHomePage({
                 <Button asChild className={marketingBtnPrimary}>
                   <a href="#request-demo" className="group inline-flex items-center gap-2">
                     {heroCtaLabel}
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    <ArrowRight
+                      className="size-4 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
                   </a>
                 </Button>
                 <Button asChild variant="outline" className={marketingBtnSecondary}>
@@ -346,7 +365,9 @@ export function PlatformHomePage({
                 </Button>
               </div>
               {heroTrust ? (
-                <p className="mt-6 text-sm leading-relaxed text-[#64748B] dark:text-[#94a3b8]">{heroTrust}</p>
+                <p className="mt-6 text-sm leading-relaxed text-[#64748B] dark:text-[#94a3b8]">
+                  {heroTrust}
+                </p>
               ) : null}
             </div>
             <MarketingProductPreview className="w-full lg:max-w-none" />
@@ -357,7 +378,11 @@ export function PlatformHomePage({
       {/* Platform modules */}
       <section
         id="modules"
-        className={cn('scroll-mt-24', marketingPageBg, 'pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14')}
+        className={cn(
+          'scroll-mt-24',
+          marketingPageBg,
+          'pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14',
+        )}
       >
         <div className={marketingContainer}>
           <SectionHeading
@@ -398,7 +423,10 @@ export function PlatformHomePage({
               <ul className="mt-10 space-y-4">
                 {workflowOutcomes.map((key) => (
                   <li key={key} className="flex gap-3 text-left">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#16856B] dark:text-[#6ee7b7]" aria-hidden />
+                    <CheckCircle2
+                      className="mt-0.5 size-5 shrink-0 text-[#16856B] dark:text-[#6ee7b7]"
+                      aria-hidden
+                    />
                     <div>
                       <p className="font-semibold text-[#14243A] dark:text-[#e2e8f0]">
                         {tPlatform(`${key}Title`)}
@@ -414,7 +442,7 @@ export function PlatformHomePage({
           <ol className="mt-16 grid gap-6 sm:grid-cols-3">
             {(['step1', 'step2', 'step3'] as const).map((step, i) => (
               <li key={step} className={cn(marketingCard, 'text-left')}>
-                <span className="text-sm font-semibold text-primary dark:text-indigo-300">
+                <span className="text-primary text-sm font-semibold dark:text-indigo-300">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className={cn('mt-2', marketingCardTitle)}>{tPlatform(`${step}Title`)}</h3>
@@ -456,21 +484,31 @@ export function PlatformHomePage({
               align="left"
               eyebrow={tPlatform('buyerEyebrow')}
               title={
-                tPlatform.has('procurementTitle') ? tPlatform('procurementTitle') : tPlatform('buyerTitle')
+                tPlatform.has('procurementTitle')
+                  ? tPlatform('procurementTitle')
+                  : tPlatform('buyerTitle')
               }
               subtitle={
-                tPlatform.has('procurementBody') ? tPlatform('procurementBody') : tPlatform('buyerSubtitle')
+                tPlatform.has('procurementBody')
+                  ? tPlatform('procurementBody')
+                  : tPlatform('buyerSubtitle')
               }
             />
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => {
               if (!tPlatform.has(`buyer${i}` as Parameters<typeof tPlatform>[0])) return null;
-              const line = parseBuyerLine(tPlatform(`buyer${i}` as Parameters<typeof tPlatform>[0]));
+              const line = parseBuyerLine(
+                tPlatform(`buyer${i}` as Parameters<typeof tPlatform>[0]),
+              );
               return (
                 <li key={i} className={cn(marketingCard, 'text-left')}>
-                  <p className="text-sm font-semibold text-[#14243A] dark:text-[#e2e8f0]">{line.label}</p>
-                  {line.detail ? <p className={cn('mt-1 text-sm', marketingBody)}>{line.detail}</p> : null}
+                  <p className="text-sm font-semibold text-[#14243A] dark:text-[#e2e8f0]">
+                    {line.label}
+                  </p>
+                  {line.detail ? (
+                    <p className={cn('mt-1 text-sm', marketingBody)}>{line.detail}</p>
+                  ) : null}
                 </li>
               );
             })}
@@ -493,8 +531,12 @@ export function PlatformHomePage({
                   {tPlatform(`${key}Quote`)}
                 </blockquote>
                 <figcaption className="mt-5">
-                  <p className="font-semibold text-[#14243A] dark:text-[#e2e8f0]">{tPlatform(`${key}Name`)}</p>
-                  <p className="text-sm text-[#64748B] dark:text-[#94a3b8]">{tPlatform(`${key}Role`)}</p>
+                  <p className="font-semibold text-[#14243A] dark:text-[#e2e8f0]">
+                    {tPlatform(`${key}Name`)}
+                  </p>
+                  <p className="text-sm text-[#64748B] dark:text-[#94a3b8]">
+                    {tPlatform(`${key}Role`)}
+                  </p>
                 </figcaption>
               </figure>
             ))}
@@ -515,7 +557,9 @@ export function PlatformHomePage({
                   subtitle={pricingBody}
                 />
                 <Button asChild className={cn('mt-8', marketingBtnPrimary)}>
-                  <a href="#request-demo">{tPlatform.has('pricingCta') ? tPlatform('pricingCta') : heroCtaLabel}</a>
+                  <a href="#request-demo">
+                    {tPlatform.has('pricingCta') ? tPlatform('pricingCta') : heroCtaLabel}
+                  </a>
                 </Button>
               </div>
               <div className="space-y-4">
@@ -528,7 +572,7 @@ export function PlatformHomePage({
                 ).map(([labelKey, bodyKey]) =>
                   tPlatform.has(labelKey) && tPlatform.has(bodyKey) ? (
                     <div key={labelKey} className={cn(marketingCard, 'text-left')}>
-                      <p className="text-xs font-medium uppercase tracking-wider text-primary dark:text-indigo-300">
+                      <p className="text-primary text-xs font-medium uppercase tracking-wider dark:text-indigo-300">
                         {tPlatform(labelKey)}
                       </p>
                       <p className={cn('mt-2 text-sm', marketingBody)}>{tPlatform(bodyKey)}</p>
@@ -552,7 +596,7 @@ export function PlatformHomePage({
           <div className="mx-auto mt-10 max-w-3xl space-y-3 text-left">
             {faqItems.map((item) => (
               <details key={item.title} className={cn(marketingCard, 'px-6 py-4')}>
-                <summary className="cursor-pointer list-none font-medium text-[#14243A] marker:content-none [&::-webkit-details-marker]:hidden dark:text-[#e2e8f0]">
+                <summary className="cursor-pointer list-none font-medium text-[#14243A] marker:content-none dark:text-[#e2e8f0] [&::-webkit-details-marker]:hidden">
                   {item.title}
                 </summary>
                 <p className={cn('mt-3 text-sm', marketingBody)}>{item.body}</p>
@@ -573,7 +617,9 @@ export function PlatformHomePage({
         fieldContact={tPlatform('fieldContact')}
         fieldEmail={tPlatform('fieldEmail')}
         fieldPhone={
-          tPlatform.has('fieldPhoneOptional') ? tPlatform('fieldPhoneOptional') : tPlatform('fieldPhone')
+          tPlatform.has('fieldPhoneOptional')
+            ? tPlatform('fieldPhoneOptional')
+            : tPlatform('fieldPhone')
         }
         fieldMessage={tPlatform('fieldMessage')}
         sendingLabel={tPlatform('sending')}
@@ -586,7 +632,12 @@ export function PlatformHomePage({
       {/* Final CTA */}
       {tPlatform.has('closingTitle') ? (
         <section className={cn(marketingFinalCta, 'py-16 text-white sm:py-20')}>
-          <div className={cn(marketingContainer, 'flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between')}>
+          <div
+            className={cn(
+              marketingContainer,
+              'flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between',
+            )}
+          >
             <div className="max-w-xl text-left">
               <SectionHeading
                 align="left"
@@ -603,7 +654,9 @@ export function PlatformHomePage({
                 'shrink-0 bg-white text-[#14243A] hover:bg-white/90 dark:bg-[#f1f5f9] dark:text-[#14243A] dark:hover:bg-white',
               )}
             >
-              <a href="#request-demo">{tPlatform.has('closingCta') ? tPlatform('closingCta') : heroCtaLabel}</a>
+              <a href="#request-demo">
+                {tPlatform.has('closingCta') ? tPlatform('closingCta') : heroCtaLabel}
+              </a>
             </Button>
           </div>
         </section>

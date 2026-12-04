@@ -18,11 +18,11 @@ export default function StudentQuizResultsPage() {
     <PermissionGate permission={PERMISSIONS.QUIZ_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -34,7 +34,7 @@ export default function StudentQuizResultsPage() {
               value: dash?.averageScore != null ? dash.averageScore.toFixed(1) : '—',
             },
           ].map((stat) => (
-            <Card key={stat.label} className="rounded-2xl border-border/80">
+            <Card key={stat.label} className="border-border/80 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardDescription>{stat.label}</CardDescription>
                 <CardTitle className="text-2xl">
@@ -52,14 +52,15 @@ export default function StudentQuizResultsPage() {
         ) : (
           <div className="space-y-3">
             {attempts.map((attempt) => (
-              <Card key={attempt.id} className="rounded-2xl border-border/80">
+              <Card key={attempt.id} className="border-border/80 rounded-2xl">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
                     <CardTitle className="text-base">
                       {t('attempt')} #{attempt.attemptNumber}
                     </CardTitle>
                     <CardDescription>
-                      {formatPercentage(attempt.percentage)} · {attempt.score.toFixed(1)} {t('points')}
+                      {formatPercentage(attempt.percentage)} · {attempt.score.toFixed(1)}{' '}
+                      {t('points')}
                     </CardDescription>
                   </div>
                   <Badge variant="outline">{attempt.status}</Badge>

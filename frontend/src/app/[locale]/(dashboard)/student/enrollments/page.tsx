@@ -87,7 +87,7 @@ export default function StudentEnrollmentsPage() {
                     header: 'Course',
                     cell: (row) => (
                       <span className="flex items-center gap-2 text-sm">
-                        <BookOpen className="size-4 text-muted-foreground" aria-hidden />
+                        <BookOpen className="text-muted-foreground size-4" aria-hidden />
                         {courseLabel(row.courseId)}
                       </span>
                     ),
@@ -96,7 +96,9 @@ export default function StudentEnrollmentsPage() {
                     id: 'date',
                     header: 'Date',
                     cell: (row) => (
-                      <span className="tabular-nums text-sm">{row.enrollmentDate.slice(0, 10)}</span>
+                      <span className="text-sm tabular-nums">
+                        {row.enrollmentDate.slice(0, 10)}
+                      </span>
                     ),
                   },
                   {
@@ -132,13 +134,15 @@ export default function StudentEnrollmentsPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="font-medium">{row.enrollmentNumber}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-muted-foreground text-xs">
                             {row.enrollmentDate.slice(0, 10)}
                           </p>
                         </div>
                         <Badge variant="secondary">{formatEnrollmentStatus(row.status)}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">Course: {courseLabel(row.courseId)}</p>
+                      <p className="text-muted-foreground text-sm">
+                        Course: {courseLabel(row.courseId)}
+                      </p>
                       {row.status === 'active' || row.status === 'approved' ? (
                         <PermissionGate permission={PERMISSIONS.ENROLLMENT_WRITE}>
                           <Button
@@ -164,7 +168,7 @@ export default function StudentEnrollmentsPage() {
         </Card>
 
         {waitlist.length > 0 ? (
-          <Card className="rounded-xl border-border/80 shadow-soft-md">
+          <Card className="border-border/80 shadow-soft-md rounded-xl">
             <CardHeader className="pb-3">
               <CardTitle className="text-card-title">{t('waitlist')}</CardTitle>
               <CardDescription>{t('waitlistDescription')}</CardDescription>
@@ -189,7 +193,7 @@ export default function StudentEnrollmentsPage() {
                     id: 'requested',
                     header: 'Requested',
                     cell: (row) => (
-                      <span className="tabular-nums text-sm">{row.requestedAt.slice(0, 10)}</span>
+                      <span className="text-sm tabular-nums">{row.requestedAt.slice(0, 10)}</span>
                     ),
                   },
                 ]}
@@ -209,7 +213,7 @@ export default function StudentEnrollmentsPage() {
                     <CardContent className="flex items-center justify-between gap-4 p-4">
                       <div>
                         <p className="font-medium">{courseLabel(row.courseId)}</p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-muted-foreground text-xs">
                           Position {row.position} · {row.requestedAt.slice(0, 10)}
                         </p>
                       </div>

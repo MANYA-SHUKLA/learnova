@@ -1,13 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  CardContent,
-  CardFooter,
-  Input,
-  Spinner,
-} from '@learnova/ui';
+import { Button, CardContent, CardFooter, Input, Spinner } from '@learnova/ui';
 import { APP_ROUTES } from '@learnova/constants';
 import type { PublicPortalPayload } from '@learnova/types';
 import { LogIn, Mail } from 'lucide-react';
@@ -26,11 +20,7 @@ import {
   authPrimaryButtonClassName,
 } from '@/components/shared/auth-card-shell';
 import { PasswordInput } from '@/components/shared/password-input';
-import {
-  loginSchema,
-  type LoginFormValues,
-  useLoginMutation,
-} from '@/features/auth';
+import { loginSchema, type LoginFormValues, useLoginMutation } from '@/features/auth';
 import { useAuthPageFeedback } from '@/components/auth/auth-page-feedback';
 import { resolvePostLoginPath, dashboardPathForRole } from '@/lib/auth/redirects';
 import { Link, useRouter } from '@/lib/i18n/routing';
@@ -80,8 +70,12 @@ function InstitutionLoginFormInner({
   });
 
   const emailRegister = register('email');
-  const { ref: emailRef, onChange: onEmailChange, onBlur: onEmailBlur, name: emailName } =
-    emailRegister;
+  const {
+    ref: emailRef,
+    onChange: onEmailChange,
+    onBlur: onEmailBlur,
+    name: emailName,
+  } = emailRegister;
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     void handleSubmit(async (values) => {
@@ -138,7 +132,7 @@ function InstitutionLoginFormInner({
       <form onSubmit={onSubmit} noValidate>
         <CardContent className={authContentClassName}>
           {loginSubtitle ? (
-            <p className="mb-4 text-center text-sm text-muted-foreground">{loginSubtitle}</p>
+            <p className="text-muted-foreground mb-4 text-center text-sm">{loginSubtitle}</p>
           ) : null}
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm font-medium">
@@ -166,16 +160,16 @@ function InstitutionLoginFormInner({
                 name={emailName}
                 ref={emailRef}
                 onChange={onEmailChange}
-                onFocus={() => { setEmailFocused(true); }}
+                onFocus={() => {
+                  setEmailFocused(true);
+                }}
                 onBlur={(e) => {
                   setEmailFocused(false);
                   void onEmailBlur(e);
                 }}
               />
             </div>
-            {errors.email ? (
-              <p className="text-xs text-danger">{errors.email.message}</p>
-            ) : null}
+            {errors.email ? <p className="text-danger text-xs">{errors.email.message}</p> : null}
           </div>
 
           <div className="space-y-2">
@@ -185,7 +179,7 @@ function InstitutionLoginFormInner({
               </label>
               <Link
                 href="/forgot-password"
-                className="text-xs font-medium text-primary transition-colors hover:text-primary/80"
+                className="text-primary hover:text-primary/80 text-xs font-medium transition-colors"
               >
                 {t('forgotPassword')}
               </Link>
@@ -198,14 +192,14 @@ function InstitutionLoginFormInner({
               {...register('password')}
             />
             {errors.password ? (
-              <p className="text-xs text-danger">{errors.password.message}</p>
+              <p className="text-danger text-xs">{errors.password.message}</p>
             ) : null}
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label className="text-muted-foreground flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              className="size-4 rounded border-input"
+              className="border-input size-4 rounded"
               disabled={loginMutation.isPending}
               {...register('rememberMe')}
             />

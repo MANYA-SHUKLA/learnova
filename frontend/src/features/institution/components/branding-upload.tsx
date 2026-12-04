@@ -26,13 +26,7 @@ function isLikelyUrl(value: string): boolean {
   }
 }
 
-function Mark({
-  logo,
-  size = 'md',
-}: {
-  logo?: string | null;
-  size?: 'sm' | 'md' | 'lg';
-}) {
+function Mark({ logo, size = 'md' }: { logo?: string | null; size?: 'sm' | 'md' | 'lg' }) {
   const dims = size === 'lg' ? 'size-14' : size === 'sm' ? 'size-7' : 'size-10';
   const text = size === 'lg' ? 'text-sm' : size === 'sm' ? 'text-[9px]' : 'text-[11px]';
 
@@ -42,7 +36,7 @@ function Mark({
       <img
         src={logo}
         alt=""
-        className={cn(dims, 'rounded-xl object-contain bg-background/80 p-1 shadow-soft-sm')}
+        className={cn(dims, 'bg-background/80 shadow-soft-sm rounded-xl object-contain p-1')}
       />
     );
   }
@@ -83,27 +77,27 @@ export function BrandingUpload({
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-soft-md"
+        className="border-border/80 bg-card shadow-soft-md overflow-hidden rounded-2xl border"
       >
-        <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3 py-2">
-          <span className="size-2.5 rounded-full bg-danger/70" />
-          <span className="size-2.5 rounded-full bg-warning/70" />
-          <span className="size-2.5 rounded-full bg-success/70" />
-          <div className="ml-2 flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border/70 bg-background px-2.5 py-1">
+        <div className="border-border bg-muted/40 flex items-center gap-2 border-b px-3 py-2">
+          <span className="bg-danger/70 size-2.5 rounded-full" />
+          <span className="bg-warning/70 size-2.5 rounded-full" />
+          <span className="bg-success/70 size-2.5 rounded-full" />
+          <div className="border-border/70 bg-background ml-2 flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-2.5 py-1">
             {faviconOk ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={faviconDraft} alt="" className="size-3.5 object-contain" />
             ) : (
-              <span className="size-3.5 rounded-sm bg-muted" />
+              <span className="bg-muted size-3.5 rounded-sm" />
             )}
-            <span className="truncate text-[11px] text-muted-foreground">
+            <span className="text-muted-foreground truncate text-[11px]">
               {institutionName} · Learnova
             </span>
           </div>
         </div>
 
         <div className="grid min-h-[180px] sm:grid-cols-[140px_minmax(0,1fr)]">
-          <aside className="hidden border-r border-border bg-sidebar p-3 sm:block">
+          <aside className="border-border bg-sidebar hidden border-r p-3 sm:block">
             <div className="mb-4 flex items-center gap-2">
               <Mark logo={logoOk ? logoDraft : null} size="sm" />
               <span className="truncate text-xs font-semibold">{shortName}</span>
@@ -115,7 +109,7 @@ export function BrandingUpload({
                   className={cn(
                     'rounded-lg px-2 py-1.5 text-[11px]',
                     item === 'Dashboard'
-                      ? 'bg-sidebar-accent font-medium text-sidebar-primary'
+                      ? 'bg-sidebar-accent text-sidebar-primary font-medium'
                       : 'text-muted-foreground',
                   )}
                 >
@@ -130,19 +124,19 @@ export function BrandingUpload({
               <div className="flex min-w-0 items-center gap-3">
                 <Mark logo={logoOk ? logoDraft : null} size="md" />
                 <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-semibold tracking-tight sm:text-base">
+                  <p className="font-display truncate text-sm font-semibold tracking-tight sm:text-base">
                     {institutionName}
                   </p>
-                  <p className="text-[11px] text-muted-foreground">Live brand preview</p>
+                  <p className="text-muted-foreground text-[11px]">Live brand preview</p>
                 </div>
               </div>
-              <MonitorSmartphone className="hidden size-4 text-muted-foreground sm:block" />
+              <MonitorSmartphone className="text-muted-foreground hidden size-4 sm:block" />
             </div>
             <div className="grid gap-2 sm:grid-cols-3">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-16 rounded-xl border border-border/60 bg-background/70 shadow-soft-sm"
+                  className="border-border/60 bg-background/70 shadow-soft-sm h-16 rounded-xl border"
                 />
               ))}
             </div>
@@ -153,7 +147,7 @@ export function BrandingUpload({
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <LayoutTemplate className="size-4 text-primary" />
+            <LayoutTemplate className="text-primary size-4" />
             <label htmlFor={logoId} className="text-sm font-medium">
               Logo URL
             </label>
@@ -183,7 +177,7 @@ export function BrandingUpload({
                 className="max-h-24 max-w-[80%] object-contain"
               />
             ) : (
-              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+              <div className="text-muted-foreground flex flex-col items-center gap-2">
                 <ImageIcon className="size-6 opacity-60" />
                 <span className="text-xs">Paste a hosted logo URL</span>
               </div>
@@ -193,7 +187,7 @@ export function BrandingUpload({
 
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <ImageIcon className="size-4 text-primary" />
+            <ImageIcon className="text-primary size-4" />
             <label htmlFor={faviconId} className="text-sm font-medium">
               Favicon URL
             </label>
@@ -219,11 +213,11 @@ export function BrandingUpload({
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={faviconDraft} alt="Favicon preview" className="size-12 object-contain" />
-                <span className="text-[11px] text-muted-foreground">Browser tab icon</span>
+                <span className="text-muted-foreground text-[11px]">Browser tab icon</span>
               </>
             ) : (
-              <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                <span className="size-10 rounded-lg border border-border bg-background" />
+              <div className="text-muted-foreground flex flex-col items-center gap-2">
+                <span className="border-border bg-background size-10 rounded-lg border" />
                 <span className="text-xs">Paste a favicon URL</span>
               </div>
             )}

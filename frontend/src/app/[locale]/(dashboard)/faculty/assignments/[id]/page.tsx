@@ -56,7 +56,10 @@ export default function FacultyAssignmentDetailPage({
   const [editing, setEditing] = useState(false);
 
   const assignmentQuery = useAssignment(id);
-  const courseQuery = useCourse(assignmentQuery.data?.courseId ?? '', Boolean(assignmentQuery.data?.courseId));
+  const courseQuery = useCourse(
+    assignmentQuery.data?.courseId ?? '',
+    Boolean(assignmentQuery.data?.courseId),
+  );
   const submissionsQuery = useSubmissionList({ assignmentId: id, limit: 50 });
   const updateMutation = useUpdateAssignmentMutation();
   const deleteMutation = useDeleteAssignmentMutation();
@@ -64,7 +67,9 @@ export default function FacultyAssignmentDetailPage({
   const closeMutation = useCloseAssignmentMutation();
   const archiveMutation = useArchiveAssignmentMutation();
   const gradeMutation = useGradeSubmissionMutation();
-  const { open, message, showSuccess, closeSuccess } = useSuccessPopup(tCommon('savedSuccessfully'));
+  const { open, message, showSuccess, closeSuccess } = useSuccessPopup(
+    tCommon('savedSuccessfully'),
+  );
 
   const [gradeMarks, setGradeMarks] = useState<Record<string, string>>({});
   const [gradeFeedback, setGradeFeedback] = useState<Record<string, string>>({});
@@ -126,9 +131,10 @@ export default function FacultyAssignmentDetailPage({
                   <Badge variant="secondary">{formatAssignmentStatus(assignment.status)}</Badge>
                   <Badge variant="outline">{formatAssignmentType(assignment.assignmentType)}</Badge>
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {course ? `${course.courseCode} · ${course.title}` : assignment.courseId} · {t('due')}:{' '}
-                  {formatDueDate(assignment.dueDate)} · {assignment.totalMarks} {t('marks')}
+                <p className="text-muted-foreground mt-2 text-sm">
+                  {course ? `${course.courseCode} · ${course.title}` : assignment.courseId} ·{' '}
+                  {t('due')}: {formatDueDate(assignment.dueDate)} · {assignment.totalMarks}{' '}
+                  {t('marks')}
                 </p>
               </div>
               <PermissionGate permission={PERMISSIONS.ASSIGNMENT_WRITE} fallback={null}>
@@ -162,7 +168,13 @@ export default function FacultyAssignmentDetailPage({
                       {t('archive')}
                     </Button>
                   ) : null}
-                  <Button size="sm" variant="secondary" onClick={() => { setExtendOpen(true); }}>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => {
+                      setExtendOpen(true);
+                    }}
+                  >
                     {t('extend')}
                   </Button>
                   <Button size="sm" variant="outline" onClick={startEdit}>
@@ -197,13 +209,15 @@ export default function FacultyAssignmentDetailPage({
           </>
         )}
 
-        <div className="flex flex-wrap gap-2 border-b border-border pb-2">
+        <div className="border-border flex flex-wrap gap-2 border-b pb-2">
           {tabs.map((key) => (
             <Button
               key={key}
               size="sm"
               variant={tab === key ? 'default' : 'ghost'}
-              onClick={() => { setTab(key); }}
+              onClick={() => {
+                setTab(key);
+              }}
             >
               {t(`tabs.${key}`)}
             </Button>
@@ -211,7 +225,7 @@ export default function FacultyAssignmentDetailPage({
         </div>
 
         {tab === 'overview' && assignment ? (
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-base">{t('overviewTitle')}</CardTitle>
             </CardHeader>
@@ -219,17 +233,34 @@ export default function FacultyAssignmentDetailPage({
               {editing ? (
                 <PermissionGate permission={PERMISSIONS.ASSIGNMENT_WRITE} fallback={null}>
                   <div className="space-y-3">
-                    <Input value={editTitle} onChange={(e) => { setEditTitle(e.target.value); }} />
+                    <Input
+                      value={editTitle}
+                      onChange={(e) => {
+                        setEditTitle(e.target.value);
+                      }}
+                    />
                     <textarea
-                      className="min-h-28 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm"
+                      className="border-input bg-background min-h-28 w-full rounded-xl border px-3 py-2 text-sm"
                       value={editInstructions}
-                      onChange={(e) => { setEditInstructions(e.target.value); }}
+                      onChange={(e) => {
+                        setEditInstructions(e.target.value);
+                      }}
                     />
                     <div className="flex gap-2">
-                      <Button size="sm" disabled={updateMutation.isPending} onClick={() => void saveEdit()}>
+                      <Button
+                        size="sm"
+                        disabled={updateMutation.isPending}
+                        onClick={() => void saveEdit()}
+                      >
                         {tCommon('save')}
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => { setEditing(false); }}>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => {
+                          setEditing(false);
+                        }}
+                      >
                         {t('cancel')}
                       </Button>
                     </div>
@@ -238,7 +269,7 @@ export default function FacultyAssignmentDetailPage({
               ) : (
                 <>
                   {assignment.description ? <p>{assignment.description}</p> : null}
-                  <p className="whitespace-pre-wrap text-muted-foreground">
+                  <p className="text-muted-foreground whitespace-pre-wrap">
                     {assignment.instructions ?? t('noInstructions')}
                   </p>
                 </>
@@ -248,7 +279,7 @@ export default function FacultyAssignmentDetailPage({
         ) : null}
 
         {tab === 'submissions' ? (
-          <Card className="rounded-2xl border-border/80">
+          <Card className="border-border/80 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-base">{t('submissionsTitle')}</CardTitle>
               <CardDescription>{t('submissionsDescription')}</CardDescription>
@@ -264,18 +295,17 @@ export default function FacultyAssignmentDetailPage({
                 />
               ) : (
                 submissions.map((sub) => (
-                  <div
-                    key={sub.id}
-                    className="space-y-2 rounded-xl border border-border/80 p-3"
-                  >
+                  <div key={sub.id} className="border-border/80 space-y-2 rounded-xl border p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Badge variant="outline">{formatSubmissionStatus(sub.status)}</Badge>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-muted-foreground text-xs">
                         {formatSubmissionStudentLabel(sub)} · #{sub.attemptNumber}
                       </span>
                     </div>
                     {sub.textSubmission ? (
-                      <p className="line-clamp-3 text-sm text-muted-foreground">{sub.textSubmission}</p>
+                      <p className="text-muted-foreground line-clamp-3 text-sm">
+                        {sub.textSubmission}
+                      </p>
                     ) : null}
                     {sub.status === 'submitted' || sub.status === 'late' ? (
                       <PermissionGate permission={PERMISSIONS.ASSIGNMENT_WRITE} fallback={null}>
@@ -283,16 +313,16 @@ export default function FacultyAssignmentDetailPage({
                           type="number"
                           placeholder={t('marksPlaceholder')}
                           value={gradeMarks[sub.id] ?? ''}
-                          onChange={(e) =>
-                            { setGradeMarks((prev) => ({ ...prev, [sub.id]: e.target.value })); }
-                          }
+                          onChange={(e) => {
+                            setGradeMarks((prev) => ({ ...prev, [sub.id]: e.target.value }));
+                          }}
                         />
                         <Input
                           placeholder={t('feedbackPlaceholder')}
                           value={gradeFeedback[sub.id] ?? ''}
-                          onChange={(e) =>
-                            { setGradeFeedback((prev) => ({ ...prev, [sub.id]: e.target.value })); }
-                          }
+                          onChange={(e) => {
+                            setGradeFeedback((prev) => ({ ...prev, [sub.id]: e.target.value }));
+                          }}
                         />
                         <Button
                           size="sm"
@@ -303,7 +333,8 @@ export default function FacultyAssignmentDetailPage({
                               body: {
                                 gradingMethod: 'marks',
                                 marksObtained: Number(gradeMarks[sub.id]),
-                                feedback: gradeFeedback[sub.id]?.trim() || t('gradedDefaultFeedback'),
+                                feedback:
+                                  gradeFeedback[sub.id]?.trim() || t('gradedDefaultFeedback'),
                               },
                             })
                           }

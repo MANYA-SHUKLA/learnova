@@ -25,9 +25,7 @@ const DEFAULT_PORTAL = {
 
 export async function seedJnuPortalSettings(): Promise<void> {
   const slug = env.DEFAULT_INSTITUTION_SLUG?.toLowerCase();
-  const filter = slug
-    ? { slug, deletedAt: null }
-    : { deletedAt: null, status: 'active' as const };
+  const filter = slug ? { slug, deletedAt: null } : { deletedAt: null, status: 'active' as const };
 
   const doc = await InstitutionModel.findOne(filter).sort({ createdAt: 1 }).exec();
   if (!doc) {

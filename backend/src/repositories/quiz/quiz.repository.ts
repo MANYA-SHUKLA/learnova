@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
 import type { QuizListQuery } from '@learnova/validation';
-import { questionListQuerySchema } from '@learnova/validation';
+import { type questionListQuerySchema } from '@learnova/validation';
 import type { z } from 'zod';
 import { buildQuestionStatRow, computePassRate } from '@learnova/shared';
 import { QuizModel, type QuizDocument } from '../../models/quiz.model.js';
@@ -220,10 +220,7 @@ export class QuizRepository {
 
   // ---------------------------------------------------------------- sections
 
-  async listSectionsByQuiz(
-    institutionId: string,
-    quizId: string,
-  ): Promise<QuizSectionDocument[]> {
+  async listSectionsByQuiz(institutionId: string, quizId: string): Promise<QuizSectionDocument[]> {
     return QuizSectionModel.find({
       institutionId: toObjectId(institutionId),
       quizId: toObjectId(quizId),
@@ -388,10 +385,7 @@ export class QuizRepository {
     }).exec();
   }
 
-  async findQuestionsByIds(
-    institutionId: string,
-    ids: string[],
-  ): Promise<QuestionDocument[]> {
+  async findQuestionsByIds(institutionId: string, ids: string[]): Promise<QuestionDocument[]> {
     return QuestionModel.find({
       _id: { $in: ids.map(toObjectId) },
       institutionId: toObjectId(institutionId),
@@ -415,10 +409,7 @@ export class QuizRepository {
     ).exec();
   }
 
-  async softDeleteQuestion(
-    institutionId: string,
-    id: string,
-  ): Promise<QuestionDocument | null> {
+  async softDeleteQuestion(institutionId: string, id: string): Promise<QuestionDocument | null> {
     return QuestionModel.findOneAndUpdate(
       { _id: id, institutionId: toObjectId(institutionId), deletedAt: null },
       { $set: { deletedAt: new Date() } },
@@ -512,10 +503,7 @@ export class QuizRepository {
     ).exec();
   }
 
-  async softDeleteTag(
-    institutionId: string,
-    id: string,
-  ): Promise<QuestionTagDocument | null> {
+  async softDeleteTag(institutionId: string, id: string): Promise<QuestionTagDocument | null> {
     return QuestionTagModel.findOneAndUpdate(
       { _id: id, institutionId: toObjectId(institutionId), deletedAt: null },
       { $set: { deletedAt: new Date() } },
@@ -544,10 +532,7 @@ export class QuizRepository {
     return { items, total, page, limit };
   }
 
-  async findAttemptById(
-    institutionId: string,
-    id: string,
-  ): Promise<QuizAttemptDocument | null> {
+  async findAttemptById(institutionId: string, id: string): Promise<QuizAttemptDocument | null> {
     return QuizAttemptModel.findOne({
       _id: id,
       institutionId: toObjectId(institutionId),
@@ -658,66 +643,65 @@ export class QuizRepository {
     const quizOid = toObjectId(quizId);
     const attemptBase = { institutionId: oid, quizId: quizOid };
 
-    const [totalAttempts, avgScoreRows, passRows, avgTimeRows, questionStats] =
-      await Promise.all([
-        QuizAttemptModel.countDocuments({
-          ...attemptBase,
-          status: { $in: ['submitted', 'completed'] },
-        }),
-        QuizAttemptModel.aggregate<{ avg: number | null }>([
-          {
-            $match: {
-              ...attemptBase,
-              status: { $in: ['submitted', 'completed'] },
-            },
+    const [totalAttempts, avgScoreRows, passRows, avgTimeRows, questionStats] = await Promise.all([
+      QuizAttemptModel.countDocuments({
+        ...attemptBase,
+        status: { $in: ['submitted', 'completed'] },
+      }),
+      QuizAttemptModel.aggregate<{ avg: number | null }>([
+        {
+          $match: {
+            ...attemptBase,
+            status: { $in: ['submitted', 'completed'] },
           },
-          { $group: { _id: null, avg: { $avg: '$percentage' } } },
-        ]),
-        QuizResultModel.aggregate<{ passed: number; total: number }>([
-          { $match: { institutionId: oid, quizId: quizOid } },
-          {
-            $group: {
-              _id: null,
-              passed: { $sum: { $cond: ['$passed', 1, 0] } },
-              total: { $sum: 1 },
-            },
+        },
+        { $group: { _id: null, avg: { $avg: '$percentage' } } },
+      ]),
+      QuizResultModel.aggregate<{ passed: number; total: number }>([
+        { $match: { institutionId: oid, quizId: quizOid } },
+        {
+          $group: {
+            _id: null,
+            passed: { $sum: { $cond: ['$passed', 1, 0] } },
+            total: { $sum: 1 },
           },
-        ]),
-        QuizAttemptModel.aggregate<{ avg: number | null }>([
-          {
-            $match: {
-              ...attemptBase,
-              status: { $in: ['submitted', 'completed'] },
-            },
+        },
+      ]),
+      QuizAttemptModel.aggregate<{ avg: number | null }>([
+        {
+          $match: {
+            ...attemptBase,
+            status: { $in: ['submitted', 'completed'] },
           },
-          { $group: { _id: null, avg: { $avg: '$timeTakenSeconds' } } },
-        ]),
-        QuizAnswerModel.aggregate<{
-          _id: Types.ObjectId;
-          total: number;
-          correct: number;
-          avgTime: number | null;
-        }>([
-          {
-            $lookup: {
-              from: 'quiz_attempts',
-              localField: 'attemptId',
-              foreignField: '_id',
-              as: 'attempt',
-            },
+        },
+        { $group: { _id: null, avg: { $avg: '$timeTakenSeconds' } } },
+      ]),
+      QuizAnswerModel.aggregate<{
+        _id: Types.ObjectId;
+        total: number;
+        correct: number;
+        avgTime: number | null;
+      }>([
+        {
+          $lookup: {
+            from: 'quiz_attempts',
+            localField: 'attemptId',
+            foreignField: '_id',
+            as: 'attempt',
           },
-          { $unwind: '$attempt' },
-          { $match: { 'attempt.quizId': quizOid, 'attempt.institutionId': oid } },
-          {
-            $group: {
-              _id: '$questionId',
-              total: { $sum: 1 },
-              correct: { $sum: { $cond: [{ $eq: ['$isCorrect', true] }, 1, 0] } },
-              avgTime: { $avg: '$timeSpentSeconds' },
-            },
+        },
+        { $unwind: '$attempt' },
+        { $match: { 'attempt.quizId': quizOid, 'attempt.institutionId': oid } },
+        {
+          $group: {
+            _id: '$questionId',
+            total: { $sum: 1 },
+            correct: { $sum: { $cond: [{ $eq: ['$isCorrect', true] }, 1, 0] } },
+            avgTime: { $avg: '$timeSpentSeconds' },
           },
-        ]),
-      ]);
+        },
+      ]),
+    ]);
 
     const questionIds = questionStats.map((q) => q._id);
     const questions = await QuestionModel.find({ _id: { $in: questionIds } })
@@ -748,9 +732,7 @@ export class QuizRepository {
           : null,
       passRate,
       averageTimeSeconds:
-        typeof avgTimeRows[0]?.avg === 'number'
-          ? Math.round(avgTimeRows[0].avg * 100) / 100
-          : null,
+        typeof avgTimeRows[0]?.avg === 'number' ? Math.round(avgTimeRows[0].avg * 100) / 100 : null,
       questionStats: stats,
     };
   }

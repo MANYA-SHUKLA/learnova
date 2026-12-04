@@ -7,12 +7,18 @@ import {
 
 describe('collaboration engine evaluation helpers', () => {
   it('blocks draft submissions', () => {
-    const result = canMarkEvaluationReady({ submissionStatus: 'draft', evaluationStatus: 'pending' });
+    const result = canMarkEvaluationReady({
+      submissionStatus: 'draft',
+      evaluationStatus: 'pending',
+    });
     expect(result.ok).toBe(false);
   });
 
   it('allows submitted pending records', () => {
-    const result = canMarkEvaluationReady({ submissionStatus: 'submitted', evaluationStatus: 'pending' });
+    const result = canMarkEvaluationReady({
+      submissionStatus: 'submitted',
+      evaluationStatus: 'pending',
+    });
     expect(result.ok).toBe(true);
   });
 

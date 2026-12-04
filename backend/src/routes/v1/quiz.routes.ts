@@ -55,12 +55,7 @@ const categoryIdParamsSchema = z.object({
 
 // ------------------------------------------------------------------ collection
 
-quizRoutes.get(
-  '/quizzes',
-  ...readAuth,
-  validate(quizListQuerySchema, 'query'),
-  ctrl.listQuizzes,
-);
+quizRoutes.get('/quizzes', ...readAuth, validate(quizListQuerySchema, 'query'), ctrl.listQuizzes);
 
 quizRoutes.get(
   '/quizzes/search',
@@ -100,12 +95,7 @@ quizRoutes.post(
   ctrl.confirmImportQuizzes,
 );
 
-quizRoutes.post(
-  '/quizzes/bulk',
-  ...writeAuth,
-  validate(quizBulkActionSchema),
-  ctrl.bulkQuizAction,
-);
+quizRoutes.post('/quizzes/bulk', ...writeAuth, validate(quizBulkActionSchema), ctrl.bulkQuizAction);
 
 // ------------------------------------------------------------------ question banks
 
@@ -156,12 +146,7 @@ quizRoutes.get(
   ctrl.listQuestions,
 );
 
-quizRoutes.post(
-  '/questions',
-  ...writeAuth,
-  validate(createQuestionSchema),
-  ctrl.createQuestion,
-);
+quizRoutes.post('/questions', ...writeAuth, validate(createQuestionSchema), ctrl.createQuestion);
 
 quizRoutes.get(
   '/questions/:id',
@@ -220,12 +205,7 @@ quizRoutes.delete(
 
 quizRoutes.get('/question-tags', ...readAuth, ctrl.listTags);
 
-quizRoutes.post(
-  '/question-tags',
-  ...writeAuth,
-  validate(createQuestionTagSchema),
-  ctrl.createTag,
-);
+quizRoutes.post('/question-tags', ...writeAuth, validate(createQuestionTagSchema), ctrl.createTag);
 
 quizRoutes.patch(
   '/question-tags/:id',
@@ -246,19 +226,9 @@ quizRoutes.delete(
 
 quizRoutes.get('/attempts', ...readAuth, ctrl.listAttempts);
 
-quizRoutes.post(
-  '/attempts/start',
-  ...writeAuth,
-  validate(startAttemptSchema),
-  ctrl.startAttempt,
-);
+quizRoutes.post('/attempts/start', ...writeAuth, validate(startAttemptSchema), ctrl.startAttempt);
 
-quizRoutes.post(
-  '/attempts/submit',
-  ...writeAuth,
-  validate(submitQuizSchema),
-  ctrl.submitQuiz,
-);
+quizRoutes.post('/attempts/submit', ...writeAuth, validate(submitQuizSchema), ctrl.submitQuiz);
 
 quizRoutes.get(
   '/attempts/:id',
@@ -286,19 +256,9 @@ quizRoutes.get(
 
 // ------------------------------------------------------------------ item
 
-quizRoutes.post(
-  '/quizzes',
-  ...writeAuth,
-  validate(createQuizSchema),
-  ctrl.createQuiz,
-);
+quizRoutes.post('/quizzes', ...writeAuth, validate(createQuizSchema), ctrl.createQuiz);
 
-quizRoutes.get(
-  '/quizzes/:id',
-  ...readAuth,
-  validate(quizIdParamsSchema, 'params'),
-  ctrl.getQuiz,
-);
+quizRoutes.get('/quizzes/:id', ...readAuth, validate(quizIdParamsSchema, 'params'), ctrl.getQuiz);
 
 quizRoutes.patch(
   '/quizzes/:id',

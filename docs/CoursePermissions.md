@@ -1,18 +1,18 @@
 # Course Permissions
 
-| Permission | Description |
-| --- | --- |
-| `course:read` | Directory, detail, stats, search, export, audit |
-| `course:write` | Thumbnail upload / remove |
+| Permission      | Description                                         |
+| --------------- | --------------------------------------------------- |
+| `course:read`   | Directory, detail, stats, search, export, audit     |
+| `course:write`  | Thumbnail upload / remove                           |
 | `course:manage` | Full CRUD, lifecycle, bulk ops, import, assignments |
 
 ## Role matrix
 
-| Role | Access |
-| --- | --- |
-| Institution Admin | Everything (`read` + `write` + `manage`) |
-| Faculty | Own courses and assigned courses (`read` / manage scoped); listed when `facultyIds` contains the faculty record or `coordinatorId` matches |
-| Student | Read-only enrolled courses (enrollment module later; until then catalog read is permission-gated) |
+| Role              | Access                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Institution Admin | Everything (`read` + `write` + `manage`)                                                                                                   |
+| Faculty           | Own courses and assigned courses (`read` / manage scoped); listed when `facultyIds` contains the faculty record or `coordinatorId` matches |
+| Student           | Read-only enrolled courses (enrollment module later; until then catalog read is permission-gated)                                          |
 
 ## Scoping notes
 

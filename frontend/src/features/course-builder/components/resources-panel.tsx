@@ -9,7 +9,11 @@ import { Button, Input, Spinner } from '@learnova/ui';
 import { ExternalLink, FileUp, Plus, Trash2 } from 'lucide-react';
 import type { CourseResource, CourseResourceType } from '@learnova/types';
 import { useCreateResourceMutation, useDeleteResourceMutation } from '../hooks/use-builder-queries';
-import { formatResourceType, RESOURCE_TYPE_OPTIONS, RESOURCE_VISIBILITY_OPTIONS } from '../lib/labels';
+import {
+  formatResourceType,
+  RESOURCE_TYPE_OPTIONS,
+  RESOURCE_VISIBILITY_OPTIONS,
+} from '../lib/labels';
 
 interface ResourcesPanelProps {
   courseId: string;
@@ -59,7 +63,14 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
       <div className="flex items-center justify-between">
         <h3 className="font-medium">Resources</h3>
         {!isAdding ? (
-          <Button type="button" variant="outline" size="sm" onClick={() => { setIsAdding(true); }}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setIsAdding(true);
+            }}
+          >
             <Plus className="size-4" />
             Add
           </Button>
@@ -67,7 +78,7 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
       </div>
 
       {isAdding ? (
-        <div className="space-y-3 rounded-xl border border-border bg-muted/30 p-4">
+        <div className="border-border bg-muted/30 space-y-3 rounded-xl border p-4">
           <div>
             <label className="text-sm font-medium" htmlFor="res-title">
               Title
@@ -76,7 +87,9 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
               id="res-title"
               className="mt-1.5"
               value={newTitle}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => { setNewTitle(e.target.value); }}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                setNewTitle(e.target.value);
+              }}
               placeholder="Resource title"
             />
           </div>
@@ -88,9 +101,9 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
               id="res-type"
               className={selectClass}
               value={newType}
-              onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                { setNewType(e.target.value as CourseResourceType); }
-              }
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => {
+                setNewType(e.target.value as CourseResourceType);
+              }}
             >
               {RESOURCE_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -107,7 +120,9 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
               id="res-url"
               className="mt-1.5"
               value={newUrl}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => { setNewUrl(e.target.value); }}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                setNewUrl(e.target.value);
+              }}
               placeholder="https://..."
             />
           </div>
@@ -119,7 +134,9 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
               id="res-visibility"
               className={selectClass}
               value={newVisibility}
-              onChange={(e: ChangeEvent<HTMLSelectElement>) => { setNewVisibility(e.target.value); }}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) => {
+                setNewVisibility(e.target.value);
+              }}
             >
               {RESOURCE_VISIBILITY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -129,11 +146,23 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
             </select>
           </div>
           <div className="flex gap-2">
-            <Button type="button" size="sm" onClick={() => void handleAdd()} disabled={createMutation.isPending}>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => void handleAdd()}
+              disabled={createMutation.isPending}
+            >
               {createMutation.isPending ? <Spinner size="sm" /> : <FileUp className="size-4" />}
               Add
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={() => { setIsAdding(false); }}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setIsAdding(false);
+              }}
+            >
               Cancel
             </Button>
           </div>
@@ -141,18 +170,18 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
       ) : null}
 
       {resources.length === 0 && !isAdding ? (
-        <p className="text-sm text-muted-foreground">No resources yet.</p>
+        <p className="text-muted-foreground text-sm">No resources yet.</p>
       ) : null}
 
       <div className="space-y-2">
         {resources.map((res) => (
           <div
             key={res.id}
-            className="flex items-start justify-between gap-3 rounded-xl border border-border bg-background p-3"
+            className="border-border bg-background flex items-start justify-between gap-3 rounded-xl border p-3"
           >
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{res.title}</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 {formatResourceType(res.type)} · {res.url ? 'External' : 'Uploaded'}
               </p>
               {res.url ? (
@@ -160,7 +189,7 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 flex items-center gap-1 text-xs text-primary hover:underline"
+                  className="text-primary mt-1 flex items-center gap-1 text-xs hover:underline"
                 >
                   <ExternalLink className="size-3" />
                   Open
@@ -171,7 +200,9 @@ export function ResourcesPanel({ courseId, lessonId, resources }: ResourcesPanel
               type="button"
               variant="ghost"
               size="sm"
-              onClick={() => { handleDelete(res.id); }}
+              onClick={() => {
+                handleDelete(res.id);
+              }}
               disabled={deleteMutation.isPending}
             >
               <Trash2 className="size-4" />

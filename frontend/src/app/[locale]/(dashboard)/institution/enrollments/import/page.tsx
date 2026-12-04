@@ -72,9 +72,9 @@ export default function EnrollmentImportPage() {
     <PermissionGate permission={PERMISSIONS.ENROLLMENT_MANAGE} enforce>
       <div className="mx-auto max-w-3xl space-y-6">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
         <Card className="rounded-2xl">
@@ -88,9 +88,9 @@ export default function EnrollmentImportPage() {
               accept=".csv,text/csv"
               onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
             />
-            {error ? <p className="text-sm text-danger">{error}</p> : null}
+            {error ? <p className="text-danger text-sm">{error}</p> : null}
             {preview ? (
-              <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-4 text-sm">
+              <div className="border-border bg-muted/20 space-y-2 rounded-xl border p-4 text-sm">
                 <p>
                   Total rows: <strong>{preview.totalRows}</strong>
                 </p>

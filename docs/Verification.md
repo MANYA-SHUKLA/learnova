@@ -4,19 +4,19 @@ Every certificate and transcript includes QR-ready verification metadata.
 
 ## Verification artifacts
 
-| Field | Description |
-|-------|-------------|
-| `verificationCode` | Unique `LN-` prefixed code |
-| `verificationURL` | Public portal URL (`/verify/:code`) |
+| Field               | Description                               |
+| ------------------- | ----------------------------------------- |
+| `verificationCode`  | Unique `LN-` prefixed code                |
+| `verificationURL`   | Public portal URL (`/verify/:code`)       |
 | `certificateNumber` | Registry number (`LNV-2026-CERT-0000001`) |
 
 ## Public endpoints (no auth)
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/v1/verify/:verificationCode` | Validate by code |
-| GET | `/api/v1/certificate/:certificateNumber` | Read-only certificate lookup |
-| GET | `/api/v1/certificates/verify?code=` | Legacy query alias |
+| Method | Path                                     | Description                  |
+| ------ | ---------------------------------------- | ---------------------------- |
+| GET    | `/api/v1/verify/:verificationCode`       | Validate by code             |
+| GET    | `/api/v1/certificate/:certificateNumber` | Read-only certificate lookup |
+| GET    | `/api/v1/certificates/verify?code=`      | Legacy query alias           |
 
 Valid statuses: `issued`, `published`. Revoked documents return `valid: false`.
 

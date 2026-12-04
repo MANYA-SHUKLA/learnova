@@ -15,9 +15,7 @@ export function signAccessToken(payload: Omit<JwtPayload, 'iat' | 'exp'>): strin
   } as jwt.SignOptions);
 }
 
-export function signRefreshToken(
-  payload: Omit<RefreshTokenPayload, 'iat' | 'exp'>,
-): string {
+export function signRefreshToken(payload: Omit<RefreshTokenPayload, 'iat' | 'exp'>): string {
   return jwt.sign(payload, env.JWT_REFRESH_SECRET, {
     expiresIn: env.JWT_REFRESH_TTL,
     issuer: JWT.ISSUER,

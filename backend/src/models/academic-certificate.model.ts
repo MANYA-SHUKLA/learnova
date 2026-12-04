@@ -55,7 +55,13 @@ const academicCertificateSchema = new Schema(
   { timestamps: true, collection: 'academic_certificates' },
 );
 
-academicCertificateSchema.index({ institutionId: 1, studentId: 1, documentType: 1, courseId: 1, version: -1 });
+academicCertificateSchema.index({
+  institutionId: 1,
+  studentId: 1,
+  documentType: 1,
+  courseId: 1,
+  version: -1,
+});
 academicCertificateSchema.index({ institutionId: 1, certificateNumber: 1 });
 
 export type AcademicCertificateDocument = InferSchemaType<typeof academicCertificateSchema> & {

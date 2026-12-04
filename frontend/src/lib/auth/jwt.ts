@@ -40,7 +40,10 @@ export function syncRoleCookieFromHint(roleHint: string | null | undefined): voi
 }
 
 /** @deprecated Prefer syncRoleCookieFromHint from API login/refresh responses. */
-export function setRoleCookieFromRole(role: EdgeActiveRole, maxAgeSeconds = cookieMaxAgeSeconds()): void {
+export function setRoleCookieFromRole(
+  role: EdgeActiveRole,
+  maxAgeSeconds = cookieMaxAgeSeconds(),
+): void {
   if (typeof document === 'undefined') return;
   document.cookie = `${AUTH.ROLE_COOKIE_NAME}=${encodeURIComponent(role)}; Path=/; Max-Age=${maxAgeSeconds}; SameSite=Lax`;
 }

@@ -18,11 +18,15 @@ interface StoredRefresh {
   revokedAt: Date | null;
 }
 
-function rotate(stored: StoredRefresh, presentedHash: string, presented: {
-  familyId: string;
-  version: number;
-  sessionId: string;
-}): { ok: true; next: StoredRefresh } | { ok: false; reason: string } {
+function rotate(
+  stored: StoredRefresh,
+  presentedHash: string,
+  presented: {
+    familyId: string;
+    version: number;
+    sessionId: string;
+  },
+): { ok: true; next: StoredRefresh } | { ok: false; reason: string } {
   if (stored.revokedAt) {
     return { ok: false, reason: 'revoked' };
   }

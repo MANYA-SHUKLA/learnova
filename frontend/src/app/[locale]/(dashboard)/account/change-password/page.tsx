@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  Button,
-  CardContent,
-  CardFooter,
-  Spinner,
-} from '@learnova/ui';
+import { Button, CardContent, CardFooter, Spinner } from '@learnova/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -57,8 +52,7 @@ export default function ChangePasswordPage() {
         const destination = await resolvePostLoginPath(user?.role);
         router.replace(destination);
       } catch (err) {
-        const message =
-          err instanceof ApiClientError ? err.message : t('errorMessage');
+        const message = err instanceof ApiClientError ? err.message : t('errorMessage');
         setError('root', { message });
       }
     })(event);
@@ -72,8 +66,8 @@ export default function ChangePasswordPage() {
             <AuthAlert variant="error">{errors.root.message}</AuthAlert>
           ) : null}
 
-          <p className="text-sm font-medium text-foreground">{t('cardTitle')}</p>
-          <p className="-mt-2 text-xs text-muted-foreground">{t('cardDescription')}</p>
+          <p className="text-foreground text-sm font-medium">{t('cardTitle')}</p>
+          <p className="text-muted-foreground -mt-2 text-xs">{t('cardDescription')}</p>
 
           <div className="space-y-2">
             <label htmlFor="currentPassword" className="text-sm font-medium">
@@ -87,7 +81,7 @@ export default function ChangePasswordPage() {
               {...register('currentPassword')}
             />
             {errors.currentPassword ? (
-              <p className="text-xs text-danger">{errors.currentPassword.message}</p>
+              <p className="text-danger text-xs">{errors.currentPassword.message}</p>
             ) : null}
           </div>
 
@@ -103,7 +97,7 @@ export default function ChangePasswordPage() {
               {...register('newPassword')}
             />
             {errors.newPassword ? (
-              <p className="text-xs text-danger">{errors.newPassword.message}</p>
+              <p className="text-danger text-xs">{errors.newPassword.message}</p>
             ) : null}
           </div>
 
@@ -119,7 +113,7 @@ export default function ChangePasswordPage() {
               {...register('confirmPassword')}
             />
             {errors.confirmPassword ? (
-              <p className="text-xs text-danger">{errors.confirmPassword.message}</p>
+              <p className="text-danger text-xs">{errors.confirmPassword.message}</p>
             ) : null}
           </div>
         </CardContent>
@@ -141,7 +135,7 @@ export default function ChangePasswordPage() {
               )}
             </Button>
           </AuthButtonMotion>
-          <p className="text-center text-xs text-muted-foreground">{t('cannotSkip')}</p>
+          <p className="text-muted-foreground text-center text-xs">{t('cannotSkip')}</p>
         </CardFooter>
       </form>
     </AuthCardShell>

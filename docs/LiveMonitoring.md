@@ -9,16 +9,16 @@ Faculty live monitor: **`/faculty/exams/live`** (alias under `/faculty/examinati
 
 ## Socket events (server → client)
 
-| Event | When |
-| --- | --- |
-| `live.attempt.updated` | Check-in, attempt state change |
-| `live.attempt.started` | Attempt started |
-| `live.attempt.submitted` | Submit |
-| `live.attempt.disconnected` | Heartbeat reports offline |
-| `live.student.reconnected` | Heartbeat after disconnect |
-| `live.violation.recorded` | Student or proctor violation |
-| `live.announcement` | Faculty broadcast |
-| `live.countdown` | Remaining seconds on start |
+| Event                       | When                           |
+| --------------------------- | ------------------------------ |
+| `live.attempt.updated`      | Check-in, attempt state change |
+| `live.attempt.started`      | Attempt started                |
+| `live.attempt.submitted`    | Submit                         |
+| `live.attempt.disconnected` | Heartbeat reports offline      |
+| `live.student.reconnected`  | Heartbeat after disconnect     |
+| `live.violation.recorded`   | Student or proctor violation   |
+| `live.announcement`         | Faculty broadcast              |
+| `live.countdown`            | Remaining seconds on start     |
 
 ## Client join events
 

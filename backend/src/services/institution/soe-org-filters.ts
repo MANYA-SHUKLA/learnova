@@ -25,6 +25,6 @@ export function isExcludedSoeDegreeDepartment(code: string): boolean {
 
 export function isOptionalSoeProgram(code: string, level: string): boolean {
   const normalized = code.trim().toUpperCase();
-  if (/^MT-/.test(normalized) || normalized === 'PHD') return true;
+  if (normalized.startsWith('MT-') || normalized === 'PHD') return true;
   return level === 'postgraduate' || level === 'doctoral';
 }

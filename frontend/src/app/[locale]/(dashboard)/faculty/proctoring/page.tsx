@@ -16,30 +16,30 @@ export default function FacultyProctoringPage() {
     <PermissionGate permission={PERMISSIONS.EXAMINATION_PROCTOR} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('activeTitle')}</CardTitle>
             <CardDescription>{t('activeDescription')}</CardDescription>
           </CardHeader>
           <div className="space-y-3 p-4 pt-0">
             {exams.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t('noActive')}</p>
+              <p className="text-muted-foreground text-sm">{t('noActive')}</p>
             ) : (
               exams.map((exam) => (
                 <div
                   key={exam.id}
-                  className="flex items-center justify-between rounded-xl border border-border/80 p-4"
+                  className="border-border/80 flex items-center justify-between rounded-xl border p-4"
                 >
                   <div>
                     <p className="font-medium">{exam.title}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-muted-foreground text-sm">
                       {t('secureBrowser')}: {exam.proctoring.secureBrowser}
                     </p>
                   </div>

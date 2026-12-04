@@ -25,6 +25,8 @@ const examIncidentSchema = new Schema(
 examIncidentSchema.index({ institutionId: 1, examId: 1, createdAt: -1 });
 examIncidentSchema.index({ institutionId: 1, attemptId: 1, createdAt: -1 });
 
-export type ExamIncidentDocument = InferSchemaType<typeof examIncidentSchema> & { _id: Types.ObjectId };
+export type ExamIncidentDocument = InferSchemaType<typeof examIncidentSchema> & {
+  _id: Types.ObjectId;
+};
 
 export const ExamIncidentModel = model('ExamIncident', examIncidentSchema);

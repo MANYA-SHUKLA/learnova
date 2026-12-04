@@ -84,11 +84,7 @@ export default function FacultyStudentDirectoryPage() {
   return (
     <PermissionGate permission={PERMISSIONS.STUDENT_READ} enforce>
       <DashboardPage>
-        <PageHeader
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
 
         <Card directory>
           <CardHeader className="flex flex-col gap-3 pb-3 sm:flex-row sm:items-start sm:justify-between">
@@ -142,7 +138,7 @@ export default function FacultyStudentDirectoryPage() {
                 toolbar={
                   <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
                     <div className="relative min-w-0 flex-1 sm:w-72">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
                       <Input
                         className="rounded-xl pl-9"
                         placeholder={t('searchPlaceholder')}
@@ -155,7 +151,12 @@ export default function FacultyStudentDirectoryPage() {
                         }}
                       />
                     </div>
-                    <Button type="button" variant="secondary" className="rounded-xl" onClick={runSearch}>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      className="rounded-xl"
+                      onClick={runSearch}
+                    >
                       {t('searchAction')}
                     </Button>
                   </div>
@@ -183,19 +184,25 @@ export default function FacultyStudentDirectoryPage() {
                     cell: (row) => (
                       <Link
                         href={`${APP_ROUTES.FACULTY_STUDENTS}/${row.id}`}
-                        className="flex items-center gap-3 font-medium hover:text-primary"
+                        className="hover:text-primary flex items-center gap-3 font-medium"
                       >
-                        <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <span className="bg-primary/10 text-primary inline-flex size-9 items-center justify-center rounded-xl">
                           {row.profilePhoto ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={row.profilePhoto} alt="" className="size-9 rounded-xl object-cover" />
+                            <img
+                              src={row.profilePhoto}
+                              alt=""
+                              className="size-9 rounded-xl object-cover"
+                            />
                           ) : (
                             <UserRound className="size-4" />
                           )}
                         </span>
                         <span>
                           <span className="block">{row.fullName}</span>
-                          <span className="block text-xs font-normal text-muted-foreground">{row.email}</span>
+                          <span className="text-muted-foreground block text-xs font-normal">
+                            {row.email}
+                          </span>
                         </span>
                       </Link>
                     ),
@@ -210,7 +217,9 @@ export default function FacultyStudentDirectoryPage() {
                     header: tInst('columns.branch'),
                     cell: (row) => (
                       <span className="text-sm">
-                        {row.programId ? labels.program(row.programId) : tInst('columns.unassigned')}
+                        {row.programId
+                          ? labels.program(row.programId)
+                          : tInst('columns.unassigned')}
                       </span>
                     ),
                   },
@@ -255,7 +264,9 @@ export default function FacultyStudentDirectoryPage() {
                 ]}
                 rowActions={(row) => (
                   <Button asChild size="sm" variant="ghost" className="rounded-lg">
-                    <Link href={`${APP_ROUTES.FACULTY_STUDENTS}/${row.id}`}>{t('viewProfile')}</Link>
+                    <Link href={`${APP_ROUTES.FACULTY_STUDENTS}/${row.id}`}>
+                      {t('viewProfile')}
+                    </Link>
                   </Button>
                 )}
               />

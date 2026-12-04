@@ -2,10 +2,7 @@ import { PERMISSIONS } from '@learnova/constants';
 import { ROLE_DEFINITIONS } from '@learnova/shared';
 import type { Permission } from '@learnova/types';
 import { Types } from 'mongoose';
-import {
-  permissionRepository,
-  roleRepository,
-} from '../repositories/auth/index.js';
+import { permissionRepository, roleRepository } from '../repositories/auth/index.js';
 
 const PERMISSION_META: Record<
   Permission,

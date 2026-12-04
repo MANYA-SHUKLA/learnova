@@ -77,7 +77,10 @@ async function main(): Promise<void> {
     if ([...WIPE_ENTIRELY].some((n) => lower.includes(n) || lower === n)) {
       const wipe = await db.collection(name).deleteMany({});
       if (wipe.deletedCount) {
-        logger.info({ collection: name, deleted: wipe.deletedCount }, 'Wiped auth/session collection');
+        logger.info(
+          { collection: name, deleted: wipe.deletedCount },
+          'Wiped auth/session collection',
+        );
       }
       continue;
     }
@@ -100,8 +103,14 @@ async function main(): Promise<void> {
     {
       institutionId,
       institutionAdminsKept: remainingAdmins,
-      students: await db.collection('students').countDocuments({}).catch(() => 0),
-      faculties: await db.collection('faculties').countDocuments({}).catch(() => 0),
+      students: await db
+        .collection('students')
+        .countDocuments({})
+        .catch(() => 0),
+      faculties: await db
+        .collection('faculties')
+        .countDocuments({})
+        .catch(() => 0),
       users: await db.collection('users').countDocuments({}),
     },
     'Reset complete — JNU institution + institution_admin user(s) kept',

@@ -264,7 +264,10 @@
       "capabilities": {
         "title": "पोर्टल के अंदर",
         "items": {
-          "timetable": { "title": "समय सारिणी", "body": "अनुभाग और संकाय के अनुसार कक्षा कार्यक्रम।" },
+          "timetable": {
+            "title": "समय सारिणी",
+            "body": "अनुभाग और संकाय के अनुसार कक्षा कार्यक्रम।"
+          },
           "courses": { "title": "पाठ्यक्रम", "body": "सामग्री, मॉड्यूल और नामांकन।" },
           "assessments": { "title": "मूल्यांकन", "body": "असाइनमेंट, क्विज़ और परीक्षाएं।" },
           "grades": { "title": "ग्रेड", "body": "ग्रेडबुक, स्थिति और प्रमाणपत्र।" },
@@ -884,6 +887,8 @@
         "transcriptRequests": "ट्रांसक्रिप्ट अनुरोध",
         "reports": "रिपोर्ट",
         "certificates": "प्रमाणपत्र",
+        "liora": "Liora",
+        "care": "देखभाल चेतावनी",
         "transcript": "ट्रांसक्रिप्ट",
         "semesterGrades": "सेमेस्टर परिणाम",
         "proctoring": "प्रॉक्टरिंग",
@@ -1009,6 +1014,27 @@
     "institution": {
       "navAriaLabel": "संस्थान अनुभाग",
       "accessDenied": "संस्थान प्रबंधन तक पहुँचने के लिए आपको institution:read अनुमति चाहिए।",
+      "care": {
+        "eyebrow": "छात्र देखभाल",
+        "title": "देखभाल चेतावनी",
+        "description": "Liora पर गंभीर बातें, छात्र का नाम, वर्ष, सेमेस्टर, और उन्होंने क्या लिखा।",
+        "emptyTitle": "कोई चेतावनी नहीं",
+        "emptyDescription": "जब कोई छात्र कुछ गंभीर साझा करेगा, वह यहाँ दिखेगा।",
+        "acknowledge": "देख लिया",
+        "acknowledged": "देख लिया गया",
+        "statusNew": "ध्यान चाहिए",
+        "year": "वर्ष {year}",
+        "yearMissing": "वर्ष सेट नहीं",
+        "roll": "रोल {roll}",
+        "rollMissing": "रोल सेट नहीं",
+        "suggested": "सुझाए शिक्षक: {name}",
+        "noTeacher": "सुझाने के लिए कोई शिक्षक उपलब्ध नहीं था",
+        "filterAll": "सभी",
+        "filterNew": "नई",
+        "filterReviewed": "देखी हुई",
+        "loadFailed": "देखभाल चेतावनी लोड नहीं हो सकीं।",
+        "emailed": "{count} को मेल गया"
+      },
       "overview": {
         "eyebrow": "संगठन",
         "title": "संस्थान",
@@ -1932,6 +1958,26 @@
       }
     },
     "student": {
+      "liora": {
+        "eyebrow": "एक शांत जगह",
+        "title": "Liora",
+        "description": "जब मन भारी हो, उलझन हो, या हिम्मत कम लगे, यहाँ बात कर सकते हैं।",
+        "disclaimer": "Liora एक शांत श्रोता है, डॉक्टर या काउंसलर नहीं।",
+        "helpline": "अभी किसी से बात करनी हो: Tele-MANAS 14416 · iCall 9152987821 · AASRA 9820466726 · आपात 112",
+        "placeholder": "जो मन में है, लिखें",
+        "send": "भेजें",
+        "sending": "Liora यहीं है…",
+        "welcome": "मैं Liora हूँ। 🤍 अगर भारी, उलझा हुआ, या कठिन लग रहा हो, तो यहाँ कह सकते हैं।",
+        "cardTitle": "Liora से बात करें",
+        "cardBody": "जब मन भारी हो, उलझन हो, या हिम्मत कम लगे, एक शांत जगह।",
+        "cardAction": "Liora खोलें",
+        "clearChat": "बातचीत मिटाएँ",
+        "clearChatConfirm": "यह बातचीत मिटाएँ? वापस आने पर यह नहीं रहेगी।",
+        "clearChatYes": "मिटाएँ",
+        "clearChatCancel": "रहने दें",
+        "loadFailed": "Liora अभी नहीं खुल सका।",
+        "retry": "फिर कोशिश करें"
+      },
       "enrollments": {
         "eyebrow": "शिक्षण",
         "title": "मेरे नामांकन",

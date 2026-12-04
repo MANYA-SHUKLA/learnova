@@ -37,7 +37,9 @@ export function CredentialsHandoff({ credentials, onDone }: CredentialsHandoffPr
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      window.setTimeout(() => { setCopied(false); }, 2000);
+      window.setTimeout(() => {
+        setCopied(false);
+      }, 2000);
     } catch {
       setCopied(false);
     }
@@ -67,16 +69,16 @@ export function CredentialsHandoff({ credentials, onDone }: CredentialsHandoffPr
   };
 
   return (
-    <Card className="mx-auto w-full max-w-lg rounded-2xl border-border/80 shadow-soft-lg">
+    <Card className="border-border/80 shadow-soft-lg mx-auto w-full max-w-lg rounded-2xl">
       <CardHeader>
         <CardTitle>{credentials.title ?? 'Created successfully'}</CardTitle>
         <CardDescription>
-          A copy was emailed to {credentials.email}. The temporary password is shown only once
-          here and is never stored in plain text.
+          A copy was emailed to {credentials.email}. The temporary password is shown only once here
+          and is never stored in plain text.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <pre className="overflow-x-auto rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed">
+        <pre className="border-border bg-muted/40 overflow-x-auto rounded-xl border p-4 text-sm leading-relaxed">
           {text}
         </pre>
         <div className="flex flex-wrap gap-2">
@@ -93,9 +95,9 @@ export function CredentialsHandoff({ credentials, onDone }: CredentialsHandoffPr
             Download / Save PDF
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">
-          They must sign in and change the password on first login. Keep a backup copy in case
-          the email is delayed.
+        <p className="text-muted-foreground text-xs">
+          They must sign in and change the password on first login. Keep a backup copy in case the
+          email is delayed.
         </p>
         <Button type="button" className="w-full" onClick={onDone}>
           Done

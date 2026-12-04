@@ -49,8 +49,6 @@ describe('computeLockUntil', () => {
     if (!(first instanceof Date) || !(second instanceof Date)) {
       throw new Error('expected lock dates');
     }
-    expect(second.getTime() - Date.now()).toBeGreaterThan(
-      (first.getTime() - Date.now()) * 1.5,
-    );
+    expect(second.getTime() - Date.now()).toBeGreaterThan((first.getTime() - Date.now()) * 1.5);
   });
 });

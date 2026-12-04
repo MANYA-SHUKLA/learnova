@@ -16,11 +16,17 @@ vi.mock('../../services/access/faculty-scope.js', () => ({
   resolveStudentSelfObjectId: (...args: unknown[]) => mockResolveStudentSelf(...args),
 }));
 
-import { facultyCourseGuard, studentOwnershipGuard, tenantGuard } from '../../middlewares/scope.middleware.js';
+import {
+  facultyCourseGuard,
+  studentOwnershipGuard,
+  tenantGuard,
+} from '../../middlewares/scope.middleware.js';
 
 function run(handler: (req: Request, res: Response, next: NextFunction) => void, req: Request) {
   return new Promise<{ err?: unknown }>((resolve) => {
-    handler(req, {} as Response, (err?: unknown) => resolve({ err }));
+    handler(req, {} as Response, (err?: unknown) => {
+      resolve({ err });
+    });
   });
 }
 
@@ -36,10 +42,9 @@ describe('scope.middleware', () => {
   });
 
   it('tenantGuard passes with institution context', async () => {
-    const { err } = await run(
-      tenantGuard(),
-      { user: { sub: 'u1', institutionId: 'inst' } } as Request,
-    );
+    const { err } = await run(tenantGuard(), {
+      user: { sub: 'u1', institutionId: 'inst' },
+    } as Request);
     expect(err).toBeUndefined();
   });
 

@@ -4,22 +4,22 @@ Team collaboration for academic projects (Step **11**).
 
 ## Model
 
-| Field | Description |
-| --- | --- |
-| `projectId` | Parent project |
-| `teamName` / `name` | Team display name |
-| `leaderId` | Student team leader |
-| `status` | `pending` · `approved` · `rejected` · `completed` |
-| `memberCount` | Active members |
+| Field               | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| `projectId`         | Parent project                                    |
+| `teamName` / `name` | Team display name                                 |
+| `leaderId`          | Student team leader                               |
+| `status`            | `pending` · `approved` · `rejected` · `completed` |
+| `memberCount`       | Active members                                    |
 
 ## ProjectMember (separate model)
 
-| Field | Description |
-| --- | --- |
-| `teamId` | Parent team |
-| `studentId` | Member student |
-| `role` | `leader` · `member` |
-| `approvedBy` | Faculty who approved membership |
+| Field              | Description                                     |
+| ------------------ | ----------------------------------------------- |
+| `teamId`           | Parent team                                     |
+| `studentId`        | Member student                                  |
+| `role`             | `leader` · `member`                             |
+| `approvedBy`       | Faculty who approved membership                 |
 | `invitationStatus` | `pending` · `accepted` · `rejected` · `expired` |
 
 ## Flow

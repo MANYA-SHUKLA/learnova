@@ -71,10 +71,7 @@ export async function sendMail(input: SendMailInput): Promise<SendMailResult | {
       );
       return { jobId };
     } catch (err) {
-      logger.warn(
-        { err, to: input.to },
-        'Email queue unavailable — sending inline',
-      );
+      logger.warn({ err, to: input.to }, 'Email queue unavailable — sending inline');
       return getMailer().send(input);
     }
   }

@@ -24,14 +24,14 @@ Lessons · modules · videos · assignments · projects · labs · exams · grad
 
 ## UI routes
 
-| Route | Purpose |
-| --- | --- |
-| `/institution/courses` | Dashboard widgets + directory |
-| `/institution/courses/create` | Create |
-| `/institution/courses/:id` | Detail / overview |
-| `/institution/courses/:id/edit` | Edit |
-| `/institution/courses/import` | CSV import |
-| `/institution/courses/export` | Export center |
+| Route                           | Purpose                       |
+| ------------------------------- | ----------------------------- |
+| `/institution/courses`          | Dashboard widgets + directory |
+| `/institution/courses/create`   | Create                        |
+| `/institution/courses/:id`      | Detail / overview             |
+| `/institution/courses/:id/edit` | Edit                          |
+| `/institution/courses/import`   | CSV import                    |
+| `/institution/courses/export`   | Export center                 |
 
 ## Status values
 

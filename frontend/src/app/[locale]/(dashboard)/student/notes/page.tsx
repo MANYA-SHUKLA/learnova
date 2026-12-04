@@ -35,8 +35,8 @@ import { Link } from '@/lib/i18n/routing';
 import { cn } from '@/lib/utils';
 
 const selectClassName = cn(
-  'flex h-9 w-full rounded-xl border border-input bg-background px-3 py-1 text-sm shadow-sm',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+  'border-input bg-background flex h-9 w-full rounded-xl border px-3 py-1 text-sm shadow-sm',
+  'focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2',
 );
 
 export default function StudentNotesPage() {
@@ -58,8 +58,11 @@ export default function StudentNotesPage() {
   const myProgressQuery = useMyProgress({ page: 1, limit: 100 });
   const addCourseProgressQuery = useCourseProgress(addCourseId, Boolean(addCourseId));
   const courseLabel = (id: string) =>
-    displayName(coursesQuery.data?.items, id, (course) => `${course.courseCode} — ${course.title}`) ??
-    'Course';
+    displayName(
+      coursesQuery.data?.items,
+      id,
+      (course) => `${course.courseCode} — ${course.title}`,
+    ) ?? 'Course';
 
   const params = useMemo(
     () => ({
@@ -139,14 +142,14 @@ export default function StudentNotesPage() {
     <PermissionGate permission={PERMISSIONS.PROGRESS_READ} enforce>
       <div className="space-y-8">
         <div>
-          <p className="text-sm font-medium text-primary">{t('eyebrow')}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-primary text-sm font-medium">{t('eyebrow')}</p>
+          <h1 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t('title')}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t('description')}</p>
         </div>
 
-        <Card className="rounded-2xl border-border/80">
+        <Card className="border-border/80 rounded-2xl">
           <CardHeader className="flex flex-col gap-3 pb-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <CardTitle className="text-base">{t('directory')}</CardTitle>
@@ -164,16 +167,16 @@ export default function StudentNotesPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {addOpen ? (
-              <Card className="rounded-xl border-primary/20 bg-muted/30">
+              <Card className="border-primary/20 bg-muted/30 rounded-xl">
                 <CardContent className="space-y-4 p-4">
-                  <p className="text-sm text-muted-foreground">{t('addNoteHint')}</p>
+                  <p className="text-muted-foreground text-sm">{t('addNoteHint')}</p>
                   {semesterCourses.restrictsToSemester ? (
-                    <p className="text-xs text-muted-foreground">{t('semesterCoursesHint')}</p>
+                    <p className="text-muted-foreground text-xs">{t('semesterCoursesHint')}</p>
                   ) : null}
                   {semesterCourses.isLoading || myProgressQuery.isLoading ? (
                     <Skeleton className="h-9 w-full rounded-xl" />
                   ) : enrolledCourses.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('noCoursesEnrolled')}</p>
+                    <p className="text-muted-foreground text-sm">{t('noCoursesEnrolled')}</p>
                   ) : (
                     <>
                       <div className="space-y-2">
@@ -201,13 +204,15 @@ export default function StudentNotesPage() {
                           {addCourseProgressQuery.isLoading ? (
                             <Skeleton className="h-9 w-full rounded-xl" />
                           ) : lessonOptions.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">{t('noLessons')}</p>
+                            <p className="text-muted-foreground text-sm">{t('noLessons')}</p>
                           ) : (
                             <select
                               id="note-lesson"
                               className={selectClassName}
                               value={addLessonId}
-                              onChange={(e) => { setAddLessonId(e.target.value); }}
+                              onChange={(e) => {
+                                setAddLessonId(e.target.value);
+                              }}
                             >
                               <option value="">{t('selectLesson')}</option>
                               {lessonOptions.map((lesson) => (
@@ -224,18 +229,20 @@ export default function StudentNotesPage() {
                         <textarea
                           id="note-text"
                           value={addText}
-                          onChange={(e) => { setAddText(e.target.value); }}
+                          onChange={(e) => {
+                            setAddText(e.target.value);
+                          }}
                           rows={4}
                           placeholder={t('notePlaceholder')}
                           className={cn(
-                            'flex min-h-[96px] w-full rounded-xl border border-input bg-background px-3 py-2 text-sm',
-                            'shadow-sm transition-colors placeholder:text-muted-foreground',
-                            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                            'border-input bg-background flex min-h-[96px] w-full rounded-xl border px-3 py-2 text-sm',
+                            'placeholder:text-muted-foreground shadow-sm transition-colors',
+                            'focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2',
                           )}
                         />
                       </div>
                       {createMutation.isError ? (
-                        <p className="text-sm text-danger">{t('createError')}</p>
+                        <p className="text-danger text-sm">{t('createError')}</p>
                       ) : null}
                       <div className="flex flex-wrap gap-2">
                         <Button
@@ -261,12 +268,14 @@ export default function StudentNotesPage() {
               </Card>
             ) : null}
             <div className="relative min-w-0">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2" />
               <Input
                 className="pl-9"
                 placeholder={t('searchPlaceholder')}
                 value={q}
-                onChange={(e) => { setQ(e.target.value); }}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') setSearch(q.trim());
                 }}
@@ -310,27 +319,29 @@ export default function StudentNotesPage() {
                       <CardContent className="space-y-3 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <NotebookPen className="size-4 text-primary" />
+                            <NotebookPen className="text-primary size-4" />
                             <p className="text-sm font-medium">{courseLabel(item.courseId)}</p>
                           </div>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-muted-foreground text-xs">
                             {item.updatedAt.slice(0, 10)}
                           </p>
                         </div>
                         {editing ? (
                           <textarea
                             value={draft}
-                            onChange={(e) => { setDraft(e.target.value); }}
+                            onChange={(e) => {
+                              setDraft(e.target.value);
+                            }}
                             rows={4}
                             className={cn(
-                              'flex min-h-[96px] w-full rounded-xl border border-input bg-background px-3 py-2 text-sm',
-                              'shadow-sm transition-colors placeholder:text-muted-foreground',
-                              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                              'border-input bg-background flex min-h-[96px] w-full rounded-xl border px-3 py-2 text-sm',
+                              'placeholder:text-muted-foreground shadow-sm transition-colors',
+                              'focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2',
                               'disabled:cursor-not-allowed disabled:opacity-50',
                             )}
                           />
                         ) : (
-                          <p className="whitespace-pre-wrap text-sm text-foreground/90">
+                          <p className="text-foreground/90 whitespace-pre-wrap text-sm">
                             {item.text}
                           </p>
                         )}
@@ -362,7 +373,9 @@ export default function StudentNotesPage() {
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => { startEdit(item.id, item.text); }}
+                              onClick={() => {
+                                startEdit(item.id, item.text);
+                              }}
                             >
                               {t('edit')}
                             </Button>

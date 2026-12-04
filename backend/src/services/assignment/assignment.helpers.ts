@@ -41,13 +41,17 @@ export const ASSIGNMENT_STATUS_TRANSITIONS: Record<AssignmentStatus, AssignmentS
 };
 
 export function canTransitionStatus(from: AssignmentStatus, to: AssignmentStatus): boolean {
-  return canTransitionLifecycle(
-    from as AssessmentLifecycleStatus,
-    to as AssessmentLifecycleStatus,
-  );
+  return canTransitionLifecycle(from, to);
 }
 
-export { isPastDue, applyLatePenalty, computePercentage, isPassing, rubricTotalPoints, computeSubmissionRate };
+export {
+  isPastDue,
+  applyLatePenalty,
+  computePercentage,
+  isPassing,
+  rubricTotalPoints,
+  computeSubmissionRate,
+};
 
 export function isClosed(closeDate: Date | null | undefined, now: Date = new Date()): boolean {
   return isPastClose(closeDate, now);
@@ -66,7 +70,7 @@ export function evaluateSubmissionWindow(input: {
 }): SubmissionWindow {
   const result = evaluateSubmissionWindowCore({
     ...input,
-    status: input.status as AssessmentLifecycleStatus,
+    status: input.status,
   });
   if (result.reason === 'Activity is not open for submissions') {
     return { ...result, reason: 'Assignment is not open for submissions' };
@@ -86,7 +90,7 @@ export function evaluateAttempt(input: {
 }
 
 export function resolveSubmissionStatus(late: boolean): AssignmentSubmissionStatus {
-  return resolveAttemptStatus(late) as AssignmentSubmissionStatus;
+  return resolveAttemptStatus(late);
 }
 
 export function resolveGradeOutcome(input: {
@@ -102,7 +106,7 @@ export function resolveGradeOutcome(input: {
 }): GradeOutcome {
   return resolveGradeOutcomeCore({
     ...input,
-    gradingMethod: input.gradingMethod as AssessmentGradingMethod,
+    gradingMethod: input.gradingMethod,
   });
 }
 
