@@ -2,6 +2,7 @@ import type { TimetableDayOfWeek } from '@learnova/types';
 
 export const DEMO_PASSWORD = 'Pass1234';
 export const FACULTY_LOGIN_EMAIL = 'krishnansir@gmail.com';
+export const GILUKA_LOGIN_EMAIL = 'gilukasir@gmail.com';
 export const STUDENT_LOGIN_EMAIL = 'geragunjan02@gmail.com';
 
 /** SOE JNU Monsoon 2026 grid (matches official notice). */
@@ -24,11 +25,31 @@ export const FACULTY_BY_CODE: Record<
   string,
   { firstName: string; lastName: string; fullName: string; department: 'CSE' | 'ECE' | 'MATH' }
 > = {
-  AKJ: { firstName: 'Ankit Kumar', lastName: 'Jaiswal', fullName: 'Dr. Ankit Kumar Jaiswal', department: 'CSE' },
-  SV: { firstName: 'Shashank', lastName: 'Vadlamani', fullName: 'Dr. Shashank Vadlamani', department: 'MATH' },
-  KK: { firstName: 'K Kranthi', lastName: 'Kumar', fullName: 'Dr. K Kranthi Kumar', department: 'ECE' },
+  AKJ: {
+    firstName: 'Ankit Kumar',
+    lastName: 'Jaiswal',
+    fullName: 'Dr. Ankit Kumar Jaiswal',
+    department: 'CSE',
+  },
+  SV: {
+    firstName: 'Shashank',
+    lastName: 'Vadlamani',
+    fullName: 'Dr. Shashank Vadlamani',
+    department: 'MATH',
+  },
+  KK: {
+    firstName: 'K Kranthi',
+    lastName: 'Kumar',
+    fullName: 'Dr. K Kranthi Kumar',
+    department: 'ECE',
+  },
   BS: { firstName: 'B.', lastName: 'Sangmesh', fullName: 'Dr. B. Sangmesh', department: 'CSE' },
-  SR: { firstName: 'Sandesha', lastName: 'Rayapa', fullName: 'Dr. Sandesha Rayapa', department: 'ECE' },
+  SR: {
+    firstName: 'Sandesha',
+    lastName: 'Rayapa',
+    fullName: 'Dr. Sandesha Rayapa',
+    department: 'ECE',
+  },
   'AK/LKS': {
     firstName: 'Arvind',
     lastName: 'Kumar',
@@ -37,14 +58,54 @@ export const FACULTY_BY_CODE: Record<
   },
   LP: { firstName: 'Lakshmi', lastName: 'Priya', fullName: 'Dr. Lakshmi Priya', department: 'ECE' },
   DS: { firstName: 'Deepak', lastName: 'Sharma', fullName: 'Dr. Deepak Sharma', department: 'CSE' },
-  RS: { firstName: 'Rituraj', lastName: 'Singh', fullName: 'Dr. Rituraj Singh', department: 'MATH' },
-  AN: { firstName: 'Anupama', lastName: 'Namburu', fullName: 'Dr. Anupama Namburu', department: 'CSE' },
-  BKR: { firstName: 'Benay Kumar', lastName: 'Ray', fullName: 'Dr. Benay Kumar Ray', department: 'CSE' },
-  PS: { firstName: 'Pushpendra', lastName: 'Singh', fullName: 'Dr. Pushpendra Singh', department: 'ECE' },
-  KR: { firstName: 'Krishnan', lastName: 'Rajkumar', fullName: 'Dr. Krishnan Rajkumar', department: 'CSE' },
-  MKG: { firstName: 'Mukesh Kumar', lastName: 'Giluka', fullName: 'Dr. Mukesh Kumar Giluka', department: 'CSE' },
-  AC: { firstName: 'Ankit', lastName: 'Chaudhary', fullName: 'Dr. Ankit Chaudhary', department: 'CSE' },
-  JSK: { firstName: 'Jyoti Singh', lastName: 'Kirar', fullName: 'Dr. Jyoti Singh Kirar', department: 'CSE' },
+  RS: {
+    firstName: 'Rituraj',
+    lastName: 'Singh',
+    fullName: 'Dr. Rituraj Singh',
+    department: 'MATH',
+  },
+  AN: {
+    firstName: 'Anupama',
+    lastName: 'Namburu',
+    fullName: 'Dr. Anupama Namburu',
+    department: 'CSE',
+  },
+  BKR: {
+    firstName: 'Benay Kumar',
+    lastName: 'Ray',
+    fullName: 'Dr. Benay Kumar Ray',
+    department: 'CSE',
+  },
+  PS: {
+    firstName: 'Pushpendra',
+    lastName: 'Singh',
+    fullName: 'Dr. Pushpendra Singh',
+    department: 'ECE',
+  },
+  KR: {
+    firstName: 'Krishnan',
+    lastName: 'Rajkumar',
+    fullName: 'Dr. Krishnan Rajkumar',
+    department: 'CSE',
+  },
+  MKG: {
+    firstName: 'Mukesh Kumar',
+    lastName: 'Giluka',
+    fullName: 'Dr. Mukesh Kumar Giluka',
+    department: 'CSE',
+  },
+  AC: {
+    firstName: 'Ankit',
+    lastName: 'Chaudhary',
+    fullName: 'Dr. Ankit Chaudhary',
+    department: 'CSE',
+  },
+  JSK: {
+    firstName: 'Jyoti Singh',
+    lastName: 'Kirar',
+    fullName: 'Dr. Jyoti Singh Kirar',
+    department: 'CSE',
+  },
   LKS: {
     firstName: 'Lavish Kumar',
     lastName: 'Singh',
@@ -63,10 +124,25 @@ export const FACULTY_BY_CODE: Record<
     fullName: 'Dr. Mukuloth Srinivasnaik',
     department: 'MATH',
   },
-  AB: { firstName: 'Ayushi', lastName: 'Barthwal', fullName: 'Dr. Ayushi Barthwal', department: 'ECE' },
+  AB: {
+    firstName: 'Ayushi',
+    lastName: 'Barthwal',
+    fullName: 'Dr. Ayushi Barthwal',
+    department: 'ECE',
+  },
   RD: { firstName: 'Renuka', lastName: 'Devi', fullName: 'Dr. Renuka Devi', department: 'ECE' },
-  AKA: { firstName: 'Ashwini Kumar', lastName: 'Arya', fullName: 'Dr. Ashwini Kumar Arya', department: 'ECE' },
-  GPS: { firstName: 'Gajendra Pratap', lastName: 'Singh', fullName: 'Dr. Gajendra Pratap Singh', department: 'CSE' },
+  AKA: {
+    firstName: 'Ashwini Kumar',
+    lastName: 'Arya',
+    fullName: 'Dr. Ashwini Kumar Arya',
+    department: 'ECE',
+  },
+  GPS: {
+    firstName: 'Gajendra Pratap',
+    lastName: 'Singh',
+    fullName: 'Dr. Gajendra Pratap Singh',
+    department: 'CSE',
+  },
   'SPS Faculty/LKS': {
     firstName: 'Lavish Kumar',
     lastName: 'Singh',
@@ -144,9 +220,9 @@ export const COURSE_TITLES: Record<string, string> = {
   EN717: 'Academic Ethics and Technical Writing',
 };
 
-export type SectionPlan = {
+export interface SectionPlan {
   sectionLabel: string;
   programCode: string;
   semesterNumber: number;
   slots: RawSlot[];
-};
+}

@@ -21,10 +21,7 @@ import {
   TimetableModel,
   TimetableSlotModel,
 } from '../models/index.js';
-import {
-  computeExpectedGraduationDate,
-  DEFAULT_PROGRAM_DURATION_YEARS,
-} from '@learnova/utils';
+import { computeExpectedGraduationDate, DEFAULT_PROGRAM_DURATION_YEARS } from '@learnova/utils';
 import { connectMongo, disconnectMongo } from '../database/index.js';
 import { hashPassword } from '../security/index.js';
 import { userRepository } from '../repositories/auth/index.js';
@@ -42,9 +39,9 @@ import {
   DEMO_PASSWORD,
   FACULTY_BY_CODE,
   FACULTY_LOGIN_EMAIL,
+  GILUKA_LOGIN_EMAIL,
   MONSOON_PERIODS,
   STUDENT_LOGIN_EMAIL,
-  type RawSlot,
   type SectionPlan,
 } from './monsoon-2026/constants.js';
 import { BTECH_SECTION_PLANS, SECTION_PLANS } from './monsoon-2026/schedules.js';
@@ -55,11 +52,41 @@ const activeSectionPlans =
 const ACADEMIC_YEAR_NAME = '2026-2027';
 
 const ALL_PROGRAM_SPECS = [
-  { code: 'BT-CSE', name: 'B.Tech CSE', department: 'CSE', durationYears: 4, level: 'undergraduate' as const },
-  { code: 'BT-ECE', name: 'B.Tech ECE', department: 'ECE', durationYears: 4, level: 'undergraduate' as const },
-  { code: 'MT-CSE', name: 'M.Tech CSE', department: 'CSE', durationYears: 2, level: 'postgraduate' as const },
-  { code: 'MT-ECE', name: 'M.Tech ECE', department: 'ECE', durationYears: 2, level: 'postgraduate' as const },
-  { code: 'MT-MST', name: 'M.Tech MST', department: 'ECE', durationYears: 2, level: 'postgraduate' as const },
+  {
+    code: 'BT-CSE',
+    name: 'B.Tech CSE',
+    department: 'CSE',
+    durationYears: 4,
+    level: 'undergraduate' as const,
+  },
+  {
+    code: 'BT-ECE',
+    name: 'B.Tech ECE',
+    department: 'ECE',
+    durationYears: 4,
+    level: 'undergraduate' as const,
+  },
+  {
+    code: 'MT-CSE',
+    name: 'M.Tech CSE',
+    department: 'CSE',
+    durationYears: 2,
+    level: 'postgraduate' as const,
+  },
+  {
+    code: 'MT-ECE',
+    name: 'M.Tech ECE',
+    department: 'ECE',
+    durationYears: 2,
+    level: 'postgraduate' as const,
+  },
+  {
+    code: 'MT-MST',
+    name: 'M.Tech MST',
+    department: 'ECE',
+    durationYears: 2,
+    level: 'postgraduate' as const,
+  },
   { code: 'PHD', name: 'Ph.D', department: 'CSE', durationYears: 4, level: 'doctoral' as const },
 ];
 
@@ -68,8 +95,19 @@ const PROGRAM_SPECS =
     ? ALL_PROGRAM_SPECS
     : ALL_PROGRAM_SPECS.filter((p) => p.code.startsWith('BT-'));
 
+function requireMapValue<K, V>(map: Map<K, V>, key: K, label: string): V {
+  const value = map.get(key);
+  if (value === undefined) {
+    throw new Error(`Missing ${label}: ${String(key)}`);
+  }
+  return value;
+}
+
 function courseCodeFromKey(key: string): string {
-  const base = key.replace(/\s*\(.*\)$/, '').replace(/\s*—.*$/, '').trim();
+  const base = key
+    .replace(/\s*\(.*\)$/, '')
+    .replace(/\s*—.*$/, '')
+    .trim();
   return base.split(/\s+/)[0] ?? key;
 }
 
@@ -149,10 +187,12 @@ async function main(): Promise<void> {
         (await DepartmentModel.findOne({ institutionId: institutionOid, deletedAt: null })
           .select('schoolId')
           .lean());
-      const schoolId =
-        school && '_id' in school && !('schoolId' in school)
-          ? school._id
-          : (school as { schoolId?: Types.ObjectId })?.schoolId;
+      let schoolId: Types.ObjectId | undefined;
+      if (school && '_id' in school && !('schoolId' in school)) {
+        schoolId = school._id;
+      } else if (school && 'schoolId' in school && school.schoolId) {
+        schoolId = school.schoolId;
+      }
       if (!schoolId) throw new Error('No school — run seed:enrollment-stack');
       const created = await DepartmentModel.create({
         institutionId: institutionOid,
@@ -169,7 +209,7 @@ async function main(): Promise<void> {
 
   const programs = new Map<string, { id: Types.ObjectId; departmentId: Types.ObjectId }>();
   for (const spec of PROGRAM_SPECS) {
-    const departmentId = departments.get(spec.department)!;
+    const departmentId = requireMapValue(departments, spec.department, 'department');
     let program = await ProgramModel.findOne({
       institutionId: institutionOid,
       code: spec.code,
@@ -212,7 +252,14 @@ async function main(): Promise<void> {
   } else {
     await AcademicYearModel.updateOne(
       { _id: year._id },
-      { $set: { isActive: true, status: 'active', startDate: new Date('2026-07-01'), endDate: new Date('2027-06-30') } },
+      {
+        $set: {
+          isActive: true,
+          status: 'active',
+          startDate: new Date('2026-07-01'),
+          endDate: new Date('2027-06-30'),
+        },
+      },
     );
   }
 
@@ -240,7 +287,7 @@ async function main(): Promise<void> {
       term === 'odd'
         ? new Date(semStart.getFullYear(), 11, 31)
         : new Date(semStart.getFullYear(), 4, 31);
-    const name = `Monsoon 2026 — Semester ${number}`;
+    const name = `Monsoon 2026 — Semester ${String(number)}`;
 
     if (!semester) {
       const created = await SemesterModel.create({
@@ -268,14 +315,20 @@ async function main(): Promise<void> {
   let facultyIndex = 0;
   for (const [code, meta] of Object.entries(FACULTY_BY_CODE)) {
     facultyIndex += 1;
+    const legacyEmail = `${code.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@learnova.test`;
     const email =
-      code === 'KR' ? FACULTY_LOGIN_EMAIL : `${code.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@learnova.test`;
+      code === 'KR' ? FACULTY_LOGIN_EMAIL : code === 'MKG' ? GILUKA_LOGIN_EMAIL : legacyEmail;
+    const facultyCode = `M26-${code}`;
     const deptKey = meta.department === 'MATH' ? 'CSE' : meta.department;
-    const deptId = departments.get(deptKey)!;
+    const deptId = requireMapValue(departments, deptKey, 'department');
     const faculty = await FacultyModel.findOneAndUpdate(
-      { institutionId: institutionOid, email },
+      {
+        institutionId: institutionOid,
+        $or: [{ facultyCode }, { email }, { email: legacyEmail }],
+      },
       {
         $set: {
+          email,
           firstName: meta.firstName,
           lastName: meta.lastName,
           fullName: meta.fullName,
@@ -288,7 +341,7 @@ async function main(): Promise<void> {
         },
         $setOnInsert: {
           employeeId: `FAC-M26-${String(facultyIndex).padStart(3, '0')}`,
-          facultyCode: `M26-${code}`,
+          facultyCode,
           institutionId: institutionOid,
         },
       },
@@ -296,18 +349,23 @@ async function main(): Promise<void> {
     );
     facultyByCode.set(code, { id: faculty._id, fullName: meta.fullName });
 
-    if (code === 'KR') {
+    if (code === 'KR' || code === 'MKG') {
       await ensurePassword(email, meta.firstName, meta.lastName, 'faculty', institutionId);
     }
   }
 
   const courseCache = new Map<string, Types.ObjectId>();
 
-  async function ensureCourse(code: string, title: string, programCode: string, semesterNumber: number): Promise<Types.ObjectId> {
+  async function ensureCourse(
+    code: string,
+    title: string,
+    programCode: string,
+    semesterNumber: number,
+  ): Promise<Types.ObjectId> {
     const normalizedCode = code.toUpperCase();
-    const program = programs.get(programCode)!;
-    const semester = semesterByNumber.get(semesterNumber)!;
-    const slug = `${normalizedCode}-${programCode}-s${semesterNumber}`.toLowerCase();
+    const program = requireMapValue(programs, programCode, 'program');
+    const semester = requireMapValue(semesterByNumber, semesterNumber, 'semester');
+    const slug = `${normalizedCode}-${programCode}-s${String(semesterNumber)}`.toLowerCase();
 
     let course = await CourseModel.findOne({
       institutionId: institutionOid,
@@ -349,8 +407,8 @@ async function main(): Promise<void> {
     const cached = sectionCache.get(plan.sectionLabel);
     if (cached) return cached;
 
-    const program = programs.get(plan.programCode)!;
-    const semester = semesterByNumber.get(plan.semesterNumber)!;
+    const program = requireMapValue(programs, plan.programCode, 'program');
+    const semester = requireMapValue(semesterByNumber, plan.semesterNumber, 'semester');
     const section = await SectionModel.findOneAndUpdate(
       {
         institutionId: institutionOid,
@@ -383,8 +441,8 @@ async function main(): Promise<void> {
   }
 
   for (const [semesterNumber, plans] of slotsBySemester) {
-    const semester = semesterByNumber.get(semesterNumber)!;
-    const timetableName = `School of Engineering, JNU — Monsoon semester 2026 (Sem ${semesterNumber})`;
+    const semester = requireMapValue(semesterByNumber, semesterNumber, 'semester');
+    const timetableName = `School of Engineering, JNU — Monsoon semester 2026 (Sem ${String(semesterNumber)})`;
 
     let timetable = await TimetableModel.findOne({
       institutionId: institutionOid,
@@ -418,12 +476,28 @@ async function main(): Promise<void> {
       timetable = created.toObject();
     }
 
-    const slotDocs: Array<Record<string, unknown>> = [];
+    const slotDocs: {
+      institutionId: Types.ObjectId;
+      semesterId: Types.ObjectId;
+      timetableId: Types.ObjectId;
+      dayOfWeek: string;
+      startTime: string;
+      endTime: string;
+      courseId: Types.ObjectId;
+      courseTitle: string;
+      sectionId: Types.ObjectId;
+      sectionName: string;
+      facultyId: Types.ObjectId;
+      facultyName: string;
+      room: string;
+      status: 'active';
+      deletedAt: null;
+    }[] = [];
 
     for (const plan of plans) {
       const sectionId = await ensureSection(plan);
       for (const entry of plan.slots) {
-        const [day, periodIndex, courseKey, facultyCode, room] = entry as RawSlot;
+        const [day, periodIndex, courseKey, facultyCode, room] = entry;
         const period = MONSOON_PERIODS[periodIndex];
         if (!period) continue;
 
@@ -453,17 +527,17 @@ async function main(): Promise<void> {
           status: 'active' as const,
           deletedAt: null,
         };
-        const mergeKey = `${day}|${period.startTime}|${period.endTime}|${faculty.id}|${String(courseId)}|${room.trim().toLowerCase()}`;
+        const mergeKey = `${day}|${period.startTime}|${period.endTime}|${String(faculty.id)}|${String(courseId)}|${room.trim().toLowerCase()}`;
         const existing = slotDocs.find(
           (row) =>
-            `${row.dayOfWeek}|${row.startTime}|${row.endTime}|${row.facultyId}|${String(row.courseId)}|${String(row.room).trim().toLowerCase()}` ===
+            `${row.dayOfWeek}|${row.startTime}|${row.endTime}|${String(row.facultyId)}|${String(row.courseId)}|${row.room.trim().toLowerCase()}` ===
             mergeKey,
         );
         if (existing) {
           if (String(existing.sectionId) === String(sectionId)) {
             continue;
           }
-          const combined = [String(existing.sectionName), plan.sectionLabel]
+          const combined = [existing.sectionName, plan.sectionLabel]
             .flatMap((s) => s.split(' + '))
             .map((s) => s.trim())
             .filter(Boolean);
@@ -479,14 +553,17 @@ async function main(): Promise<void> {
     if (slotDocs.length > 0) {
       await TimetableSlotModel.insertMany(slotDocs);
     }
-    logger.info({ semesterNumber, slots: slotDocs.length, timetableId: String(timetable._id) }, 'Timetable seeded');
+    logger.info(
+      { semesterNumber, slots: slotDocs.length, timetableId: String(timetable._id) },
+      'Timetable seeded',
+    );
   }
 
   const cseSem7Section = sectionCache.get('B.Tech CSE Sem VII');
   if (cseSem7Section) {
-    const sem7 = semesterByNumber.get(7)!;
-    const cseProgram = programs.get('BT-CSE')!;
-    const cseDepartmentId = departments.get('CSE')!;
+    const sem7 = requireMapValue(semesterByNumber, 7, 'semester');
+    const cseProgram = requireMapValue(programs, 'BT-CSE', 'program');
+    const cseDepartmentId = requireMapValue(departments, 'CSE', 'department');
 
     let cseBatch = await BatchModel.findOne({
       institutionId: institutionOid,
@@ -494,18 +571,16 @@ async function main(): Promise<void> {
       name: 'B.Tech CSE',
       deletedAt: null,
     }).lean();
-    if (!cseBatch) {
-      cseBatch = (
-        await BatchModel.create({
-          institutionId: institutionOid,
-          programId: cseProgram.id,
-          name: 'B.Tech CSE',
-          year: 2022,
-          status: 'active',
-          deletedAt: null,
-        })
-      ).toObject();
-    }
+    cseBatch ??= (
+      await BatchModel.create({
+        institutionId: institutionOid,
+        programId: cseProgram.id,
+        name: 'B.Tech CSE',
+        year: 2022,
+        status: 'active',
+        deletedAt: null,
+      })
+    ).toObject();
 
     const programDuration = DEFAULT_PROGRAM_DURATION_YEARS;
     const expectedGraduationDate = computeExpectedGraduationDate({
@@ -556,8 +631,8 @@ async function main(): Promise<void> {
       .lean();
     const defaultFacultyId = facultyByCode.get('KR')?.id ?? null;
 
-    for (let index = 0; index < sem7Courses.length; index++) {
-      const courseId = sem7Courses[index]!._id;
+    for (const [index, course] of sem7Courses.entries()) {
+      const courseId = course._id;
       await EnrollmentModel.findOneAndUpdate(
         {
           institutionId: institutionOid,
@@ -606,6 +681,7 @@ async function main(): Promise<void> {
   logger.info('Monsoon 2026 seed complete');
   logger.info(`  Admin: (institution admin email) / ${DEMO_PASSWORD}`);
   logger.info(`  Faculty (Dr. Krishnan Rajkumar): ${FACULTY_LOGIN_EMAIL} / ${DEMO_PASSWORD}`);
+  logger.info(`  Faculty (Dr. Mukesh Kumar Giluka): ${GILUKA_LOGIN_EMAIL} / ${DEMO_PASSWORD}`);
   logger.info(`  Student (B.Tech CSE Sem VII): ${STUDENT_LOGIN_EMAIL} / ${DEMO_PASSWORD}`);
 
   await disconnectMongo();

@@ -2,7 +2,14 @@
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "globalDependencies": ["**/.env.*local", "**/.env"],
-  "globalEnv": ["NODE_ENV", "CI", "GITHUB_SHA", "LOG_LEVEL"],
+  "globalEnv": [
+    "NODE_ENV",
+    "CI",
+    "GITHUB_SHA",
+    "LOG_LEVEL",
+    "SEED_INSTITUTION_ID",
+    "SEED_MONSOON_ALL_PROGRAMS"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
