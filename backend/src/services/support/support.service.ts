@@ -338,10 +338,24 @@ export class SupportService {
 
     if (existing) {
       const faculty = await this.realFacultyForAlert(institutionId, existing);
+      const quote = excerpt.slice(0, 1000);
       await SupportAlertModel.updateOne(
         { _id: existing._id },
-        { $push: { excerpts: { $each: [excerpt.slice(0, 1000)], $slice: -20 } } },
+        {
+          $push: { excerpts: { $each: [quote], $slice: -20 } },
+          $set: { status: 'new', acknowledgedAt: null, acknowledgedBy: null },
+        },
       ).exec();
+      const snapshot = existing.studentSnapshot;
+      await this.emailAdmins(institutionId, existing._id, {
+        studentName: snapshot.fullName,
+        email: snapshot.email,
+        rollNumber: snapshot.rollNumber ?? null,
+        yearOfStudy: snapshot.yearOfStudy ?? null,
+        semesterLabel: snapshot.semesterLabel,
+        excerpt: quote,
+        facultyName: faculty?.fullName ?? null,
+      });
       return caringReply(faculty);
     }
 
