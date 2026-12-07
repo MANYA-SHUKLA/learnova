@@ -176,7 +176,10 @@ export default function FacultyListPage() {
                 <StatCard key={i} label="…" value="—" loading />
               ))
             : [
-                { label: t('stats.total'), value: statsQuery.data?.total ?? 0 },
+                {
+                  label: t('stats.total'),
+                  value: listQuery.isSuccess ? directoryTotal : (statsQuery.data?.total ?? 0),
+                },
                 { label: t('stats.active'), value: statsQuery.data?.active ?? 0 },
                 { label: t('stats.inactive'), value: statsQuery.data?.inactive ?? 0 },
                 { label: t('stats.onLeave'), value: statsQuery.data?.onLeave ?? 0 },
@@ -231,6 +234,7 @@ export default function FacultyListPage() {
             ) : (
               <DataTable
                 caption={t('directory')}
+                expand
                 loading={listQuery.isLoading}
                 data={pagedRows}
                 rowKey={(row) => row.id}
@@ -559,28 +563,34 @@ export default function FacultyListPage() {
           </div>
         ) : null}
 
-        {statsQuery.data?.recentJoinees && statsQuery.data.recentJoinees.length > 0 ? (
+        {listQuery.isSuccess && rows.length > 0 ? (
           <Card className="rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-base">Recent joinees</CardTitle>
-              <CardDescription>Newest faculty by joining date.</CardDescription>
+              <CardTitle className="text-base">All faculty</CardTitle>
+              <CardDescription>
+                {rows.length} faculty records in this institution. The number matches the directory,
+                including archived records that are still on file.
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              {statsQuery.data.recentJoinees.map((row) => (
-                <Link
-                  key={row.id}
-                  href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}
-                  className="border-border/70 hover:bg-muted/40 flex items-center justify-between rounded-xl border px-3 py-2 text-sm transition-colors"
-                >
-                  <span>
-                    <span className="font-medium">{row.fullName}</span>
-                    <span className="text-muted-foreground ml-2">{row.employeeId}</span>
-                  </span>
-                  <span className="text-muted-foreground text-xs">
-                    {row.joiningDate?.slice(0, 10) ?? '—'} · {row.designation}
-                  </span>
-                </Link>
-              ))}
+              {[...rows]
+                .sort((a, b) => a.fullName.localeCompare(b.fullName))
+                .map((row) => (
+                  <Link
+                    key={row.id}
+                    href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}
+                    className="border-border/70 hover:bg-muted/40 flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-sm transition-colors"
+                  >
+                    <span className="min-w-0">
+                      <span className="font-medium">{row.fullName}</span>
+                      <span className="text-muted-foreground ml-2">{row.employeeId}</span>
+                    </span>
+                    <span className="text-muted-foreground shrink-0 text-xs">
+                      {formatFacultyStatus(row.status)} ·{' '}
+                      {formatDesignation(row.designation, row.customDesignation)}
+                    </span>
+                  </Link>
+                ))}
             </CardContent>
           </Card>
         ) : null}

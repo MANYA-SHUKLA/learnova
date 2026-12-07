@@ -56,6 +56,8 @@ export interface DataTableProps<T> {
   onSelectionChange?: (ids: string[]) => void;
   mobileRow?: (row: T) => React.ReactNode;
   caption?: string;
+  /** When true, the table grows with its rows instead of scrolling inside a fixed height. */
+  expand?: boolean;
 }
 
 function SortIndicator({ active, dir }: { active: boolean; dir: 'asc' | 'desc' }) {
@@ -90,6 +92,7 @@ export function DataTable<T>({
   onSelectionChange,
   mobileRow,
   caption,
+  expand = false,
 }: DataTableProps<T>) {
   const [query, setQuery] = React.useState('');
   const [sort, setSort] = React.useState<{ id: string; dir: 'asc' | 'desc' } | null>(null);
@@ -190,7 +193,12 @@ export function DataTable<T>({
               mobileRow && 'hidden md:block',
             )}
           >
-            <div className="max-h-[min(70vh,56rem)] overflow-x-auto overflow-y-auto">
+            <div
+              className={cn(
+                'overflow-x-auto',
+                expand ? '' : 'max-h-[min(70vh,56rem)] overflow-y-auto',
+              )}
+            >
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 {caption ? <caption className="sr-only">{caption}</caption> : null}
                 <thead className="bg-muted/50 sticky top-0 z-10 backdrop-blur-sm">
