@@ -1432,6 +1432,8 @@
           "description": "అప్‌లోడ్ చేయండి, ప్రివ్యూ చేయండి, ధృవీకరించండి మరియు దిగుమతి చేయండి. విఫలమైన దిగుమతులు వెనక్కి తీసుకోబడ్డాయి.",
           "uploadTitle": "CSV అప్‌లోడ్",
           "uploadDescription": "Required columns: studentId, admissionNumber, firstName, lastName, email.",
+          "chooseFile": "ఫైల్‌ను ఎంచుకోండి",
+          "noFileChosen": "ఫైల్ ఎంచుకోలేదు",
           "confirmImport": "దిగుమతిని నిర్ధారించండి",
           "importing": "దిగుమతి చేస్తోంది...",
           "previewFailed": "ప్రివ్యూ విఫలమైంది",

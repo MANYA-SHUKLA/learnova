@@ -11,7 +11,7 @@ import {
   Spinner,
 } from '@learnova/ui';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PermissionGate } from '@/components/shared/protected-route';
 import { studentApi, useStudentImportMutation } from '@/features/student';
 import { ApiClientError } from '@/lib/api/client';
@@ -43,7 +43,9 @@ export default function StudentImportPage() {
   const [preview, setPreview] = useState<StudentImportPreview | null>(null);
   const [rows, setRows] = useState<Record<string, string>[]>([]);
   const [importMode, setImportMode] = useState<'create_only' | 'upsert'>('upsert');
+  const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const runPreview = async (parsed: Record<string, string>[], mode: 'create_only' | 'upsert') => {
     try {
@@ -56,6 +58,7 @@ export default function StudentImportPage() {
   };
 
   const onFile = async (file: File | null) => {
+    setFileName(file?.name ?? null);
     if (!file) return;
     setError(null);
     const text = await file.text();
@@ -132,11 +135,25 @@ export default function StudentImportPage() {
                 </label>
               </div>
             </fieldset>
-            <input
-              type="file"
-              accept=".csv,text/csv"
-              onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
-            />
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".csv,text/csv"
+                className="sr-only"
+                onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                {t('chooseFile')}
+              </Button>
+              <span className="text-muted-foreground text-sm">
+                {fileName ?? t('noFileChosen')}
+              </span>
+            </div>
             {error ? <p className="text-danger text-sm">{error}</p> : null}
             {preview ? (
               <div className="border-border bg-muted/20 space-y-2 rounded-xl border p-4 text-sm">

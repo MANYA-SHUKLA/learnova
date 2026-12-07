@@ -1480,6 +1480,8 @@
           "modeUpsertHint": "Match by email: update year, semester, section, etc. Password unchanged. Email credentials only if they have no login yet (e.g. new first years).",
           "modeCreateTitle": "Create only",
           "modeCreateHint": "Reject rows whose email already exists. Use for first-time bulk load.",
+          "chooseFile": "Choose file",
+          "noFileChosen": "No file chosen",
           "confirmImport": "Confirm import",
           "importing": "Importing…",
           "previewFailed": "Preview failed",

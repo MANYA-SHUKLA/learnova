@@ -1432,6 +1432,8 @@
           "description": "अपलोड, पूर्वावलोकन, सत्यापन और आयात। विफल आयात वापस लिए जाते हैं।",
           "uploadTitle": "CSV अपलोड",
           "uploadDescription": "आवश्यक कॉलम: studentId, admissionNumber, firstName, lastName, email.",
+          "chooseFile": "फ़ाइल चुनें",
+          "noFileChosen": "कोई फ़ाइल नहीं चुनी गई",
           "confirmImport": "आयात की पुष्टि करें",
           "importing": "आयात हो रहा है…",
           "previewFailed": "पूर्वावलोकन विफल",
