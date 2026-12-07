@@ -28,6 +28,7 @@ import {
   readinessCheck,
   versionCheck,
 } from '../../controllers/health/health.controller.js';
+import { apiHomeHandler } from '../../pages/api-home.js';
 
 /**
  * API v1 router.
@@ -35,6 +36,7 @@ import {
  */
 const v1Router = Router();
 
+v1Router.get('/', apiHomeHandler);
 v1Router.use('/health', healthRoutes);
 v1Router.use('/auth', authRoutes);
 v1Router.use('/public', publicRoutes);
