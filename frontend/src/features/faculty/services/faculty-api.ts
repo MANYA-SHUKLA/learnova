@@ -87,6 +87,11 @@ export const facultyApi = {
 
   archive: (id: string) => apiClient.delete<Faculty>(`${API_ROUTES.FACULTY}/${id}`),
 
+  remove: (id: string) =>
+    apiClient.post<{ id: string; fullName: string; timetableSlotsRemoved: number }>(
+      `${API_ROUTES.FACULTY}/${id}/remove`,
+    ),
+
   restore: (id: string) => apiClient.post<Faculty>(`${API_ROUTES.FACULTY}/${id}/restore`),
 
   activate: (id: string) => apiClient.post<Faculty>(`${API_ROUTES.FACULTY}/${id}/activate`),

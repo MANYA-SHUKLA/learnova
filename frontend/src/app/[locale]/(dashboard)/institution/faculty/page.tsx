@@ -42,6 +42,7 @@ import {
   useBulkSuspendFacultyMutation,
   facultyKeys,
   useFacultyStats,
+  useRemoveFacultyMutation,
   useRestoreFacultyMutation,
 } from '@/features/faculty';
 import { facultyApi } from '@/features/faculty/services/faculty-api';
@@ -100,6 +101,7 @@ export default function FacultyListPage() {
   };
   const archiveMutation = useArchiveFacultyMutation();
   const restoreMutation = useRestoreFacultyMutation();
+  const removeMutation = useRemoveFacultyMutation();
   const bulkArchive = useBulkArchiveFacultyMutation();
   const bulkActivate = useBulkActivateFacultyMutation();
   const bulkSuspend = useBulkSuspendFacultyMutation();
@@ -112,6 +114,16 @@ export default function FacultyListPage() {
     const start = (tablePage - 1) * TABLE_PAGE_SIZE;
     return rows.slice(start, start + TABLE_PAGE_SIZE);
   }, [rows, tablePage]);
+
+  const deleteFaculty = (row: { id: string; fullName: string }) => {
+    const confirmed = window.confirm(
+      `Delete ${row.fullName}? Their timetable slots will be removed, and they will leave this directory.`,
+    );
+    if (!confirmed) return;
+    void removeMutation.mutateAsync(row.id).catch((err: unknown) => {
+      window.alert(err instanceof Error ? err.message : 'Could not delete this faculty member.');
+    });
+  };
 
   const archiveSelected = () => {
     if (!selected.length) return;
@@ -465,6 +477,18 @@ export default function FacultyListPage() {
                       <Link href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}>View</Link>
                     </Button>
                     <PermissionGate permission={PERMISSIONS.FACULTY_MANAGE}>
+                      <Button asChild size="sm" variant="outline" className="rounded-lg">
+                        <Link href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}/edit`}>Edit</Link>
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="danger"
+                        className="rounded-lg"
+                        disabled={removeMutation.isPending}
+                        onClick={() => deleteFaculty(row)}
+                      >
+                        Delete
+                      </Button>
                       {row.deletedAt ? (
                         <Button
                           size="sm"
@@ -505,12 +529,30 @@ export default function FacultyListPage() {
                       {labels.department(row.departmentId)}
                       {row.programIds?.length ? ` · ${labels.programs(row.programIds)}` : ''}
                     </p>
-                    <Button asChild size="sm" variant="outline" className="w-full rounded-xl">
-                      <Link href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}>
-                        Open profile
-                        <ArrowRight className="size-4" />
-                      </Link>
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                      <PermissionGate permission={PERMISSIONS.FACULTY_MANAGE}>
+                        <Button asChild size="sm" variant="outline" className="rounded-xl">
+                          <Link href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}/edit`}>
+                            Edit
+                          </Link>
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          className="rounded-xl"
+                          disabled={removeMutation.isPending}
+                          onClick={() => deleteFaculty(row)}
+                        >
+                          Delete
+                        </Button>
+                      </PermissionGate>
+                      <Button asChild size="sm" variant="outline" className="rounded-xl">
+                        <Link href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}>
+                          Open profile
+                          <ArrowRight className="size-4" />
+                        </Link>
+                      </Button>
+                    </div>
                   </div>
                 )}
               />
@@ -573,23 +615,43 @@ export default function FacultyListPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              {[...rows]
+                {[...rows]
                 .sort((a, b) => a.fullName.localeCompare(b.fullName))
                 .map((row) => (
-                  <Link
+                  <div
                     key={row.id}
-                    href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}
-                    className="border-border/70 hover:bg-muted/40 flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-sm transition-colors"
+                    className="border-border/70 flex flex-col gap-3 rounded-xl border px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <span className="min-w-0">
+                    <Link
+                      href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}`}
+                      className="hover:text-primary min-w-0"
+                    >
                       <span className="font-medium">{row.fullName}</span>
                       <span className="text-muted-foreground ml-2">{row.employeeId}</span>
-                    </span>
-                    <span className="text-muted-foreground shrink-0 text-xs">
-                      {formatFacultyStatus(row.status)} ·{' '}
-                      {formatDesignation(row.designation, row.customDesignation)}
-                    </span>
-                  </Link>
+                      <span className="text-muted-foreground mt-0.5 block text-xs">
+                        {formatFacultyStatus(row.status)} ·{' '}
+                        {formatDesignation(row.designation, row.customDesignation)}
+                      </span>
+                    </Link>
+                    <PermissionGate permission={PERMISSIONS.FACULTY_MANAGE}>
+                      <div className="flex shrink-0 gap-2">
+                        <Button asChild size="sm" variant="outline" className="rounded-lg">
+                          <Link href={`${APP_ROUTES.INSTITUTION_FACULTY}/${row.id}/edit`}>
+                            Edit
+                          </Link>
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          className="rounded-lg"
+                          disabled={removeMutation.isPending}
+                          onClick={() => deleteFaculty(row)}
+                        >
+                          Delete
+                        </Button>
+                      </div>
+                    </PermissionGate>
+                  </div>
                 ))}
             </CardContent>
           </Card>

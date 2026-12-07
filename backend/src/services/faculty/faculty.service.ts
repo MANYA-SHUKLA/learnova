@@ -18,6 +18,10 @@ import { INSTITUTION_MAX_FACULTY } from '@learnova/constants';
 import { createFacultySchema } from '@learnova/validation';
 import { eventBus } from '../../events/index.js';
 import { DepartmentModel } from '../../models/department.model.js';
+import { CourseModel } from '../../models/course.model.js';
+import { RoleModel } from '../../models/role.model.js';
+import { TimetableSlotModel } from '../../models/timetable-slot.model.js';
+import { UserModel } from '../../models/user.model.js';
 import { getStorage } from '../../storage/index.js';
 import { logger } from '../../utils/logger/index.js';
 import {
@@ -427,6 +431,60 @@ export class FacultyService {
       },
     );
     return toDto(doc);
+  }
+
+  /**
+   * Removes a faculty member from the directory and clears the schedule
+   * and course assignments that point at them.
+   */
+  async removeWithSchedule(id: string, actor: ActorContext) {
+    const institutionId = requireTenant(actor);
+    const existing = await facultyRepository.findByIdIncludingDeleted(institutionId, id);
+    if (!existing) throw new NotFoundError('Faculty not found');
+
+    const facultyOid = existing._id;
+    const institutionOid = new Types.ObjectId(institutionId);
+    const now = new Date();
+
+    const slots = await TimetableSlotModel.updateMany(
+      { institutionId: institutionOid, facultyId: facultyOid, deletedAt: null },
+      { $set: { deletedAt: now, status: 'cancelled' } },
+    ).exec();
+
+    await CourseModel.updateMany(
+      { institutionId: institutionOid, facultyIds: facultyOid },
+      { $pull: { facultyIds: facultyOid } },
+    ).exec();
+    await CourseModel.updateMany(
+      { institutionId: institutionOid, coordinatorId: facultyOid },
+      { $set: { coordinatorId: null } },
+    ).exec();
+
+    if (!existing.deletedAt) {
+      await facultyRepository.softDelete(institutionId, id);
+    }
+
+    const facultyRole = await RoleModel.findOne({ name: 'faculty' }).select('_id').lean().exec();
+    if (facultyRole) {
+      await UserModel.updateMany(
+        {
+          email: existing.email.toLowerCase(),
+          institutionId: institutionOid,
+          roleId: facultyRole._id,
+        },
+        { $set: { isActive: false } },
+      ).exec();
+    }
+
+    await this.audit('faculty.deleted', actor, institutionId, id, {
+      timetableSlotsRemoved: slots.modifiedCount,
+    });
+
+    return {
+      id,
+      fullName: existing.fullName,
+      timetableSlotsRemoved: slots.modifiedCount,
+    };
   }
 
   async restore(id: string, actor: ActorContext) {

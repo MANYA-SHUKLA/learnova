@@ -120,6 +120,15 @@ export async function archiveFaculty(req: Request, res: Response, next: NextFunc
   }
 }
 
+export async function removeFaculty(req: Request, res: Response, next: NextFunction) {
+  try {
+    const data = await facultyService.removeWithSchedule(req.params.id as string, actorFrom(req));
+    sendSuccess(res, data, { requestId: req.requestId });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function restoreFaculty(req: Request, res: Response, next: NextFunction) {
   try {
     const data = await facultyService.restore(req.params.id as string, actorFrom(req));

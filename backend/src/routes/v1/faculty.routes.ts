@@ -171,6 +171,13 @@ facultyRoutes.delete(
 );
 
 facultyRoutes.post(
+  '/faculty/:id/remove',
+  ...manageAuth,
+  validate(facultyIdParamsSchema, 'params'),
+  ctrl.removeFaculty,
+);
+
+facultyRoutes.post(
   '/faculty/:id/restore',
   ...manageAuth,
   validate(facultyIdParamsSchema, 'params'),

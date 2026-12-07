@@ -110,6 +110,16 @@ export function useArchiveFacultyMutation() {
   });
 }
 
+export function useRemoveFacultyMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => facultyApi.remove(id),
+    onSuccess: () => {
+      invalidateFaculty(queryClient);
+    },
+  });
+}
+
 export function useRestoreFacultyMutation() {
   const queryClient = useQueryClient();
   return useMutation({
