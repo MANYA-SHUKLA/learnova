@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { DashboardLayoutDynamic } from '@/components/shared/dashboard-layout-dynamic';
+import { DashboardGroupLayoutClient } from '@/components/shared/dashboard-group-layout-client';
 
 export default function DashboardGroupLayout({ children }: { children: ReactNode }) {
-  return <DashboardLayoutDynamic>{children}</DashboardLayoutDynamic>;
+  return <DashboardGroupLayoutClient>{children}</DashboardGroupLayoutClient>;
 }
