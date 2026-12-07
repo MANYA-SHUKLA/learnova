@@ -13,6 +13,13 @@ import { collectMetrics } from '../../monitoring/metrics.js';
 import { sendSuccess } from '../../utils/response/index.js';
 import { appConfig } from '../../config/app.js';
 import { env } from '../../config/env.js';
+import { wantsHtml } from '../../pages/html.js';
+import {
+  renderHealthPage,
+  renderLivenessPage,
+  renderReadinessPage,
+  renderVersionPage,
+} from '../../pages/status-page.js';
 
 export async function healthCheck(req: Request, res: Response): Promise<void> {
   const mongo = isMongoReady();
@@ -52,8 +59,18 @@ export async function healthCheck(req: Request, res: Response): Promise<void> {
     },
   };
 
+  const status = healthy ? 200 : 503;
+  if (wantsHtml(req)) {
+    res.status(status).type('html').send(
+      renderHealthPage(payload, {
+        requestId: req.requestId,
+        timestamp: new Date().toISOString(),
+      }),
+    );
+    return;
+  }
   sendSuccess(res, payload, {
-    status: healthy ? 200 : 503,
+    status,
     requestId: req.requestId,
   });
 }
@@ -63,41 +80,60 @@ export async function readinessCheck(req: Request, res: Response): Promise<void>
   const redis = await isRedisReady();
   const storage = await getStorage().isHealthy();
   const ready = mongo && redis && storage;
-  sendSuccess(
-    res,
-    {
-      ready,
-      database: mongo,
-      redis,
-      storage,
-    },
-    { status: ready ? 200 : 503, requestId: req.requestId },
-  );
+  const payload = {
+    ready,
+    database: mongo,
+    redis,
+    storage,
+  };
+  const status = ready ? 200 : 503;
+  if (wantsHtml(req)) {
+    res.status(status).type('html').send(
+      renderReadinessPage(payload, {
+        requestId: req.requestId,
+        timestamp: new Date().toISOString(),
+      }),
+    );
+    return;
+  }
+  sendSuccess(res, payload, { status, requestId: req.requestId });
 }
 
 export function livenessCheck(req: Request, res: Response): void {
-  sendSuccess(
-    res,
-    {
-      alive: true,
-      databaseLive: isMongoLive(),
-      redis: getRedisMetrics().status,
-    },
-    { requestId: req.requestId },
-  );
+  const payload = {
+    alive: true,
+    databaseLive: isMongoLive(),
+    redis: getRedisMetrics().status,
+  };
+  if (wantsHtml(req)) {
+    res.status(200).type('html').send(
+      renderLivenessPage(payload, {
+        requestId: req.requestId,
+        timestamp: new Date().toISOString(),
+      }),
+    );
+    return;
+  }
+  sendSuccess(res, payload, { requestId: req.requestId });
 }
 
 export function versionCheck(req: Request, res: Response): void {
-  sendSuccess(
-    res,
-    {
-      service: appConfig.name,
-      version: appConfig.version,
-      commit: appConfig.commitSha,
-      environment: appConfig.env,
-      node: process.version,
-      mongo: getMongoMetrics(),
-    },
-    { requestId: req.requestId },
-  );
+  const payload = {
+    service: appConfig.name,
+    version: appConfig.version,
+    commit: appConfig.commitSha,
+    environment: appConfig.env,
+    node: process.version,
+    mongo: getMongoMetrics(),
+  };
+  if (wantsHtml(req)) {
+    res.status(200).type('html').send(
+      renderVersionPage(payload, {
+        requestId: req.requestId,
+        timestamp: new Date().toISOString(),
+      }),
+    );
+    return;
+  }
+  sendSuccess(res, payload, { requestId: req.requestId });
 }
